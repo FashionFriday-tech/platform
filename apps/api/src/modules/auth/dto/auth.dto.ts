@@ -15,4 +15,5 @@ export class SignupDto extends createZodDto(SignupSchema) {
   email?: string;
   name!: string;
   otpToken!: string;
+  referralCode?: string;
 }

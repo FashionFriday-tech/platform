@@ -11,6 +11,7 @@ import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
 
 import { PrismaService } from '../../database/prisma.service';
+import { ReferralsService } from '../referrals/referrals.service';
 import { WhatsAppService } from '../whatsapp/whatsapp.service';
 import { SendOtpDto, SignupDto, VerifyOtpDto } from './dto/auth.dto';
 import { Msg91Service } from './msg91.service';
@@ -33,6 +34,7 @@ export class AuthService {
     private configService: ConfigService,
     private msg91Service: Msg91Service,
     private whatsAppService: WhatsAppService,
+    private referralsService: ReferralsService,
   ) {}
 
   // In-memory fallbacks for development when DB is down
@@ -523,7 +525,7 @@ export class AuthService {
   }
 
   async signup(dto: SignupDto) {
-    const { phone, email, name, otpToken } = dto;
+    const { phone, email, name, otpToken, referralCode } = dto;
     const cleanDigits = phone.replace(/\D/g, '');
     const userEmail = email?.trim() || `${cleanDigits}@fashionfriday.in`;
 
@@ -578,6 +580,13 @@ export class AuthService {
           accountStatus: 'ACTIVE',
         },
       });
+
+      // 3b. Attribute referral if provided (non-blocking)
+      try {
+        await this.referralsService.attributeOnSignup(newUser.id, newUser.name, referralCode);
+      } catch (refErr) {
+        this.logger.warn(`Referral attribution failed for user ${newUser.id}:`, refErr);
+      }
 
       // 4. Generate Tokens
       const tokens = await this.getTokens(newUser.id, newUser.role);

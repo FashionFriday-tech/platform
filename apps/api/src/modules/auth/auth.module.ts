@@ -4,6 +4,7 @@ import { JwtModule, JwtModuleOptions } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 
 import { PrismaModule } from '../../database/prisma.module';
+import { ReferralsModule } from '../referrals/referrals.module';
 import { WhatsAppModule } from '../whatsapp/whatsapp.module';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
@@ -15,6 +16,7 @@ import { RefreshTokenStrategy } from './strategies/refresh.strategy';
   imports: [
     PrismaModule,
     PassportModule,
+    ReferralsModule,
     WhatsAppModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
