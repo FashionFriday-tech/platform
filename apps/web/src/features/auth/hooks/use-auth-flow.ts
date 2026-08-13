@@ -10,6 +10,10 @@ import {
   signupAction,
   verifyOtpAction,
 } from '@/features/auth/services/auth.actions';
+import {
+  clearPendingReferralCode,
+  getPendingReferralCode,
+} from '@/features/referrals/utils/referral-storage';
 import { useAuthStore } from '@/store/auth-store';
 import { useCartStore } from '@/store/cart-store';
 import { useWishlistStore } from '@/store/wishlist-store';
@@ -171,7 +175,15 @@ export function useAuthFlow() {
           }
         }
       } else {
-        const response = await signupAction(phoneNumber, profile.name, profile.email, otpToken);
+        const pendingRefCode = getPendingReferralCode();
+        const response = await signupAction(
+          phoneNumber,
+          profile.name,
+          profile.email,
+          otpToken,
+          pendingRefCode,
+        );
+        clearPendingReferralCode();
         console.log('[AuthFlow] Signup successful, saving tokens...');
         if (response.accessToken && response.refreshToken) {
           if (typeof window !== 'undefined') {

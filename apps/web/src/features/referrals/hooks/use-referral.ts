@@ -1,61 +1,74 @@
 'use client';
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { ClockIcon, UsersIcon, WalletIcon } from '@ff/ui';
 
-import { type ReferralMetric, type ReferralUser, type SortCriteria } from '../types';
+import { fetcher } from '@/lib/api-client';
+
+import {
+  type MyReferralsApiResponse,
+  type ReferralMetric,
+  type ReferralUser,
+  type SortCriteria,
+} from '../types';
 
 export function useReferral() {
   const [copied, setCopied] = useState(false);
   const [sortCriteria, setSortCriteria] = useState<SortCriteria>('all');
+  const [data, setData] = useState<MyReferralsApiResponse | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const referralCode = 'FRIDAY-CAPTAIN-11';
-  const referralLink = `https://fashionfriday.in/invite/${referralCode}`;
+  const loadReferrals = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const res = await fetcher<MyReferralsApiResponse>('/referrals/me');
+      setData(res);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load referrals');
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
-  const metrics: ReferralMetric[] = useMemo(
-    () => [
+  useEffect(() => {
+    void loadReferrals();
+  }, [loadReferrals]);
+
+  const referralCode = data?.referralCode ?? '';
+  const origin =
+    typeof window !== 'undefined' ? window.location.origin : 'https://fashionfriday.in';
+  const referralLink = referralCode ? `${origin}/invite/${referralCode}` : '';
+
+  const metrics: ReferralMetric[] = useMemo(() => {
+    const activated = data?.metrics.activatedAmount ?? 0;
+    const inactive = data?.metrics.inactiveAmount ?? 0;
+    const networkCount = data?.metrics.networkCount ?? 0;
+
+    return [
       {
         label: 'Activated',
-        value: '₹1,200',
+        value: `₹${activated.toLocaleString('en-IN')}`,
         icon: React.createElement(WalletIcon, { size: 16 }),
         color: 'text-emerald-500',
       },
       {
         label: 'Inactive',
-        value: '₹300',
+        value: `₹${inactive.toLocaleString('en-IN')}`,
         icon: React.createElement(ClockIcon, { size: 16 }),
         color: 'text-orange-500',
       },
       {
         label: 'Network',
-        value: '15 Users',
+        value: `${networkCount} ${networkCount === 1 ? 'User' : 'Users'}`,
         icon: React.createElement(UsersIcon, { size: 16 }),
         color: 'text-foreground',
       },
-    ],
-    [],
-  );
+    ];
+  }, [data]);
 
-  const rawUsers: ReferralUser[] = useMemo(
-    () => [
-      { id: 1, name: 'fredy S.', date: '22/01/26', status: 'Inactive', timestamp: 1737504000000 },
-      { id: 2, name: 'Sana K.', date: '24/01/26', status: 'Active', timestamp: 1737676800000 },
-      { id: 3, name: 'Kevin V.', date: '15/01/26', status: 'Active', timestamp: 1736899200000 },
-      { id: 4, name: 'Aditi R.', date: '25/01/26', status: 'Inactive', timestamp: 1737763200000 },
-      { id: 5, name: 'Mohammed A.', date: '18/01/26', status: 'Active', timestamp: 1737158400000 },
-      { id: 6, name: 'Priya M.', date: '10/01/26', status: 'Inactive', timestamp: 1736467200000 },
-      { id: 7, name: 'Daniel T.', date: '05/01/26', status: 'Inactive', timestamp: 1736035200000 },
-      { id: 8, name: 'Neha P.', date: '20/01/26', status: 'Active', timestamp: 1737331200000 },
-      { id: 9, name: 'Arjun D.', date: '12/01/26', status: 'Inactive', timestamp: 1736640000000 },
-      { id: 10, name: 'Fatima Z.', date: '08/01/26', status: 'Inactive', timestamp: 1736294400000 },
-      { id: 11, name: 'Chris L.', date: '21/01/26', status: 'Active', timestamp: 1737417600000 },
-      { id: 12, name: 'Ishaan K.', date: '23/01/26', status: 'Inactive', timestamp: 1737590400000 },
-      { id: 13, name: 'Meera N.', date: '14/01/26', status: 'Active', timestamp: 1736812800000 },
-      { id: 14, name: 'John P.', date: '03/01/26', status: 'Inactive', timestamp: 1735948800000 },
-      { id: 15, name: 'Zoya H.', date: '26/01/26', status: 'Active', timestamp: 1737849600000 },
-    ],
-    [],
-  );
+  const rawUsers: ReferralUser[] = useMemo(() => data?.users ?? [], [data]);
 
   const sortedUsers = useMemo(() => {
     let filteredList = [...rawUsers];
@@ -68,6 +81,9 @@ export function useReferral() {
   }, [sortCriteria, rawUsers]);
 
   const handleCopy = useCallback((text: string) => {
+    if (!text) {
+      return;
+    }
     navigator.clipboard.writeText(text).catch(() => {
       // Handle or log error silently
     });
@@ -78,10 +94,15 @@ export function useReferral() {
   }, []);
 
   const onShareClick = useCallback(() => {
+    if (!referralLink) {
+      return;
+    }
+    const rewardAmount = data?.rewardAmount ?? 100;
+
     const handleShare = async () => {
       const shareData: ShareData = {
         title: 'Fashion Friday - Style That Moves',
-        text: 'Hey! Check out Fashion Friday. Use my referral link to get ₹100 reward!',
+        text: `Hey! Check out Fashion Friday. Use my referral link to get ₹${rewardAmount} reward!`,
         url: referralLink,
       };
 
@@ -108,10 +129,13 @@ export function useReferral() {
     };
 
     void handleShare();
-  }, [referralLink, handleCopy]);
+  }, [referralLink, data?.rewardAmount, handleCopy]);
 
   return {
     copied,
+    isLoading,
+    error,
+    reload: loadReferrals,
     sortCriteria,
     setSortCriteria,
     referralCode,

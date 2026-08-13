@@ -17,6 +17,10 @@ import {
   verifyOtpAction,
 } from '@/features/auth/services/auth.actions';
 import { type CartItem, useCart } from '@/features/cart';
+import {
+  clearPendingReferralCode,
+  getPendingReferralCode,
+} from '@/features/referrals/utils/referral-storage';
 import { useAuthStore } from '@/store/auth-store';
 import { useCartStore } from '@/store/cart-store';
 import { useWishlistStore } from '@/store/wishlist-store';
@@ -277,12 +281,15 @@ export function useCheckoutReview() {
 
         if (verifyRes.isNewUser) {
           // Automatic account signup without asking email or separate page
+          const pendingRefCode = getPendingReferralCode();
           const signupRes = await signupAction(
             cleanPhone,
             targetAddress.recipientName.trim(),
             `${cleanPhone}@fashionfriday.in`,
             verifyRes.otpToken,
+            pendingRefCode,
           );
+          clearPendingReferralCode();
           authUser = signupRes.user;
 
           if (signupRes.accessToken && signupRes.refreshToken) {

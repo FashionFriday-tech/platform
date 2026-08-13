@@ -166,13 +166,20 @@ export async function signupAction(
   name: string,
   email?: string,
   otpToken?: string,
+  referralCode?: string,
 ): Promise<SignupResponse> {
   const cleanDigits = phone.replace(/\D/g, '');
   const userEmail = email?.trim() || `${cleanDigits}@fashionfriday.in`;
   const res = await fetch(`${API_URL}/auth/signup`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ phone, name, email: userEmail, otpToken }),
+    body: JSON.stringify({
+      phone,
+      name,
+      email: userEmail,
+      otpToken,
+      ...(referralCode ? { referralCode } : {}),
+    }),
   });
 
   if (!res.ok) {
