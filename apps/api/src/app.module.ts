@@ -24,6 +24,7 @@ import { PaymentsModule } from './modules/payments/payments.module';
 import { ProductRequestsModule } from './modules/product-requests/product-requests.module';
 import { ProductsModule } from './modules/products/products.module';
 import { QualitiesModule } from './modules/qualities/qualities.module';
+import { ReferralsModule } from './modules/referrals/referrals.module';
 import { ReviewsModule } from './modules/reviews/reviews.module';
 import { SearchLogsModule } from './modules/search-logs/search-logs.module';
 import { SellersModule } from './modules/sellers/sellers.module';
@@ -64,6 +65,7 @@ import { WishlistModule } from './modules/wishlist/wishlist.module';
     NotificationsModule,
     OrdersModule,
     PaymentsModule,
+    ReferralsModule,
     SellersModule,
     SearchLogsModule,
     TeamModule,
