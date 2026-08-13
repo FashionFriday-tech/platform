@@ -13,6 +13,7 @@ import {
 import { PrismaService } from '../../database/prisma.service';
 import { MetricsCacheService } from '../metrics-cache/metrics-cache.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { ReferralsService } from '../referrals/referrals.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { VerifyPaymentDto } from './dto/verify-payment.dto';
@@ -27,6 +28,7 @@ export class OrdersService {
     private readonly notificationsService: NotificationsService,
     private readonly razorpayService: RazorpayService,
     @Optional() private readonly metricsCache?: MetricsCacheService,
+    @Optional() private readonly referralsService?: ReferralsService,
   ) {}
 
   async createOrder(userId: string, dto: CreateOrderDto) {
@@ -438,6 +440,17 @@ export class OrdersService {
       include: { items: true },
     });
     this.metricsCache?.invalidateOrders();
+
+    // Create PENDING referral reward if this is the referred user's first qualifying order
+    try {
+      await this.referralsService?.createPendingRewardForOrder(
+        this.prisma.db,
+        userId,
+        updatedOrder.id,
+      );
+    } catch (refErr: unknown) {
+      this.logger.warn(`[OrdersService] Referral reward creation warning:`, refErr);
+    }
 
     // Clear user's ordered items in DB now that payment is confirmed
     this.logger.log(
@@ -1153,6 +1166,16 @@ export class OrdersService {
             },
           });
 
+          try {
+            await this.referralsService?.createPendingRewardForOrder(
+              this.prisma.db,
+              order.userId,
+              order.id,
+            );
+          } catch (refErr: unknown) {
+            this.logger.warn(`[OrdersService] Webhook referral reward warning:`, refErr);
+          }
+
           const orderedProductIds = order.items?.map((i) => i.productId) || [];
           if (orderedProductIds.length > 0) {
             await this.prisma.db.cartItem.deleteMany({
@@ -1699,6 +1722,15 @@ export class OrdersService {
           shippingAddress: updatedAddress,
         },
       });
+
+      if (dto.status === OrderStatus.DELIVERED && existing.status !== OrderStatus.DELIVERED) {
+        await this.referralsService?.scheduleReleaseOnDelivery(tx, orderId);
+      } else if (
+        dto.status === OrderStatus.CANCELLED &&
+        existing.status !== OrderStatus.CANCELLED
+      ) {
+        await this.referralsService?.cancelRewardForOrder(tx, orderId);
+      }
 
       // 6. Update linked User record if customer name provided
       if (dto.customer?.name && existing.userId) {
