@@ -26,6 +26,7 @@ export const SignupSchema = z.object({
   email: z.string().email('Invalid email address').optional(),
   name: z.string().min(2, 'Name must be at least 2 characters'),
   otpToken: z.string(), // This is a temporary token returned from verify-otp when user is new
+  referralCode: z.string().trim().min(4).max(24).optional(),
 });
 
 export type SendOtpInput = z.infer<typeof SendOtpSchema>;

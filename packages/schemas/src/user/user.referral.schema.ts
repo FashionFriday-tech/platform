@@ -37,6 +37,7 @@ export const ReferralRewardSchema = z.object({
 
   status: ReferralRewardStatusEnum,
 
+  releaseAfter: z.coerce.date().nullable().optional(),
   releasedAt: z.coerce.date().nullable().optional(),
 
   createdAt: z.coerce.date(),
