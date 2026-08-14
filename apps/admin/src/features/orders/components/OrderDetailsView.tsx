@@ -213,20 +213,31 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
   ]);
 
   const handleOrderUpdated = (updated: Order) => {
-    setCurrentOrder(updated);
-    setOrderStatus(updated.status);
-    setPendingStatus(updated.status);
-    setCourierService(updated.tracking?.courierService || '');
-    setTrackingId(updated.tracking?.trackingId || '');
+    const nextCourier = updated.tracking?.courierService ?? (updated as any).courierPartner ?? '';
+    const nextTracking = updated.tracking?.trackingId ?? (updated as any).trackingNumber ?? '';
+    const normalizedOrder: Order = {
+      ...updated,
+      tracking: {
+        courierService: nextCourier,
+        trackingId: nextTracking,
+      },
+    };
+    setCurrentOrder(normalizedOrder);
+    setOrderStatus(normalizedOrder.status);
+    setPendingStatus(normalizedOrder.status);
+    setCourierService(nextCourier);
+    setTrackingId(nextTracking);
+    setTempCourier(nextCourier);
+    setTempTracking(nextTracking);
     const updatedSeller =
-      (updated as any).seller?.storeName ||
-      (updated as any).seller?.name ||
-      updated.items?.find((i: any) => i.seller)?.seller?.storeName ||
-      updated.items?.find((i: any) => i.seller)?.seller?.name ||
+      (normalizedOrder as any).seller?.storeName ||
+      (normalizedOrder as any).seller?.name ||
+      normalizedOrder.items?.find((i: any) => i.seller)?.seller?.storeName ||
+      normalizedOrder.items?.find((i: any) => i.seller)?.seller?.name ||
       '';
     setAssignedSeller(updatedSeller);
     if (onOrderUpdated) {
-      onOrderUpdated(updated);
+      onOrderUpdated(normalizedOrder);
     }
   };
 
@@ -380,10 +391,27 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
       }
 
       if (updatedData) {
+        const nextCourier =
+          updatedData.courierPartner ??
+          updatedData.tracking?.courierService ??
+          patchData.courierPartner ??
+          currentOrder.tracking?.courierService ??
+          '';
+        const nextTracking =
+          updatedData.trackingNumber ??
+          updatedData.tracking?.trackingId ??
+          patchData.trackingNumber ??
+          currentOrder.tracking?.trackingId ??
+          '';
+
         handleOrderUpdated({
           ...currentOrder,
           ...updatedData,
           status: (updatedData.status || currentOrder.status).toLowerCase(),
+          tracking: {
+            courierService: nextCourier,
+            trackingId: nextTracking,
+          },
         });
       }
 
