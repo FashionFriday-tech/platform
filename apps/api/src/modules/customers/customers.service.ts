@@ -215,20 +215,105 @@ export class CustomersService {
     };
   }
 
+  private async resolveOrderShippingAddress(
+    customerId: string,
+    user: { name: string; phone: string | null },
+    input: {
+      addressId?: string;
+      shippingAddress?: {
+        id?: string;
+        fullName?: string;
+        phoneNumber?: string;
+        altPhoneNumber?: string | null;
+        label?: string;
+        building?: string | null;
+        street?: string;
+        city?: string;
+        district?: string | null;
+        state?: string;
+        pincode?: string;
+        landmark?: string | null;
+      };
+      addressLine?: string;
+      city?: string;
+      state?: string;
+      pinCode?: string;
+      manualPaymentNote?: string;
+    },
+  ) {
+    const dbAddr = input.addressId
+      ? await this.prisma.db.address.findFirst({
+          where: { id: input.addressId, userId: customerId },
+        })
+      : !input.shippingAddress && !input.addressLine
+        ? await this.prisma.db.address.findFirst({
+            where: { userId: customerId, isDefault: true },
+          })
+        : null;
+
+    const s = input.shippingAddress;
+    const street = s?.street?.trim() || dbAddr?.street || input.addressLine?.trim() || '';
+    const city = s?.city?.trim() || dbAddr?.city || input.city?.trim() || '';
+    const state = s?.state?.trim() || dbAddr?.state || input.state?.trim() || '';
+    const pincode = s?.pincode?.trim() || dbAddr?.pincode || input.pinCode?.trim() || '';
+
+    if (!street || !city || !state || !pincode) {
+      throw new BadRequestException(
+        'Complete delivery address (street, city, state, pincode) is required',
+      );
+    }
+
+    const manualNote = input.manualPaymentNote?.trim();
+
+    return {
+      id: s?.id || dbAddr?.id || undefined,
+      fullName: s?.fullName?.trim() || dbAddr?.fullName || user.name || 'Customer',
+      phoneNumber: s?.phoneNumber?.trim() || dbAddr?.phoneNumber || user.phone || '',
+      altPhoneNumber: s?.altPhoneNumber ?? dbAddr?.altPhoneNumber ?? null,
+      label: s?.label || dbAddr?.label || 'Home',
+      building: s?.building ?? dbAddr?.building ?? null,
+      street,
+      city,
+      district: s?.district ?? dbAddr?.district ?? null,
+      state,
+      pincode,
+      landmark: s?.landmark ?? dbAddr?.landmark ?? null,
+      ...(manualNote ? { manualPaymentNote: manualNote } : {}),
+    };
+  }
+
   async createCustomerOrder(
     customerId: string,
     details: {
+      productId?: string;
       productName: string;
+      image?: string;
       size: string;
       color: string;
       price: number;
       quantity: number;
-      paymentMethod: 'COD' | 'RAZORPAY' | 'STRIPE' | 'WALLET';
+      paymentMethod: 'COD' | 'RAZORPAY' | 'STRIPE' | 'WALLET' | 'MANUAL';
       paymentStatus: 'PENDING' | 'SUCCESS' | 'FAILED';
-      addressLine: string;
-      city: string;
-      state: string;
-      pinCode: string;
+      manualPaymentNote?: string;
+      addressId?: string;
+      shippingAddress?: {
+        id?: string;
+        fullName?: string;
+        phoneNumber?: string;
+        altPhoneNumber?: string | null;
+        label?: string;
+        building?: string | null;
+        street?: string;
+        city?: string;
+        district?: string | null;
+        state?: string;
+        pincode?: string;
+        landmark?: string | null;
+      };
+      addressLine?: string;
+      city?: string;
+      state?: string;
+      pinCode?: string;
     },
   ) {
     const user = await this.prisma.db.user.findUnique({
@@ -241,13 +326,24 @@ export class CustomersService {
 
     const orderNumber = generateBrandId('ORD');
     const lineTotal = details.price * details.quantity;
+    const isManualPayment = details.paymentMethod === 'MANUAL';
 
-    const shippingAddress = {
+    const shippingAddress = await this.resolveOrderShippingAddress(customerId, user, {
+      addressId: details.addressId,
+      shippingAddress: details.shippingAddress,
       addressLine: details.addressLine,
       city: details.city,
       state: details.state,
       pinCode: details.pinCode,
-    };
+      manualPaymentNote: isManualPayment
+        ? details.manualPaymentNote?.trim() || 'Manual Payment (WhatsApp)'
+        : details.manualPaymentNote,
+    });
+
+    const prismaPaymentMethod =
+      details.paymentMethod === 'MANUAL'
+        ? PaymentMethod.WALLET
+        : PaymentMethod[details.paymentMethod];
 
     // Use prisma transaction to make sure Order and OrderItem are created together
     return this.prisma.db.$transaction(async (tx) => {
@@ -295,7 +391,7 @@ export class CustomersService {
               ? PaymentStatus.CAPTURED
               : (PaymentStatus[details.paymentStatus as keyof typeof PaymentStatus] ??
                 PaymentStatus.PENDING),
-          paymentMethod: PaymentMethod[details.paymentMethod],
+          paymentMethod: prismaPaymentMethod,
           totalAmount: lineTotal,
           finalAmount: lineTotal,
           shippingAddress,
@@ -559,9 +655,31 @@ export class CustomersService {
     return this.getCustomerCart(id);
   }
 
-  async checkoutCustomerCart(id: string) {
+  async checkoutCustomerCart(
+    id: string,
+    dto?: {
+      addressId?: string;
+      shippingAddress?: {
+        id?: string;
+        fullName?: string;
+        phoneNumber?: string;
+        altPhoneNumber?: string | null;
+        label?: string;
+        building?: string | null;
+        street?: string;
+        city?: string;
+        district?: string | null;
+        state?: string;
+        pincode?: string;
+        landmark?: string | null;
+      };
+      paymentMethod?: 'COD' | 'RAZORPAY' | 'STRIPE' | 'WALLET' | 'MANUAL';
+      paymentStatus?: 'PENDING' | 'SUCCESS' | 'FAILED';
+      manualPaymentNote?: string;
+    },
+  ) {
     const user = await this.prisma.db.user.findUnique({
-      where: { id },
+      where: { id: id },
     });
 
     if (user?.role !== UserRole.CUSTOMER) {
@@ -594,23 +712,24 @@ export class CustomersService {
       };
     });
 
-    const defaultAddress = await this.prisma.db.address.findFirst({
-      where: { userId: id, isDefault: true },
-    });
+    const requestedMethod = dto?.paymentMethod || 'COD';
+    const isManualPayment = requestedMethod === 'MANUAL';
+    const prismaPaymentMethod =
+      requestedMethod === 'MANUAL' ? PaymentMethod.WALLET : PaymentMethod[requestedMethod];
 
-    const shippingAddress = defaultAddress
-      ? {
-          addressLine: defaultAddress.street,
-          city: defaultAddress.city,
-          state: defaultAddress.state,
-          pinCode: defaultAddress.pincode,
-        }
-      : {
-          addressLine: 'Admin Checkout',
-          city: 'N/A',
-          state: 'N/A',
-          pinCode: '000000',
-        };
+    const requestedStatus = dto?.paymentStatus || 'PENDING';
+    const prismaPaymentStatus =
+      requestedStatus === 'SUCCESS'
+        ? PaymentStatus.CAPTURED
+        : (PaymentStatus[requestedStatus as keyof typeof PaymentStatus] ?? PaymentStatus.PENDING);
+
+    const shippingAddress = await this.resolveOrderShippingAddress(id, user, {
+      addressId: dto?.addressId,
+      shippingAddress: dto?.shippingAddress,
+      manualPaymentNote: isManualPayment
+        ? dto?.manualPaymentNote?.trim() || 'Manual Payment (WhatsApp)'
+        : dto?.manualPaymentNote,
+    });
 
     return this.prisma.db.$transaction(async (tx) => {
       const order = await tx.order.create({
@@ -619,8 +738,8 @@ export class CustomersService {
           userId: id,
           orderNumber,
           status: OrderStatus.STOCK_CONFIRMED,
-          paymentStatus: PaymentStatus.PENDING,
-          paymentMethod: PaymentMethod.COD,
+          paymentStatus: prismaPaymentStatus,
+          paymentMethod: prismaPaymentMethod,
           totalAmount,
           finalAmount: totalAmount,
           shippingAddress,

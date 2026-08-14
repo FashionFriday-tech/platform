@@ -1,7 +1,11 @@
 import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 
 import { CustomersService } from './customers.service';
-import { CreateCustomerDto, CreateCustomerOrderDto } from './dto/customers.dto';
+import {
+  CheckoutCustomerCartDto,
+  CreateCustomerDto,
+  CreateCustomerOrderDto,
+} from './dto/customers.dto';
 
 @Controller('admin/customers')
 export class CustomersController {
@@ -72,7 +76,7 @@ export class CustomersController {
   }
 
   @Post(':id/checkout-cart')
-  async checkoutCustomerCart(@Param('id') id: string) {
-    return this.service.checkoutCustomerCart(id);
+  async checkoutCustomerCart(@Param('id') id: string, @Body() dto?: CheckoutCustomerCartDto) {
+    return this.service.checkoutCustomerCart(id, dto);
   }
 }
