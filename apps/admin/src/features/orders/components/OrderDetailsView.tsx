@@ -548,28 +548,35 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
       })
       .join('\n\n');
 
+    const addrAny = currentOrder.shippingAddress as any;
     const bld = currentOrder.shippingAddress.building
       ? `${currentOrder.shippingAddress.building}, `
       : '';
     const lmk = currentOrder.shippingAddress.landmark
       ? ` (Landmark: ${currentOrder.shippingAddress.landmark})`
       : '';
+    const streetVal = currentOrder.shippingAddress.street || addrAny?.addressLine || '';
+    const pincodeVal = currentOrder.shippingAddress.pincode || addrAny?.pinCode || '';
+    const fullNameVal = currentOrder.shippingAddress.fullName || currentOrder.customer.name;
+    const phoneVal = currentOrder.shippingAddress.phoneNumber || currentOrder.customer.phone;
+    const altPhoneVal =
+      currentOrder.shippingAddress.altPhoneNumber || currentOrder.customer.altPhone || 'N/A';
 
     return `📝 Order Details Form
 
 Order ID : #${currentOrder.orderNumber}
-Full Name : ${currentOrder.customer.name}
-Address : ${bld}${currentOrder.shippingAddress.street}${lmk}
+Full Name : ${fullNameVal}
+Address : ${bld}${streetVal}${lmk}
 City : ${currentOrder.shippingAddress.city}
-District : ${currentOrder.shippingAddress.district ?? 'N/A'}
+District : ${currentOrder.shippingAddress.district || 'N/A'}
 State : ${currentOrder.shippingAddress.state}
-Pincode: ${currentOrder.shippingAddress.pincode}
-Mobile Number : ${currentOrder.customer.phone}
-Alt Number : ${currentOrder.customer.altPhone ?? 'N/A'}
+Pincode: ${pincodeVal}
+Mobile Number : ${phoneVal}
+Alt Number : ${altPhoneVal}
 
 ${itemsText}
 
-Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })} (${currentOrder.paymentType.toUpperCase()})
+Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })} (${addrAny?.manualPaymentNote ? `Manual - ${addrAny.manualPaymentNote}` : currentOrder.paymentType.toUpperCase()})
 `;
   };
 
@@ -1230,10 +1237,18 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                   Mode:
                 </span>
                 <span
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold uppercase ${currentOrder.paymentType === 'cod' ? 'bg-orange-500/10 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400' : 'bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400'}`}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold uppercase ${
+                    (currentOrder.shippingAddress as any)?.manualPaymentNote
+                      ? 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
+                      : currentOrder.paymentType === 'cod'
+                        ? 'bg-orange-500/10 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400'
+                        : 'bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400'
+                  }`}
                 >
-                  {currentOrder.paymentMethod ||
-                    (currentOrder.paymentType === 'cod' ? 'Cash on Delivery' : 'Prepaid')}
+                  {(currentOrder.shippingAddress as any)?.manualPaymentNote
+                    ? `Manual (${(currentOrder.shippingAddress as any).manualPaymentNote})`
+                    : currentOrder.paymentMethod ||
+                      (currentOrder.paymentType === 'cod' ? 'Cash on Delivery' : 'Prepaid')}
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -1445,7 +1460,7 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                 <div className="flex items-center justify-between border-b border-zinc-100 pb-2.5 dark:border-zinc-800/60">
                   <span className="text-xs font-medium text-zinc-400">Full Name</span>
                   <span className="text-right font-bold text-black dark:text-white">
-                    {currentOrder.customer.name}
+                    {currentOrder.shippingAddress.fullName || currentOrder.customer.name}
                   </span>
                 </div>
                 <div className="flex items-start justify-between gap-3 border-b border-zinc-100 pb-2.5 dark:border-zinc-800/60">
@@ -1454,7 +1469,9 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                     {currentOrder.shippingAddress.building
                       ? `${currentOrder.shippingAddress.building}, `
                       : ''}
-                    {currentOrder.shippingAddress.street}
+                    {currentOrder.shippingAddress.street ||
+                      (currentOrder.shippingAddress as any).addressLine ||
+                      'N/A'}
                   </span>
                 </div>
                 {currentOrder.shippingAddress.landmark && (
@@ -1467,29 +1484,41 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                 )}
                 <div className="flex items-center justify-between border-b border-zinc-100 pb-2.5 dark:border-zinc-800/60">
                   <span className="text-xs font-medium text-zinc-400">City</span>
-                  <span className="text-right">{currentOrder.shippingAddress.city}</span>
+                  <span className="text-right">{currentOrder.shippingAddress.city || 'N/A'}</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-zinc-100 pb-2.5 dark:border-zinc-800/60">
                   <span className="text-xs font-medium text-zinc-400">District</span>
                   <span className="text-right">
-                    {currentOrder.shippingAddress.district ?? 'N/A'}
+                    {currentOrder.shippingAddress.district || 'N/A'}
                   </span>
                 </div>
                 <div className="flex items-center justify-between border-b border-zinc-100 pb-2.5 dark:border-zinc-800/60">
                   <span className="text-xs font-medium text-zinc-400">State</span>
-                  <span className="text-right">{currentOrder.shippingAddress.state}</span>
+                  <span className="text-right">{currentOrder.shippingAddress.state || 'N/A'}</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-zinc-100 pb-2.5 dark:border-zinc-800/60">
                   <span className="text-xs font-medium text-zinc-400">Pincode</span>
-                  <span className="text-right">{currentOrder.shippingAddress.pincode}</span>
+                  <span className="text-right">
+                    {currentOrder.shippingAddress.pincode ||
+                      (currentOrder.shippingAddress as any).pinCode ||
+                      'N/A'}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between border-b border-zinc-100 pb-2.5 dark:border-zinc-800/60">
                   <span className="text-xs font-medium text-zinc-400">Mobile Number</span>
-                  <span className="text-right">{currentOrder.customer.phone}</span>
+                  <span className="text-right">
+                    {currentOrder.shippingAddress.phoneNumber ||
+                      currentOrder.customer.phone ||
+                      'N/A'}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between py-1">
                   <span className="text-xs font-medium text-zinc-400">Alt Number</span>
-                  <span className="text-right">{currentOrder.customer.altPhone ?? 'N/A'}</span>
+                  <span className="text-right">
+                    {currentOrder.shippingAddress.altPhoneNumber ||
+                      currentOrder.customer.altPhone ||
+                      'N/A'}
+                  </span>
                 </div>
 
                 <div className="mt-4 flex flex-col gap-3 pt-2">
