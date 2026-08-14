@@ -268,6 +268,7 @@ export const getProductBySlug = async (slug: string): Promise<Product | undefine
   try {
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3002';
     const res = await fetch(`${API_URL}/products/${slug}`, {
+      signal: AbortSignal.timeout(8000),
       next: { revalidate: false, tags: [`product-${slug}`, 'products'] },
     });
     if (!res.ok) {
@@ -294,6 +295,7 @@ export const getSimilarProducts = async (
       const res = await fetch(
         `${API_URL}/products/category/${encodeURIComponent(cleanCategory)}?take=20`,
         {
+          signal: AbortSignal.timeout(8000),
           next: { revalidate: false, tags: [`similar-products-${cleanCategory}`, 'products'] },
         },
       );
@@ -313,6 +315,7 @@ export const getSimilarProducts = async (
 
     // Fallback: If not enough products in same specific category, fetch featured drops
     const fallbackRes = await fetch(`${API_URL}/products/featured?take=10`, {
+      signal: AbortSignal.timeout(8000),
       next: { revalidate: false, tags: ['products'] },
     });
     if (fallbackRes.ok) {
@@ -344,6 +347,7 @@ export const getProductsByCategory = async (
     const res = await fetch(
       `${API_URL}/products/category/${encodeURIComponent(cleanCategory)}?take=100${genderParam}`,
       {
+        signal: AbortSignal.timeout(8000),
         next: { revalidate: 86400, tags: [`category-products-${cleanCategory}`] },
       },
     );
@@ -373,6 +377,7 @@ export const getProductsByBrand = async (
     const res = await fetch(
       `${API_URL}/products?brand=${encodeURIComponent(cleanBrand)}&skip=${skip}&take=${take}`,
       {
+        signal: AbortSignal.timeout(8000),
         next: {
           revalidate: 86400,
           tags: ['brand-products', `brand-products-${cleanBrand.toLowerCase()}`],
@@ -404,6 +409,7 @@ export const getProductsByCollection = async (
     const res = await fetch(
       `${API_URL}/products?collection=${encodeURIComponent(decodedSlug)}&take=100`,
       {
+        signal: AbortSignal.timeout(8000),
         next: { revalidate: 86400, tags: [`collection-products-${decodedSlug.toLowerCase()}`] },
       },
     );
@@ -445,6 +451,7 @@ export const getNewArrivalsProducts = async (take = 24, skip = 0): Promise<Produ
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3002';
     // Fetch latest products with 1h cache, updated immediately on-demand when products change
     const res = await fetch(`${API_URL}/products?skip=${skip}&take=${take}`, {
+      signal: AbortSignal.timeout(8000),
       next: { revalidate: 86400, tags: ['new-arrivals-products', 'products'] },
     });
     if (!res.ok) {
@@ -484,6 +491,7 @@ export const getSearchResults = async (query: string, take = 60): Promise<Search
     const res = await fetch(
       `${API_URL}/products/search?q=${encodeURIComponent(clean)}&take=${take}`,
       {
+        signal: AbortSignal.timeout(8000),
         next: { revalidate: 86400, tags: [`search-${clean.toLowerCase()}`, 'products'] },
       },
     );

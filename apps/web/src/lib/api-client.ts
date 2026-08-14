@@ -81,8 +81,11 @@ export async function fetcher<T = unknown>(
   const method = options.method || 'GET';
   console.log(`[API Client] ${method} ${url}`, { hasToken: !!token });
 
+  const signal = customOptions.signal ?? AbortSignal.timeout(10000);
+
   let response = await fetch(url, {
     ...customOptions,
+    signal,
     credentials, // Industry Standard: Automatically attaches HttpOnly cookies
     headers: buildHeaders(token),
   });
@@ -95,6 +98,7 @@ export async function fetcher<T = unknown>(
       console.log(`[API Client] Retrying ${method} ${url} with refreshed token`);
       response = await fetch(url, {
         ...customOptions,
+        signal: customOptions.signal ?? AbortSignal.timeout(10000),
         credentials,
         headers: buildHeaders(newToken !== 'cookie-refreshed' ? newToken : null),
       });

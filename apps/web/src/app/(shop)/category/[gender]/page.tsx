@@ -49,9 +49,11 @@ export default async function StoreLandingPage({ params }: Props) {
   try {
     const [categoriesRes, campaignsRes] = await Promise.all([
       fetch(`${API_URL}/categories`, {
+        signal: AbortSignal.timeout(8000),
         next: { tags: ['home-categories'], revalidate: 86400 },
       }),
       fetch(`${API_URL}/campaigns`, {
+        signal: AbortSignal.timeout(8000),
         next: { tags: ['home-campaigns'], revalidate: 86400 },
       }),
     ]);
