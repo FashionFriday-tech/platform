@@ -12,11 +12,26 @@ import {
   RefreshCcwIcon,
   SearchIcon,
   UsersIcon,
+  WhatsAppIcon,
   ZapIcon,
 } from '@ff/ui';
 import { AnimatePresence, motion } from 'motion/react';
 
 import { useProductRequests } from '../hooks/useProductRequests';
+
+function formatWhatsAppNumber(rawPhone: string): string {
+  const digits = rawPhone.replace(/\D/g, '');
+  if (!digits) {
+    return '';
+  }
+  if (digits.length === 10) {
+    return `91${digits}`;
+  }
+  if (digits.length === 11 && digits.startsWith('0')) {
+    return `91${digits.slice(1)}`;
+  }
+  return digits;
+}
 
 export function ProductRequestsFeature() {
   const { filteredRequests, isLoading, searchQuery, setSearchQuery, refreshRequests, stats } =
@@ -241,6 +256,21 @@ export function ProductRequestsFeature() {
                             })}
                           </span>
                         </div>
+
+                        {/* WhatsApp Action */}
+                        {request.user?.phone && formatWhatsAppNumber(request.user.phone) && (
+                          <a
+                            href={`https://wa.me/${formatWhatsAppNumber(request.user.phone)}?text=${encodeURIComponent(
+                              `Hello ${request.user?.name || 'there'}! 👋\n\nRegarding your product enquiry for *${request.productName}* on Fashion Friday — let us know how we can help you with this drop! ✨`,
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-[#1ebe5d] active:scale-95"
+                          >
+                            <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                            <span>Chat on WhatsApp</span>
+                          </a>
+                        )}
                       </div>
                     </div>
                   </motion.div>
