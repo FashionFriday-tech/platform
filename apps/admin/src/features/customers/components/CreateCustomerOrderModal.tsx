@@ -108,20 +108,24 @@ export function CreateCustomerOrderModal({
   // Add Address Form State
   const [newAddrFullName, setNewAddrFullName] = useState(customerName || '');
   const [newAddrPhone, setNewAddrPhone] = useState(customerPhone || '');
+  const [newAddrAltPhone, setNewAddrAltPhone] = useState('');
   const [newAddrLabel, setNewAddrLabel] = useState('Home');
   const [newAddrStreet, setNewAddrStreet] = useState('');
   const [newAddrBuilding, setNewAddrBuilding] = useState('');
+  const [newAddrLandmark, setNewAddrLandmark] = useState('');
   const [newAddrCity, setNewAddrCity] = useState('');
+  const [newAddrDistrict, setNewAddrDistrict] = useState('');
   const [newAddrState, setNewAddrState] = useState('');
   const [newAddrPincode, setNewAddrPincode] = useState('');
   const [isSavingAddress, setIsSavingAddress] = useState(false);
   const [addressErrors, setAddressErrors] = useState<Record<string, string>>({});
 
   // Step 4: Payment Details
-  const [paymentMethod, setPaymentMethod] = useState<'COD' | 'RAZORPAY' | 'STRIPE' | 'WALLET'>(
-    'COD',
-  );
-  const [paymentStatus, setPaymentStatus] = useState<'PENDING' | 'SUCCESS' | 'FAILED'>('PENDING');
+  const [paymentMethod, setPaymentMethod] = useState<
+    'MANUAL' | 'COD' | 'RAZORPAY' | 'STRIPE' | 'WALLET'
+  >('MANUAL');
+  const [paymentStatus, setPaymentStatus] = useState<'PENDING' | 'SUCCESS' | 'FAILED'>('SUCCESS');
+  const [manualPaymentNote, setManualPaymentNote] = useState('WhatsApp UPI');
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
 
   const loadInitialProducts = async () => {
@@ -170,6 +174,17 @@ export function CreateCustomerOrderModal({
       setShowAddAddressForm(false);
       setNewAddrFullName(customerName || '');
       setNewAddrPhone(customerPhone || '');
+      setNewAddrAltPhone('');
+      setNewAddrBuilding('');
+      setNewAddrStreet('');
+      setNewAddrLandmark('');
+      setNewAddrCity('');
+      setNewAddrDistrict('');
+      setNewAddrState('');
+      setNewAddrPincode('');
+      setPaymentMethod('MANUAL');
+      setPaymentStatus('SUCCESS');
+      setManualPaymentNote('WhatsApp UPI');
       void loadInitialProducts();
       void loadCustomerAddresses();
     }
@@ -247,14 +262,15 @@ export function CreateCustomerOrderModal({
         body: JSON.stringify({
           fullName: newAddrFullName.trim(),
           phoneNumber: newAddrPhone.trim(),
+          altPhoneNumber: newAddrAltPhone.trim() || null,
           label: newAddrLabel,
           building: newAddrBuilding.trim() || null,
           street: newAddrStreet.trim(),
           city: newAddrCity.trim(),
-          district: newAddrCity.trim(),
+          district: newAddrDistrict.trim() || newAddrCity.trim(),
           state: newAddrState.trim(),
           pincode: newAddrPincode.trim(),
-          landmark: null,
+          landmark: newAddrLandmark.trim() || null,
           isDefault: addresses.length === 0,
         }),
       });
@@ -318,6 +334,24 @@ export function CreateCustomerOrderModal({
           quantity,
           paymentMethod,
           paymentStatus,
+          ...(paymentMethod === 'MANUAL' && manualPaymentNote.trim()
+            ? { manualPaymentNote: manualPaymentNote.trim() }
+            : {}),
+          addressId: selectedAddress.id,
+          shippingAddress: {
+            id: selectedAddress.id,
+            fullName: selectedAddress.fullName,
+            phoneNumber: selectedAddress.phoneNumber,
+            altPhoneNumber: selectedAddress.altPhoneNumber || null,
+            label: selectedAddress.label,
+            building: selectedAddress.building || null,
+            street: selectedAddress.street,
+            city: selectedAddress.city,
+            district: selectedAddress.district || selectedAddress.city,
+            state: selectedAddress.state,
+            pincode: selectedAddress.pincode,
+            landmark: selectedAddress.landmark || null,
+          },
           addressLine: addressLine || selectedAddress.street,
           city: selectedAddress.city,
           state: selectedAddress.state,
@@ -903,7 +937,22 @@ export function CreateCustomerOrderModal({
                       )}
                     </div>
 
-                    <div className="sm:col-span-2">
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-black/70 dark:text-white/70">
+                        Alt Phone Number
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Optional alternate phone"
+                        value={newAddrAltPhone}
+                        onChange={(e) => {
+                          setNewAddrAltPhone(e.target.value);
+                        }}
+                        className="w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-xs text-black outline-none focus:border-black/30 dark:border-white/10 dark:bg-[#111] dark:text-white"
+                      />
+                    </div>
+
+                    <div>
                       <label className="mb-1 block text-xs font-semibold text-black/70 dark:text-white/70">
                         Flat / Building / House No.
                       </label>
@@ -936,6 +985,21 @@ export function CreateCustomerOrderModal({
                       )}
                     </div>
 
+                    <div className="sm:col-span-2">
+                      <label className="mb-1 block text-xs font-semibold text-black/70 dark:text-white/70">
+                        Landmark
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Near City Mall, Metro Station..."
+                        value={newAddrLandmark}
+                        onChange={(e) => {
+                          setNewAddrLandmark(e.target.value);
+                        }}
+                        className="w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-xs text-black outline-none focus:border-black/30 dark:border-white/10 dark:bg-[#111] dark:text-white"
+                      />
+                    </div>
+
                     <div>
                       <label className="mb-1 block text-xs font-semibold text-black/70 dark:text-white/70">
                         City *
@@ -952,6 +1016,21 @@ export function CreateCustomerOrderModal({
                       {addressErrors.city && (
                         <p className="mt-1 text-[11px] text-red-500">{addressErrors.city}</p>
                       )}
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-black/70 dark:text-white/70">
+                        District
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Bangalore Urban"
+                        value={newAddrDistrict}
+                        onChange={(e) => {
+                          setNewAddrDistrict(e.target.value);
+                        }}
+                        className="w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-xs text-black outline-none focus:border-black/30 dark:border-white/10 dark:bg-[#111] dark:text-white"
+                      />
                     </div>
 
                     <div>
@@ -1233,9 +1312,9 @@ export function CreateCustomerOrderModal({
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     {[
+                      { id: 'MANUAL', label: 'Manual (WhatsApp / UPI)' },
                       { id: 'COD', label: 'Cash on Delivery (COD)' },
                       { id: 'RAZORPAY', label: 'Razorpay / Prepaid' },
-                      { id: 'STRIPE', label: 'Stripe' },
                       { id: 'WALLET', label: 'Customer Wallet' },
                     ].map((m) => (
                       <button
@@ -1288,6 +1367,37 @@ export function CreateCustomerOrderModal({
                   </div>
                 </div>
               </div>
+
+              {paymentMethod === 'MANUAL' && (
+                <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4">
+                  <label className="mb-1.5 block text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                    Manual Payment Details (Collected without Razorpay)
+                  </label>
+                  <input
+                    type="text"
+                    value={manualPaymentNote}
+                    onChange={(e) => setManualPaymentNote(e.target.value)}
+                    placeholder="e.g. WhatsApp UPI, GPay, Cash, Bank Transfer..."
+                    className="w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-xs text-black outline-none focus:border-black/30 dark:border-white/10 dark:bg-[#111] dark:text-white"
+                  />
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {['WhatsApp UPI', 'GPay / PhonePe', 'Bank Transfer', 'Cash'].map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => setManualPaymentNote(preset)}
+                        className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all ${
+                          manualPaymentNote === preset
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-black/5 text-black/70 hover:bg-black/10 dark:bg-white/10 dark:text-white/70'
+                        }`}
+                      >
+                        {preset}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Total Summary & Submission */}
               <div className="flex items-center justify-between rounded-2xl border border-black/10 bg-[#f8f9fa] p-5 dark:border-white/10 dark:bg-[#1a1a1a]">
