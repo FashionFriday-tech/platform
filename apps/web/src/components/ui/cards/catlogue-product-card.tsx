@@ -101,19 +101,19 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
             suppressHydrationWarning
             onClick={handleWishlistToggle}
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-            className={`absolute top-3 right-3 z-10 flex h-8 w-8 -skew-x-[12deg] items-center justify-center border backdrop-blur-xs transition-all duration-300 hover:scale-105 active:scale-90 sm:top-3.5 sm:right-3.5 sm:h-9 sm:w-9 ${
-              isWishlisted
-                ? 'border-white/80 bg-black/75 text-white shadow-md'
-                : 'border-black/20 bg-white/35 text-black/80 hover:bg-white/60 dark:border-white/30 dark:bg-black/25 dark:text-white/90 dark:hover:bg-black/45'
-            }`}
+            className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center border-0 bg-transparent transition-transform duration-200 hover:scale-110 active:scale-90 sm:top-3.5 sm:right-3.5 sm:h-9 sm:w-9"
           >
-            <span className="skew-x-[12deg]">
-              {isWishlisted ? (
-                <HeartFilledIcon size={17} className="fill-white text-white transition-transform" />
-              ) : (
-                <HeartIcon size={17} className="transition-colors" />
-              )}
-            </span>
+            {isWishlisted ? (
+              <HeartFilledIcon
+                size={20}
+                className="fill-white text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] transition-transform"
+              />
+            ) : (
+              <HeartIcon
+                size={20}
+                className="fill-black/75 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] transition-colors"
+              />
+            )}
           </button>
         </div>
 
