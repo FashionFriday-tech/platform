@@ -142,12 +142,6 @@ export function InteractiveMarqueeTrack({
       resumeTimerRef.current = null;
     }
 
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      // Ignore
-    }
-
     isPointerDownRef.current = true;
     hasDraggedRef.current = false;
     startXRef.current = e.clientX;
@@ -164,8 +158,14 @@ export function InteractiveMarqueeTrack({
     }
 
     const diff = e.clientX - startXRef.current;
-    if (Math.abs(diff) > 4) {
+    if (!hasDraggedRef.current && Math.abs(diff) > 4) {
       hasDraggedRef.current = true;
+      // Only capture pointer once an actual drag starts so normal clicks on <Link> children are not retargeted
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore
+      }
     }
 
     if (hasDraggedRef.current) {
@@ -260,6 +260,10 @@ export function InteractiveMarqueeTrack({
         if (!isPointerDownRef.current) {
           setIsInteracting(false);
         }
+      }}
+      onDragStart={(e) => {
+        // Prevent native browser link/image drag from hijacking pointer events
+        e.preventDefault();
       }}
       onClickCapture={(e) => {
         if (hasDraggedRef.current) {
