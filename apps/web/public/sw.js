@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ff-offline-v4';
+const CACHE_NAME = 'ff-offline-v5';
 const ASSETS_TO_CACHE = [
   '/offline.html',
   '/apple-touch-icon.png',
@@ -62,7 +62,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // 3. Bypass service worker for Next.js internal requests, API routes, Server Actions, RSC, Checkout, Account & Admin
+  // 3. Bypass cross-origin requests (backend API, external CDNs, fonts, analytics)
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  // 4. Bypass service worker for Next.js internal requests, API routes, Server Actions, RSC, Checkout, Account & Admin
   if (
     url.pathname.startsWith('/_next/') ||
     url.pathname.startsWith('/api/') ||
