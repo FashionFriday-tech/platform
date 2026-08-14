@@ -238,6 +238,16 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
 
   const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [isCheckoutModalOpen, setIsCheckoutModalOpen] = useState(false);
+  const [checkoutAddressId, setCheckoutAddressId] = useState<string | null>(null);
+  const [checkoutPaymentMethod, setCheckoutPaymentMethod] = useState<
+    'MANUAL' | 'COD' | 'RAZORPAY' | 'WALLET'
+  >('MANUAL');
+  const [checkoutPaymentStatus, setCheckoutPaymentStatus] = useState<'PENDING' | 'SUCCESS'>(
+    'SUCCESS',
+  );
+  const [checkoutManualNote, setCheckoutManualNote] = useState('WhatsApp UPI');
+  const [isLoadingCheckoutAddresses, setIsLoadingCheckoutAddresses] = useState(false);
   const [isProfileBoxOpen, setIsProfileBoxOpen] = useState(true);
   const [updatingCartItem, setUpdatingCartItem] = useState<string | null>(null);
   const [itemToRemove, setItemToRemove] = useState<string | null>(null);
@@ -446,13 +456,62 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
     }
   };
 
+  const openCheckoutModal = async () => {
+    setCheckoutPaymentMethod('MANUAL');
+    setCheckoutPaymentStatus('SUCCESS');
+    setCheckoutManualNote('WhatsApp UPI');
+    setIsCheckoutModalOpen(true);
+
+    setIsLoadingCheckoutAddresses(true);
+    try {
+      const data = await fetcher<Address[]>(`/admin/customers/${customerId}/addresses`);
+      const list = data || [];
+      setAddresses(list);
+      const defaultAddr = list.find((a) => a.isDefault) || list[0];
+      setCheckoutAddressId(defaultAddr ? defaultAddr.id : null);
+    } catch {
+      toast.error('Failed to load customer addresses');
+    } finally {
+      setIsLoadingCheckoutAddresses(false);
+    }
+  };
+
   const handleCartCheckout = async () => {
+    const selectedAddr = addresses?.find((a) => a.id === checkoutAddressId);
+    if (!selectedAddr) {
+      toast.error('Please select or add a delivery address');
+      return;
+    }
+
     setIsCheckingOut(true);
     try {
       await fetcher(`/admin/customers/${customerId}/checkout-cart`, {
         method: 'POST',
+        body: JSON.stringify({
+          addressId: selectedAddr.id,
+          shippingAddress: {
+            id: selectedAddr.id,
+            fullName: selectedAddr.fullName,
+            phoneNumber: selectedAddr.phoneNumber,
+            altPhoneNumber: selectedAddr.altPhoneNumber || null,
+            label: selectedAddr.label,
+            building: selectedAddr.building || null,
+            street: selectedAddr.street,
+            city: selectedAddr.city,
+            district: selectedAddr.district,
+            state: selectedAddr.state,
+            pincode: selectedAddr.pincode,
+            landmark: selectedAddr.landmark || null,
+          },
+          paymentMethod: checkoutPaymentMethod,
+          paymentStatus: checkoutPaymentStatus,
+          ...(checkoutPaymentMethod === 'MANUAL' && checkoutManualNote.trim()
+            ? { manualPaymentNote: checkoutManualNote.trim() }
+            : {}),
+        }),
       });
       toast.success('Order created successfully from cart!');
+      setIsCheckoutModalOpen(false);
       // Reset everything and go back to orders tab
       setCartItems(null);
       void fetchCustomerDetails(true);
@@ -554,7 +613,7 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
 
     setIsSubmittingAddress(true);
     try {
-      await fetcher(`/admin/customers/${customerId}/addresses`, {
+      const createdAddress = await fetcher<Address>(`/admin/customers/${customerId}/addresses`, {
         method: 'POST',
         body: JSON.stringify({
           fullName: addrFullName,
@@ -573,6 +632,10 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
 
       toast.success('Address added successfully!');
       setIsAddressModalOpen(false);
+      if (createdAddress?.id) {
+        setAddresses((prev) => [createdAddress, ...(prev || [])]);
+        setCheckoutAddressId(createdAddress.id);
+      }
       void fetchTabContent('addresses');
 
       // Reset form
@@ -1032,7 +1095,7 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
 
             {activeTab === 'cart' && cartItems && cartItems.length > 0 && (
               <button
-                onClick={() => handleCartCheckout()}
+                onClick={() => void openCheckoutModal()}
                 disabled={isCheckingOut}
                 className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-black px-4 py-2 text-xs font-semibold whitespace-nowrap text-white transition-all hover:scale-105 hover:bg-black/80 active:scale-95 disabled:opacity-50 sm:flex-initial sm:text-sm dark:bg-white dark:text-black dark:hover:bg-white/80"
               >
@@ -2088,6 +2151,257 @@ ${address.altPhoneNumber ? `Alt Number : ${address.altPhoneNumber}` : ''}`.trim(
                   className="flex-1 rounded-xl bg-red-600 py-3 font-bold text-white shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98]"
                 >
                   Remove
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Cart Checkout Modal (Address + Payment Selection) */}
+      <AnimatePresence>
+        {isCheckoutModalOpen && (
+          <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-black/10 bg-white shadow-2xl dark:border-white/10 dark:bg-[#111]"
+            >
+              <div className="flex items-center justify-between border-b border-black/10 px-6 py-4 dark:border-white/10">
+                <div>
+                  <h3 className="text-base font-bold text-black dark:text-white">
+                    Checkout Customer Cart
+                  </h3>
+                  <p className="text-xs text-black/50 dark:text-white/50">
+                    Select delivery address and payment method for {customer.name}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsCheckoutModalOpen(false)}
+                  className="rounded-xl p-2 text-black/50 hover:bg-black/5 hover:text-black dark:text-white/50 dark:hover:bg-white/10 dark:hover:text-white"
+                >
+                  <CloseIcon className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="flex-1 space-y-6 overflow-y-auto p-6">
+                {/* 1. Delivery Address Section */}
+                <div>
+                  <div className="mb-3 flex items-center justify-between">
+                    <h4 className="text-xs font-bold tracking-wider text-black/60 uppercase dark:text-white/60">
+                      Delivery Address
+                    </h4>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAddrFullName(customer.name || '');
+                        setAddrPhone(customer.phone || '');
+                        setAddrAltPhone('');
+                        setAddrStreet('');
+                        setAddrCity('');
+                        setAddrDistrict('');
+                        setAddrState('');
+                        setAddrPincode('');
+                        setAddrLandmark('');
+                        setIsAddressModalOpen(true);
+                      }}
+                      className="flex items-center gap-1 rounded-xl bg-black/5 px-3 py-1.5 text-xs font-bold text-black hover:bg-black/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
+                    >
+                      <PlusIcon className="h-3.5 w-3.5" />
+                      <span>Add Address</span>
+                    </button>
+                  </div>
+
+                  {isLoadingCheckoutAddresses ? (
+                    <div className="py-6 text-center">
+                      <div className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-black/20 border-t-black dark:border-white/20 dark:border-t-white" />
+                    </div>
+                  ) : !addresses || addresses.length === 0 ? (
+                    <div className="rounded-2xl border border-dashed border-amber-500/40 bg-amber-500/5 p-5 text-center">
+                      <p className="text-xs font-bold text-amber-700 dark:text-amber-400">
+                        No saved address found for this customer.
+                      </p>
+                      <p className="mt-1 text-xs text-black/60 dark:text-white/60">
+                        Please add a delivery address to place this order.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAddrFullName(customer.name || '');
+                          setAddrPhone(customer.phone || '');
+                          setAddrAltPhone('');
+                          setAddrStreet('');
+                          setAddrCity('');
+                          setAddrDistrict('');
+                          setAddrState('');
+                          setAddrPincode('');
+                          setAddrLandmark('');
+                          setIsAddressModalOpen(true);
+                        }}
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-black px-4 py-2 text-xs font-bold text-white hover:bg-black/85 dark:bg-white dark:text-black"
+                      >
+                        <PlusIcon className="h-3.5 w-3.5" />
+                        <span>Add Delivery Address</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {addresses.map((addr) => {
+                        const isSelected = checkoutAddressId === addr.id;
+                        return (
+                          <div
+                            key={addr.id}
+                            onClick={() => setCheckoutAddressId(addr.id)}
+                            className={`cursor-pointer rounded-2xl border p-3.5 transition-all ${
+                              isSelected
+                                ? 'border-black bg-black/5 shadow-sm dark:border-white dark:bg-white/10'
+                                : 'border-black/10 bg-[#f8f9fa] hover:border-black/25 dark:border-white/10 dark:bg-[#1a1a1a] dark:hover:border-white/25'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <span className="rounded-md bg-black/5 px-2 py-0.5 text-[10px] font-bold text-black/70 dark:bg-white/10 dark:text-white/70">
+                                {addr.label || 'Home'}
+                              </span>
+                              {addr.isDefault && (
+                                <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                                  Default
+                                </span>
+                              )}
+                            </div>
+                            <p className="mt-2 text-xs font-bold text-black dark:text-white">
+                              {addr.fullName}
+                            </p>
+                            <p className="text-[11px] text-black/60 dark:text-white/60">
+                              {addr.phoneNumber}
+                            </p>
+                            <p className="mt-1.5 text-xs text-black/75 dark:text-white/75">
+                              {[
+                                addr.building,
+                                addr.street,
+                                addr.landmark,
+                                addr.city,
+                                addr.district,
+                                addr.state,
+                                addr.pincode,
+                              ]
+                                .filter(Boolean)
+                                .join(', ')}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                {/* 2. Payment Method & Status */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-2 block text-xs font-bold tracking-wider text-black/60 uppercase dark:text-white/60">
+                      Payment Method
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { id: 'MANUAL', label: 'Manual (WhatsApp / UPI)' },
+                        { id: 'COD', label: 'Cash on Delivery (COD)' },
+                        { id: 'RAZORPAY', label: 'Razorpay / Prepaid' },
+                        { id: 'WALLET', label: 'Customer Wallet' },
+                      ].map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => {
+                            setCheckoutPaymentMethod(m.id as any);
+                            setCheckoutPaymentStatus(m.id === 'COD' ? 'PENDING' : 'SUCCESS');
+                          }}
+                          className={`rounded-xl border p-2.5 text-left text-xs font-bold transition-all ${
+                            checkoutPaymentMethod === m.id
+                              ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black'
+                              : 'border-black/10 bg-[#f8f9fa] text-black/80 dark:border-white/10 dark:bg-[#1a1a1a] dark:text-white/80'
+                          }`}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-2 block text-xs font-bold tracking-wider text-black/60 uppercase dark:text-white/60">
+                      Payment Status
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { id: 'PENDING', label: 'Pending / Unpaid' },
+                        { id: 'SUCCESS', label: 'Paid / Success' },
+                      ].map((s) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => setCheckoutPaymentStatus(s.id as any)}
+                          className={`rounded-xl border p-2.5 text-left text-xs font-bold transition-all ${
+                            checkoutPaymentStatus === s.id
+                              ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black'
+                              : 'border-black/10 bg-[#f8f9fa] text-black/80 dark:border-white/10 dark:bg-[#1a1a1a] dark:text-white/80'
+                          }`}
+                        >
+                          {s.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {checkoutPaymentMethod === 'MANUAL' && (
+                  <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4">
+                    <label className="mb-1.5 block text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                      Manual Payment Details (Collected without Razorpay)
+                    </label>
+                    <input
+                      type="text"
+                      value={checkoutManualNote}
+                      onChange={(e) => setCheckoutManualNote(e.target.value)}
+                      placeholder="e.g. WhatsApp UPI, GPay, Cash, Bank Transfer..."
+                      className="w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-xs text-black outline-none focus:border-black/30 dark:border-white/10 dark:bg-[#111] dark:text-white"
+                    />
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {['WhatsApp UPI', 'GPay / PhonePe', 'Bank Transfer', 'Cash'].map((preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => setCheckoutManualNote(preset)}
+                          className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all ${
+                            checkoutManualNote === preset
+                              ? 'bg-emerald-600 text-white'
+                              : 'bg-black/5 text-black/70 hover:bg-black/10 dark:bg-white/10 dark:text-white/70'
+                          }`}
+                        >
+                          {preset}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center justify-end gap-3 border-t border-black/10 px-6 py-4 dark:border-white/10">
+                <button
+                  type="button"
+                  disabled={isCheckingOut}
+                  onClick={() => setIsCheckoutModalOpen(false)}
+                  className="rounded-xl border border-black/10 px-4 py-2 text-xs font-semibold text-black/70 hover:bg-black/5 dark:border-white/10 dark:text-white/70"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={isCheckingOut || !checkoutAddressId}
+                  onClick={() => void handleCartCheckout()}
+                  className="rounded-xl bg-black px-5 py-2 text-xs font-bold text-white shadow-md hover:bg-black/85 disabled:opacity-40 dark:bg-white dark:text-black"
+                >
+                  {isCheckingOut ? 'Creating Order...' : 'Confirm & Create Order'}
                 </button>
               </div>
             </motion.div>
