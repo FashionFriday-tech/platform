@@ -101,17 +101,17 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
             suppressHydrationWarning
             onClick={handleWishlistToggle}
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-            className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center border-0 bg-transparent transition-transform duration-200 hover:scale-110 active:scale-90 sm:top-3.5 sm:right-3.5 sm:h-9 sm:w-9"
+            className="absolute top-2.5 right-2.5 z-10 flex h-9 w-9 items-center justify-center border-0 bg-transparent transition-transform duration-200 hover:scale-110 active:scale-90 sm:top-3 sm:right-3 sm:h-10 sm:w-10"
           >
             {isWishlisted ? (
               <HeartFilledIcon
-                size={20}
+                size={24}
                 className="fill-white text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] transition-transform"
               />
             ) : (
               <HeartIcon
-                size={20}
-                className="fill-black/75 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] transition-colors"
+                size={24}
+                className="text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] transition-colors"
               />
             )}
           </button>
