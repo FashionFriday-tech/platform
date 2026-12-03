@@ -9,7 +9,6 @@ import {
   ArrowLeftIcon,
   CategoryIcon,
   SearchIcon,
-  SearchListIcon,
   ShoppingBagIcon,
   UserIcon,
   WishlistIcon,
@@ -179,12 +178,12 @@ export function Header() {
               className="text-foreground hover:text-brand hidden items-center gap-2 text-[10px] font-black tracking-widest uppercase transition-colors lg:flex"
               aria-label="Search"
             >
-              <SearchIcon className="text-lg" />
+              <SearchIcon className="text-2xl" />
             </Link>
             <div className="bg-border hidden h-4 w-px lg:block" />
             <div className="text-foreground flex items-center gap-4">
               <Link href="/account/wishlist">
-                <WishlistIcon className="hover:text-brand text-xl transition-colors" />
+                <WishlistIcon className="hover:text-brand text-2xl transition-colors" />
               </Link>
               <Link href="/checkout/cart" className="relative">
                 <ShoppingBagIcon className="hover:text-brand text-2xl transition-colors" />
@@ -312,7 +311,7 @@ export function Header() {
 
           <div className="flex items-center gap-4">
             <Link href="/account/wishlist" aria-label="Wishlist">
-              <WishlistIcon className="text-xl" />
+              <WishlistIcon className="text-2xl" />
             </Link>
             <Link href="/checkout/cart" className="relative" aria-label="Cart">
               <ShoppingBagIcon className="text-2xl" />
@@ -366,7 +365,7 @@ export function Header() {
             <CategoryIcon className="text-[25px]" />
           </Link>
           <Link href="/search" aria-label="Search">
-            <SearchListIcon className="text-[25px]" />
+            <SearchIcon className="text-[25px]" />
           </Link>
           <Link href="/" className="flex scale-110 items-center justify-center">
             <Image
