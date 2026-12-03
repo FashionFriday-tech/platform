@@ -38,7 +38,7 @@ export function HeroSkeleton(): JSX.Element {
                 ...mobileCardStyle,
                 transform: 'translate(calc(-50% - 103%), -50%) scale(0.92)',
               }}
-              className="absolute top-1/2 left-1/2 overflow-hidden rounded-[32px] border border-zinc-200/60 bg-zinc-100/70 opacity-80 sm:rounded-[38px] sm:opacity-90 dark:border-white/5 dark:bg-zinc-900/60"
+              className="absolute top-1/2 left-1/2 overflow-hidden border border-zinc-200/60 bg-zinc-100/70 opacity-80 sm:opacity-90 dark:border-white/5 dark:bg-zinc-900/60"
             >
               <div className="hero-skeleton-shine absolute inset-0" />
             </div>
@@ -50,7 +50,7 @@ export function HeroSkeleton(): JSX.Element {
                 transform: 'translate(-50%, -50%) scale(1)',
                 zIndex: 20,
               }}
-              className="absolute top-1/2 left-1/2 overflow-hidden rounded-[32px] border border-zinc-300/80 bg-zinc-200/90 shadow-2xl sm:rounded-[38px] dark:border-white/10 dark:bg-zinc-900/95"
+              className="absolute top-1/2 left-1/2 overflow-hidden border border-zinc-300/80 bg-zinc-200/90 shadow-2xl dark:border-white/10 dark:bg-zinc-900/95"
             >
               {/* Luxury Shimmer Sweep */}
               <div className="hero-skeleton-shine absolute inset-0 z-10" />
@@ -82,7 +82,7 @@ export function HeroSkeleton(): JSX.Element {
                 ...mobileCardStyle,
                 transform: 'translate(calc(-50% + 103%), -50%) scale(0.92)',
               }}
-              className="absolute top-1/2 left-1/2 overflow-hidden rounded-[32px] border border-zinc-200/60 bg-zinc-100/70 opacity-80 sm:rounded-[38px] sm:opacity-90 dark:border-white/5 dark:bg-zinc-900/60"
+              className="absolute top-1/2 left-1/2 overflow-hidden border border-zinc-200/60 bg-zinc-100/70 opacity-80 sm:opacity-90 dark:border-white/5 dark:bg-zinc-900/60"
             >
               <div className="hero-skeleton-shine absolute inset-0" />
             </div>
@@ -118,7 +118,7 @@ export function HeroSkeleton(): JSX.Element {
           {Array.from({ length: 4 }).map((_, idx) => (
             <div
               key={idx}
-              className="relative aspect-[3/5] h-full shrink-0 overflow-hidden rounded-4xl border border-zinc-300/60 bg-zinc-200/80 dark:border-white/10 dark:bg-zinc-900/90"
+              className="relative aspect-[3/5] h-full shrink-0 overflow-hidden border border-zinc-300/60 bg-zinc-200/80 dark:border-white/10 dark:bg-zinc-900/90"
             >
               <div className="hero-skeleton-shine absolute inset-0" />
               <div className="flex h-full w-full flex-col justify-end p-8 opacity-40">

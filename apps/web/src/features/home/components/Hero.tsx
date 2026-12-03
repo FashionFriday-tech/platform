@@ -136,14 +136,8 @@ export default function Hero({
       {/* 2. Mobile/Tablet View (Single Card or Circular Carousel with Strict 3:5 Aspect Ratio) */}
       {cards.length === 1 && (
         <div className="relative flex w-full flex-1 shrink-0 items-center justify-center select-none lg:hidden">
-          <div
-            style={mobileCardStyle}
-            className="relative overflow-hidden rounded-[32px] sm:rounded-[38px]"
-          >
-            <Link
-              href={cards[0].linkUrl || '/products'}
-              className="relative block h-full w-full rounded-[32px] sm:rounded-[38px]"
-            >
+          <div style={mobileCardStyle} className="relative overflow-hidden">
+            <Link href={cards[0].linkUrl || '/products'} className="relative block h-full w-full">
               <Image
                 src={cards[0].src}
                 alt={cards[0].title || 'Hero banner'}
@@ -153,7 +147,7 @@ export default function Hero({
                 className="object-cover"
               />
               {/* Luxury luminous shine sweep */}
-              <div className="pointer-events-none absolute inset-0 z-10 rounded-[32px] sm:rounded-[38px]">
+              <div className="pointer-events-none absolute inset-0 z-10">
                 <div className="hero-card-shine absolute -top-1/2 -bottom-1/2 -left-1/2 h-[200%] w-[200%]" />
               </div>
             </Link>
@@ -236,7 +230,7 @@ export default function Hero({
                       zIndex: isActive ? 20 : isPeek ? 10 : 0,
                       transformStyle: 'preserve-3d',
                     }}
-                    className={`pointer-events-auto absolute top-1/2 left-1/2 overflow-hidden rounded-[32px] sm:rounded-[38px] ${
+                    className={`pointer-events-auto absolute top-1/2 left-1/2 overflow-hidden ${
                       isPeek ? 'cursor-pointer hover:opacity-100' : ''
                     }`}
                   >
@@ -248,7 +242,7 @@ export default function Hero({
                           e.preventDefault();
                         }
                       }}
-                      className={`relative block h-full w-full overflow-hidden rounded-[32px] sm:rounded-[38px] ${
+                      className={`relative block h-full w-full overflow-hidden ${
                         !isActive ? 'pointer-events-none' : ''
                       }`}
                     >
@@ -264,7 +258,7 @@ export default function Hero({
                       {isActive && (
                         <div
                           key={`shine-${currentIndex}`}
-                          className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-[32px] sm:rounded-[38px]"
+                          className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
                         >
                           <div className="hero-card-shine absolute -top-1/2 -bottom-1/2 -left-1/2 h-[200%] w-[200%]" />
                         </div>
@@ -291,7 +285,7 @@ export default function Hero({
               <Link
                 key={`${card.id}-${idx}`}
                 href={card.linkUrl || '/products'}
-                className="group relative aspect-[3/5] h-[75vh] shrink-0 overflow-hidden rounded-4xl bg-black/5 dark:bg-white/5"
+                className="group relative aspect-[3/5] h-[75vh] shrink-0 overflow-hidden bg-black/5 dark:bg-white/5"
               >
                 <Image
                   src={card.src}
@@ -302,7 +296,7 @@ export default function Hero({
                   priority={idx < 2}
                 />
                 {/* Desktop hover shine */}
-                <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-4xl opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <div className="hero-card-shine-hover absolute -top-1/2 -bottom-1/2 -left-1/2 h-[200%] w-[200%]" />
                 </div>
               </Link>
