@@ -45,6 +45,8 @@ export interface OrderItem {
   quality?: string | null;
   colors?: string[];
   product?: any;
+  productSlug?: string | null;
+  gettingPrice?: number | null;
   sku?: string;
   sellerId?: string | null;
   productSellerId?: string | null;
