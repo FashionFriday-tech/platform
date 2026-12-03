@@ -75,7 +75,7 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
         onClick={handleCardClick}
         className="block cursor-pointer"
       >
-        <div className="bg-background-muted relative aspect-4/5 overflow-hidden rounded-4xl lg:rounded-[2.5rem]">
+        <div className="bg-background-muted relative aspect-4/5 overflow-hidden rounded-xl lg:rounded-2xl">
           <Image
             src={product.media.mainImage || '/images/placeholder.png'}
             alt={product.name}
