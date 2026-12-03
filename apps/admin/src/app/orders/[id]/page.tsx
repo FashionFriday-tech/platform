@@ -56,7 +56,7 @@ export default function OrderDetailsPage({ params }: { params: Promise<{ id: str
           paymentType: data.paymentMethod?.toLowerCase() === 'cod' ? 'cod' : 'prepaid',
           tracking: {
             trackingId: data.trackingNumber || '',
-            courierService: data.courierPartner || 'Delhivery',
+            courierService: data.courierPartner || '',
           },
           seller:
             data.items?.find((i: any) => i.seller)?.seller ||
@@ -77,6 +77,12 @@ export default function OrderDetailsPage({ params }: { params: Promise<{ id: str
               quality: item.quality || item.product?.quality || null,
               colors: item.colors || item.product?.colors || [],
               product: item.product || null,
+              productSlug: item.productSlug || item.product?.slug || null,
+              gettingPrice:
+                item.gettingPrice ??
+                (item.product?.gettingPrice !== null && item.product?.gettingPrice !== undefined
+                  ? Number(item.product.gettingPrice)
+                  : null),
               quantity: item.quantity,
               price: Number(item.price ?? 0),
               sku:
