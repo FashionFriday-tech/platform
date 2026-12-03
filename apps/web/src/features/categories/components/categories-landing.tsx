@@ -93,7 +93,7 @@ export function CategoriesLanding({
     <div className="bg-background h-screen pb-14 select-none">
       {/* --- HEADER: Fixed width constraints --- */}
       <header className="bg-background/95 fixed top-14 right-0 left-0 z-50 w-full backdrop-blur-md">
-        <div className="mx-auto flex max-w-md items-center justify-around gap-2.5 px-4 pt-0 pb-3">
+        <div className="mx-auto flex max-w-md items-center justify-around gap-0 px-4 pt-0 pb-3">
           {GENDERS.map((gender, idx) => (
             <button
               key={gender}
@@ -101,8 +101,10 @@ export function CategoriesLanding({
                 setGenderIndex(idx);
               }}
               className={`relative flex h-9 flex-1 -skew-x-[12deg] items-center justify-center overflow-hidden border text-[10px] font-black tracking-[0.25em] uppercase transition-all duration-200 outline-none active:scale-95 ${
+                idx > 0 ? '-ml-px' : ''
+              } ${
                 activeGender === gender
-                  ? 'border-zinc-900 bg-black text-white shadow-sm dark:border-zinc-100 dark:bg-white dark:text-black'
+                  ? 'z-10 border-zinc-900 bg-black text-white shadow-sm dark:border-zinc-100 dark:bg-white dark:text-black'
                   : 'text-foreground/70 hover:text-foreground border-zinc-300/80 bg-zinc-100/50 hover:border-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/40'
               }`}
             >
@@ -131,7 +133,7 @@ export function CategoriesLanding({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: genderIndex === 0 ? 20 : -20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="mx-auto max-w-2xl px-4 pt-6"
+            className="mx-auto max-w-2xl px-0 pt-6"
           >
             {/* 1. HERO SECTION */}
             <div className="border-border/50 bg-background-muted relative mb-8 aspect-square w-full overflow-hidden rounded-none border shadow-2xl">
@@ -162,7 +164,7 @@ export function CategoriesLanding({
             </div>
 
             {/* 2. CATEGORY ROWS */}
-            <div className="space-y-3">
+            <div className="space-y-3 px-4">
               {categoriesByGender[activeGender].list.length === 0 && activeGender === 'Kids' ? (
                 <div className="border-border/50 bg-background-muted/30 -skew-x-[12deg] rounded-none border px-6 py-10 text-center">
                   <div className="skew-x-[12deg]">
