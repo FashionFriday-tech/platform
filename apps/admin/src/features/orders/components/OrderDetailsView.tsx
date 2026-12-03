@@ -835,17 +835,6 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                   item.productSlug || item.product?.slug || item.productId
                     ? `/products/${encodeURIComponent(item.productSlug || item.product?.slug || item.productId)}`
                     : null;
-                const itemGettingPrice =
-                  item.gettingPrice ??
-                  (item.product?.gettingPrice !== null && item.product?.gettingPrice !== undefined
-                    ? Number(item.product.gettingPrice)
-                    : null);
-                const itemSeller = item.seller || item.product?.seller || null;
-                const itemSellerLabel = itemSeller
-                  ? itemSeller.storeName
-                    ? `${itemSeller.storeName}${itemSeller.name ? ` (${itemSeller.name})` : ''}`
-                    : itemSeller.name
-                  : null;
 
                 return (
                   <div
@@ -944,25 +933,6 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                         <p className="mt-1 text-xs font-semibold text-zinc-400 sm:text-sm dark:text-zinc-500">
                           SKU: {item.sku ?? 'N/A'}
                         </p>
-                        {((itemGettingPrice !== null && itemGettingPrice !== undefined) ||
-                          itemSellerLabel) && (
-                          <div className="mt-2 flex flex-wrap items-center gap-2">
-                            {itemGettingPrice !== null && itemGettingPrice !== undefined && (
-                              <span className="inline-flex items-center gap-1 rounded-lg bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
-                                Getting Price: ₹
-                                {Number(itemGettingPrice).toLocaleString('en-IN', {
-                                  minimumFractionDigits: 2,
-                                })}
-                              </span>
-                            )}
-                            {itemSellerLabel && (
-                              <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
-                                Seller: {itemSellerLabel}
-                                {itemSeller?.phone ? ` • ${itemSeller.phone}` : ''}
-                              </span>
-                            )}
-                          </div>
-                        )}
                         <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-3">
                           {item.size && (
                             <div className="flex items-center gap-1.5">
@@ -1211,6 +1181,127 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
               </div>
             </div>
           </div>
+
+          {/* Sellers & Getting Price Details Card */}
+          {(() => {
+            const itemCostDetails = currentOrder.items.map((item) => {
+              const itemGettingPrice =
+                item.gettingPrice ??
+                (item.product?.gettingPrice !== null && item.product?.gettingPrice !== undefined
+                  ? Number(item.product.gettingPrice)
+                  : null);
+              const itemSeller = item.seller || item.product?.seller || null;
+              const itemSellerLabel = itemSeller
+                ? itemSeller.storeName
+                  ? `${itemSeller.storeName}${itemSeller.name ? ` (${itemSeller.name})` : ''}`
+                  : itemSeller.name
+                : null;
+              return { item, itemGettingPrice, itemSeller, itemSellerLabel };
+            });
+
+            const hasAnyGettingPrice = itemCostDetails.some(
+              ({ itemGettingPrice }) => itemGettingPrice !== null && itemGettingPrice !== undefined,
+            );
+            const totalGettingPrice = itemCostDetails.reduce(
+              (sum, { item, itemGettingPrice }) =>
+                itemGettingPrice !== null && itemGettingPrice !== undefined
+                  ? sum + Number(itemGettingPrice) * (item.quantity || 1)
+                  : sum,
+              0,
+            );
+
+            return (
+              <div className="overflow-hidden rounded-3xl bg-white shadow-sm dark:bg-[#141414]">
+                <div className="flex items-center justify-between px-6 py-5">
+                  <h2 className="text-base font-bold text-black dark:text-white">
+                    Sellers &amp; Getting Price Details
+                  </h2>
+                  {canEdit && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditModalTab('items');
+                        setIsEditModalOpen(true);
+                      }}
+                      className="text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                    >
+                      Edit Items
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-3 px-6 pb-6">
+                  {itemCostDetails.map(
+                    ({ item, itemGettingPrice, itemSeller, itemSellerLabel }, idx) => (
+                      <div
+                        key={idx}
+                        className="flex flex-col gap-2 rounded-2xl bg-zinc-50/80 p-3.5 sm:flex-row sm:items-center sm:justify-between dark:bg-zinc-900/40"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-bold text-black dark:text-white">
+                            {item.productName}
+                          </p>
+                          <p className="text-xs font-medium text-zinc-400 dark:text-zinc-500">
+                            SKU: {item.sku ?? 'N/A'} • Qty: {item.quantity || 1}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold ${
+                              itemSellerLabel
+                                ? 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400'
+                                : 'bg-zinc-200/70 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400'
+                            }`}
+                          >
+                            Seller: {itemSellerLabel ?? 'Unassigned'}
+                            {itemSeller?.phone ? ` • ${itemSeller.phone}` : ''}
+                          </span>
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold ${
+                              itemGettingPrice !== null && itemGettingPrice !== undefined
+                                ? 'bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400'
+                                : 'bg-zinc-200/70 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400'
+                            }`}
+                          >
+                            Getting Price:{' '}
+                            {itemGettingPrice !== null && itemGettingPrice !== undefined
+                              ? `₹${Number(itemGettingPrice).toLocaleString('en-IN', {
+                                  minimumFractionDigits: 2,
+                                })}`
+                              : 'Not set'}
+                          </span>
+                        </div>
+                      </div>
+                    ),
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-zinc-50 px-6 py-4 dark:bg-zinc-900/60">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                      Order Seller:
+                    </span>
+                    <span className="rounded-lg bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
+                      {assignedSeller || 'Unassigned'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                      Total Getting Price:
+                    </span>
+                    <span className="rounded-lg bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
+                      {hasAnyGettingPrice
+                        ? `₹${totalGettingPrice.toLocaleString('en-IN', {
+                            minimumFractionDigits: 2,
+                          })}`
+                        : 'Not set'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         {/* Sidebar Cards (Customer & Shipping) */}
