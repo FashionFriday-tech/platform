@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { ShoppingBagIcon } from '@ff/ui';
@@ -138,20 +139,68 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
     order.items?.find((i: any) => i.seller)?.seller?.name ||
     '';
   const [courierService, setCourierService] = useState<string>(
-    order.tracking?.courierService ?? 'Delhivery',
+    order.tracking?.courierService ?? '',
   );
   const [assignedSeller, setAssignedSeller] = useState(initialSeller);
   const [orderStatus, setOrderStatus] = useState<string>(order.status);
   const normalizedStatus = (orderStatus || '').toLowerCase().trim();
+  const normalizedPaymentStatus = (currentOrder.paymentStatus || '').toLowerCase().trim();
+  const showRefundTimeline =
+    ['cancelled', 'refunding', 'refunded'].includes(normalizedStatus) ||
+    ['void_pending', 'voided', 'refund_pending', 'partially_refunded', 'refunded'].includes(
+      normalizedPaymentStatus,
+    );
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  useEffect(() => {
+    if (normalizedPaymentStatus !== 'authorized') {
+      return;
+    }
+    const timer = setInterval(() => {
+      setNowMs(Date.now());
+    }, 60_000);
+    return () => clearInterval(timer);
+  }, [normalizedPaymentStatus]);
+
+  const captureWindowInfo = React.useMemo(() => {
+    if (
+      normalizedPaymentStatus !== 'authorized' ||
+      ['cancelled', 'refunding', 'refunded'].includes(normalizedStatus)
+    ) {
+      return null;
+    }
+    const createdMs = new Date(currentOrder.createdAt).getTime();
+    if (!Number.isFinite(createdMs)) {
+      return null;
+    }
+    const CAPTURE_WINDOW_MS = 72 * 60 * 60 * 1000;
+    const deadlineMs = createdMs + CAPTURE_WINDOW_MS;
+    const remainingMs = deadlineMs - nowMs;
+    if (remainingMs <= 0) {
+      return {
+        expired: true,
+        urgent: true,
+        warning: true,
+        label: 'Capture window expired (72h limit passed)',
+      };
+    }
+    const totalMinutes = Math.floor(remainingMs / 60_000);
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    return {
+      expired: false,
+      urgent: hours < 6,
+      warning: hours < 24,
+      label: `${hours}h ${minutes}m left to capture payment`,
+    };
+  }, [normalizedPaymentStatus, normalizedStatus, currentOrder.createdAt, nowMs]);
+
   const [isTrackingSaved, setIsTrackingSaved] = useState(false);
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const [contactMode, setContactMode] = useState<'none' | 'call' | 'whatsapp'>('none');
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
   const [pendingStatus, setPendingStatus] = useState<string>(order.status);
-  const [tempCourier, setTempCourier] = useState<string>(
-    order.tracking?.courierService ?? 'Delhivery',
-  );
+  const [tempCourier, setTempCourier] = useState<string>(order.tracking?.courierService ?? '');
   const [tempTracking, setTempTracking] = useState(order.tracking?.trackingId ?? '');
   const [tempSeller, setTempSeller] = useState(initialSeller);
   const [isEditingMeta, setIsEditingMeta] = useState(false);
@@ -164,7 +213,7 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
     setCurrentOrder(updated);
     setOrderStatus(updated.status);
     setPendingStatus(updated.status);
-    setCourierService(updated.tracking?.courierService || 'Delhivery');
+    setCourierService(updated.tracking?.courierService || '');
     setTrackingId(updated.tracking?.trackingId || '');
     const updatedSeller =
       (updated as any).seller?.storeName ||
@@ -484,18 +533,17 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
     }
   };
 
-  const handleWhatsApp = async () => {
+  const handleWhatsApp = () => {
     const text = encodeURIComponent(getOrderSummaryText());
+    window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank', 'noopener,noreferrer');
 
-    // Automatically copy the first product's image to clipboard so the user can just hit Paste in WhatsApp
+    // Copy the first product's image in background so the user can paste in WhatsApp without blocking popup
     if (currentOrder.items.length > 0 && currentOrder.items[0].productImage) {
-      await copyImageToClipboard(currentOrder.items[0].productImage);
+      void copyImageToClipboard(currentOrder.items[0].productImage);
     }
-
-    window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 
-  const handleInquiryWhatsApp = async () => {
+  const handleInquiryWhatsApp = () => {
     if (currentOrder.items.length === 0) {
       return;
     }
@@ -512,14 +560,29 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
 
     const text = encodeURIComponent(textLines.join('\n\n'));
 
-    if (item.productImage) {
-      await copyImageToClipboard(item.productImage);
-    }
+    const matchedAssignedSeller = rawSellers.find(
+      (s) => s.storeName === assignedSeller || s.name === assignedSeller || s.id === assignedSeller,
+    );
+    const rawSellerPhone =
+      item.seller?.phone || item.product?.seller?.phone || matchedAssignedSeller?.phone || '';
+    const digits = rawSellerPhone.replace(/\D/g, '');
+    const waPhone = digits.length === 10 ? `91${digits}` : digits.length > 10 ? digits : '';
 
-    window.open(`https://api.whatsapp.com/send?phone=917558969093&text=${text}`, '_blank');
+    const waUrl = waPhone
+      ? `https://api.whatsapp.com/send?phone=${waPhone}&text=${text}`
+      : `https://api.whatsapp.com/send?text=${text}`;
+
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+    if (item.productImage) {
+      void copyImageToClipboard(item.productImage);
+    }
   };
 
-  const courierOptions = COURIER_SERVICES.map((c) => ({ label: c, value: c }));
+  const courierOptions = [
+    { label: 'Not Assigned', value: '' },
+    ...COURIER_SERVICES.map((c) => ({ label: c, value: c })),
+  ];
 
   return (
     <div className="scrollbar-hide mx-auto flex h-full w-full max-w-6xl flex-col gap-4 overflow-y-auto p-3 sm:gap-6 sm:p-6 md:p-8">
@@ -535,15 +598,17 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-            <button
-              type="button"
-              onClick={() => setIsRefundModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-bold text-emerald-700 shadow-xs transition-all hover:bg-emerald-500/20 active:scale-95 sm:px-4 sm:py-2.5 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-400"
-              title="View live Razorpay refund timeline, settlement stages and Bank RRN"
-            >
-              <span>↺</span>
-              <span className="whitespace-nowrap">Refund Timeline</span>
-            </button>
+            {showRefundTimeline && (
+              <button
+                type="button"
+                onClick={() => setIsRefundModalOpen(true)}
+                className="flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-bold text-emerald-700 shadow-xs transition-all hover:bg-emerald-500/20 active:scale-95 sm:px-4 sm:py-2.5 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-400"
+                title="View live Razorpay refund timeline, settlement stages and Bank RRN"
+              >
+                <span>↺</span>
+                <span className="whitespace-nowrap">Refund Timeline</span>
+              </button>
+            )}
             {canEdit && (
               <button
                 type="button"
@@ -615,6 +680,20 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                 {['cancelled', 'refunding', 'refunded'].includes(normalizedStatus) &&
                   'Order has been cancelled'}
               </div>
+              {captureWindowInfo && (
+                <div
+                  className={`mt-1.5 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold ${
+                    captureWindowInfo.urgent
+                      ? 'bg-red-500/15 text-red-600 dark:text-red-400'
+                      : captureWindowInfo.warning
+                        ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
+                        : 'bg-blue-500/10 text-blue-700 dark:text-blue-400'
+                  }`}
+                >
+                  <span>⏱️</span>
+                  <span>{captureWindowInfo.label}</span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -751,189 +830,249 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
             </div>
 
             <div className="flex flex-col gap-4 p-4 pt-0 sm:p-6">
-              {currentOrder.items.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="group relative flex flex-col gap-4 rounded-2xl bg-zinc-50/80 p-3.5 transition-all hover:bg-zinc-100/80 sm:flex-row sm:items-start sm:gap-6 sm:p-4 sm:pr-28 md:sm:pr-32 dark:bg-zinc-900/40 dark:hover:bg-zinc-900/70"
-                >
-                  {/* Sticky Track Button on Right Side */}
-                  <div className="absolute top-4 right-4 hidden sm:block">
-                    {(() => {
-                      if (normalizedStatus === 'shipped') {
-                        return (
-                          <a
-                            href={sanitizeHref(trackingUrl)}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95 sm:px-4"
-                          >
-                            <svg
-                              className="h-3 w-3"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M9 5l7 7-7 7"
-                              />
-                            </svg>
-                            Track
-                          </a>
-                        );
-                      }
-                      const labels: Record<string, string> = {
-                        pending: 'Order Placed',
-                        confirmed: 'Confirmed',
-                        processing: 'Placed with Seller',
-                        delivered: 'Delivered',
-                        cancelled: 'Cancelled',
-                      };
-                      return (
-                        <button
-                          disabled
-                          className="flex cursor-not-allowed items-center justify-center gap-1.5 rounded-xl bg-black/5 px-3 py-1.5 text-xs font-bold text-zinc-400 dark:bg-white/5 dark:text-zinc-500"
-                        >
-                          {labels[normalizedStatus] ?? normalizedStatus}
-                        </button>
-                      );
-                    })()}
-                  </div>
+              {currentOrder.items.map((item, idx) => {
+                const productHref =
+                  item.productSlug || item.product?.slug || item.productId
+                    ? `/products/${encodeURIComponent(item.productSlug || item.product?.slug || item.productId)}`
+                    : null;
+                const itemGettingPrice =
+                  item.gettingPrice ??
+                  (item.product?.gettingPrice !== null && item.product?.gettingPrice !== undefined
+                    ? Number(item.product.gettingPrice)
+                    : null);
+                const itemSeller = item.seller || item.product?.seller || null;
+                const itemSellerLabel = itemSeller
+                  ? itemSeller.storeName
+                    ? `${itemSeller.storeName}${itemSeller.name ? ` (${itemSeller.name})` : ''}`
+                    : itemSeller.name
+                  : null;
 
-                  <div className="relative h-44 w-full shrink-0 overflow-hidden rounded-xl bg-black/5 shadow-sm sm:h-36 sm:w-36 md:h-40 md:w-40 dark:bg-white/5">
-                    {item.productImage &&
-                    !item.productImage.includes('photo-1523381210434-271e8be1f52b') ? (
-                      <Image
-                        width={500}
-                        height={500}
-                        src={item.productImage}
-                        alt={item.productName}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center">
-                        <ShoppingBagIcon className="h-10 w-10 text-black/20 dark:text-white/20" />
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex w-full flex-col justify-between sm:min-h-36 md:sm:min-h-40">
-                    <div>
-                      <h3 className="text-base font-bold break-words text-black sm:text-xl dark:text-white">
-                        {item.productName}
-                      </h3>
-                      <p className="mt-1 text-xs font-semibold text-zinc-400 sm:text-sm dark:text-zinc-500">
-                        SKU: {item.sku ?? 'N/A'}
-                      </p>
-                      <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-3">
-                        {item.size && (
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-[10px] font-bold text-zinc-400 uppercase">
-                              Size:
-                            </span>
-                            <span className="text-xs font-bold text-black sm:text-sm dark:text-white">
-                              {item.size}
-                            </span>
+                return (
+                  <div
+                    key={idx}
+                    onClick={() => {
+                      if (productHref) {
+                        router.push(productHref);
+                      }
+                    }}
+                    className={`group relative flex flex-col gap-4 rounded-2xl bg-zinc-50/80 p-3.5 transition-all hover:bg-zinc-100/80 sm:flex-row sm:items-start sm:gap-6 sm:p-4 sm:pr-28 md:sm:pr-32 dark:bg-zinc-900/40 dark:hover:bg-zinc-900/70 ${
+                      productHref ? 'cursor-pointer' : ''
+                    }`}
+                  >
+                    {/* Sticky Track Button on Right Side */}
+                    <div
+                      className="absolute top-4 right-4 hidden sm:block"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {(() => {
+                        if (normalizedStatus === 'shipped') {
+                          return (
+                            <a
+                              href={sanitizeHref(trackingUrl)}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95 sm:px-4"
+                            >
+                              <svg
+                                className="h-3 w-3"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M9 5l7 7-7 7"
+                                />
+                              </svg>
+                              Track
+                            </a>
+                          );
+                        }
+                        const labels: Record<string, string> = {
+                          pending: 'Order Placed',
+                          confirmed: 'Confirmed',
+                          processing: 'Placed with Seller',
+                          delivered: 'Delivered',
+                          cancelled: 'Cancelled',
+                        };
+                        return (
+                          <button
+                            disabled
+                            className="flex cursor-not-allowed items-center justify-center gap-1.5 rounded-xl bg-black/5 px-3 py-1.5 text-xs font-bold text-zinc-400 dark:bg-white/5 dark:text-zinc-500"
+                          >
+                            {labels[normalizedStatus] ?? normalizedStatus}
+                          </button>
+                        );
+                      })()}
+                    </div>
+
+                    <div className="relative h-44 w-full shrink-0 overflow-hidden rounded-xl bg-black/5 shadow-sm sm:h-36 sm:w-36 md:h-40 md:w-40 dark:bg-white/5">
+                      {item.productImage &&
+                      !item.productImage.includes('photo-1523381210434-271e8be1f52b') ? (
+                        <Image
+                          width={500}
+                          height={500}
+                          src={item.productImage}
+                          alt={item.productName}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center">
+                          <ShoppingBagIcon className="h-10 w-10 text-black/20 dark:text-white/20" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex w-full flex-col justify-between sm:min-h-36 md:sm:min-h-40">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          {productHref ? (
+                            <Link
+                              href={productHref}
+                              onClick={(e) => e.stopPropagation()}
+                              className="text-base font-bold break-words text-black transition-colors group-hover:text-blue-600 sm:text-xl dark:text-white dark:group-hover:text-blue-400"
+                            >
+                              {item.productName}
+                            </Link>
+                          ) : (
+                            <h3 className="text-base font-bold break-words text-black sm:text-xl dark:text-white">
+                              {item.productName}
+                            </h3>
+                          )}
+                        </div>
+                        <p className="mt-1 text-xs font-semibold text-zinc-400 sm:text-sm dark:text-zinc-500">
+                          SKU: {item.sku ?? 'N/A'}
+                        </p>
+                        {((itemGettingPrice !== null && itemGettingPrice !== undefined) ||
+                          itemSellerLabel) && (
+                          <div className="mt-2 flex flex-wrap items-center gap-2">
+                            {itemGettingPrice !== null && itemGettingPrice !== undefined && (
+                              <span className="inline-flex items-center gap-1 rounded-lg bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
+                                Getting Price: ₹
+                                {Number(itemGettingPrice).toLocaleString('en-IN', {
+                                  minimumFractionDigits: 2,
+                                })}
+                              </span>
+                            )}
+                            {itemSellerLabel && (
+                              <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
+                                Seller: {itemSellerLabel}
+                                {itemSeller?.phone ? ` • ${itemSeller.phone}` : ''}
+                              </span>
+                            )}
                           </div>
                         )}
-                        {(() => {
-                          const { color: cName, quality: qName } = resolveItemColorAndQuality(item);
-                          return (
-                            <>
-                              {cName && (
-                                <div className="flex items-center gap-1.5">
-                                  <span className="text-[10px] font-bold text-zinc-400 uppercase">
-                                    Color:
-                                  </span>
-                                  <span className="text-xs font-bold text-black sm:text-sm dark:text-white">
-                                    {cName}
-                                  </span>
-                                </div>
-                              )}
-                              {qName && (
-                                <div className="flex items-center gap-1.5 rounded-lg bg-black/5 px-2 py-0.5 dark:bg-white/10">
-                                  <span className="text-[10px] font-bold text-zinc-400 uppercase">
-                                    Quality:
-                                  </span>
-                                  <span className="text-xs font-bold text-indigo-600 sm:text-sm dark:text-indigo-400">
-                                    {qName}
-                                  </span>
-                                </div>
-                              )}
-                            </>
-                          );
-                        })()}
-                      </div>
-                    </div>
-                    <div className="mt-3 flex flex-col gap-3 pt-3 sm:mt-0 sm:pt-0">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-zinc-400 sm:text-sm dark:text-zinc-500">
-                          {item.quantity} × ₹
-                          {(Number(item.price) || 0).toLocaleString('en-IN', {
-                            minimumFractionDigits: 2,
-                          })}
-                        </span>
-                        <span className="text-lg font-black text-black sm:text-xl md:text-2xl dark:text-white">
-                          ₹
-                          {((Number(item.price) || 0) * (item.quantity || 1)).toLocaleString(
-                            'en-IN',
-                            {
-                              minimumFractionDigits: 2,
-                            },
+                        <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-3">
+                          {item.size && (
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-[10px] font-bold text-zinc-400 uppercase">
+                                Size:
+                              </span>
+                              <span className="text-xs font-bold text-black sm:text-sm dark:text-white">
+                                {item.size}
+                              </span>
+                            </div>
                           )}
-                        </span>
-                      </div>
-
-                      {/* Mobile Track Button */}
-                      <div className="sm:hidden">
-                        {(() => {
-                          if (normalizedStatus === 'shipped') {
+                          {(() => {
+                            const { color: cName, quality: qName } =
+                              resolveItemColorAndQuality(item);
                             return (
-                              <a
-                                href={sanitizeHref(trackingUrl)}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95"
-                              >
-                                <svg
-                                  className="h-4 w-4"
-                                  fill="none"
-                                  viewBox="0 0 24 24"
-                                  stroke="currentColor"
-                                >
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M9 5l7 7-7 7"
-                                  />
-                                </svg>
-                                Track Package
-                              </a>
+                              <>
+                                {cName && (
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="text-[10px] font-bold text-zinc-400 uppercase">
+                                      Color:
+                                    </span>
+                                    <span className="text-xs font-bold text-black sm:text-sm dark:text-white">
+                                      {cName}
+                                    </span>
+                                  </div>
+                                )}
+                                {qName && (
+                                  <div className="flex items-center gap-1.5 rounded-lg bg-black/5 px-2 py-0.5 dark:bg-white/10">
+                                    <span className="text-[10px] font-bold text-zinc-400 uppercase">
+                                      Quality:
+                                    </span>
+                                    <span className="text-xs font-bold text-indigo-600 sm:text-sm dark:text-indigo-400">
+                                      {qName}
+                                    </span>
+                                  </div>
+                                )}
+                              </>
                             );
-                          }
-                          const labels: Record<string, string> = {
-                            pending: 'Order Placed',
-                            confirmed: 'Confirmed',
-                            processing: 'Placed with Seller',
-                            delivered: 'Delivered',
-                            cancelled: 'Cancelled',
-                          };
-                          return (
-                            <button
-                              disabled
-                              className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-black/5 px-4 py-2.5 text-xs font-bold text-zinc-400 dark:bg-white/5 dark:text-zinc-500"
-                            >
-                              {labels[normalizedStatus] ?? normalizedStatus}
-                            </button>
-                          );
-                        })()}
+                          })()}
+                        </div>
+                      </div>
+                      <div className="mt-3 flex flex-col gap-3 pt-3 sm:mt-0 sm:pt-0">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-zinc-400 sm:text-sm dark:text-zinc-500">
+                            {item.quantity} × ₹
+                            {(Number(item.price) || 0).toLocaleString('en-IN', {
+                              minimumFractionDigits: 2,
+                            })}
+                          </span>
+                          <span className="text-lg font-black text-black sm:text-xl md:text-2xl dark:text-white">
+                            ₹
+                            {((Number(item.price) || 0) * (item.quantity || 1)).toLocaleString(
+                              'en-IN',
+                              {
+                                minimumFractionDigits: 2,
+                              },
+                            )}
+                          </span>
+                        </div>
+
+                        {/* Mobile Track Button */}
+                        <div className="sm:hidden" onClick={(e) => e.stopPropagation()}>
+                          {(() => {
+                            if (normalizedStatus === 'shipped') {
+                              return (
+                                <a
+                                  href={sanitizeHref(trackingUrl)}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95"
+                                >
+                                  <svg
+                                    className="h-4 w-4"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={2}
+                                      d="M9 5l7 7-7 7"
+                                    />
+                                  </svg>
+                                  Track Package
+                                </a>
+                              );
+                            }
+                            const labels: Record<string, string> = {
+                              pending: 'Order Placed',
+                              confirmed: 'Confirmed',
+                              processing: 'Placed with Seller',
+                              delivered: 'Delivered',
+                              cancelled: 'Cancelled',
+                            };
+                            return (
+                              <button
+                                disabled
+                                className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-black/5 px-4 py-2.5 text-xs font-bold text-zinc-400 dark:bg-white/5 dark:text-zinc-500"
+                              >
+                                {labels[normalizedStatus] ?? normalizedStatus}
+                              </button>
+                            );
+                          })()}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -1045,15 +1184,30 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                     </span>
                   </div>
                 )}
-                <button
-                  type="button"
-                  onClick={() => setIsRefundModalOpen(true)}
-                  className="flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-500/20 active:scale-95 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-400"
-                  title="View live Razorpay refund timeline & Bank RRN"
-                >
-                  <span>↺</span>
-                  <span>Refund Timeline</span>
-                </button>
+                {captureWindowInfo && (
+                  <span
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+                      captureWindowInfo.urgent
+                        ? 'bg-red-500/15 text-red-600 dark:text-red-400'
+                        : captureWindowInfo.warning
+                          ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
+                          : 'bg-blue-500/10 text-blue-700 dark:text-blue-400'
+                    }`}
+                  >
+                    ⏱️ {captureWindowInfo.label}
+                  </span>
+                )}
+                {showRefundTimeline && (
+                  <button
+                    type="button"
+                    onClick={() => setIsRefundModalOpen(true)}
+                    className="flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-500/20 active:scale-95 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-400"
+                    title="View live Razorpay refund timeline & Bank RRN"
+                  >
+                    <span>↺</span>
+                    <span>Refund Timeline</span>
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -1283,13 +1437,13 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                     <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/60">
                       <span className="text-xs font-medium text-zinc-400">Courier</span>
                       <span className="text-sm font-bold text-black dark:text-white">
-                        {courierService ?? 'Not Assigned'}
+                        {courierService || 'Not Assigned'}
                       </span>
                     </div>
                     <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/60">
                       <span className="text-xs font-medium text-zinc-400">Tracking ID</span>
                       <span className="text-sm font-bold text-black dark:text-white">
-                        {trackingId ?? 'Not Assigned'}
+                        {trackingId || 'Not Assigned'}
                       </span>
                     </div>
                     {trackingId && (
