@@ -121,7 +121,7 @@ export default function CoverflowCarousel({ products }: { products: Product[] })
                 animate={variant}
                 initial={variant}
                 transition={transitionSpec}
-                className="absolute aspect-3/4 w-70 overflow-hidden rounded-4xl shadow-xl md:w-[320px]"
+                className="absolute aspect-3/4 w-70 overflow-hidden rounded-none shadow-xl md:w-[320px]"
                 style={{ transformStyle: 'preserve-3d' }}
                 onClick={() => {
                   if (!isActive) {
