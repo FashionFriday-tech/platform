@@ -33,31 +33,6 @@ const getInitials = (name: string) => {
   return parts[0].substring(0, 2).toUpperCase();
 };
 
-// --- Data Configuration ---
-const navStructure = [
-  {
-    label: 'New Arrivals',
-    href: '/new-arrivals',
-  },
-  {
-    label: 'Men',
-    href: '/category/men',
-  },
-  {
-    label: 'Women',
-    href: '/category/women',
-  },
-  {
-    label: 'Sale',
-    href: '/sale',
-    isRed: true,
-  },
-  {
-    label: 'SNKRS',
-    href: '/snkrs',
-  },
-];
-
 export function Header() {
   const user = useAuthStore((state) => state.user);
   const { itemCount, isMounted } = useCart();
@@ -148,31 +123,40 @@ export function Header() {
     <>
       <header className="bg-background fixed top-0 right-0 left-0 z-50 hidden lg:block">
         {/* DESKTOP TOP BAR */}
-        <div className="text-foreground relative z-50 mx-auto flex h-20 items-center justify-between px-6 lg:px-12">
-          <Link href="/" className="relative z-50 flex h-8 items-center">
+        <div className="text-foreground relative z-50 mx-auto flex h-14 items-center justify-between px-6 lg:px-12">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleOpenMobileMenu();
+            }}
+            className="text-foreground hover:bg-foreground/5 relative z-50 -ml-2 flex h-10 w-10 items-center justify-center rounded-lg transition-colors active:scale-95"
+            aria-label="Open Navigation Menu"
+          >
+            <svg
+              width="28"
+              height="24"
+              viewBox="0 0 28 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-6 w-7"
+            >
+              <line x1="1.5" y1="8" x2="26.5" y2="8" />
+              <line x1="1.5" y1="16" x2="26.5" y2="16" />
+            </svg>
+          </button>
+
+          <Link
+            href="/"
+            className="absolute top-1/2 left-1/2 z-50 flex h-8 -translate-x-1/2 -translate-y-1/2 items-center transition-transform active:scale-95"
+          >
             <AnimatedLogo className="text-2xl font-black tracking-tighter uppercase lg:text-3xl" />
           </Link>
 
-          {/* Clean Navigation: No Dropdowns */}
-          <nav className="hidden h-full items-center gap-2 lg:flex">
-            {navStructure.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={`group relative px-4 py-2 text-[12px] font-black tracking-[0.2em] uppercase ${item.isRed ? 'text-destructive' : 'text-foreground'} `}
-              >
-                <span className="relative z-10">{item.label}</span>
-
-                {/* Top Left Bracket */}
-                <span className="border-brand absolute top-0 left-0 h-1 w-1 border-t border-l opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:opacity-100" />
-
-                {/* Bottom Right Bracket */}
-                <span className="border-brand absolute right-0 bottom-0 h-1 w-1 border-r border-b opacity-0 transition-all duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
-              </Link>
-            ))}
-          </nav>
-
-          <div className="z-50 flex items-center gap-5">
+          <div className="text-foreground z-50 flex items-center gap-4">
             <Link
               href="/search"
               className="text-foreground hover:text-brand hidden items-center gap-2 text-[10px] font-black tracking-widest uppercase transition-colors lg:flex"
@@ -180,38 +164,32 @@ export function Header() {
             >
               <SearchIcon className="text-2xl" />
             </Link>
-            <div className="bg-border hidden h-4 w-px lg:block" />
-            <div className="text-foreground flex items-center gap-4">
-              <Link href="/account/wishlist">
-                <WishlistIcon className="hover:text-brand text-2xl transition-colors" />
-              </Link>
-              <Link href="/checkout/cart" className="relative">
-                <ShoppingBagIcon className="hover:text-brand text-2xl transition-colors" />
-                {isMounted && itemCount > 0 && (
-                  <span className="bg-brand text-brand-foreground absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-black">
-                    {itemCount}
-                  </span>
-                )}
-              </Link>
-              <Link
-                href="/account"
-                className="hover:text-brand flex items-center transition-colors"
-              >
-                {user ? (
-                  user.avatarUrl && user.avatarUrl !== '' ? (
-                    <div className="border-border relative h-8 w-8 overflow-hidden rounded-full border transition-transform hover:scale-110">
-                      <Image src={user.avatarUrl} alt={user.name} fill className="object-cover" />
-                    </div>
-                  ) : (
-                    <div className="bg-foreground text-background flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-black uppercase transition-transform hover:scale-110">
-                      {getInitials(user.name)}
-                    </div>
-                  )
+            <Link href="/account/wishlist">
+              <WishlistIcon className="hover:text-brand text-2xl transition-colors" />
+            </Link>
+            <Link href="/checkout/cart" className="relative">
+              <ShoppingBagIcon className="hover:text-brand text-2xl transition-colors" />
+              {isMounted && itemCount > 0 && (
+                <span className="bg-brand text-brand-foreground absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-black">
+                  {itemCount}
+                </span>
+              )}
+            </Link>
+            <Link href="/account" className="hover:text-brand flex items-center transition-colors">
+              {user ? (
+                user.avatarUrl && user.avatarUrl !== '' ? (
+                  <div className="border-border relative h-8 w-8 overflow-hidden rounded-full border transition-transform hover:scale-110">
+                    <Image src={user.avatarUrl} alt={user.name} fill className="object-cover" />
+                  </div>
                 ) : (
-                  <UserIcon className="text-2xl" />
-                )}
-              </Link>
-            </div>
+                  <div className="bg-foreground text-background flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-black uppercase transition-transform hover:scale-110">
+                    {getInitials(user.name)}
+                  </div>
+                )
+              ) : (
+                <UserIcon className="text-2xl" />
+              )}
+            </Link>
           </div>
         </div>
 
