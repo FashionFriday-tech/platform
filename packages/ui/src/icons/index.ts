@@ -1,7 +1,5 @@
 import { AiOutlineLoading3Quarters } from 'react-icons/ai';
-import { BiCategoryAlt, BiUser } from 'react-icons/bi';
 import { BsShieldExclamation, BsTags } from 'react-icons/bs';
-import { CgShoppingBag } from 'react-icons/cg';
 import { FaInfoCircle } from 'react-icons/fa';
 import {
   FiActivity,
@@ -23,7 +21,6 @@ import {
   FiMail,
   FiMinus,
   FiRefreshCw,
-  FiSearch,
   FiSend,
   FiSettings,
   FiShare2,
@@ -98,19 +95,18 @@ import {
   MdWbSunny,
 } from 'react-icons/md';
 import { PiArrowsLeftRightLight, PiBriefcaseFill, PiMapPin } from 'react-icons/pi';
-import {
-  RiArrowUpDownLine,
-  RiMenuSearchLine,
-  RiShieldStarFill,
-  RiVerifiedBadgeFill,
-} from 'react-icons/ri';
+import { RiArrowUpDownLine, RiShieldStarFill, RiVerifiedBadgeFill } from 'react-icons/ri';
 import { RxHamburgerMenu, RxStar, RxStarFilled } from 'react-icons/rx';
 import { SiFacebook, SiInstagram, SiWhatsapp, SiX, SiYoutube } from 'react-icons/si';
 import { TbHanger, TbHeartMinus, TbHeartPlus, TbJacket, TbShirt, TbShoe } from 'react-icons/tb';
 import { TfiCrown } from 'react-icons/tfi';
 import { TiThMenuOutline } from 'react-icons/ti';
 
+import { CustomCategoryIcon } from './CategoryIcon';
 import { CustomHeartFilledIcon, CustomHeartIcon } from './FavoriteIcon';
+import { CustomSearchIcon, CustomSearchListIcon } from './SearchIcon';
+import { CustomShoppingBagIcon } from './ShoppingBagIcon';
+import { CustomUserIcon } from './UserIcon';
 
 // NAVIGATION & ARROWS
 export const ArrowLeftIcon = IoChevronBackOutline;
@@ -127,7 +123,7 @@ export const ChevronUpIcon = IoChevronUpOutline;
 export const ChevronDownIcon = IoChevronDownOutline;
 
 // SHOPPING & COMMERCE
-export const ShoppingBagIcon = CgShoppingBag;
+export const ShoppingBagIcon = CustomShoppingBagIcon;
 export const ShoppingCartIcon = MdShoppingCart;
 export const AddToCartIcon = MdOutlineAddShoppingCart;
 export const PackageIcon = MdOutlineInventory2;
@@ -154,7 +150,7 @@ export const FacebookIcon = SiFacebook;
 export const WhatsAppIcon = SiWhatsapp;
 
 // USER & ACCOUNT
-export const UserIcon = BiUser;
+export const UserIcon = CustomUserIcon;
 export const UsersIcon = FiUsers;
 export const UserCheckIcon = MdVerifiedUser;
 
@@ -185,7 +181,7 @@ export const SaveIcon = MdOutlineSave;
 export const CopyIcon = FiCopy;
 export const ShareIcon = FiShare2;
 export const SendIcon = FiSend;
-export const SearchIcon = FiSearch;
+export const SearchIcon = CustomSearchIcon;
 export const FilterIcon = HiOutlineAdjustmentsHorizontal;
 export const SortIcon = HiOutlineArrowsUpDown;
 export const SlidersIcon = HiOutlineAdjustmentsHorizontal;
@@ -257,8 +253,8 @@ export const LayersIcon = MdLayers;
 export const CpuIcon = MdMemory;
 export const DatabaseIcon = MdStorage;
 export const FileSearchIcon = MdFindInPage;
-export const SearchListIcon = RiMenuSearchLine;
-export const CategoryIcon = BiCategoryAlt;
+export const SearchListIcon = CustomSearchListIcon;
+export const CategoryIcon = CustomCategoryIcon;
 
 // CLOTHING
 export const ShirtIcon = MdCheckroom;
