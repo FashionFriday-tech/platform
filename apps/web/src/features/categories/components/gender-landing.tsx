@@ -140,7 +140,7 @@ export function GenderLanding({
     <div className="bg-background min-h-screen overflow-x-hidden select-none lg:mt-20 lg:h-[calc(100vh-5rem)] lg:min-h-0 lg:overflow-hidden">
       {/* --- MOBILE HEADER --- */}
       <header className="bg-background/95 fixed top-14 right-0 left-0 z-50 w-full backdrop-blur-md lg:hidden">
-        <div className="mx-auto flex max-w-md items-center justify-around gap-2.5 px-4 pt-0 pb-3">
+        <div className="mx-auto flex max-w-md items-center justify-around gap-0 px-4 pt-0 pb-3">
           {GENDERS.map((gender, idx) => (
             <button
               key={gender}
@@ -148,8 +148,10 @@ export function GenderLanding({
                 handleGenderChange(idx);
               }}
               className={`relative flex h-9 flex-1 -skew-x-[12deg] items-center justify-center overflow-hidden border text-[10px] font-black tracking-[0.25em] uppercase transition-all duration-200 outline-none active:scale-95 ${
+                idx > 0 ? '-ml-px' : ''
+              } ${
                 activeGender === gender
-                  ? 'border-zinc-900 bg-black text-white shadow-sm dark:border-zinc-100 dark:bg-white dark:text-black'
+                  ? 'z-10 border-zinc-900 bg-black text-white shadow-sm dark:border-zinc-100 dark:bg-white dark:text-black'
                   : 'text-foreground/70 hover:text-foreground border-zinc-300/80 bg-zinc-100/50 hover:border-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/40'
               }`}
             >
@@ -178,7 +180,7 @@ export function GenderLanding({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="mx-auto flex h-full max-w-screen-2xl flex-col px-4 pt-14 pb-20 lg:h-full lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8 lg:pt-0 lg:pb-0 xl:gap-14 xl:px-14"
+            className="mx-auto flex h-full max-w-screen-2xl flex-col px-0 pt-14 pb-20 lg:h-full lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8 lg:pt-0 lg:pb-0 xl:gap-14 xl:px-14"
           >
             {/* 1. HERO SECTION (STATIONARY / FIXED IN PLACE ON DESKTOP, 1:1 ASPECT RATIO) */}
             <div
@@ -216,7 +218,7 @@ export function GenderLanding({
             {/* 2. CATEGORY LIST (ONLY THIS RIGHT-SIDE SECTION SCROLLS ON DESKTOP) */}
             <div
               ref={rightListRef}
-              className="no-scrollbar flex w-full flex-col gap-4 pt-8 lg:h-full lg:w-1/2 lg:overflow-y-auto lg:overscroll-contain lg:pt-8 lg:pr-2 lg:pb-12"
+              className="no-scrollbar flex w-full flex-col gap-4 px-4 pt-8 lg:h-full lg:w-1/2 lg:overflow-y-auto lg:overscroll-contain lg:px-0 lg:pt-8 lg:pr-2 lg:pb-12"
             >
               <div className="mx-auto w-full max-w-xl space-y-3 lg:space-y-4">
                 {currentData.list.length === 0 && activeGender === 'kids' ? (
