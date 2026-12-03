@@ -95,7 +95,7 @@ export function SearchBox({
       <div
         onClick={onClick}
         className={cn(
-          'relative flex w-full -skew-x-[12deg] cursor-pointer items-center overflow-hidden rounded-none border border-zinc-300/80 bg-white px-5 py-2.5 transition-all duration-200 hover:border-zinc-400 active:scale-98 sm:-skew-x-[14deg] dark:border-zinc-800 dark:bg-black dark:hover:border-zinc-700',
+          'relative flex w-full -skew-x-[12deg] cursor-pointer items-center overflow-hidden rounded-none border border-black/40 bg-white px-5 py-2.5 transition-all duration-200 hover:border-black/70 active:scale-98 sm:-skew-x-[14deg] dark:border-white/40 dark:bg-black dark:hover:border-white/70',
           className,
         )}
       >
@@ -127,7 +127,7 @@ export function SearchBox({
         inputRef.current?.focus();
       }}
       className={cn(
-        'relative flex w-full -skew-x-[12deg] cursor-text items-center overflow-hidden rounded-none border border-zinc-300/80 bg-white px-5 py-2.5 transition-all duration-200 focus-within:border-zinc-500 focus-within:ring-1 focus-within:ring-zinc-400 sm:-skew-x-[14deg] dark:border-zinc-800 dark:bg-black dark:focus-within:border-zinc-400 dark:focus-within:ring-zinc-500',
+        'relative flex w-full -skew-x-[12deg] cursor-text items-center overflow-hidden rounded-none border border-black/40 bg-white px-5 py-2.5 transition-all duration-200 focus-within:border-black focus-within:ring-1 focus-within:ring-black/30 sm:-skew-x-[14deg] dark:border-white/40 dark:bg-black dark:focus-within:border-white dark:focus-within:ring-white/30',
         className,
       )}
     >
