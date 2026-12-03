@@ -111,7 +111,7 @@ export function EditOrderModal({
 
   // Form States - Fulfillment & Status
   const [orderStatus, setOrderStatus] = useState<string>('PENDING');
-  const [courierPartner, setCourierPartner] = useState<string>('Delhivery');
+  const [courierPartner, setCourierPartner] = useState<string>('');
   const [trackingNumber, setTrackingNumber] = useState<string>('');
   const [bulkSellerId, setBulkSellerId] = useState<string>('');
 
@@ -161,7 +161,7 @@ export function EditOrderModal({
 
       // Populate Fulfillment
       setOrderStatus((order.status || 'PENDING').toUpperCase());
-      setCourierPartner(order.tracking?.courierService || 'Delhivery');
+      setCourierPartner(order.tracking?.courierService || '');
       setTrackingNumber(order.tracking?.trackingId || '');
 
       const existingSeller =
@@ -399,7 +399,7 @@ export function EditOrderModal({
         paymentType: payload.paymentMethod.toLowerCase() === 'cod' ? 'cod' : 'prepaid',
         tracking: {
           trackingId: payload.trackingNumber || '',
-          courierService: payload.courierPartner || 'Delhivery',
+          courierService: payload.courierPartner || '',
         },
         items: (updatedData?.items || payload.items).map((item: any) => ({
           id: item.id || getSecureRandomId(8),
@@ -1117,6 +1117,7 @@ export function EditOrderModal({
                       onChange={(e) => setCourierPartner(e.target.value)}
                       className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-black outline-none focus:border-black dark:border-zinc-800 dark:bg-zinc-800 dark:text-white dark:focus:border-white"
                     >
+                      <option value="">Not Assigned</option>
                       {COURIER_SERVICES.map((c) => (
                         <option key={c} value={c}>
                           {c}
