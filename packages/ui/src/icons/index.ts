@@ -15,7 +15,6 @@ import {
   FiDownload,
   FiEye,
   FiEyeOff,
-  FiHeart,
   FiHelpCircle,
   FiImage,
   FiInfo,
@@ -35,7 +34,6 @@ import {
 } from 'react-icons/fi';
 import { GiDiamondTrophy, GiLifeBuoy } from 'react-icons/gi';
 import { GoHomeFill } from 'react-icons/go';
-import { GrFavorite } from 'react-icons/gr';
 import {
   HiOutlineAdjustmentsHorizontal,
   HiOutlineArrowDownLeft,
@@ -47,7 +45,6 @@ import {
   IoChevronDownOutline,
   IoChevronForwardOutline,
   IoChevronUpOutline,
-  IoHeart,
   IoPlaySharp,
   IoSquareSharp,
 } from 'react-icons/io5';
@@ -113,6 +110,8 @@ import { TbHanger, TbHeartMinus, TbHeartPlus, TbJacket, TbShirt, TbShoe } from '
 import { TfiCrown } from 'react-icons/tfi';
 import { TiThMenuOutline } from 'react-icons/ti';
 
+import { CustomHeartFilledIcon, CustomHeartIcon } from './FavoriteIcon';
+
 // NAVIGATION & ARROWS
 export const ArrowLeftIcon = IoChevronBackOutline;
 export const ArrowRightIcon = IoChevronForwardOutline;
@@ -137,15 +136,15 @@ export const GiftIcon = MdOutlineCardGiftcard;
 export const TagIcon = BsTags;
 
 // SOCIAL & FAVORITES
-export const HeartIcon = FiHeart;
-export const HeartFilledIcon = IoHeart;
+export const HeartIcon = CustomHeartIcon;
+export const HeartFilledIcon = CustomHeartFilledIcon;
 export const HeartPlusIcon = TbHeartPlus;
 export const HeartMinusIcon = TbHeartMinus;
 export const StarIcon = RxStar;
 export const FilledStarIcon = RxStarFilled;
 export const StarFilledIcon = MdStar;
 export const StarsIcon = MdStars;
-export const WishlistIcon = GrFavorite;
+export const WishlistIcon = CustomHeartIcon;
 
 // SOCIAL MEDIA
 export const InstagramIcon = SiInstagram;
