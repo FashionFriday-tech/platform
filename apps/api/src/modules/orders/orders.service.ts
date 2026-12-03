@@ -1478,13 +1478,15 @@ export class OrdersService {
             select: {
               id: true,
               name: true,
+              slug: true,
+              gettingPrice: true,
               mainImage: true,
               promoImage: true,
               liveImages: true,
               sellerId: true,
               categoryId: true,
               category: { select: { id: true, name: true, slug: true } },
-              seller: { select: { id: true, name: true, storeName: true } },
+              seller: { select: { id: true, name: true, storeName: true, phone: true } },
               quality: true,
               colors: true,
             },
@@ -1505,12 +1507,20 @@ export class OrdersService {
       return {
         ...item,
         image: resolvedImage,
+        gettingPrice: prod?.gettingPrice != null ? Number(prod.gettingPrice) : null,
+        productSlug: prod?.slug ?? null,
         productSellerId: prod?.sellerId ?? item.sellerId ?? null,
         categoryId: prod?.categoryId ?? null,
         categoryName: prod?.category?.name ?? null,
         quality: prod?.quality ?? null,
         colors: prod?.colors ?? [],
-        product: prod ? { ...prod, image: resolvedImage } : null,
+        product: prod
+          ? {
+              ...prod,
+              gettingPrice: prod.gettingPrice != null ? Number(prod.gettingPrice) : null,
+              image: resolvedImage,
+            }
+          : null,
       };
     });
 
