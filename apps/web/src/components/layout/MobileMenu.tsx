@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
 
 import {
@@ -20,6 +20,7 @@ import { AnimatePresence, motion } from 'motion/react';
 
 import { updateStatusThemeColor } from '@/app/providers/theme-provider';
 import { AnimatedLogo } from '@/components/ui/animated-logo';
+import { SearchBox } from '@/components/ui/search-box';
 import { usePwaInstall } from '@/lib/pwa/usePwaInstall';
 import { useAuthStore } from '@/store/auth-store';
 
@@ -49,6 +50,7 @@ const ACCOUNT_LINKS = [
 
 export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const user = useAuthStore((state) => state.user);
   const { setTheme, resolvedTheme } = useTheme();
   const { isInstalled, install, platform } = usePwaInstall();
@@ -58,6 +60,16 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
   );
   const [mounted, setMounted] = useState(false);
   const prevPathname = useRef(pathname);
+
+  const handleSearchSubmit = (term: string) => {
+    const clean = term.trim();
+    onClose();
+    if (clean) {
+      router.push(`/products?q=${encodeURIComponent(clean)}`);
+    } else {
+      router.push('/products');
+    }
+  };
 
   // Swipe to close gesture tracking (swipe right to left anywhere on the drawer to close)
   const touchStartXRef = useRef<number | null>(null);
@@ -160,7 +172,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-[99999] flex lg:hidden"
+          className="fixed inset-0 z-[99999] flex"
           role="dialog"
           aria-modal="true"
           data-lenis-prevent="true"
@@ -197,7 +209,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
             data-lenis-prevent-wheel="true"
             data-lenis-prevent-touch="true"
             style={{ paddingTop: 'max(env(safe-area-inset-top, 0px), 0px)' }}
-            className="bg-background text-foreground relative z-10 flex h-[100dvh] w-full flex-col overscroll-contain shadow-2xl transition-colors duration-200"
+            className="bg-background text-foreground relative z-10 flex h-[100dvh] w-full flex-col overscroll-contain shadow-2xl transition-colors duration-200 lg:max-w-md"
           >
             {/* Top Bar with Brand Centered & Close Button on Left */}
             <div className="border-border/30 bg-background relative flex min-h-[64px] shrink-0 items-center justify-center border-b px-5 py-4 transition-colors duration-200">
@@ -278,6 +290,11 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   </button>
                 )}
               </div>
+            </div>
+
+            {/* Mobile Search Input */}
+            <div className="border-border/20 shrink-0 border-b px-5 py-3">
+              <SearchBox interactive onSubmit={handleSearchSubmit} />
             </div>
 
             {/* Scrollable Content */}
