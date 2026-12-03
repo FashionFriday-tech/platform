@@ -13,10 +13,10 @@ export function HeroSkeleton(): JSX.Element {
   };
 
   return (
-    <section className="relative flex h-[calc(100dvh-82px-env(safe-area-inset-top,0px))] max-h-[calc(100dvh-82px-env(safe-area-inset-top,0px))] w-full flex-col items-center justify-between px-0 pb-12 lg:mt-28 lg:block lg:h-auto lg:max-h-none lg:min-h-0 lg:p-6 lg:pb-0">
-      {/* 1. Mobile Search Bar Skeleton: Exact match with search-box.tsx trigger mode */}
+    <section className="relative flex h-[calc(100dvh-82px-env(safe-area-inset-top,0px))] max-h-[calc(100dvh-82px-env(safe-area-inset-top,0px))] w-full flex-col items-center justify-between px-0 pb-12 lg:mt-20 lg:block lg:h-auto lg:max-h-none lg:min-h-0 lg:px-0 lg:pt-6 lg:pb-0">
+      {/* Mobile Search Bar Skeleton: Exact match with search-box.tsx trigger mode */}
       <div className="flex w-full shrink-0 items-center justify-center px-4 py-3 sm:py-4 lg:hidden">
-        <div className="relative flex w-full -skew-x-[12deg] items-center overflow-hidden rounded-none border border-zinc-300/80 bg-white px-5 py-2.5 sm:-skew-x-[14deg] dark:border-zinc-800 dark:bg-black">
+        <div className="relative flex w-full -skew-x-[12deg] items-center overflow-hidden rounded-none border border-black/40 bg-white px-5 py-2.5 sm:-skew-x-[14deg] dark:border-white/40 dark:bg-black">
           <div className="flex w-full skew-x-[12deg] items-center gap-3 sm:skew-x-[14deg]">
             <SearchIcon className="h-4.5 w-4.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
             <div className="h-3.5 w-44 animate-pulse rounded-sm bg-zinc-200/90 dark:bg-zinc-800" />
@@ -24,7 +24,7 @@ export function HeroSkeleton(): JSX.Element {
         </div>
       </div>
 
-      {/* 2. Mobile/Tablet Carousel Skeleton (Active Center Card + Left/Right Peek Previews) */}
+      {/* Mobile/Tablet Carousel Skeleton (Active Center Card + Left/Right Peek Previews) */}
       <div className="relative flex w-full flex-1 shrink-0 items-center justify-center overflow-hidden select-none lg:hidden">
         <div className="relative flex h-full w-full items-center justify-center py-1 sm:py-1.5">
           {/* Sizing spacer keeping strict 3:5 aspect ratio */}
