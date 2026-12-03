@@ -264,7 +264,7 @@ export default function SourcingSection() {
             <button
               type="submit"
               disabled={loading}
-              className="bg-foreground text-background hover:bg-foreground/90 group mt-6 flex w-full -skew-x-[12deg] items-center justify-center rounded-xl px-10 py-4 font-black tracking-widest uppercase transition-all active:scale-95 disabled:opacity-50"
+              className="bg-foreground text-background hover:bg-foreground/90 group mt-6 flex w-full -skew-x-[12deg] items-center justify-center px-10 py-4 font-black tracking-widest uppercase transition-all active:scale-95 disabled:opacity-50"
             >
               <div className="skew-x-[12deg]">
                 {!user

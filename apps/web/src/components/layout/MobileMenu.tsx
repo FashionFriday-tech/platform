@@ -376,7 +376,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   href="https://wa.me/+917558969093"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden rounded-lg border border-[#25D366]/30 bg-[#25D366]/10 text-[#25D366] transition-all hover:scale-105 hover:border-[#25D366]/60 hover:bg-[#25D366]/20 active:scale-95"
+                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#25D366]/30 bg-[#25D366]/10 text-[#25D366] transition-all hover:scale-105 hover:border-[#25D366]/60 hover:bg-[#25D366]/20 active:scale-95"
                   aria-label="Chat on WhatsApp"
                   title="WhatsApp"
                 >
@@ -388,7 +388,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   href="https://instagram.com/fashionfriday.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden rounded-lg border border-[#E1306C]/30 bg-[#E1306C]/10 text-[#E1306C] transition-all hover:scale-105 hover:border-[#E1306C]/60 hover:bg-[#E1306C]/20 active:scale-95"
+                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#E1306C]/30 bg-[#E1306C]/10 text-[#E1306C] transition-all hover:scale-105 hover:border-[#E1306C]/60 hover:bg-[#E1306C]/20 active:scale-95"
                   aria-label="Follow on Instagram"
                   title="Instagram"
                 >
@@ -400,7 +400,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   href="https://youtube.com/fashionfriday.store"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden rounded-lg border border-[#FF0000]/30 bg-[#FF0000]/10 text-[#FF0000] transition-all hover:scale-105 hover:border-[#FF0000]/60 hover:bg-[#FF0000]/20 active:scale-95"
+                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#FF0000]/30 bg-[#FF0000]/10 text-[#FF0000] transition-all hover:scale-105 hover:border-[#FF0000]/60 hover:bg-[#FF0000]/20 active:scale-95"
                   aria-label="Watch on YouTube"
                   title="YouTube"
                 >
@@ -412,7 +412,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   href="https://facebook.com/fashionfriday.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden rounded-lg border border-[#1877F2]/30 bg-[#1877F2]/10 text-[#1877F2] transition-all hover:scale-105 hover:border-[#1877F2]/60 hover:bg-[#1877F2]/20 active:scale-95"
+                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#1877F2]/30 bg-[#1877F2]/10 text-[#1877F2] transition-all hover:scale-105 hover:border-[#1877F2]/60 hover:bg-[#1877F2]/20 active:scale-95"
                   aria-label="Follow on Facebook"
                   title="Facebook"
                 >
@@ -424,7 +424,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   href="https://x.com/fashionfriday.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border-border/60 bg-foreground/5 text-foreground hover:bg-foreground/10 hover:border-foreground/40 flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden rounded-lg border transition-all hover:scale-105 active:scale-95 dark:border-white/40 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+                  className="border-border/60 bg-foreground/5 text-foreground hover:bg-foreground/10 hover:border-foreground/40 flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border transition-all hover:scale-105 active:scale-95 dark:border-white/40 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
                   aria-label="Follow on X (Twitter)"
                   title="X (Twitter)"
                 >
@@ -639,12 +639,12 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                     <Link
                       href="/login"
                       onClick={onClose}
-                      className="group flex flex-1 -skew-x-[12deg] items-stretch overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white"
+                      className="group flex flex-1 -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white"
                     >
                       <span className="flex flex-1 skew-x-[12deg] items-center justify-center truncate px-2.5 py-3 text-center text-xs font-black tracking-wider text-white uppercase transition-colors sm:px-4 sm:tracking-widest dark:text-black">
                         Sign In
                       </span>
-                      <span className="flex shrink-0 items-center justify-center self-stretch rounded-r-xl bg-white px-3 text-black transition-all group-hover:bg-zinc-200 sm:px-3.5 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">
+                      <span className="flex shrink-0 items-center justify-center self-stretch bg-white px-3 text-black transition-all group-hover:bg-zinc-200 sm:px-3.5 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">
                         <span className="skew-x-[12deg]">
                           <UserIcon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                         </span>
@@ -656,12 +656,12 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                     <button
                       type="button"
                       onClick={handleInstallClick}
-                      className="group flex flex-1 -skew-x-[12deg] items-stretch overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white"
+                      className="group flex flex-1 -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white"
                     >
                       <span className="flex flex-1 skew-x-[12deg] items-center justify-center truncate px-2.5 py-3 text-center text-xs font-black tracking-wider text-white uppercase transition-colors sm:px-4 sm:tracking-widest dark:text-black">
                         Install App
                       </span>
-                      <span className="flex shrink-0 items-center justify-center self-stretch rounded-r-xl bg-white px-3 text-black transition-all group-hover:bg-zinc-200 sm:px-3.5 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">
+                      <span className="flex shrink-0 items-center justify-center self-stretch bg-white px-3 text-black transition-all group-hover:bg-zinc-200 sm:px-3.5 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">
                         <span className="skew-x-[12deg]">
                           <svg
                             className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"

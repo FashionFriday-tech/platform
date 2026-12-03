@@ -289,7 +289,7 @@ export function OrderReviewStep() {
                         onClick={() => {
                           setIsExpanded(false);
                         }}
-                        className="text-foreground-muted hover:text-foreground border-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center rounded-lg border transition-colors"
+                        className="text-foreground-muted hover:text-foreground border-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center border transition-colors"
                         aria-label="Close summary"
                       >
                         <span className="skew-x-[8deg]">
@@ -360,7 +360,7 @@ export function OrderReviewStep() {
             {/* Action Button: Reduced height (h-[46px]), fixed matching width (w-[200px] sm:w-[220px]), theme-dependent, with plus icon for add address */}
             <button
               onClick={handleContinue}
-              className="border-foreground bg-foreground text-background flex h-[46px] w-[200px] -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl border transition-transform outline-none active:scale-95 sm:w-[220px]"
+              className="border-foreground bg-foreground text-background flex h-[46px] w-[200px] -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border transition-transform outline-none active:scale-95 sm:w-[220px]"
             >
               <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-widest whitespace-nowrap uppercase">
                 {address ? (

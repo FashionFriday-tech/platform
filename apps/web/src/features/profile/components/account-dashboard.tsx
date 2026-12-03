@@ -117,7 +117,7 @@ export function AccountDashboard() {
                 <div className="relative z-10 flex flex-col items-center justify-center">
                   <Link
                     href="/login"
-                    className="group relative inline-flex -skew-x-[12deg] items-center justify-center rounded-md border border-white bg-white px-10 py-4 text-xs font-black tracking-[0.25em] text-black uppercase shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all duration-200 hover:bg-zinc-200 active:scale-[0.98] sm:-skew-x-[14deg] sm:rounded-lg sm:text-sm"
+                    className="group relative inline-flex -skew-x-[12deg] items-center justify-center border border-white bg-white px-10 py-4 text-xs font-black tracking-[0.25em] text-black uppercase shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all duration-200 hover:bg-zinc-200 active:scale-[0.98] sm:-skew-x-[14deg] sm:text-sm"
                   >
                     <span className="flex skew-x-[12deg] items-center justify-center gap-2.5 sm:skew-x-[14deg]">
                       <span>Login to Account</span>

@@ -323,7 +323,7 @@ export const CatalogueSidebar = ({
                         onClick={() => {
                           setDraftSort(opt.value);
                         }}
-                        className={`flex w-full -skew-x-[12deg] items-center justify-between rounded-sm border px-3 py-2 text-left text-[11px] uppercase transition-all active:scale-98 ${
+                        className={`flex w-full -skew-x-[12deg] items-center justify-between border px-3 py-2 text-left text-[11px] uppercase transition-all active:scale-98 ${
                           isSelected
                             ? 'bg-foreground text-background border-foreground font-black shadow-xs'
                             : 'border-border/60 text-foreground-subtle hover:bg-background-muted hover:border-foreground/30 font-bold'
@@ -406,7 +406,7 @@ export const CatalogueSidebar = ({
                         onClick={() => {
                           handleDraftToggle('priceRange', preset.range, true);
                         }}
-                        className={`-skew-x-[12deg] rounded-sm border px-2.5 py-1 text-[9px] font-black tracking-wider uppercase transition-all ${
+                        className={`-skew-x-[12deg] border px-2.5 py-1 text-[9px] font-black tracking-wider uppercase transition-all ${
                           isActive
                             ? 'bg-foreground text-background border-foreground'
                             : 'border-border bg-background hover:border-foreground/40'
@@ -486,7 +486,7 @@ export const CatalogueSidebar = ({
                           onClick={() => {
                             handleDraftToggle('brand', b.value);
                           }}
-                          className={`group/brand flex -skew-x-[12deg] items-center gap-1.5 rounded-sm border px-3 py-1.5 text-[10px] font-black tracking-wider uppercase transition-all duration-200 active:scale-95 ${
+                          className={`group/brand flex -skew-x-[12deg] items-center gap-1.5 border px-3 py-1.5 text-[10px] font-black tracking-wider uppercase transition-all duration-200 active:scale-95 ${
                             isActive
                               ? 'bg-foreground text-background border-foreground shadow-md'
                               : 'bg-background border-border hover:border-foreground/40'
@@ -570,7 +570,7 @@ export const CatalogueSidebar = ({
                         onClick={() => {
                           handleDraftToggle('quality', q.value);
                         }}
-                        className={`flex -skew-x-[12deg] items-center gap-1.5 rounded-sm border px-3 py-1 text-[10px] font-black tracking-widest uppercase transition-all duration-200 active:scale-95 ${
+                        className={`flex -skew-x-[12deg] items-center gap-1.5 border px-3 py-1 text-[10px] font-black tracking-widest uppercase transition-all duration-200 active:scale-95 ${
                           isActive
                             ? 'bg-foreground text-background border-foreground shadow-md'
                             : 'bg-background border-border hover:border-foreground/40'
@@ -678,7 +678,7 @@ export const CatalogueSidebar = ({
                             return updated;
                           });
                         }}
-                        className={`group/color inline-flex -skew-x-[12deg] items-stretch overflow-hidden rounded-sm border text-[10px] font-black tracking-widest uppercase transition-all duration-200 active:scale-95 ${
+                        className={`group/color inline-flex -skew-x-[12deg] items-stretch overflow-hidden border text-[10px] font-black tracking-widest uppercase transition-all duration-200 active:scale-95 ${
                           isActive
                             ? 'bg-foreground text-background border-foreground shadow-md'
                             : 'bg-background border-border hover:border-foreground/40 text-foreground'
@@ -762,7 +762,7 @@ export const CatalogueSidebar = ({
                         onClick={() => {
                           handleDraftToggle('sizes', s.value);
                         }}
-                        className={`flex -skew-x-[12deg] flex-col items-center justify-center rounded-sm border py-1.5 text-[10px] font-black uppercase transition-all duration-200 active:scale-95 ${
+                        className={`flex -skew-x-[12deg] flex-col items-center justify-center border py-1.5 text-[10px] font-black uppercase transition-all duration-200 active:scale-95 ${
                           isActive
                             ? 'bg-foreground text-background border-foreground shadow-md'
                             : 'bg-background border-border hover:border-foreground/40'
@@ -786,7 +786,7 @@ export const CatalogueSidebar = ({
             <button
               onClick={handleReset}
               disabled={!isResetActive}
-              className={`flex-1 -skew-x-[12deg] rounded-sm border py-3 text-center text-[10px] font-black tracking-widest uppercase transition-all duration-200 ${
+              className={`flex-1 -skew-x-[12deg] border py-3 text-center text-[10px] font-black tracking-widest uppercase transition-all duration-200 ${
                 isResetActive
                   ? 'cursor-pointer border-white bg-white/10 text-white shadow-md hover:bg-white/20 active:scale-95'
                   : 'cursor-not-allowed border-zinc-800 bg-transparent text-zinc-500 opacity-60 dark:border-zinc-800 dark:text-zinc-500'
@@ -797,7 +797,7 @@ export const CatalogueSidebar = ({
             <button
               onClick={handleApply}
               disabled={!hasChanges}
-              className={`flex-[2] -skew-x-[12deg] rounded-sm py-3 text-center text-[10px] font-black tracking-widest uppercase transition-all duration-300 ${
+              className={`flex-[2] -skew-x-[12deg] py-3 text-center text-[10px] font-black tracking-widest uppercase transition-all duration-300 ${
                 hasChanges
                   ? 'bg-foreground text-background hover:bg-foreground/90 cursor-pointer shadow-xl active:scale-95'
                   : 'bg-foreground/10 text-foreground/30 border-border/40 cursor-not-allowed border shadow-none'

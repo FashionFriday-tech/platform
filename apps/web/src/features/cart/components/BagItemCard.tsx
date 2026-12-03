@@ -95,14 +95,14 @@ export function CartItemsCard({ item }: BagItemCardProps) {
               <button
                 type="button"
                 onClick={handleMoveToWishlist}
-                className="bg-foreground text-background w-full -skew-x-[12deg] cursor-pointer rounded-xl py-2.5 text-xs font-black uppercase transition-transform active:scale-95"
+                className="bg-foreground text-background w-full -skew-x-[12deg] cursor-pointer py-2.5 text-xs font-black uppercase transition-transform active:scale-95"
               >
                 <span className="block skew-x-[12deg]">Move to Wishlist</span>
               </button>
               <button
                 type="button"
                 onClick={handleRemove}
-                className="hover:bg-destructive hover:text-destructive-foreground w-full -skew-x-[12deg] cursor-pointer rounded-xl bg-red-600 py-2.5 text-xs font-black text-white uppercase transition-all active:scale-95"
+                className="hover:bg-destructive hover:text-destructive-foreground w-full -skew-x-[12deg] cursor-pointer bg-red-600 py-2.5 text-xs font-black text-white uppercase transition-all active:scale-95"
               >
                 <span className="block skew-x-[12deg]">Remove</span>
               </button>
@@ -164,7 +164,7 @@ export function CartItemsCard({ item }: BagItemCardProps) {
               onClick={() => {
                 setIsConfirming((prev) => !prev);
               }}
-              className="border-border text-foreground-subtle hover:text-destructive hover:border-destructive group/del flex h-10 w-10 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden rounded-xl border transition-all duration-300 active:scale-90"
+              className="border-border text-foreground-subtle hover:text-destructive hover:border-destructive group/del flex h-10 w-10 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border transition-all duration-300 active:scale-90"
               aria-label="Remove item"
             >
               <span className="skew-x-[12deg]">

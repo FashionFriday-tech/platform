@@ -135,7 +135,7 @@ export function GenderLanding({
               onClick={() => {
                 handleGenderChange(idx);
               }}
-              className={`relative flex h-9 flex-1 -skew-x-[12deg] items-center justify-center overflow-hidden rounded-lg border text-[10px] font-black tracking-[0.25em] uppercase transition-all duration-200 outline-none active:scale-95 ${
+              className={`relative flex h-9 flex-1 -skew-x-[12deg] items-center justify-center overflow-hidden border text-[10px] font-black tracking-[0.25em] uppercase transition-all duration-200 outline-none active:scale-95 ${
                 activeGender === gender
                   ? 'border-zinc-900 bg-black text-white shadow-sm dark:border-zinc-100 dark:bg-white dark:text-black'
                   : 'text-foreground/70 hover:text-foreground border-zinc-300/80 bg-zinc-100/50 hover:border-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/40'

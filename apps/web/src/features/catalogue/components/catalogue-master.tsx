@@ -268,7 +268,7 @@ export function CatalogueClient({
                   onClick={() => {
                     setActiveDrawer(null);
                   }}
-                  className="border-border hover:bg-background-muted flex h-8 w-8 -skew-x-[12deg] items-center justify-center rounded-sm border text-xs font-bold transition-all active:scale-95"
+                  className="border-border hover:bg-background-muted flex h-8 w-8 -skew-x-[12deg] items-center justify-center border text-xs font-bold transition-all active:scale-95"
                 >
                   <span className="skew-x-[12deg]">✕</span>
                 </button>
@@ -292,7 +292,7 @@ export function CatalogueClient({
                             setSortBy(opt.value);
                             setActiveDrawer(null);
                           }}
-                          className={`flex w-full -skew-x-[12deg] items-center justify-between rounded-sm border px-3.5 py-3 text-left transition-all active:scale-98 ${
+                          className={`flex w-full -skew-x-[12deg] items-center justify-between border px-3.5 py-3 text-left transition-all active:scale-98 ${
                             isSelected
                               ? 'bg-foreground text-background border-foreground font-black shadow-md'
                               : 'border-border bg-background hover:border-foreground/40 text-foreground-subtle font-bold'
@@ -352,7 +352,7 @@ export function CatalogueClient({
                         setDrawerDraftFilters({});
                       }}
                       disabled={!isMobileResetActive}
-                      className={`flex-1 -skew-x-[12deg] rounded-sm border py-3 text-center text-[10px] font-black tracking-widest uppercase transition-all duration-200 ${
+                      className={`flex-1 -skew-x-[12deg] border py-3 text-center text-[10px] font-black tracking-widest uppercase transition-all duration-200 ${
                         isMobileResetActive
                           ? 'cursor-pointer border-white bg-white/10 text-white shadow-md hover:bg-white/20 active:scale-95'
                           : 'cursor-not-allowed border-zinc-800 bg-transparent text-zinc-500 opacity-60 dark:border-zinc-800 dark:text-zinc-500'
@@ -365,7 +365,7 @@ export function CatalogueClient({
                         setActiveFilters(drawerDraftFilters);
                         setActiveDrawer(null);
                       }}
-                      className="bg-foreground text-background hover:bg-foreground/90 flex-[2] -skew-x-[12deg] rounded-sm py-3 text-center text-[10px] font-black tracking-widest uppercase shadow-lg transition-all active:scale-95"
+                      className="bg-foreground text-background hover:bg-foreground/90 flex-[2] -skew-x-[12deg] py-3 text-center text-[10px] font-black tracking-widest uppercase shadow-lg transition-all active:scale-95"
                     >
                       <span className="block skew-x-[12deg]">Apply Filters</span>
                     </button>

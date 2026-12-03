@@ -49,7 +49,7 @@ const CTAStickyButtons: React.FC<CTAStickyButtonsProps> = ({
           type="button"
           onClick={onWishlistToggle}
           aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className={`flex h-12 w-12 shrink-0 -skew-x-[12deg] items-center justify-center overflow-hidden rounded-xl border transition-all duration-200 active:scale-90 ${
+          className={`flex h-12 w-12 shrink-0 -skew-x-[12deg] items-center justify-center overflow-hidden border transition-all duration-200 active:scale-90 ${
             isWishlisted
               ? 'border-black bg-black text-white shadow-md dark:border-white'
               : 'border-border text-foreground hover:border-foreground/60'
@@ -69,7 +69,7 @@ const CTAStickyButtons: React.FC<CTAStickyButtonsProps> = ({
           <button
             type="button"
             onClick={onNotifyMe}
-            className={`flex h-12 flex-1 -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl border shadow-lg transition-transform outline-none active:scale-95 ${
+            className={`flex h-12 flex-1 -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border shadow-lg transition-transform outline-none active:scale-95 ${
               isNotified
                 ? 'border-emerald-600 bg-emerald-600 text-white shadow-emerald-500/20'
                 : 'border-zinc-800 bg-black text-white hover:border-zinc-700 dark:border-zinc-300 dark:bg-white dark:text-black'
@@ -84,7 +84,7 @@ const CTAStickyButtons: React.FC<CTAStickyButtonsProps> = ({
           <button
             type="button"
             onClick={onBuyNow}
-            className="flex h-12 flex-1 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-black text-white shadow-lg transition-transform outline-none active:scale-95 dark:border-zinc-300 dark:bg-white dark:text-black"
+            className="flex h-12 flex-1 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-zinc-800 bg-black text-white shadow-lg transition-transform outline-none active:scale-95 dark:border-zinc-300 dark:bg-white dark:text-black"
           >
             <span className="skew-x-[12deg] text-sm font-black tracking-widest whitespace-nowrap uppercase">
               Buy Now
@@ -98,7 +98,7 @@ const CTAStickyButtons: React.FC<CTAStickyButtonsProps> = ({
             type="button"
             onClick={onAddToCart || onCartClick}
             aria-label="Add to Cart"
-            className="border-border hover:bg-foreground/5 text-foreground flex h-12 w-12 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden rounded-xl border transition-all active:scale-90"
+            className="border-border hover:bg-foreground/5 text-foreground flex h-12 w-12 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border transition-all active:scale-90"
           >
             <span className="skew-x-[12deg]">
               <AddToCartIcon size={20} />

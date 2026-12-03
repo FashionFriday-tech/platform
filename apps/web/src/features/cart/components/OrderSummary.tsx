@@ -71,7 +71,7 @@ export function OrderSummary() {
               onClick={() => {
                 setIsExpanded(false);
               }}
-              className="text-foreground-muted hover:text-foreground border-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center rounded-lg border transition-colors"
+              className="text-foreground-muted hover:text-foreground border-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center border transition-colors"
               aria-label="Close summary"
             >
               <span className="skew-x-[8deg]">
@@ -186,7 +186,7 @@ export function OrderSummary() {
           {hasItems ? (
             <Link
               href="/checkout/review"
-              className="bg-foreground text-background shadow-brand/10 group border-foreground hidden w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2.5 rounded-xl border py-4 font-black tracking-widest uppercase shadow-xl transition-all hover:opacity-95 active:scale-[0.98] lg:flex"
+              className="bg-foreground text-background shadow-brand/10 group border-foreground hidden w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2.5 border py-4 font-black tracking-widest uppercase shadow-xl transition-all hover:opacity-95 active:scale-[0.98] lg:flex"
             >
               <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-widest uppercase">
                 <ShieldCheckIcon size={16} className="text-emerald-400" />
@@ -200,7 +200,7 @@ export function OrderSummary() {
           ) : (
             <button
               disabled
-              className="bg-foreground/20 text-foreground/40 hidden w-full -skew-x-[12deg] cursor-not-allowed items-center justify-center gap-2.5 rounded-xl py-4 font-black tracking-widest uppercase lg:flex"
+              className="bg-foreground/20 text-foreground/40 hidden w-full -skew-x-[12deg] cursor-not-allowed items-center justify-center gap-2.5 py-4 font-black tracking-widest uppercase lg:flex"
             >
               <span className="skew-x-[12deg]">Your Bag is Empty</span>
             </button>
@@ -297,7 +297,7 @@ export function OrderSummary() {
                             onClick={() => {
                               setIsExpanded(false);
                             }}
-                            className="text-foreground-muted hover:text-foreground border-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center rounded-lg border transition-colors"
+                            className="text-foreground-muted hover:text-foreground border-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center border transition-colors"
                             aria-label="Close summary"
                           >
                             <span className="skew-x-[8deg]">
@@ -437,7 +437,7 @@ export function OrderSummary() {
               {/* Checkout Button: Reduced height (h-[46px]), fixed matching width (w-[200px] sm:w-[220px]), theme-dependent colors, no shadow */}
               <Link
                 href="/checkout/review"
-                className="border-foreground bg-foreground text-background flex h-[46px] w-[200px] -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl border transition-transform outline-none active:scale-95 sm:w-[220px]"
+                className="border-foreground bg-foreground text-background flex h-[46px] w-[200px] -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border transition-transform outline-none active:scale-95 sm:w-[220px]"
               >
                 <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-widest whitespace-nowrap uppercase">
                   <ShieldCheckIcon size={15} className="text-emerald-500 dark:text-emerald-400" />
