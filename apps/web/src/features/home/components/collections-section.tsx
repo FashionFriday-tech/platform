@@ -27,10 +27,10 @@ function CollectionMarqueeCard({
   return (
     <article
       className={cn(
-        'group relative aspect-[3/4] shrink-0 -skew-x-[6deg] overflow-hidden rounded-2xl border border-black/10 shadow-sm duration-500 hover:scale-95 dark:border-white/10',
+        'group relative aspect-[3/4] shrink-0 -skew-x-[6deg] overflow-hidden border border-black/10 shadow-sm duration-500 hover:scale-95 dark:border-white/10',
         isMobile
           ? 'h-[260px] w-[195px]'
-          : 'h-[260px] w-[195px] sm:h-[270px] sm:w-[202px] sm:rounded-2xl md:h-[280px] md:w-[210px] md:rounded-2xl',
+          : 'h-[260px] w-[195px] sm:h-[270px] sm:w-[202px] md:h-[280px] md:w-[210px]',
       )}
     >
       <Link
@@ -146,12 +146,12 @@ export default function CollectionsSection({
         <div className="mt-6 flex w-full justify-center px-4 sm:mt-8 md:mt-10">
           <Link
             href="/collections"
-            className="group inline-flex -skew-x-[12deg] items-stretch overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 sm:rounded-2xl dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
+            className="group inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
           >
             <span className="flex skew-x-[12deg] items-center px-6 py-3 text-xs font-black tracking-widest text-white uppercase transition-colors sm:px-7 sm:py-3.5 sm:text-sm dark:text-black">
               View All Collections
             </span>
-            <span className="flex shrink-0 items-center justify-center self-stretch rounded-r-xl bg-white px-4 text-black transition-all group-hover:bg-zinc-200 sm:rounded-r-2xl sm:px-5 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">
+            <span className="flex shrink-0 items-center justify-center self-stretch bg-white px-4 text-black transition-all group-hover:bg-zinc-200 sm:px-5 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">
               <span className="skew-x-[12deg]">
                 <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
