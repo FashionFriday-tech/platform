@@ -16,7 +16,7 @@ import {
   extractCategoryHeroImages,
 } from '../utils/category-images';
 
-const GENDERS = ['men', 'women'] as const;
+const GENDERS = ['men', 'women', 'kids'] as const;
 type Gender = (typeof GENDERS)[number];
 
 export interface CategoryRecord {
@@ -87,9 +87,9 @@ export function GenderLanding({
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     const swipeThreshold = 50;
     if (info.offset.x > swipeThreshold && genderIndex > 0) {
-      handleGenderChange(0);
+      handleGenderChange(genderIndex - 1);
     } else if (info.offset.x < -swipeThreshold && genderIndex < GENDERS.length - 1) {
-      handleGenderChange(1);
+      handleGenderChange(genderIndex + 1);
     }
   };
 
@@ -116,11 +116,23 @@ export function GenderLanding({
     }
   }
 
-  const categoryList = Array.from(categoryListMap.values());
+  const categoryList =
+    activeGender === 'kids'
+      ? initialCategories
+          .filter((c) => c.gender.toUpperCase() === 'KIDS')
+          .map((c) => ({
+            name: c.name,
+            slug: c.slug.replace(/^kids-/i, '').toLowerCase(),
+            img: c.image,
+          }))
+      : Array.from(categoryListMap.values());
 
   const currentData = {
     label: activeGender.charAt(0).toUpperCase() + activeGender.slice(1),
-    hero: heroes[activeGender] || DEFAULT_CATEGORY_HEROES[activeGender],
+    hero:
+      activeGender === 'kids'
+        ? '/images/categories/kids.jpg'
+        : heroes[activeGender] || DEFAULT_CATEGORY_HEROES[activeGender],
     list: categoryList,
   };
 
@@ -173,7 +185,7 @@ export function GenderLanding({
               onWheel={handleLeftWheel}
               className="flex w-full items-center justify-center lg:h-full lg:w-1/2 lg:shrink-0 lg:overflow-hidden"
             >
-              <div className="border-border/50 group relative aspect-square w-full overflow-hidden rounded-3xl border shadow-2xl lg:h-auto lg:w-full lg:max-w-[min(480px,calc(100vh-8.5rem))] lg:rounded-[2.5rem] xl:max-w-[min(540px,calc(100vh-8.5rem))]">
+              <div className="border-border/50 group relative aspect-square w-full overflow-hidden rounded-none border shadow-2xl lg:h-auto lg:w-full lg:max-w-[min(480px,calc(100vh-8.5rem))] xl:max-w-[min(540px,calc(100vh-8.5rem))]">
                 <motion.div
                   initial={{ scale: 1.1 }}
                   animate={{ scale: 1 }}
@@ -207,46 +219,66 @@ export function GenderLanding({
               className="no-scrollbar flex w-full flex-col gap-4 pt-8 lg:h-full lg:w-1/2 lg:overflow-y-auto lg:overscroll-contain lg:pt-8 lg:pr-2 lg:pb-12"
             >
               <div className="mx-auto w-full max-w-xl space-y-3 lg:space-y-4">
-                {currentData.list.map((cat) => (
-                  <Link
-                    key={`${activeGender}-${cat.slug}`}
-                    href={`/category/${activeGender}/${cat.slug}`}
-                    className="group block"
-                  >
-                    <div className="border-border/50 hover:border-border/80 group-hover:bg-background-muted/60 bg-background-muted/30 relative -skew-x-[12deg] overflow-hidden rounded-2xl border p-2 shadow-xs transition-all duration-300 group-active:scale-[0.98] lg:p-3">
-                      {/* Luminous Shining Light Sweep across crossed box */}
-                      <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
-                        <div className="category-card-shine absolute -top-1/2 -bottom-1/2 -left-1/2 h-[200%] w-[200%]" />
-                      </div>
+                {currentData.list.length === 0 && activeGender === 'kids' ? (
+                  <div className="border-border/50 bg-background-muted/30 -skew-x-[12deg] rounded-none border px-6 py-12 text-center">
+                    <div className="skew-x-[12deg]">
+                      <span className="inline-block bg-[#FF0000] px-3 py-1 text-[10px] font-black tracking-[0.2em] text-white uppercase">
+                        Dropping Soon
+                      </span>
+                      <h3 className="mt-3 text-2xl font-black tracking-tighter uppercase italic lg:text-3xl">
+                        Coming Soon
+                      </h3>
+                      <p className="mt-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                        We&apos;re curating our upcoming Kids&apos; drop. Check back soon.
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  currentData.list.map((cat) => (
+                    <Link
+                      key={`${activeGender}-${cat.slug}`}
+                      href={`/category/${activeGender}/${cat.slug}`}
+                      className="group block"
+                    >
+                      <div className="bg-border/50 group-hover:bg-border/80 p-[1px] shadow-xs transition-all duration-300 [clip-path:polygon(0_0,100%_0,calc(100%-20px)_100%,0_100%)] group-active:scale-[0.98]">
+                        <div className="bg-background [clip-path:polygon(0_0,100%_0,calc(100%-20px)_100%,0_100%)]">
+                          <div className="group-hover:bg-background-muted/60 bg-background-muted/30 relative overflow-hidden p-2 transition-colors duration-300 lg:p-3">
+                            {/* Luminous Shining Light Sweep across box */}
+                            <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+                              <div className="category-card-shine absolute -top-1/2 -bottom-1/2 -left-1/2 h-[200%] w-[200%]" />
+                            </div>
 
-                      <div className="flex skew-x-[12deg] items-center gap-4 lg:gap-5">
-                        <div className="border-border/60 bg-background relative h-20 w-20 shrink-0 -skew-x-[12deg] overflow-hidden rounded-xl border shadow-sm lg:h-24 lg:w-24">
-                          <Image
-                            src={cat.img}
-                            alt={cat.name}
-                            fill
-                            className="scale-[1.25] skew-x-[12deg] object-cover transition-transform duration-500 group-hover:scale-[1.35]"
-                            sizes="(min-width: 1024px) 112px, 96px"
-                          />
-                        </div>
+                            <div className="flex items-center gap-4 lg:gap-5">
+                              <div className="border-border/60 bg-background relative h-20 w-20 shrink-0 overflow-hidden rounded-none border shadow-sm lg:h-24 lg:w-24">
+                                <Image
+                                  src={cat.img}
+                                  alt={cat.name}
+                                  fill
+                                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                  sizes="(min-width: 1024px) 112px, 96px"
+                                />
+                              </div>
 
-                        <div className="flex-1">
-                          <h3 className="text-foreground group-hover:text-brand text-lg font-black tracking-tighter uppercase italic transition-colors lg:text-2xl">
-                            {cat.name}
-                          </h3>
-                        </div>
+                              <div className="flex-1">
+                                <h3 className="text-foreground group-hover:text-brand text-lg font-black tracking-tighter uppercase italic transition-colors lg:text-2xl">
+                                  {cat.name}
+                                </h3>
+                              </div>
 
-                        <div className="pr-2 lg:pr-3">
-                          <div className="border-border/60 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background flex h-8 w-8 -skew-x-[12deg] items-center justify-center rounded-lg border transition-all duration-300 lg:h-10 lg:w-10">
-                            <span className="skew-x-[12deg]">
-                              <ChevronRightIcon size={14} />
-                            </span>
+                              <div className="pr-5 lg:pr-6">
+                                <div className="border-border/60 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background flex h-8 w-8 -skew-x-[12deg] items-center justify-center rounded-none border transition-all duration-300 lg:h-10 lg:w-10">
+                                  <span className="skew-x-[12deg]">
+                                    <ChevronRightIcon size={14} />
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </Link>
-                ))}
+                    </Link>
+                  ))
+                )}
               </div>
             </div>
           </motion.div>
