@@ -12,8 +12,8 @@ interface Props {
 }
 
 export const dynamicParams = true;
-// Production standard: Cache for 24h, revalidated on-demand via tag product-[slug] when admin updates
-export const revalidate = 86400;
+// Production standard: Cache indefinitely, revalidated on-demand via tag product-[slug] when admin updates
+export const revalidate = false;
 
 export async function generateStaticParams() {
   try {

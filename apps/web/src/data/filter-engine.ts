@@ -268,7 +268,7 @@ export const getProductBySlug = async (slug: string): Promise<Product | undefine
   try {
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3002';
     const res = await fetch(`${API_URL}/products/${slug}`, {
-      next: { revalidate: 86400, tags: [`product-${slug}`, 'products'] },
+      next: { revalidate: false, tags: [`product-${slug}`, 'products'] },
     });
     if (!res.ok) {
       return undefined;
@@ -294,7 +294,7 @@ export const getSimilarProducts = async (
       const res = await fetch(
         `${API_URL}/products/category/${encodeURIComponent(cleanCategory)}?take=20`,
         {
-          next: { revalidate: 300, tags: [`similar-products-${cleanCategory}`] },
+          next: { revalidate: false, tags: [`similar-products-${cleanCategory}`, 'products'] },
         },
       );
       if (res.ok) {
@@ -313,7 +313,7 @@ export const getSimilarProducts = async (
 
     // Fallback: If not enough products in same specific category, fetch featured drops
     const fallbackRes = await fetch(`${API_URL}/products/featured?take=10`, {
-      next: { revalidate: 300 },
+      next: { revalidate: false, tags: ['products'] },
     });
     if (fallbackRes.ok) {
       const fallbackJson = await fallbackRes.json();
@@ -344,7 +344,7 @@ export const getProductsByCategory = async (
     const res = await fetch(
       `${API_URL}/products/category/${encodeURIComponent(cleanCategory)}?take=100${genderParam}`,
       {
-        next: { revalidate: 300, tags: [`category-products-${cleanCategory}`] },
+        next: { revalidate: 86400, tags: [`category-products-${cleanCategory}`] },
       },
     );
     if (!res.ok) {
@@ -374,7 +374,7 @@ export const getProductsByBrand = async (
       `${API_URL}/products?brand=${encodeURIComponent(cleanBrand)}&skip=${skip}&take=${take}`,
       {
         next: {
-          revalidate: 3600,
+          revalidate: 86400,
           tags: ['brand-products', `brand-products-${cleanBrand.toLowerCase()}`],
         },
       },
@@ -445,7 +445,7 @@ export const getNewArrivalsProducts = async (take = 24, skip = 0): Promise<Produ
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3002';
     // Fetch latest products with 1h cache, updated immediately on-demand when products change
     const res = await fetch(`${API_URL}/products?skip=${skip}&take=${take}`, {
-      next: { revalidate: 3600, tags: ['new-arrivals-products', 'products'] },
+      next: { revalidate: 86400, tags: ['new-arrivals-products', 'products'] },
     });
     if (!res.ok) {
       return [];
@@ -484,7 +484,7 @@ export const getSearchResults = async (query: string, take = 60): Promise<Search
     const res = await fetch(
       `${API_URL}/products/search?q=${encodeURIComponent(clean)}&take=${take}`,
       {
-        next: { revalidate: 3600, tags: [`search-${clean.toLowerCase()}`, 'products'] },
+        next: { revalidate: 86400, tags: [`search-${clean.toLowerCase()}`, 'products'] },
       },
     );
     if (!res.ok) {
