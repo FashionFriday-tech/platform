@@ -11,20 +11,41 @@ import { fetcher } from '@/lib/api-client';
 export default function CategoryCarousel({ initialCampaigns }: { initialCampaigns?: any[] }) {
   const getMappedCategories = (banners: any[]) => {
     const categoryBanners = banners.filter((b) => b.placement === 'home-categories' && b.isActive);
-    return categoryBanners.map((b) => {
-      const isWomen =
-        b.title?.toLowerCase().includes('women') || b.linkUrl?.toLowerCase().includes('women');
+    const mapped = categoryBanners.map((b) => {
+      const lowerTitle = b.title?.toLowerCase() ?? '';
+      const lowerUrl = b.linkUrl?.toLowerCase() ?? '';
+      const isKids = lowerTitle.includes('kid') || lowerUrl.includes('kid');
+      const isWomen = !isKids && (lowerTitle.includes('women') || lowerUrl.includes('women'));
+      const subtitle = isKids ? 'kids' : isWomen ? 'women' : 'men';
+      const defaultTitle = isKids
+        ? "Kids' Collection"
+        : isWomen
+          ? "Women's Collection"
+          : "Men's Collection";
+      const defaultButton = isKids ? 'Shop Kids' : isWomen ? 'Shop Women' : 'Shop Men';
+
       return {
         id: b.id,
-        title: b.title ?? (isWomen ? "Women's Collection" : "Men's Collection"),
-        subtitle: isWomen ? 'women' : 'men',
+        title: b.title ?? defaultTitle,
+        subtitle,
         image: b.mediaUrl ?? b.image ?? '',
-        href:
-          b.linkUrl?.replace(/^\/(men|women)$/, '/category/$1') ??
-          (isWomen ? '/category/women' : '/category/men'),
-        buttonText: isWomen ? 'Shop Women' : 'Shop Men',
+        href: b.linkUrl?.replace(/^\/(men|women|kids)$/, '/category/$1') ?? `/category/${subtitle}`,
+        buttonText: defaultButton,
       };
     });
+
+    if (!mapped.some((c) => c.subtitle === 'kids')) {
+      mapped.push({
+        id: 'home-category-kids',
+        title: "Kids' Collection",
+        subtitle: 'kids',
+        image: '/images/categories/kids.jpg',
+        href: '/category/kids',
+        buttonText: 'Shop Kids',
+      });
+    }
+
+    return mapped;
   };
 
   const [cards, setCards] = useState<any[]>(
@@ -66,8 +87,8 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
           </h2>
         </header>
 
-        {/* 2-Card Grid (Men & Women) */}
-        <div className="grid w-full grid-cols-1 gap-0 md:grid-cols-2">
+        {/* 3-Card Grid (Men, Women & Kids) */}
+        <div className="grid w-full grid-cols-1 gap-0 md:grid-cols-3">
           <style>{`
             @keyframes category-card-shine {
               0% {
@@ -102,14 +123,15 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
           {!isMounted ? (
             <>
               {/* Category skeleton placeholders */}
-              <div className="aspect-square w-full animate-pulse bg-black/5 dark:bg-white/5" />
-              <div className="aspect-square w-full animate-pulse bg-black/5 dark:bg-white/5" />
+              <div className="aspect-[3/4] w-full animate-pulse bg-black/5 dark:bg-white/5" />
+              <div className="aspect-[3/4] w-full animate-pulse bg-black/5 dark:bg-white/5" />
+              <div className="aspect-[3/4] w-full animate-pulse bg-black/5 dark:bg-white/5" />
             </>
           ) : cards.length > 0 ? (
             cards.map((cat, idx) => (
               <article
                 key={cat.id}
-                className="group relative aspect-square w-full overflow-hidden bg-zinc-900 shadow-2xl"
+                className="group relative aspect-[3/4] w-full overflow-hidden bg-zinc-900 shadow-2xl"
               >
                 <Link href={cat.href} className="block h-full w-full">
                   <figure className="relative m-0 h-full w-full overflow-hidden">
@@ -117,7 +139,7 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
                       src={cat.image}
                       alt={cat.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover object-top"
                       priority
                     />
@@ -142,8 +164,12 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
                       {cat.title}
                     </h3>
 
-                    <div>
-                      <span className="inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-700 bg-black/80 shadow-lg backdrop-blur-md transition-all group-hover:border-zinc-500">
+                    <div className="relative inline-flex self-start">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-white/70 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5"
+                      />
+                      <span className="relative z-10 inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-700 bg-black/80 shadow-lg backdrop-blur-md transition-all group-hover:border-zinc-500">
                         <span className="flex skew-x-[12deg] items-center px-5 py-2.5 text-xs font-black tracking-widest text-white uppercase transition-colors sm:text-sm">
                           {cat.buttonText}
                         </span>
