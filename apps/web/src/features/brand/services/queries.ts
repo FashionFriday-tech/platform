@@ -8,7 +8,7 @@ import { fetcher } from '@/lib/api-client';
 export async function getBrands(): Promise<Brand[]> {
   try {
     const data = await fetcher<Brand[]>('/brands', {
-      next: { revalidate: 3600, tags: ['brands'] },
+      next: { revalidate: 86400, tags: ['brands'] },
     });
     return Array.isArray(data) ? data : [];
   } catch (error) {

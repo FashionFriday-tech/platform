@@ -25,7 +25,7 @@ export interface ColorItem {
 export async function getQualities(): Promise<QualityItem[]> {
   try {
     const data = await fetcher<QualityItem[]>('/qualities', {
-      next: { revalidate: 3600, tags: ['qualities'] },
+      next: { revalidate: 86400, tags: ['qualities'] },
     });
     return Array.isArray(data) ? data : [];
   } catch (error) {
@@ -40,7 +40,7 @@ export async function getQualities(): Promise<QualityItem[]> {
 export async function getColors(): Promise<ColorItem[]> {
   try {
     const data = await fetcher<ColorItem[]>('/colors', {
-      next: { revalidate: 3600, tags: ['colors'] },
+      next: { revalidate: 86400, tags: ['colors'] },
     });
     return Array.isArray(data) ? data : [];
   } catch (error) {
@@ -55,7 +55,7 @@ export async function getColors(): Promise<ColorItem[]> {
 export async function getCatalogueCampaigns(): Promise<CatalogueCampaignBanner[]> {
   try {
     const data = await fetcher<CatalogueCampaignBanner[]>('/campaigns', {
-      next: { tags: ['catalogue-campaigns', 'home-campaigns'], revalidate: 3600 },
+      next: { tags: ['catalogue-campaigns', 'home-campaigns'], revalidate: 86400 },
     });
     if (!Array.isArray(data)) {
       return [];

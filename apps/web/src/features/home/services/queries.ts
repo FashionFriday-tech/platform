@@ -30,7 +30,7 @@ export interface WhatsappReview {
 export async function getHomeCampaigns(): Promise<CampaignBanner[]> {
   try {
     const data = await fetcher<CampaignBanner[]>('/campaigns', {
-      next: { tags: ['home-campaigns'], revalidate: 3600 },
+      next: { tags: ['home-campaigns'], revalidate: 86400 },
     });
     return data || [];
   } catch (error) {
