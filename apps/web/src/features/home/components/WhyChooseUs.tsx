@@ -80,7 +80,7 @@ const InfiniteColumn = ({
         <div
           key={i}
           onClick={() => onSelectImage?.(src)}
-          className="group relative aspect-[9/19] w-full cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-white/5 opacity-80 transition-all duration-300 hover:border-white/30 hover:opacity-100 hover:shadow-2xl"
+          className="group relative aspect-[9/19] w-full cursor-pointer overflow-hidden rounded-none border border-white/10 bg-white/5 opacity-80 transition-all duration-300 hover:border-white/30 hover:opacity-100 hover:shadow-2xl"
         >
           <img
             src={src}
@@ -330,7 +330,7 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: idx * 0.1 }}
-                  className="group relative -skew-x-[6deg] cursor-default overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-xl transition-all duration-300 hover:border-zinc-300 hover:shadow-2xl sm:-skew-x-[8deg] sm:rounded-3xl sm:p-7 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:hover:border-zinc-600 dark:hover:bg-zinc-900/80"
+                  className="group relative -skew-x-[6deg] cursor-default overflow-hidden rounded-none border border-zinc-200/90 bg-white p-6 shadow-xl transition-all duration-300 hover:border-zinc-300 hover:shadow-2xl sm:-skew-x-[8deg] sm:p-7 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:hover:border-zinc-600 dark:hover:bg-zinc-900/80"
                 >
                   {/* Luminous Shining Light Sweep */}
                   <div
@@ -409,18 +409,18 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
                 <div className="grid h-full w-full grid-cols-3 gap-3 p-4 lg:p-6">
                   {/* Column 1 Placeholder */}
                   <div className="flex flex-col gap-4">
-                    <div className="aspect-[9/19] animate-pulse rounded-2xl bg-black/5 dark:bg-white/5" />
-                    <div className="aspect-[9/19] animate-pulse rounded-2xl bg-black/5 dark:bg-white/5" />
+                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
+                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
                   </div>
                   {/* Column 2 Placeholder */}
                   <div className="flex flex-col gap-4 pt-24">
-                    <div className="aspect-[9/19] animate-pulse rounded-2xl bg-black/5 dark:bg-white/5" />
-                    <div className="aspect-[9/19] animate-pulse rounded-2xl bg-black/5 dark:bg-white/5" />
+                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
+                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
                   </div>
                   {/* Column 3 Placeholder */}
                   <div className="flex flex-col gap-4 pt-12">
-                    <div className="aspect-[9/19] animate-pulse rounded-2xl bg-black/5 dark:bg-white/5" />
-                    <div className="aspect-[9/19] animate-pulse rounded-2xl bg-black/5 dark:bg-white/5" />
+                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
+                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
                   </div>
                 </div>
               </div>
