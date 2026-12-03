@@ -32,7 +32,7 @@ export default async function StoreLandingPage({ params }: Props) {
         next: { tags: ['home-categories'], revalidate: 86400 },
       }),
       fetch(`${API_URL}/campaigns`, {
-        next: { tags: ['home-campaigns'], revalidate: 3600 },
+        next: { tags: ['home-campaigns'], revalidate: 86400 },
       }),
     ]);
 

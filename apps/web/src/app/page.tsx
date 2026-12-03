@@ -18,7 +18,7 @@ import {
 } from '@/features/home/services/queries';
 
 // Production standard: 1h ISR cache, invalidated instantly on-demand when campaigns/collections update
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export default async function HomePage() {
   // Fetch all homepage data in parallel

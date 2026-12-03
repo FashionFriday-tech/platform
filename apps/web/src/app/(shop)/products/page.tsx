@@ -8,7 +8,7 @@ import { CatalogueClient, getCatalogueCampaigns } from '@/features/catalogue';
 import { ProductsSearchHeader } from './products-search-header';
 
 // Production standard: 1h ISR cache, updated instantly via on-demand tag revalidation
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 interface ProductsPageProps {
   searchParams: Promise<{
