@@ -4,7 +4,7 @@ export interface FavoriteIconProps extends SVGProps<SVGSVGElement> {
   size?: number | string;
 }
 
-const HEART_PATH = 'M12 8.2L8.8 5H6.2L2.5 10.5L12 20L21.5 10.5L17.8 5H15.2Z';
+const HEART_PATH = 'M12 8L8.5 4.5H5.5L1.5 10.5L12 20L22.5 10.5L18.5 4.5H15.5Z';
 
 export function CustomHeartIcon({ size = '1em', ...props }: FavoriteIconProps) {
   return (
@@ -15,7 +15,7 @@ export function CustomHeartIcon({ size = '1em', ...props }: FavoriteIconProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2.1}
+      strokeWidth={2}
       strokeLinejoin="miter"
       strokeMiterlimit={10}
       aria-hidden="true"
@@ -35,7 +35,7 @@ export function CustomHeartFilledIcon({ size = '1em', ...props }: FavoriteIconPr
       viewBox="0 0 24 24"
       fill="currentColor"
       stroke="currentColor"
-      strokeWidth={2.1}
+      strokeWidth={2}
       strokeLinejoin="miter"
       strokeMiterlimit={10}
       aria-hidden="true"
