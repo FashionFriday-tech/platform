@@ -91,7 +91,11 @@ export function PaymentsTable({
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
-  const renderStatusBadge = (status: PaymentStatusType, isExpiringSoon: boolean) => {
+  const renderStatusBadge = (
+    status: PaymentStatusType,
+    isExpiringSoon: boolean,
+    orderStatus?: string,
+  ) => {
     switch (status) {
       case 'CAPTURED':
         return (
@@ -139,6 +143,23 @@ export function PaymentsTable({
           <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/20 bg-red-500/10 px-2.5 py-1 text-[11px] font-bold text-red-700 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-400">
             <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
             Payment Failed
+          </span>
+        );
+      case 'PENDING':
+        return (
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold ${
+              orderStatus === 'CANCELLED'
+                ? 'border-red-500/20 bg-red-500/10 text-red-700 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-400'
+                : 'border-amber-500/20 bg-amber-500/10 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-400'
+            }`}
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                orderStatus === 'CANCELLED' ? 'bg-red-500' : 'bg-amber-500'
+              }`}
+            />
+            {orderStatus === 'CANCELLED' ? 'Failed / Cancelled' : 'Timed Out / Pending'}
           </span>
         );
       case 'VOIDED':
@@ -402,7 +423,7 @@ export function PaymentsTable({
 
                     {/* Status */}
                     <td className="px-5 py-4">
-                      {renderStatusBadge(p.paymentStatus, p.isExpiringSoon)}
+                      {renderStatusBadge(p.paymentStatus, p.isExpiringSoon, p.orderStatus)}
                     </td>
 
                     {/* Initiated Date */}

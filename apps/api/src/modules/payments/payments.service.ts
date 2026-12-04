@@ -56,17 +56,45 @@ export class PaymentsService {
     const limit = Math.min(100, Math.max(1, Number(query.limit) || 20));
     const skip = (page - 1) * limit;
 
-    const where: any = {
-      // Exclude unconfirmed checkout attempts
-      NOT: {
-        AND: [{ status: OrderStatus.PENDING }, { paymentStatus: PaymentStatus.PENDING }],
+    const andConditions: any[] = [
+      // Exclude unconfirmed non-Razorpay checkout attempts; keep Razorpay attempts (including timed-out/failed)
+      {
+        NOT: {
+          AND: [
+            { status: OrderStatus.PENDING },
+            { paymentStatus: PaymentStatus.PENDING },
+            { razorpayOrderId: null },
+          ],
+        },
       },
+    ];
+
+    const where: any = {
+      AND: andConditions,
+    };
+
+    const failedOrTimedOutCondition = {
+      OR: [
+        {
+          paymentStatus: {
+            in: [PaymentStatus.FAILED, PaymentStatus.VOIDED, PaymentStatus.VOID_PENDING],
+          },
+        },
+        { status: OrderStatus.CANCELLED, paymentMethod: PaymentMethod.RAZORPAY },
+        {
+          status: OrderStatus.PENDING,
+          paymentStatus: PaymentStatus.PENDING,
+          razorpayOrderId: { not: null },
+        },
+      ],
     };
 
     // Filter by status
     if (query.status && query.status !== 'ALL') {
       const normalizedStatus = query.status.toUpperCase();
-      if (normalizedStatus in PaymentStatus) {
+      if (normalizedStatus === 'FAILED') {
+        andConditions.push(failedOrTimedOutCondition);
+      } else if (normalizedStatus in PaymentStatus) {
         where.paymentStatus = normalizedStatus as PaymentStatus;
       }
     }
@@ -109,9 +137,7 @@ export class PaymentsService {
         in: [PaymentStatus.REFUND_PENDING, PaymentStatus.PARTIALLY_REFUNDED],
       };
     } else if (query.riskFilter === 'FAILED') {
-      where.paymentStatus = {
-        in: [PaymentStatus.FAILED, PaymentStatus.VOIDED, PaymentStatus.VOID_PENDING],
-      };
+      andConditions.push(failedOrTimedOutCondition);
     }
 
     // Search query
@@ -243,7 +269,11 @@ export class PaymentsService {
   async getPaymentStats(startDate?: string, endDate?: string) {
     const where: any = {
       NOT: {
-        AND: [{ status: OrderStatus.PENDING }, { paymentStatus: PaymentStatus.PENDING }],
+        AND: [
+          { status: OrderStatus.PENDING },
+          { paymentStatus: PaymentStatus.PENDING },
+          { razorpayOrderId: null },
+        ],
       },
     };
 
@@ -268,6 +298,7 @@ export class PaymentsService {
         paymentStatus: true,
         status: true,
         paymentMethod: true,
+        razorpayOrderId: true,
         createdAt: true,
       },
     });
@@ -318,12 +349,17 @@ export class PaymentsService {
       const refunded = Number(order.refundedAmount || 0);
       const createdDateKey = order.createdAt.toISOString().split('T')[0];
 
-      // Exclude cancelled / voided / failed from active gross volumes
+      // Exclude cancelled / voided / failed / timed-out Razorpay from active gross volumes
+      const isTimedOutRazorpay =
+        order.status === OrderStatus.PENDING &&
+        order.paymentStatus === PaymentStatus.PENDING &&
+        Boolean(order.razorpayOrderId);
       const isFailedOrVoided =
         order.status === OrderStatus.CANCELLED ||
         order.paymentStatus === PaymentStatus.FAILED ||
         order.paymentStatus === PaymentStatus.VOIDED ||
-        order.paymentStatus === PaymentStatus.VOID_PENDING;
+        order.paymentStatus === PaymentStatus.VOID_PENDING ||
+        isTimedOutRazorpay;
 
       if (!isFailedOrVoided) {
         totalGrossVolume += amount;
