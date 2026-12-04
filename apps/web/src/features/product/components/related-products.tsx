@@ -86,7 +86,7 @@ export default function RelatedProducts({ products, initialBrands }: RelatedProd
                 className="group w-full cursor-pointer"
               >
                 <Link href={`/product/${product.slug}`} prefetch={false} className="block w-full">
-                  <div className="bg-foreground/5 relative aspect-4/5 w-full overflow-hidden rounded-[2.5rem]">
+                  <div className="bg-foreground/5 relative aspect-4/5 w-full overflow-hidden rounded-xl lg:rounded-2xl">
                     <Image
                       src={product.media.mainImage || '/images/placeholder.png'}
                       alt={product.name}

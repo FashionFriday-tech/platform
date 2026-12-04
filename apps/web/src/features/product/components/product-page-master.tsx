@@ -25,6 +25,7 @@ import { toast } from 'sonner';
 
 import { useBrands } from '@/features/brand';
 import { type CartItem, type CartProduct, useCart } from '@/features/cart';
+import WhatsAppReviewsSection from '@/features/home/components/WhyChooseUs';
 import { useWishlist } from '@/features/wishlist';
 import { fetcher } from '@/lib/api-client';
 import { getBrandLogo } from '@/lib/brand-logo';
@@ -728,6 +729,7 @@ export default function ProductPageMaster({
         currentMainImage={product.media?.mainImage}
         currentColor={product.attributes?.colors?.[0]}
       />
+      <WhatsAppReviewsSection />
       <RelatedProducts products={similarProducts} initialBrands={brands} />
       <CTAStickyButtons
         isWishlisted={isWishlisted}
