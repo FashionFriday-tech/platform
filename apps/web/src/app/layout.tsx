@@ -116,12 +116,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         {/* Dynamic theme & status bar color initialization for iOS Safari & PWAs */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);var c=d?'#000000':'#ffffff';document.documentElement.style.backgroundColor=c;document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})()`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t!=='light';var r=document.documentElement;r.classList.toggle('dark',d);r.style.backgroundColor=d?'#000000':'#ffffff';r.style.colorScheme=d?'dark':'light';}catch(e){}})()`,
           }}
         />
 
@@ -187,7 +187,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className={`${geistSans.variable} ${geistMono.variable} bg-background text-foreground min-h-screen font-sans antialiased`}
         suppressHydrationWarning
       >
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <SmoothScrollProvider>
             <StoreInitializer />
             <ServiceWorkerRegister />

@@ -109,7 +109,7 @@ export default function MediaStage({ images, videoUrl }: { images: string[]; vid
       {/* Desktop Left Thumbnails */}
       <div className="hidden h-[inherit] max-h-full w-50 shrink-0 flex-col gap-4 lg:flex">
         <div
-          className="no-scrollbar flex flex-col gap-4 overflow-y-auto rounded-4xl"
+          className="no-scrollbar flex flex-col gap-4 overflow-y-auto rounded-xl"
           style={{ maxHeight: 'calc(100vh - 100px)' }}
         >
           {images.map((img, i) => (
@@ -120,7 +120,7 @@ export default function MediaStage({ images, videoUrl }: { images: string[]; vid
                 setActiveMode('image');
                 setIsZoomed(false);
               }}
-              className={`relative aspect-4/5 w-full shrink-0 overflow-hidden rounded-4xl border-2 transition-all duration-300 ${
+              className={`relative aspect-4/5 w-full shrink-0 overflow-hidden rounded-xl border-2 transition-all duration-300 ${
                 safeIndex === i && activeMode === 'image'
                   ? 'scale-95 border-black shadow-lg'
                   : 'border-transparent opacity-70 hover:scale-105 hover:opacity-100'
@@ -143,7 +143,7 @@ export default function MediaStage({ images, videoUrl }: { images: string[]; vid
                 setActiveMode('video');
                 setIsZoomed(false);
               }}
-              className={`relative flex aspect-4/5 w-full shrink-0 items-center justify-center overflow-hidden rounded-4xl border-2 bg-gray-100 transition-all duration-300 ${
+              className={`relative flex aspect-4/5 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 bg-gray-100 transition-all duration-300 ${
                 activeMode === 'video'
                   ? 'scale-95 border-black shadow-lg'
                   : 'border-transparent opacity-70 hover:opacity-100'
@@ -168,7 +168,7 @@ export default function MediaStage({ images, videoUrl }: { images: string[]; vid
       <div className="group relative w-full flex-1 touch-pan-y select-none">
         {/* --- MEDIA VIEWPORT --- */}
         <div
-          className="relative isolate aspect-4/5 [transform:translateZ(0)] cursor-crosshair touch-pan-y overflow-hidden rounded-[2.5rem] bg-black shadow-sm"
+          className="relative isolate aspect-4/5 [transform:translateZ(0)] cursor-crosshair touch-pan-y overflow-hidden rounded-xl bg-black shadow-sm lg:rounded-2xl"
           onClick={handleInteraction}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}

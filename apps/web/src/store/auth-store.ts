@@ -7,6 +7,7 @@ import {
   logoutAction,
   updateProfileAction,
 } from '@/features/auth/services/auth.actions';
+import { api } from '@/lib/api-client';
 
 import { useCartStore } from './cart-store';
 import { useWishlistStore } from './wishlist-store';
@@ -45,10 +46,26 @@ export const useAuthStore = create<AuthState>()(
 
       refreshUser: async () => {
         try {
+          const hasLocalToken =
+            typeof window !== 'undefined' &&
+            Boolean(localStorage.getItem('accessToken') || localStorage.getItem('refreshToken'));
+
+          if (hasLocalToken) {
+            const data = await api.get<User>('/auth/me');
+            if (data) {
+              set({ user: data });
+            }
+            return;
+          }
+
           const data = await getMeAction();
           if (data) {
             set({ user: data });
-          } else if (typeof window !== 'undefined') {
+          } else {
+            set({ user: null });
+          }
+        } catch (error) {
+          if (typeof window !== 'undefined') {
             const hasLocalToken = Boolean(
               localStorage.getItem('accessToken') || localStorage.getItem('refreshToken'),
             );
@@ -56,7 +73,6 @@ export const useAuthStore = create<AuthState>()(
               set({ user: null });
             }
           }
-        } catch (error) {
           console.error('Failed to fetch user:', error);
         } finally {
           set({ loading: false });

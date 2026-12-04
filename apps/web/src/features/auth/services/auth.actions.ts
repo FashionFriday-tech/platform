@@ -56,6 +56,7 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}): Promi
   let response = await fetch(`${API_URL}${endpoint}`, {
     ...options,
     headers: buildHeaders(authHeaders),
+    signal: options.signal ?? AbortSignal.timeout(8000),
   });
 
   if (response.status === 401) {

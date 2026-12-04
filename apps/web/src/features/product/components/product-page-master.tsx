@@ -508,15 +508,21 @@ export default function ProductPageMaster({
             <section ref={mainCtaRef} className="flex flex-col items-stretch gap-4 lg:flex-row">
               <div className="w-full lg:flex-1">
                 {!isSoldOut ? (
-                  <button
-                    type="button"
-                    onClick={handleBuyNow}
-                    className="group flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-zinc-800 bg-black text-white shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:text-black dark:hover:border-zinc-100"
-                  >
-                    <span className="skew-x-[12deg] text-sm font-black tracking-widest uppercase sm:text-base">
-                      Buy Now
-                    </span>
-                  </button>
+                  <div className="group relative w-full">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleBuyNow}
+                      className="relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-zinc-800 bg-black text-white shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:text-black dark:hover:border-zinc-100"
+                    >
+                      <span className="skew-x-[12deg] text-sm font-black tracking-widest uppercase sm:text-base">
+                        Buy Now
+                      </span>
+                    </button>
+                  </div>
                 ) : (
                   <button
                     type="button"
@@ -559,15 +565,21 @@ export default function ProductPageMaster({
                 </button>
 
                 {!isSoldOut ? (
-                  <button
-                    type="button"
-                    onClick={handleAddToCart}
-                    className="group flex h-12 flex-1 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-zinc-800 bg-white font-black text-black shadow-lg transition-all hover:bg-zinc-100 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-black dark:text-white dark:hover:bg-zinc-900"
-                  >
-                    <span className="skew-x-[12deg] text-sm font-black tracking-widest uppercase sm:text-base">
-                      Add to Cart
-                    </span>
-                  </button>
+                  <div className="group relative flex-1">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleAddToCart}
+                      className="relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-zinc-800 bg-white font-black text-black shadow-lg transition-all hover:bg-zinc-100 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-black dark:text-white dark:hover:bg-zinc-900"
+                    >
+                      <span className="skew-x-[12deg] text-sm font-black tracking-widest uppercase sm:text-base">
+                        Add to Cart
+                      </span>
+                    </button>
+                  </div>
                 ) : (
                   <button
                     type="button"

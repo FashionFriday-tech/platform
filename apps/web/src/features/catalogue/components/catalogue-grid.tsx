@@ -97,7 +97,7 @@ export const CatalogueGrid = ({
                     layout
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-background-muted relative col-span-2 aspect-[8/5] w-full overflow-hidden rounded-4xl sm:h-full lg:rounded-[2.5rem]"
+                    className="bg-background-muted relative col-span-2 aspect-[8/5] w-full overflow-hidden rounded-none sm:h-full"
                   >
                     {currentCampaign?.linkUrl && currentCampaign.linkUrl !== '#' ? (
                       <Link

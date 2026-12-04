@@ -81,29 +81,41 @@ const CTAStickyButtons: React.FC<CTAStickyButtonsProps> = ({
             </span>
           </button>
         ) : (
-          <button
-            type="button"
-            onClick={onBuyNow}
-            className="flex h-12 flex-1 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-zinc-800 bg-black text-white shadow-lg transition-transform outline-none active:scale-95 dark:border-zinc-300 dark:bg-white dark:text-black"
-          >
-            <span className="skew-x-[12deg] text-sm font-black tracking-widest whitespace-nowrap uppercase">
-              Buy Now
-            </span>
-          </button>
+          <div className="group relative flex-1">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+            />
+            <button
+              type="button"
+              onClick={onBuyNow}
+              className="relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-zinc-800 bg-black text-white shadow-lg transition-transform outline-none active:scale-95 dark:border-zinc-300 dark:bg-white dark:text-black"
+            >
+              <span className="skew-x-[12deg] text-sm font-black tracking-widest whitespace-nowrap uppercase">
+                Buy Now
+              </span>
+            </button>
+          </div>
         )}
 
         {/* Add to Cart Button (only if not sold out) */}
         {!isSoldOut && (
-          <button
-            type="button"
-            onClick={onAddToCart || onCartClick}
-            aria-label="Add to Cart"
-            className="border-border hover:bg-foreground/5 text-foreground flex h-12 w-12 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border transition-all active:scale-90"
-          >
-            <span className="skew-x-[12deg]">
-              <AddToCartIcon size={20} />
-            </span>
-          </button>
+          <div className="group relative shrink-0">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+            />
+            <button
+              type="button"
+              onClick={onAddToCart || onCartClick}
+              aria-label="Add to Cart"
+              className="border-border bg-background hover:bg-foreground/5 text-foreground relative z-10 flex h-12 w-12 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border transition-all active:scale-90"
+            >
+              <span className="skew-x-[12deg]">
+                <AddToCartIcon size={20} />
+              </span>
+            </button>
+          </div>
         )}
       </div>
     </motion.div>

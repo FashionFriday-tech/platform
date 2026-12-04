@@ -95,18 +95,22 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
             </div>
           )}
 
-          {/* Favorite Borderless Button with Refined Position and 50% Opacity */}
+          {/* Favorite Button */}
           <button
             type="button"
             suppressHydrationWarning
             onClick={handleWishlistToggle}
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-            className="absolute top-3.5 right-3.5 z-10 flex items-center justify-center text-black/50 transition-all duration-300 hover:scale-115 hover:text-black active:scale-90 sm:top-4 sm:right-4"
+            className={`absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-110 active:scale-90 sm:top-3.5 sm:right-3.5 sm:h-9 sm:w-9 ${
+              isWishlisted
+                ? 'bg-white/90 text-red-500 dark:bg-black/70 dark:text-red-500'
+                : 'bg-white/80 text-zinc-700 hover:bg-white hover:text-black dark:bg-black/55 dark:text-white/90 dark:hover:bg-black/80 dark:hover:text-white'
+            }`}
           >
             {isWishlisted ? (
-              <HeartFilledIcon size={24} className="text-black transition-transform" />
+              <HeartFilledIcon size={18} className="text-red-500 transition-transform" />
             ) : (
-              <HeartIcon size={24} className="transition-colors" />
+              <HeartIcon size={18} className="transition-colors" />
             )}
           </button>
         </div>
