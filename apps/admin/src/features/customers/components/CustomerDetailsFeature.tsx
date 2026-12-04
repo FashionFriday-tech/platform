@@ -200,6 +200,9 @@ interface CustomerDetails {
   totalSpent: number;
   joinDate: string;
   orders: Order[];
+  wishlistCount?: number;
+  cartCount?: number;
+  addressCount?: number;
   searchesCount?: number;
   _count?: {
     wishlist: number;
@@ -774,7 +777,9 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
                     Favorites
                   </span>
                   <span className="mt-1.5 text-2xl font-black text-black sm:mt-2 sm:text-3xl dark:text-white">
-                    {customer._count?.wishlist || 0}
+                    {wishlistItems !== null
+                      ? wishlistItems.length
+                      : (customer.wishlistCount ?? customer._count?.wishlist ?? 0)}
                   </span>
                 </div>
                 <div
@@ -785,7 +790,9 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
                     Cart Items
                   </span>
                   <span className="mt-1.5 text-2xl font-black text-black sm:mt-2 sm:text-3xl dark:text-white">
-                    {customer._count?.cart || 0}
+                    {cartItems !== null
+                      ? cartItems.length
+                      : (customer.cartCount ?? customer._count?.cart ?? 0)}
                   </span>
                 </div>
                 <div
@@ -796,7 +803,9 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
                     Addresses
                   </span>
                   <span className="mt-1.5 text-2xl font-black text-black sm:mt-2 sm:text-3xl dark:text-white">
-                    {customer._count?.addresses || 0}
+                    {addresses !== null
+                      ? addresses.length
+                      : (customer.addressCount ?? customer._count?.addresses ?? 0)}
                   </span>
                 </div>
                 <div
@@ -885,6 +894,11 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
               >
                 <HeartIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 Favorites
+                <span className="ml-0.5 rounded-full bg-black/10 px-1.5 py-0.5 text-[10px] font-bold text-black/70 dark:bg-white/15 dark:text-white/80">
+                  {wishlistItems !== null
+                    ? wishlistItems.length
+                    : (customer.wishlistCount ?? customer._count?.wishlist ?? 0)}
+                </span>
               </button>
               <button
                 onClick={() => fetchTabContent('cart')}
@@ -896,6 +910,11 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
               >
                 <ShoppingCartIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 Cart
+                <span className="ml-0.5 rounded-full bg-black/10 px-1.5 py-0.5 text-[10px] font-bold text-black/70 dark:bg-white/15 dark:text-white/80">
+                  {cartItems !== null
+                    ? cartItems.length
+                    : (customer.cartCount ?? customer._count?.cart ?? 0)}
+                </span>
               </button>
               <button
                 onClick={() => fetchTabContent('addresses')}
@@ -907,6 +926,11 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
               >
                 <MapPinIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 Addresses
+                <span className="ml-0.5 rounded-full bg-black/10 px-1.5 py-0.5 text-[10px] font-bold text-black/70 dark:bg-white/15 dark:text-white/80">
+                  {addresses !== null
+                    ? addresses.length
+                    : (customer.addressCount ?? customer._count?.addresses ?? 0)}
+                </span>
               </button>
               <button
                 onClick={() => fetchTabContent('payments')}
