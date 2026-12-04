@@ -429,7 +429,7 @@ export default function Footer() {
       <div className={`${isOpen ? 'block' : 'hidden'} sm:block`}>
         <div className="container mx-auto px-4 pt-10 md:px-6 lg:px-8">
           {/* A. CROSSED VIP DROP NEWSLETTER BOX WITH SHINING LIGHT ANIMATION */}
-          <div className="group relative mb-14 -skew-x-[6deg] overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900/90 to-zinc-950 p-6 shadow-2xl transition-all hover:border-zinc-700 sm:-skew-x-[8deg] md:p-10">
+          <div className="group relative mb-14 -skew-x-[6deg] overflow-hidden rounded-none border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900/90 to-zinc-950 p-6 shadow-2xl transition-all hover:border-zinc-700 sm:-skew-x-[8deg] md:p-10">
             {/* Luminous Shining Light Sweep */}
             <div className="footer-shine-sweep pointer-events-none absolute -top-1/2 -bottom-1/2 -left-1/2 h-[200%] w-[200%]" />
 
@@ -446,7 +446,7 @@ export default function Footer() {
 
               <div className="lg:col-span-5">
                 {isSubscribed ? (
-                  <div className="flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-950/40 p-4 text-emerald-400">
+                  <div className="flex items-center gap-3 rounded-none border border-emerald-500/30 bg-emerald-950/40 p-4 text-emerald-400">
                     <CheckCircleIcon size={20} className="shrink-0" />
                     <p className="text-xs font-bold tracking-wider uppercase">
                       You’re on the list. Watch your inbox every Friday.
@@ -454,7 +454,7 @@ export default function Footer() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubscribe} className="flex flex-col gap-3">
-                    <div className="relative flex -skew-x-[12deg] items-center overflow-hidden rounded-xl border border-zinc-700 bg-black/80 transition-all focus-within:border-zinc-400 focus-within:ring-1 focus-within:ring-zinc-400">
+                    <div className="relative flex -skew-x-[12deg] items-center overflow-hidden rounded-none border border-zinc-700 bg-black/80 transition-all focus-within:border-zinc-400 focus-within:ring-1 focus-within:ring-zinc-400">
                       <input
                         type="email"
                         value={email}
@@ -489,13 +489,13 @@ export default function Footer() {
             {TRUST_PILLARS.map((pillar, idx) => (
               <div
                 key={idx}
-                className="group relative -skew-x-[6deg] overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-4 transition-all duration-300 hover:border-zinc-600 hover:bg-zinc-900/80 sm:-skew-x-[8deg]"
+                className="group relative -skew-x-[6deg] overflow-hidden rounded-none border border-zinc-800/80 bg-zinc-900/40 p-4 transition-all duration-300 hover:border-zinc-600 hover:bg-zinc-900/80 sm:-skew-x-[8deg]"
               >
                 {/* Luminous Shining Light Sweep */}
                 <div className="footer-shine-sweep pointer-events-none absolute -top-1/2 -bottom-1/2 -left-1/2 h-[200%] w-[200%]" />
 
                 <div className="relative z-10 flex skew-x-[6deg] items-start gap-4 sm:skew-x-[8deg]">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 text-white transition-colors group-hover:border-zinc-500">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-zinc-800 bg-zinc-950 text-white transition-colors group-hover:border-zinc-500">
                     <pillar.icon size={18} />
                   </div>
                   <div>
@@ -588,7 +588,7 @@ export default function Footer() {
                   {DUPLICATED_PAYMENT_METHODS.map((item, idx) => (
                     <div
                       key={`${item.id}-${idx}`}
-                      className="flex h-7 shrink-0 items-center justify-center rounded-md border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 transition-colors hover:border-zinc-700 hover:bg-zinc-900"
+                      className="flex h-7 shrink-0 items-center justify-center rounded-none border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 transition-colors hover:border-zinc-700 hover:bg-zinc-900"
                     >
                       <item.component />
                     </div>
@@ -602,7 +602,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={scrollToTop}
-                className="group flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-4 py-1.5 text-[10px] font-black tracking-widest text-zinc-300 uppercase transition-all hover:border-zinc-500 hover:bg-white hover:text-black active:scale-95"
+                className="group flex items-center gap-2 rounded-none border border-zinc-800 bg-zinc-900/80 px-4 py-1.5 text-[10px] font-black tracking-widest text-zinc-300 uppercase transition-all hover:border-zinc-500 hover:bg-white hover:text-black active:scale-95"
                 aria-label="Back to top of page"
               >
                 <span>BACK TO TOP</span>

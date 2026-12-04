@@ -99,7 +99,7 @@ export default function HomeFeedbackSection() {
         </div>
 
         {/* Right Box - Form Card */}
-        <div className="flex flex-1 flex-col justify-center rounded-[2.5rem] border border-white/10 bg-zinc-950 p-8 shadow-2xl lg:p-16">
+        <div className="flex flex-1 flex-col justify-center rounded-none border border-white/10 bg-zinc-950 p-8 shadow-2xl lg:p-16">
           <h3 className="mb-2 text-3xl font-black text-white uppercase">Feedback & suggestions</h3>
           <p className="mb-8 text-sm font-medium text-zinc-400">
             Tell us what is on your mind. We read every submission.
@@ -107,7 +107,7 @@ export default function HomeFeedbackSection() {
 
           <form onSubmit={handleSubmit} className="space-y-6 text-start">
             {success && (
-              <div className="rounded-2xl border border-green-500/20 bg-green-500/10 p-4">
+              <div className="rounded-none border border-green-500/20 bg-green-500/10 p-4">
                 <p className="text-xs font-bold tracking-wider text-green-500 uppercase">
                   {success}
                 </p>
@@ -115,7 +115,7 @@ export default function HomeFeedbackSection() {
             )}
 
             {error && (
-              <div className="rounded-2xl border border-[#FF0000]/20 bg-[#FF0000]/10 p-4">
+              <div className="rounded-none border border-[#FF0000]/20 bg-[#FF0000]/10 p-4">
                 <p className="text-xs font-bold tracking-wider text-[#FF0000] uppercase">{error}</p>
               </div>
             )}
@@ -157,7 +157,7 @@ export default function HomeFeedbackSection() {
                 onChange={(e) => {
                   setEmail(e.target.value);
                 }}
-                className="-skew-x-[12deg] rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-sm text-white transition-colors outline-none placeholder:text-zinc-600 focus:border-white"
+                className="rounded-none border border-white/10 bg-white/5 px-5 py-4 text-sm text-white transition-colors outline-none placeholder:text-zinc-600 focus:border-white"
               />
             </div>
 
@@ -173,7 +173,7 @@ export default function HomeFeedbackSection() {
                 onChange={(e) => {
                   setDescription(e.target.value);
                 }}
-                className="-skew-x-[12deg] resize-none rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-sm text-white transition-colors outline-none placeholder:text-zinc-600 focus:border-white"
+                className="resize-none rounded-none border border-white/10 bg-white/5 px-5 py-4 text-sm text-white transition-colors outline-none placeholder:text-zinc-600 focus:border-white"
               />
             </div>
 

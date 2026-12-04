@@ -198,27 +198,7 @@ export default function PWAInstallSection() {
   }
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#f5f1e6] pt-0 pb-16 text-black sm:pt-0 sm:pb-20 dark:bg-[#f5f1e6] dark:text-black">
-      {/* Premium Banner Strip */}
-      <div className="mb-20 w-full bg-[#eae5d8] py-7 text-black transition-colors">
-        <div className="container mx-auto flex flex-col items-center justify-center gap-4 px-6 sm:flex-row sm:gap-6 md:px-12">
-          {/* Brand Logo Container */}
-          <div className="relative flex h-[10vw] max-h-16 w-[10vw] max-w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-black p-[1.5vw] shadow-md sm:h-[6vw] sm:w-[6vw] sm:p-[1vw] lg:h-[4.5vw] lg:w-[4.5vw]">
-            <Image
-              src="/images/logos/ff-logo.png"
-              alt="Fashion Friday"
-              width={48}
-              height={48}
-              className="object-contain invert"
-            />
-          </div>
-          {/* Banner Text with matching fluid viewport sizing */}
-          <h2 className="text-center text-[8.5vw] leading-none font-black tracking-tighter text-black uppercase sm:text-left sm:text-[5vw] lg:text-[3.8vw]">
-            It's Better On The Web App
-          </h2>
-        </div>
-      </div>
-
+    <section className="bg-background text-foreground relative w-full overflow-hidden py-16 sm:py-20">
       <div className="container mx-auto flex flex-col items-center gap-16 px-6 md:flex-row md:gap-24 md:px-12">
         {/* Visual: Phone Mockup */}
         <motion.div
@@ -244,22 +224,24 @@ export default function PWAInstallSection() {
         >
           <motion.span
             variants={fadeInUp}
-            className="flex w-fit items-center justify-center rounded-full border border-black/10 px-4 py-1 text-[10px] font-bold tracking-widest text-black uppercase dark:text-black"
+            className="border-border text-foreground flex w-fit -skew-x-[12deg] items-center justify-center border px-4 py-1 text-[10px] font-bold tracking-widest uppercase"
           >
-            <DownloadIcon className="mr-2 text-xl" /> Install our Web App
+            <span className="flex skew-x-[12deg] items-center">
+              <DownloadIcon className="mr-2 text-xl" /> Install our Web App
+            </span>
           </motion.span>
 
           <motion.h1
             variants={fadeInUp}
-            className="text-4xl font-semibold text-black md:text-5xl dark:text-black"
+            className="text-foreground text-4xl font-semibold md:text-5xl"
           >
             Your Daily Drop <br />
-            <span className="text-neutral-500">On Your Homescreen.</span>
+            <span className="text-zinc-500 dark:text-zinc-400">On Your Homescreen.</span>
           </motion.h1>
 
           <motion.p
             variants={fadeInUp}
-            className="max-w-md text-sm text-neutral-600 dark:text-neutral-600"
+            className="max-w-md text-sm text-zinc-600 dark:text-zinc-400"
           >
             Native-app experience. Faster loads, offline access, instant notifications and exclusive
             drops.
@@ -268,13 +250,13 @@ export default function PWAInstallSection() {
           {/* Features Grid */}
           <motion.div variants={fadeInUp} className="grid gap-4">
             {FEATURES.map(({ icon: Icon, title, desc }, i) => (
-              <div key={i} className="flex gap-3 text-black dark:text-black">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10">
+              <div key={i} className="text-foreground flex gap-3">
+                <div className="border-border flex h-10 w-10 shrink-0 items-center justify-center border">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold uppercase">{title}</h4>
-                  <p className="text-xs text-neutral-600 dark:text-neutral-600">{desc}</p>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">{desc}</p>
                 </div>
               </div>
             ))}
@@ -334,30 +316,38 @@ export default function PWAInstallSection() {
               )}
             </AnimatePresence>
 
-            <button
-              type="button"
-              onClick={() => {
-                void install();
-              }}
-              className="bg-foreground text-background flex w-full items-center justify-between rounded-full px-4 py-2 transition-transform active:scale-[0.98]"
-            >
-              <div className="flex items-center justify-center">
-                <Image
-                  src="/images/logos/ff-app-icon.png"
-                  alt="FF App Icon"
-                  width={32}
-                  height={32}
-                  className="mr-4 invert dark:invert-0"
-                />
-                <span className="text-sm font-bold tracking-tight">FASHION FRIDAY</span>
-              </div>
-              <div className="bg-background text-foreground flex items-center justify-center rounded-full px-6 py-2">
-                <span className="flex items-center justify-center gap-2 text-sm font-bold">
-                  Install
-                  <DownloadIconIOS />
+            <div className="group relative inline-flex w-full">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  void install();
+                }}
+                className="relative z-10 flex w-full -skew-x-[12deg] items-stretch justify-between overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 active:scale-[0.98] dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
+              >
+                <span className="flex skew-x-[12deg] items-center px-5 py-3 text-white dark:text-black">
+                  <Image
+                    src="/images/logos/ff-app-icon.png"
+                    alt="FF App Icon"
+                    width={28}
+                    height={28}
+                    className="mr-3 invert dark:invert-0"
+                  />
+                  <span className="text-xs font-black tracking-widest uppercase sm:text-sm">
+                    Fashion Friday
+                  </span>
                 </span>
-              </div>
-            </button>
+                <span className="flex shrink-0 items-center justify-center self-stretch bg-white px-5 text-black transition-colors group-hover:bg-zinc-200 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">
+                  <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-widest uppercase sm:text-sm">
+                    Install
+                    <DownloadIconIOS />
+                  </span>
+                </span>
+              </button>
+            </div>
           </motion.div>
         </motion.div>
       </div>

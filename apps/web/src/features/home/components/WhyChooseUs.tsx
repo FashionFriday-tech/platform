@@ -3,33 +3,12 @@
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
-import { ArrowUpRightIcon, ShieldCheckIcon, TruckIcon, UsersIcon } from '@ff/ui';
+import { ArrowUpRightIcon } from '@ff/ui';
 import { motion } from 'motion/react';
 
 import { fetcher } from '@/lib/api-client';
 
 // --- Data ---
-
-const features = [
-  {
-    id: '01',
-    icon: ShieldCheckIcon,
-    title: '100% Verified Sellers',
-    desc: 'Zero tolerance for fakes. We only onboard top-rated, authentic sellers to ensure legitimacy.',
-  },
-  {
-    id: '02',
-    icon: UsersIcon,
-    title: '1000+ Happy Customers',
-    desc: 'Join the movement. Thousands of satisfied customers across India trusting us for their daily fits.',
-  },
-  {
-    id: '03',
-    icon: TruckIcon,
-    title: 'Pan-India Shipping',
-    desc: 'From Mumbai to Manipur, we deliver everywhere. Fast, trackable shipping to every pin code.',
-  },
-];
 
 const FALLBACK_REVIEWS = [
   '/images/reviews/1.jpg',
@@ -240,36 +219,6 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
   return (
     <section className="relative overflow-hidden font-sans">
       <style>{`
-        @keyframes why-card-shine {
-          0% {
-            transform: translateX(-150%) skewX(-20deg);
-            opacity: 0;
-          }
-          15% {
-            opacity: 1;
-          }
-          45% {
-            transform: translateX(150%) skewX(-20deg);
-            opacity: 1;
-          }
-          46%, 100% {
-            transform: translateX(150%) skewX(-20deg);
-            opacity: 0;
-          }
-        }
-
-        .why-shine-sweep {
-          background: linear-gradient(
-            90deg,
-            transparent 0%,
-            rgba(255, 255, 255, 0.03) 20%,
-            rgba(255, 255, 255, 0.25) 50%,
-            rgba(255, 255, 255, 0.03) 75%,
-            transparent 100%
-          );
-          animation: why-card-shine 4.8s ease-in-out infinite;
-        }
-
         @keyframes scrollUp {
           0% {
             transform: translate3d(0, 0, 0);
@@ -308,55 +257,26 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
       <div className="container mx-auto px-4 py-10 md:px-6 lg:px-8">
         <div className="grid min-h-screen grid-cols-1 lg:grid-cols-2">
           {/* LEFT SIDE */}
-          <div className="relative z-10 flex flex-col justify-center py-20 lg:sticky lg:top-0 lg:h-screen lg:py-32">
+          <div className="relative z-10 flex flex-col justify-center py-12 lg:sticky lg:top-0 lg:h-screen lg:py-32 lg:pr-12">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-8 w-full text-center lg:mb-12 lg:text-left"
+              className="flex w-full flex-col items-center text-center lg:items-start lg:text-left"
             >
-              <h2 className="section-header text-center lg:!text-left">
+              <span className="mb-4 inline-block -skew-x-[12deg] bg-[#FF0000] px-3 py-1 text-[10px] font-black tracking-[0.25em] text-white uppercase">
+                <span className="inline-block skew-x-[12deg]">100% Verified • Pan-India</span>
+              </span>
+              <h2 className="text-4xl leading-[0.9] font-black tracking-tighter uppercase italic sm:text-5xl lg:text-6xl">
                 Defined by <br />
-                The Trust
+                <span className="text-zinc-500 dark:text-zinc-400">The Trust</span>
               </h2>
+              <p className="mt-4 max-w-md text-xs leading-relaxed font-medium text-zinc-600 sm:text-sm dark:text-zinc-400">
+                100% authentic drops from verified sellers, trusted by thousands of customers with
+                fast tracked delivery across India.
+              </p>
             </motion.div>
-
-            <div className="space-y-8">
-              {features.map((item, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: idx * 0.1 }}
-                  className="group relative -skew-x-[6deg] cursor-default overflow-hidden rounded-none border border-zinc-200/90 bg-white p-6 shadow-xl transition-all duration-300 hover:border-zinc-300 hover:shadow-2xl sm:-skew-x-[8deg] sm:p-7 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:hover:border-zinc-600 dark:hover:bg-zinc-900/80"
-                >
-                  {/* Luminous Shining Light Sweep */}
-                  <div
-                    className="why-shine-sweep pointer-events-none absolute -top-1/2 -bottom-1/2 -left-1/2 h-[200%] w-[200%]"
-                    style={{ animationDelay: `${idx * 1.4}s` }}
-                  />
-
-                  {/* Inner Content - Counter-skewed like footer cards */}
-                  <div className="relative z-10 flex w-full skew-x-[6deg] items-center gap-6 sm:skew-x-[8deg] sm:gap-8">
-                    {/* Icon Box matching footer cards */}
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-100 text-zinc-900 transition-colors group-hover:border-zinc-400 sm:h-16 sm:w-16 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:group-hover:border-zinc-500">
-                      <item.icon className="h-6 w-6 text-zinc-900 transition-transform duration-300 group-hover:scale-110 sm:h-7 sm:w-7 dark:text-white" />
-                    </div>
-                    {/* Clean un-crossed straight text */}
-                    <div>
-                      <h3 className="mb-1.5 flex items-center gap-2 text-lg font-bold tracking-wide text-zinc-900 uppercase sm:mb-2 sm:text-xl dark:text-white">
-                        {item.title}
-                      </h3>
-                      <p className="max-w-sm text-xs leading-relaxed text-zinc-600 transition-colors duration-300 sm:text-sm dark:text-zinc-400">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
           </div>
 
           {/* RIGHT SIDE */}
@@ -429,19 +349,25 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
             {/* See More Reviews Button (Moved to Bottom) */}
             {isMounted && (
               <div className="mt-8 flex w-full justify-center pb-8 lg:pb-12">
-                <Link
-                  href="/whatsapp-reviews"
-                  className="group inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
-                >
-                  <span className="flex skew-x-[12deg] items-center px-6 py-3 text-xs font-black tracking-widest text-white uppercase transition-colors sm:px-7 sm:py-3.5 sm:text-sm dark:text-black">
-                    See More Reviews
-                  </span>
-                  <span className="flex shrink-0 items-center justify-center self-stretch bg-white px-4 text-black transition-all group-hover:bg-zinc-200 sm:px-5 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">
-                    <span className="skew-x-[12deg]">
-                      <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <div className="group relative inline-flex">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                  />
+                  <Link
+                    href="/whatsapp-reviews"
+                    className="relative z-10 inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
+                  >
+                    <span className="flex skew-x-[12deg] items-center px-6 py-3 text-xs font-black tracking-widest text-white uppercase transition-colors sm:px-7 sm:py-3.5 sm:text-sm dark:text-black">
+                      See More Reviews
                     </span>
-                  </span>
-                </Link>
+                    <span className="flex shrink-0 items-center justify-center self-stretch bg-white px-4 text-black transition-all group-hover:bg-zinc-200 sm:px-5 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">
+                      <span className="skew-x-[12deg]">
+                        <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </span>
+                  </Link>
+                </div>
               </div>
             )}
           </div>

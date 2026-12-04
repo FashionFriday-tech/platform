@@ -138,15 +138,17 @@ export default function ServiceWorkerRegister() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 40, scale: 0.95 }}
           transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-          className="fixed bottom-20 left-1/2 z-[110] flex w-max max-w-[92vw] -translate-x-1/2 items-center gap-3 rounded-2xl border border-white/20 bg-[#0a0a0a]/95 px-3.5 py-2.5 text-white shadow-[0_16px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:max-w-md lg:bottom-6 dark:border-black/15 dark:bg-white/95 dark:text-black"
+          className="fixed bottom-20 left-1/2 z-[110] flex w-max max-w-[92vw] -translate-x-1/2 items-center gap-3 rounded-none border border-black/20 bg-white px-4 py-2.5 text-black shadow-[0_16px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl sm:max-w-md lg:bottom-6 dark:border-white/20 dark:bg-zinc-950 dark:text-white dark:shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
         >
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-600">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-none bg-[#FF0000]/10 text-[#FF0000]">
             <Sparkles className="h-4 w-4" />
           </div>
 
           <div className="min-w-0 pr-1">
-            <p className="truncate text-xs font-black tracking-tight uppercase">Update Available</p>
-            <p className="truncate text-[10px] text-white/60 dark:text-black/60">
+            <p className="truncate text-xs font-black tracking-wider uppercase italic">
+              Update Available
+            </p>
+            <p className="truncate text-[10px] font-medium text-zinc-600 dark:text-zinc-400">
               Tap to load latest version
             </p>
           </div>
@@ -155,16 +157,18 @@ export default function ServiceWorkerRegister() {
             type="button"
             onClick={handleUpdate}
             disabled={isUpdating}
-            className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3.5 py-1.5 text-xs font-black tracking-wide text-black uppercase transition-all hover:opacity-90 active:scale-95 disabled:opacity-50 dark:bg-black dark:text-white"
+            className="flex shrink-0 -skew-x-[12deg] items-center gap-1.5 rounded-none border border-black bg-black px-4 py-1.5 text-xs font-black tracking-wider text-white uppercase transition-all hover:opacity-90 active:scale-95 disabled:opacity-50 dark:border-white dark:bg-white dark:text-black"
           >
-            {isUpdating && <RefreshCw className="h-3.5 w-3.5 animate-spin" />}
-            <span>{isUpdating ? 'Updating...' : 'Update'}</span>
+            <span className="flex skew-x-[12deg] items-center gap-1.5">
+              {isUpdating && <RefreshCw className="h-3.5 w-3.5 animate-spin" />}
+              <span>{isUpdating ? 'Updating...' : 'Update'}</span>
+            </span>
           </button>
 
           <button
             type="button"
             onClick={handleDismiss}
-            className="shrink-0 p-1 text-white/40 transition-colors hover:text-white dark:text-black/40 dark:hover:text-black"
+            className="shrink-0 p-1 text-black/40 transition-colors hover:text-black dark:text-white/40 dark:hover:text-white"
             aria-label="Dismiss update notification"
           >
             <X className="h-4 w-4" />
