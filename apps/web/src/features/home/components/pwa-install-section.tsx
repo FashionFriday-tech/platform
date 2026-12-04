@@ -209,7 +209,7 @@ export default function PWAInstallSection() {
           className="flex w-full justify-center md:w-1/2"
         >
           <Iphone
-            className="w-[280px] drop-shadow-2xl transition-all sm:w-[320px] md:w-[350px] lg:w-[380px] xl:w-[400px]"
+            className="w-[min(280px,calc(80vh*433/927))] drop-shadow-2xl transition-all sm:w-[min(320px,calc(80vh*433/927))] md:w-[min(350px,calc(80vh*433/927))] lg:w-[min(380px,calc(80vh*433/927))] xl:w-[min(400px,calc(80vh*433/927))]"
             src="/images/model/ff-app-product-page.webp"
           />
         </motion.div>
@@ -224,9 +224,9 @@ export default function PWAInstallSection() {
         >
           <motion.span
             variants={fadeInUp}
-            className="border-border text-foreground flex w-fit -skew-x-[12deg] items-center justify-center border px-4 py-1 text-[10px] font-bold tracking-widest uppercase"
+            className="border-border text-foreground flex w-fit items-center justify-center border px-4 py-1 text-[10px] font-bold tracking-widest uppercase"
           >
-            <span className="flex skew-x-[12deg] items-center">
+            <span className="flex items-center">
               <DownloadIcon className="mr-2 text-xl" /> Install our Web App
             </span>
           </motion.span>
@@ -330,19 +330,18 @@ export default function PWAInstallSection() {
               >
                 <span className="flex skew-x-[12deg] items-center px-5 py-3 text-white dark:text-black">
                   <Image
-                    src="/images/logos/ff-app-icon.png"
+                    src="/images/logos/ff-app-white-icon.png"
                     alt="FF App Icon"
                     width={28}
                     height={28}
-                    className="mr-3 invert dark:invert-0"
+                    className="mr-3 invert-0 dark:invert-100"
                   />
                   <span className="text-xs font-black tracking-widest uppercase sm:text-sm">
                     Fashion Friday
                   </span>
                 </span>
                 <span className="flex shrink-0 items-center justify-center self-stretch bg-white px-5 text-black transition-colors group-hover:bg-zinc-200 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">
-                  <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-widest uppercase sm:text-sm">
-                    Install
+                  <span className="sm:text-;g flex skew-x-[12deg] items-center gap-2 text-xl font-black tracking-widest uppercase">
                     <DownloadIconIOS />
                   </span>
                 </span>
