@@ -127,18 +127,30 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/products"
-                className="bg-foreground text-background hover:bg-foreground/90 rounded-full px-6 py-3 text-xs font-black tracking-widest uppercase transition-all"
-              >
-                View All Products
-              </Link>
-              <Link
-                href="/new-arrivals"
-                className="border-border hover:bg-foreground/5 rounded-full border px-6 py-3 text-xs font-black tracking-widest uppercase transition-all"
-              >
-                Browse New Arrivals
-              </Link>
+              <div className="group relative inline-flex">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                />
+                <Link
+                  href="/products"
+                  className="relative z-10 inline-flex -skew-x-[12deg] items-center justify-center border border-zinc-800 bg-black px-6 py-3 text-xs font-black tracking-widest text-white uppercase shadow-lg transition-all hover:border-zinc-600 active:scale-95 dark:border-zinc-300 dark:bg-white dark:text-black dark:hover:border-zinc-100"
+                >
+                  <span className="skew-x-[12deg]">View All Products</span>
+                </Link>
+              </div>
+              <div className="group relative inline-flex">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                />
+                <Link
+                  href="/new-arrivals"
+                  className="relative z-10 inline-flex -skew-x-[12deg] items-center justify-center border border-zinc-800 bg-white px-6 py-3 text-xs font-black tracking-widest text-black uppercase shadow-lg transition-all hover:bg-zinc-100 active:scale-95 dark:border-zinc-300 dark:bg-black dark:text-white dark:hover:bg-zinc-900"
+                >
+                  <span className="skew-x-[12deg]">Browse New Arrivals</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
