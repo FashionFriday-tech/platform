@@ -397,14 +397,26 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
     }
   };
 
+  const primaryPhone =
+    currentOrder.customer?.phone || currentOrder.shippingAddress?.phoneNumber || '';
+  const alternatePhone =
+    currentOrder.customer?.altPhone || currentOrder.shippingAddress?.altPhoneNumber || '';
+
+  const formatWhatsAppNumber = (rawPhone: string) => {
+    const digits = rawPhone.replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.length === 10) return `91${digits}`;
+    if (digits.length === 11 && digits.startsWith('0')) return `91${digits.slice(1)}`;
+    return digits;
+  };
+
   const handleSendTrackingToCustomer = () => {
-    const rawPhone = currentOrder.customer?.phone || '';
-    const cleanPhone = rawPhone.replace(/\D/g, '');
+    const waPhone = formatWhatsAppNumber(primaryPhone);
     const currentTrackUrl = getTrackingUrl(courierService, trackingId);
     const message = encodeURIComponent(
       `Hello ${currentOrder.customer?.name || 'Customer'}! 👋\n\nGreat news! Your Fashion Friday order *#${currentOrder.orderNumber}* has been shipped via *${courierService}*!\n\n📦 *Tracking Number:* ${trackingId || 'N/A'}\n🔗 *Live Tracking Link:* ${currentTrackUrl}\n\nThank you for shopping with us! ✨`,
     );
-    window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
+    window.open(`https://wa.me/${waPhone}?text=${message}`, '_blank');
   };
 
   const getCustomerOrderStatusMessage = () => {
@@ -432,14 +444,14 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
 
   const handleContactClick = (mode: 'call' | 'whatsapp') => {
     if (mode === 'whatsapp') {
-      setSelectedChatPhone(currentOrder.customer.phone);
+      setSelectedChatPhone(primaryPhone);
       setContactMode('whatsapp');
       return;
     }
-    if (currentOrder.customer.altPhone) {
+    if (alternatePhone) {
       setContactMode('call');
     } else {
-      executeContact('call', currentOrder.customer.phone);
+      executeContact('call', primaryPhone);
     }
   };
 
@@ -449,7 +461,11 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
     messageType: 'status' | 'empty' = 'empty',
   ) => {
     const cleanPhone = phone.replace(/[\s+]/g, '');
-    const waPhone = phone.replace(/\D/g, '');
+    const waPhone = formatWhatsAppNumber(phone);
+    if (!waPhone && mode === 'whatsapp') {
+      alert('No valid phone number available for WhatsApp');
+      return;
+    }
     if (mode === 'call') {
       window.open(`tel:${cleanPhone}`, '_self');
     } else if (messageType === 'status') {
@@ -541,6 +557,7 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
 
     return `📝 Order Details Form
 
+Order ID : #${currentOrder.orderNumber}
 Full Name : ${currentOrder.customer.name}
 Address : ${bld}${currentOrder.shippingAddress.street}${lmk}
 City : ${currentOrder.shippingAddress.city}
@@ -1541,22 +1558,22 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                       </div>
                       <button
                         onClick={() => {
-                          executeContact('call', currentOrder.customer.phone);
+                          executeContact('call', primaryPhone);
                         }}
                         className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-sm font-bold text-black transition-colors hover:bg-zinc-100 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
                       >
                         <span>Primary</span>
-                        <span>{currentOrder.customer.phone}</span>
+                        <span>{primaryPhone}</span>
                       </button>
-                      {currentOrder.customer.altPhone && (
+                      {alternatePhone && (
                         <button
                           onClick={() => {
-                            executeContact('call', currentOrder.customer.altPhone!);
+                            executeContact('call', alternatePhone);
                           }}
                           className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-sm font-bold text-black transition-colors hover:bg-zinc-100 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
                         >
                           <span>Alternate</span>
-                          <span>{currentOrder.customer.altPhone}</span>
+                          <span>{alternatePhone}</span>
                         </button>
                       )}
                     </div>
@@ -1588,32 +1605,42 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                         </button>
                       </div>
 
-                      {currentOrder.customer.altPhone && (
-                        <div className="grid grid-cols-2 gap-1.5 pb-1">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedChatPhone(currentOrder.customer.phone)}
-                            className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
-                              selectedChatPhone === currentOrder.customer.phone
-                                ? 'bg-black text-white dark:bg-white dark:text-black'
-                                : 'bg-white text-zinc-600 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300'
-                            }`}
-                          >
+                      <div
+                        className={`grid gap-1.5 pb-1 ${
+                          alternatePhone ? 'grid-cols-2' : 'grid-cols-1'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setSelectedChatPhone(primaryPhone)}
+                          className={`flex flex-col items-start rounded-lg px-2.5 py-1.5 text-left transition-colors ${
+                            selectedChatPhone === primaryPhone
+                              ? 'bg-black text-white dark:bg-white dark:text-black'
+                              : 'bg-white text-zinc-600 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300'
+                          }`}
+                        >
+                          <span className="text-[10px] font-bold uppercase opacity-70">
                             Primary
-                          </button>
+                          </span>
+                          <span className="text-xs font-bold">{primaryPhone || 'N/A'}</span>
+                        </button>
+                        {alternatePhone && (
                           <button
                             type="button"
-                            onClick={() => setSelectedChatPhone(currentOrder.customer.altPhone!)}
-                            className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
-                              selectedChatPhone === currentOrder.customer.altPhone
+                            onClick={() => setSelectedChatPhone(alternatePhone)}
+                            className={`flex flex-col items-start rounded-lg px-2.5 py-1.5 text-left transition-colors ${
+                              selectedChatPhone === alternatePhone
                                 ? 'bg-black text-white dark:bg-white dark:text-black'
                                 : 'bg-white text-zinc-600 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300'
                             }`}
                           >
-                            Alternate
+                            <span className="text-[10px] font-bold uppercase opacity-70">
+                              Alternate
+                            </span>
+                            <span className="text-xs font-bold">{alternatePhone}</span>
                           </button>
-                        </div>
-                      )}
+                        )}
+                      </div>
 
                       <button
                         type="button"
