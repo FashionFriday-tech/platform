@@ -19,8 +19,8 @@ export function CustomUserIcon({ size = '1em', ...props }: UserIconProps) {
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="7.5" r="4" />
-      <path d="M4 21L7.5 15H16.5L20 21" />
+      <circle cx="12" cy="7.5" r="4.5" />
+      <path d="M2.5 21L6.5 14.5H17.5L21.5 21" />
     </svg>
   );
 }
