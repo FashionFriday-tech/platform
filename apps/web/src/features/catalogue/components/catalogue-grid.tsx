@@ -67,7 +67,7 @@ export const CatalogueGrid = ({
   }, [hasMore, isLoadingMore, onLoadMore]);
 
   return (
-    <div className="w-full">
+    <div className="w-full px-4 md:px-0">
       {/* --- PRODUCT GRID --- */}
       {products.length > 0 && (
         <div className="4xl:grid-cols-5 grid grid-flow-row-dense grid-cols-2 gap-4 gap-y-8 pt-2 sm:pt-4 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
@@ -97,7 +97,7 @@ export const CatalogueGrid = ({
                     layout
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-background-muted relative col-span-2 aspect-[8/5] w-full overflow-hidden rounded-none sm:h-full"
+                    className="bg-background-muted relative col-span-2 -mx-4 aspect-[8/5] w-[calc(100%+2rem)] overflow-hidden rounded-none sm:h-full md:mx-0 md:w-full"
                   >
                     {currentCampaign?.linkUrl && currentCampaign.linkUrl !== '#' ? (
                       <Link

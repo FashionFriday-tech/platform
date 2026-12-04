@@ -45,24 +45,30 @@ const CTAStickyButtons: React.FC<CTAStickyButtonsProps> = ({
     >
       <div className="mx-auto flex w-full max-w-lg items-center gap-3">
         {/* Wishlist Button */}
-        <button
-          type="button"
-          onClick={onWishlistToggle}
-          aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className={`flex h-12 w-12 shrink-0 -skew-x-[12deg] items-center justify-center overflow-hidden border transition-all duration-200 active:scale-90 ${
-            isWishlisted
-              ? 'border-black bg-black text-white shadow-md dark:border-white'
-              : 'border-border text-foreground hover:border-foreground/60'
-          }`}
-        >
-          <span className="skew-x-[12deg]">
-            {isWishlisted ? (
-              <HeartFilledIcon size={20} className="scale-110 fill-white text-white" />
-            ) : (
-              <HeartIcon size={20} />
-            )}
-          </span>
-        </button>
+        <div className="group relative shrink-0">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+          />
+          <button
+            type="button"
+            onClick={onWishlistToggle}
+            aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+            className={`relative z-10 flex h-12 w-12 -skew-x-[12deg] items-center justify-center overflow-hidden border transition-all duration-200 active:scale-90 ${
+              isWishlisted
+                ? 'border-black bg-black text-white shadow-md dark:border-white'
+                : 'border-border bg-background text-foreground hover:border-foreground/60'
+            }`}
+          >
+            <span className="skew-x-[12deg]">
+              {isWishlisted ? (
+                <HeartFilledIcon size={20} className="scale-110 fill-white text-white" />
+              ) : (
+                <HeartIcon size={20} />
+              )}
+            </span>
+          </button>
+        </div>
 
         {/* Main Action Button: Notify Me (if Sold Out) or Buy Now */}
         {isSoldOut ? (

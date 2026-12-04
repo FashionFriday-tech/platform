@@ -543,27 +543,33 @@ export default function ProductPageMaster({
               </div>
 
               <div className="flex h-12 w-full items-center gap-2.5 lg:flex-1">
-                <button
-                  type="button"
-                  onClick={handleWishlistToggle}
-                  aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                  className={`flex h-12 w-12 shrink-0 -skew-x-[12deg] items-center justify-center overflow-hidden border shadow-lg transition-all duration-200 active:scale-90 ${
-                    isWishlisted
-                      ? 'border-zinc-900 bg-black text-white dark:border-zinc-100 dark:bg-white dark:text-black'
-                      : 'border-zinc-300 bg-transparent text-zinc-800 hover:border-zinc-500 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-500 dark:hover:bg-zinc-800'
-                  }`}
-                >
-                  <span className="skew-x-[12deg]">
-                    {isWishlisted ? (
-                      <HeartFilledIcon
-                        size={20}
-                        className="fill-white text-white dark:fill-black dark:text-black"
-                      />
-                    ) : (
-                      <HeartIcon size={20} />
-                    )}
-                  </span>
-                </button>
+                <div className="group relative shrink-0">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleWishlistToggle}
+                    aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+                    className={`relative z-10 flex h-12 w-12 -skew-x-[12deg] items-center justify-center overflow-hidden border shadow-lg transition-all duration-200 active:scale-90 ${
+                      isWishlisted
+                        ? 'border-zinc-900 bg-black text-white dark:border-zinc-100 dark:bg-white dark:text-black'
+                        : 'border-zinc-300 bg-white text-zinc-800 hover:border-zinc-500 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-black dark:text-zinc-200 dark:hover:border-zinc-500 dark:hover:bg-zinc-800'
+                    }`}
+                  >
+                    <span className="skew-x-[12deg]">
+                      {isWishlisted ? (
+                        <HeartFilledIcon
+                          size={20}
+                          className="fill-white text-white dark:fill-black dark:text-black"
+                        />
+                      ) : (
+                        <HeartIcon size={20} />
+                      )}
+                    </span>
+                  </button>
+                </div>
 
                 {!isSoldOut ? (
                   <div className="group relative flex-1">
@@ -610,7 +616,7 @@ export default function ProductPageMaster({
               ].map((perk, i) => (
                 <div
                   key={i}
-                  className="-skew-x-[12deg] overflow-hidden rounded-xl border border-zinc-300/80 bg-zinc-50/50 p-3 shadow-xs transition-all hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:border-zinc-700"
+                  className="-skew-x-[12deg] overflow-hidden rounded-none border border-zinc-300/80 bg-zinc-50/50 p-3 shadow-xs transition-all hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:border-zinc-700"
                 >
                   <div className="flex skew-x-[12deg] items-center gap-3">
                     <div className="text-foreground-muted shrink-0">{perk.icon}</div>
@@ -626,7 +632,7 @@ export default function ProductPageMaster({
             </div>
 
             {/* Payment & Delivery Policy Notice */}
-            <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-zinc-200/80 bg-zinc-50/60 px-3.5 py-2.5 text-xs dark:border-zinc-800/80 dark:bg-zinc-900/40">
+            <div className="mt-3 flex items-center gap-2.5 rounded-none border border-zinc-200/80 bg-zinc-50/60 px-3.5 py-2.5 text-xs dark:border-zinc-800/80 dark:bg-zinc-900/40">
               <span
                 className={`flex h-2 w-2 shrink-0 rounded-full ${
                   product.isCodAvailable ? 'bg-emerald-500' : 'bg-blue-500'

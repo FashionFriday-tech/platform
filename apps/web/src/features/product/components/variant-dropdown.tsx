@@ -235,7 +235,7 @@ export default function VariantDropdown({ variants = [], currentSlug }: VariantD
 
   return (
     <div className="w-full">
-      <div className="rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-3.5 transition-all duration-300 dark:border-white/10 dark:bg-zinc-900/40">
+      <div className="rounded-none border border-zinc-200/80 bg-zinc-50/70 p-3.5 transition-all duration-300 dark:border-white/10 dark:bg-zinc-900/40">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-foreground text-[10px] font-black tracking-[0.2em] uppercase">
@@ -283,13 +283,13 @@ export default function VariantDropdown({ variants = [], currentSlug }: VariantD
                       title={`${label} (${v.name})${isSoldOut ? ' - Sold Out' : ''}`}
                     >
                       <div
-                        className={`relative flex items-center justify-center rounded-xl p-0.5 transition-all duration-200 ${
+                        className={`relative flex items-center justify-center rounded-none p-0.5 transition-all duration-200 ${
                           isCurrent
                             ? 'scale-105 shadow-md ring-2 ring-black dark:ring-white'
                             : 'opacity-80 ring-1 ring-transparent hover:scale-100 hover:opacity-100 hover:ring-zinc-400 dark:hover:ring-zinc-600'
                         }`}
                       >
-                        <div className="relative h-14 w-14 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800">
+                        <div className="relative h-14 w-14 overflow-hidden rounded-none bg-zinc-100 dark:bg-zinc-800">
                           {v.mainImage ? (
                             <Image
                               src={v.mainImage}

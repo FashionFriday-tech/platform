@@ -425,11 +425,11 @@ export default function ReviewSection({
                     setSelectedReview(reviewIndex);
                     setIsModalOpen(true);
                   }}
-                  className="bg-card text-card-foreground border-border/80 hover:border-foreground/30 group pointer-events-auto flex w-[300px] shrink-0 flex-col justify-between gap-4 rounded-2xl border p-4 shadow-lg transition-all duration-300 hover:shadow-xl sm:w-[420px] sm:p-5 md:w-[540px] md:rounded-3xl md:p-6"
+                  className="bg-card text-card-foreground border-border/80 hover:border-foreground/30 group pointer-events-auto flex w-[300px] shrink-0 flex-col justify-between gap-4 rounded-none border p-4 shadow-lg transition-all duration-300 hover:shadow-xl sm:w-[420px] sm:p-5 md:w-[540px] md:p-6"
                 >
                   <div className="flex w-full items-start justify-between gap-3 sm:gap-5">
                     {/* High-End Image Cropping - 1:1 Aspect Ratio */}
-                    <div className="relative aspect-[3/4] w-24 shrink-0 overflow-hidden rounded-xl bg-zinc-100 shadow-md sm:w-32 sm:rounded-2xl md:w-40 dark:bg-zinc-800">
+                    <div className="relative aspect-[3/4] w-24 shrink-0 overflow-hidden rounded-none bg-zinc-100 shadow-md sm:w-32 md:w-40 dark:bg-zinc-800">
                       <Image
                         src={rev.image}
                         alt={rev.name}
