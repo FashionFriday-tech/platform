@@ -48,6 +48,14 @@ const updateOrderSchema = z.object({
   shippingAddress: shippingAddressUpdateSchema.passthrough().optional(),
   customer: customerUpdateSchema.optional(),
   items: z.array(orderItemUpdateSchema).optional(),
+  itemGettingPrices: z
+    .array(
+      z.object({
+        productId: z.string().min(1),
+        gettingPrice: z.number().nonnegative(),
+      }),
+    )
+    .optional(),
 });
 
 export class UpdateOrderDto extends createZodDto(updateOrderSchema) {}

@@ -1507,7 +1507,10 @@ export class OrdersService {
       return {
         ...item,
         image: resolvedImage,
-        gettingPrice: prod?.gettingPrice != null ? Number(prod.gettingPrice) : null,
+        gettingPrice:
+          prod?.gettingPrice !== null && prod?.gettingPrice !== undefined
+            ? Number(prod.gettingPrice)
+            : null,
         productSlug: prod?.slug ?? null,
         productSellerId: prod?.sellerId ?? item.sellerId ?? null,
         categoryId: prod?.categoryId ?? null,
@@ -1517,7 +1520,10 @@ export class OrdersService {
         product: prod
           ? {
               ...prod,
-              gettingPrice: prod.gettingPrice != null ? Number(prod.gettingPrice) : null,
+              gettingPrice:
+                prod.gettingPrice !== null && prod.gettingPrice !== undefined
+                  ? Number(prod.gettingPrice)
+                  : null,
               image: resolvedImage,
             }
           : null,
@@ -1705,6 +1711,18 @@ export class OrdersService {
           });
         } catch (e) {
           this.logger.warn(`Could not update user name for user ${existing.userId}: ${String(e)}`);
+        }
+      }
+
+      // 7. Update Product.gettingPrice if provided during order placement
+      if (dto.itemGettingPrices && dto.itemGettingPrices.length > 0) {
+        for (const entry of dto.itemGettingPrices) {
+          if (entry.productId && !entry.productId.startsWith('prod-manual')) {
+            await tx.product.updateMany({
+              where: { id: entry.productId },
+              data: { gettingPrice: entry.gettingPrice },
+            });
+          }
         }
       }
     });

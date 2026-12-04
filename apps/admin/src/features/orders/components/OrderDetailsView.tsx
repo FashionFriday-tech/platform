@@ -198,11 +198,14 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const [contactMode, setContactMode] = useState<'none' | 'call' | 'whatsapp'>('none');
+  const [selectedChatPhone, setSelectedChatPhone] = useState<string>(order.customer.phone);
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+  const [isConfirmStockFlow, setIsConfirmStockFlow] = useState(false);
   const [pendingStatus, setPendingStatus] = useState<string>(order.status);
   const [tempCourier, setTempCourier] = useState<string>(order.tracking?.courierService ?? '');
   const [tempTracking, setTempTracking] = useState(order.tracking?.trackingId ?? '');
   const [tempSeller, setTempSeller] = useState(initialSeller);
+  const [tempGettingPrices, setTempGettingPrices] = useState<Record<string, string>>({});
   const [isEditingMeta, setIsEditingMeta] = useState(false);
   const [rawSellers, setRawSellers] = useState<any[]>([]);
   const [sellerOptions, setSellerOptions] = useState<SelectOption[]>([
@@ -328,11 +331,29 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
     }
   };
 
+  const getItemGettingPriceKey = (item: Order['items'][number], idx: number) =>
+    item.productId || item.id || String(idx);
+
+  const buildInitialGettingPrices = () => {
+    const initial: Record<string, string> = {};
+    currentOrder.items.forEach((item, idx) => {
+      const raw =
+        item.gettingPrice ??
+        (item.product?.gettingPrice !== null && item.product?.gettingPrice !== undefined
+          ? Number(item.product.gettingPrice)
+          : null);
+      initial[getItemGettingPriceKey(item, idx)] =
+        raw !== null && raw !== undefined && !Number.isNaN(Number(raw)) ? String(raw) : '';
+    });
+    return initial;
+  };
+
   const updateOrderOnBackend = async (patchData: {
     status?: string;
     courierPartner?: string;
     trackingNumber?: string;
     sellerId?: string;
+    itemGettingPrices?: { productId: string; gettingPrice: number }[];
   }) => {
     try {
       setIsUpdatingStatus(true);
@@ -342,6 +363,9 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
         courierPartner: patchData.courierPartner,
         trackingNumber: patchData.trackingNumber,
         sellerId: patchData.sellerId,
+        ...(patchData.itemGettingPrices && patchData.itemGettingPrices.length > 0
+          ? { itemGettingPrices: patchData.itemGettingPrices }
+          : {}),
       });
 
       if (patchData.status) {
@@ -383,19 +407,54 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
     window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
   };
 
+  const getCustomerOrderStatusMessage = () => {
+    const statusLabels: Record<string, string> = {
+      pending: 'Order Placed (Pending)',
+      stock_check: 'Checking Stock Availability',
+      confirmed: 'Stock Confirmed',
+      stock_confirmed: 'Stock Confirmed',
+      processing: 'Placed with Seller (Processing)',
+      shipped: 'Shipped',
+      delivered: 'Delivered',
+      cancelled: 'Cancelled',
+    };
+    const statusLabel = statusLabels[normalizedStatus] ?? orderStatus;
+    const itemsText = currentOrder.items
+      .map((i) => `• ${i.productName}${i.size ? ` (${i.size})` : ''} × ${i.quantity}`)
+      .join('\n');
+    const trackingSection =
+      normalizedStatus === 'shipped' && trackingId
+        ? `\n\n📦 *Courier:* ${courierService || 'Courier'}\n🔢 *Tracking ID:* ${trackingId}${trackingUrl ? `\n🔗 *Track:* ${trackingUrl}` : ''}`
+        : '';
+
+    return `Hello ${currentOrder.customer?.name || 'Customer'}! 👋\n\nHere is an update on your Fashion Friday order *#${currentOrder.orderNumber}*:\n\n📌 *Current Status:* ${statusLabel}\n\n🛍️ *Items:*\n${itemsText}${trackingSection}\n\nThank you for shopping with Fashion Friday! ✨`;
+  };
+
   const handleContactClick = (mode: 'call' | 'whatsapp') => {
+    if (mode === 'whatsapp') {
+      setSelectedChatPhone(currentOrder.customer.phone);
+      setContactMode('whatsapp');
+      return;
+    }
     if (currentOrder.customer.altPhone) {
-      setContactMode(mode);
+      setContactMode('call');
     } else {
-      executeContact(mode, currentOrder.customer.phone);
+      executeContact('call', currentOrder.customer.phone);
     }
   };
 
-  const executeContact = (mode: 'call' | 'whatsapp', phone: string) => {
+  const executeContact = (
+    mode: 'call' | 'whatsapp',
+    phone: string,
+    messageType: 'status' | 'empty' = 'empty',
+  ) => {
     const cleanPhone = phone.replace(/[\s+]/g, '');
     const waPhone = phone.replace(/\D/g, '');
     if (mode === 'call') {
       window.open(`tel:${cleanPhone}`, '_self');
+    } else if (messageType === 'status') {
+      const text = encodeURIComponent(getCustomerOrderStatusMessage());
+      window.open(`https://wa.me/${waPhone}?text=${text}`, '_blank');
     } else {
       window.open(`https://wa.me/${waPhone}`, '_blank');
     }
@@ -420,11 +479,16 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
     }, 3000);
   };
 
-  const handleConfirmStock = async () => {
+  const handleConfirmStock = async (sellerId?: string | null) => {
     try {
       setIsUpdatingStatus(true);
+      if (sellerId !== undefined) {
+        await api.patch(`/orders/${currentOrder.id}`, { sellerId });
+      }
       await api.post(`/orders/${currentOrder.id}/confirm-stock`, {});
       setOrderStatus('stock_confirmed');
+      setIsUpdateModalOpen(false);
+      setIsConfirmStockFlow(false);
       triggerGlobalOrderSync('confirm_stock');
       alert('Stock confirmed! Payment captured successfully on Razorpay.');
     } catch (err: any) {
@@ -641,6 +705,7 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
             </button>
             <button
               onClick={() => {
+                setTempGettingPrices(buildInitialGettingPrices());
                 setIsUpdateModalOpen(true);
               }}
               className="rounded-xl bg-black px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-black/80 active:scale-95 sm:px-5 sm:py-2.5 dark:bg-white dark:text-black dark:hover:bg-white/80"
@@ -709,7 +774,12 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                 </button>
                 <button
                   disabled={isUpdatingStatus}
-                  onClick={handleConfirmStock}
+                  onClick={() => {
+                    setPendingStatus('stock_confirmed');
+                    setTempSeller(assignedSeller);
+                    setIsConfirmStockFlow(true);
+                    setIsUpdateModalOpen(true);
+                  }}
                   className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-black px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-black/80 active:scale-95 disabled:opacity-50 sm:flex-initial sm:px-4 dark:bg-white dark:text-black dark:hover:bg-white/80"
                 >
                   ✅ Stock Available (Capture Payment)
@@ -735,7 +805,13 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                 </button>
                 <button
                   disabled={isUpdatingStatus}
-                  onClick={() => updateOrderOnBackend({ status: 'processing' })}
+                  onClick={() => {
+                    setPendingStatus('processing');
+                    setTempSeller(assignedSeller);
+                    setTempGettingPrices(buildInitialGettingPrices());
+                    setIsConfirmStockFlow(false);
+                    setIsUpdateModalOpen(true);
+                  }}
                   className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-black px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-black/80 active:scale-95 disabled:opacity-50 sm:flex-initial sm:px-4 dark:bg-white dark:text-black dark:hover:bg-white/80"
                 >
                   🛒 Placed with Seller
@@ -1209,6 +1285,8 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                   : sum,
               0,
             );
+            const totalSellingAmount = Number(currentOrder.finalAmount ?? currentOrder.total) || 0;
+            const totalProfit = totalSellingAmount - totalGettingPrice;
 
             return (
               <div className="overflow-hidden rounded-3xl bg-white shadow-sm dark:bg-[#141414]">
@@ -1286,17 +1364,38 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                       {assignedSeller || 'Unassigned'}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
-                      Total Getting Price:
-                    </span>
-                    <span className="rounded-lg bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
-                      {hasAnyGettingPrice
-                        ? `₹${totalGettingPrice.toLocaleString('en-IN', {
+                  <div className="flex flex-wrap items-center gap-4">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                        Total Getting Price:
+                      </span>
+                      <span className="rounded-lg bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
+                        {hasAnyGettingPrice
+                          ? `₹${totalGettingPrice.toLocaleString('en-IN', {
+                              minimumFractionDigits: 2,
+                            })}`
+                          : 'Not set'}
+                      </span>
+                    </div>
+                    {hasAnyGettingPrice && (
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                          Estimated Profit:
+                        </span>
+                        <span
+                          className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+                            totalProfit >= 0
+                              ? 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400'
+                              : 'bg-red-500/10 text-red-600 dark:bg-red-500/15 dark:text-red-400'
+                          }`}
+                        >
+                          {totalProfit >= 0 ? '+' : '-'}₹
+                          {Math.abs(totalProfit).toLocaleString('en-IN', {
                             minimumFractionDigits: 2,
-                          })}`
-                        : 'Not set'}
-                    </span>
+                          })}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1413,13 +1512,11 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                         Call
                       </button>
                     </div>
-                  ) : (
+                  ) : contactMode === 'call' ? (
                     <div className="flex flex-col gap-2 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900/60">
                       <div className="flex items-center justify-between px-1 pb-1">
                         <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
-                          {contactMode === 'call'
-                            ? 'Call which number?'
-                            : 'Chat with which number?'}
+                          Call which number?
                         </span>
                         <button
                           onClick={() => {
@@ -1444,7 +1541,7 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                       </div>
                       <button
                         onClick={() => {
-                          executeContact(contactMode, currentOrder.customer.phone);
+                          executeContact('call', currentOrder.customer.phone);
                         }}
                         className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-sm font-bold text-black transition-colors hover:bg-zinc-100 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
                       >
@@ -1454,7 +1551,7 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                       {currentOrder.customer.altPhone && (
                         <button
                           onClick={() => {
-                            executeContact(contactMode, currentOrder.customer.altPhone!);
+                            executeContact('call', currentOrder.customer.altPhone!);
                           }}
                           className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-sm font-bold text-black transition-colors hover:bg-zinc-100 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
                         >
@@ -1462,6 +1559,82 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                           <span>{currentOrder.customer.altPhone}</span>
                         </button>
                       )}
+                    </div>
+                  ) : (
+                    <div className="flex flex-col gap-2 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900/60">
+                      <div className="flex items-center justify-between px-1 pb-1">
+                        <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
+                          WhatsApp Chat Options
+                        </span>
+                        <button
+                          onClick={() => {
+                            setContactMode('none');
+                          }}
+                          className="rounded-md p-1 text-zinc-400 transition-colors hover:bg-black/5 hover:text-black dark:hover:bg-white/5 dark:hover:text-white"
+                        >
+                          <svg
+                            className="h-4 w-4"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M6 18L18 6M6 6l12 12"
+                            />
+                          </svg>
+                        </button>
+                      </div>
+
+                      {currentOrder.customer.altPhone && (
+                        <div className="grid grid-cols-2 gap-1.5 pb-1">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedChatPhone(currentOrder.customer.phone)}
+                            className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
+                              selectedChatPhone === currentOrder.customer.phone
+                                ? 'bg-black text-white dark:bg-white dark:text-black'
+                                : 'bg-white text-zinc-600 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300'
+                            }`}
+                          >
+                            Primary
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedChatPhone(currentOrder.customer.altPhone!)}
+                            className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
+                              selectedChatPhone === currentOrder.customer.altPhone
+                                ? 'bg-black text-white dark:bg-white dark:text-black'
+                                : 'bg-white text-zinc-600 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300'
+                            }`}
+                          >
+                            Alternate
+                          </button>
+                        </div>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          executeContact('whatsapp', selectedChatPhone, 'status');
+                        }}
+                        className="flex items-center justify-between rounded-lg bg-[#25D366] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#20bd5a]"
+                      >
+                        <span>Send Order Status Message</span>
+                        <span>→</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          executeContact('whatsapp', selectedChatPhone, 'empty');
+                        }}
+                        className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-xs font-bold text-black transition-colors hover:bg-zinc-100 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
+                      >
+                        <span>Send Empty Message</span>
+                        <span>→</span>
+                      </button>
                     </div>
                   )}
                 </div>
@@ -1614,6 +1787,7 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                 <button
                   onClick={() => {
                     setIsUpdateModalOpen(false);
+                    setIsConfirmStockFlow(false);
                   }}
                   className="text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white"
                 >
@@ -1658,7 +1832,11 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                   >
                     <div>
                       <label className="mb-2 block text-xs font-bold tracking-wider text-black/50 uppercase dark:text-white/50">
-                        Assign Seller
+                        {pendingStatus === 'processing'
+                          ? 'Placed with Seller'
+                          : pendingStatus === 'stock_confirmed' || pendingStatus === 'confirmed'
+                            ? 'Stock Confirmed Seller'
+                            : 'Assign Seller'}
                       </label>
                       <CustomSelect
                         options={sellerOptions}
@@ -1666,6 +1844,117 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                         onChange={setTempSeller}
                       />
                     </div>
+
+                    {pendingStatus === 'processing' &&
+                      (() => {
+                        const orderTotalAmount =
+                          Number(currentOrder.finalAmount ?? currentOrder.total) || 0;
+                        let enteredCount = 0;
+                        const totalEnteredGettingPrice = currentOrder.items.reduce(
+                          (sum, item, idx) => {
+                            const val = tempGettingPrices[getItemGettingPriceKey(item, idx)];
+                            const num = val !== undefined && val.trim() !== '' ? Number(val) : NaN;
+                            if (!Number.isNaN(num) && num >= 0) {
+                              enteredCount += 1;
+                              return sum + num * (item.quantity || 1);
+                            }
+                            return sum;
+                          },
+                          0,
+                        );
+                        const calculatedProfit = orderTotalAmount - totalEnteredGettingPrice;
+
+                        return (
+                          <div className="flex flex-col gap-3 border-t border-black/10 pt-3 dark:border-white/10">
+                            <span className="text-xs font-bold tracking-wider text-black/50 uppercase dark:text-white/50">
+                              Getting Price (Per Item)
+                            </span>
+                            <div className="flex flex-col gap-2.5">
+                              {currentOrder.items.map((item, idx) => {
+                                const key = getItemGettingPriceKey(item, idx);
+                                return (
+                                  <div
+                                    key={key}
+                                    className="flex flex-col gap-1.5 rounded-xl border border-black/10 bg-white p-3 dark:border-white/10 dark:bg-[#111]"
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="truncate text-xs font-bold text-black dark:text-white">
+                                        {item.productName}
+                                      </span>
+                                      <span className="shrink-0 text-[11px] font-semibold text-black/50 dark:text-white/50">
+                                        Qty: {item.quantity || 1} • Sell: ₹
+                                        {Number(item.price || 0).toLocaleString('en-IN')}
+                                      </span>
+                                    </div>
+                                    <div className="relative">
+                                      <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-xs font-bold text-black/40 dark:text-white/40">
+                                        ₹
+                                      </span>
+                                      <input
+                                        type="number"
+                                        min="0"
+                                        step="0.01"
+                                        value={tempGettingPrices[key] ?? ''}
+                                        onChange={(e) =>
+                                          setTempGettingPrices((prev) => ({
+                                            ...prev,
+                                            [key]: e.target.value,
+                                          }))
+                                        }
+                                        placeholder="Enter getting price"
+                                        className="w-full rounded-lg border border-black/10 bg-zinc-50 py-2 pr-3 pl-7 text-sm font-semibold text-black transition-all outline-none focus:border-black/30 focus:ring-2 focus:ring-black/5 dark:border-white/10 dark:bg-zinc-900 dark:text-white dark:focus:border-white/30 dark:focus:ring-white/5"
+                                      />
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+
+                            <div className="flex flex-col gap-1.5 rounded-xl border border-black/10 bg-white p-3 text-xs dark:border-white/10 dark:bg-[#111]">
+                              <div className="flex items-center justify-between text-black/60 dark:text-white/60">
+                                <span className="font-semibold">Order Total (Selling)</span>
+                                <span className="font-bold text-black dark:text-white">
+                                  ₹
+                                  {orderTotalAmount.toLocaleString('en-IN', {
+                                    minimumFractionDigits: 2,
+                                  })}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between text-black/60 dark:text-white/60">
+                                <span className="font-semibold">Total Getting Price</span>
+                                <span className="font-bold text-amber-600 dark:text-amber-400">
+                                  ₹
+                                  {totalEnteredGettingPrice.toLocaleString('en-IN', {
+                                    minimumFractionDigits: 2,
+                                  })}
+                                </span>
+                              </div>
+                              <div className="mt-1 flex items-center justify-between border-t border-black/10 pt-1.5 dark:border-white/10">
+                                <span className="font-bold text-black dark:text-white">
+                                  Estimated Profit
+                                </span>
+                                <span
+                                  className={`text-sm font-extrabold ${
+                                    enteredCount === 0
+                                      ? 'text-black/40 dark:text-white/40'
+                                      : calculatedProfit >= 0
+                                        ? 'text-emerald-600 dark:text-emerald-400'
+                                        : 'text-red-600 dark:text-red-400'
+                                  }`}
+                                >
+                                  {enteredCount === 0
+                                    ? 'Enter getting price'
+                                    : `${calculatedProfit >= 0 ? '+' : '-'}₹${Math.abs(
+                                        calculatedProfit,
+                                      ).toLocaleString('en-IN', {
+                                        minimumFractionDigits: 2,
+                                      })}`}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })()}
                   </motion.div>
                 )}
 
@@ -1709,23 +1998,53 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                       alert('Please enter both Courier Service and Tracking ID');
                       return;
                     }
-                    if (pendingStatus === 'confirmed') {
-                      setAssignedSeller(tempSeller);
-                    }
                     const matchedSeller = rawSellers.find(
                       (s) =>
                         s.storeName === tempSeller || s.name === tempSeller || s.id === tempSeller,
                     );
+                    if (
+                      pendingStatus === 'confirmed' ||
+                      pendingStatus === 'stock_confirmed' ||
+                      pendingStatus === 'processing'
+                    ) {
+                      setAssignedSeller(tempSeller);
+                    }
+                    if (isConfirmStockFlow && pendingStatus === 'stock_confirmed') {
+                      await handleConfirmStock(matchedSeller?.id ?? null);
+                      return;
+                    }
+                    const itemGettingPrices =
+                      pendingStatus === 'processing'
+                        ? currentOrder.items
+                            .map((item, idx) => {
+                              const rawVal = tempGettingPrices[getItemGettingPriceKey(item, idx)];
+                              const parsed =
+                                rawVal !== undefined && rawVal.trim() !== '' ? Number(rawVal) : NaN;
+                              if (!item.productId || Number.isNaN(parsed) || parsed < 0) {
+                                return null;
+                              }
+                              return { productId: item.productId, gettingPrice: parsed };
+                            })
+                            .filter(
+                              (entry): entry is { productId: string; gettingPrice: number } =>
+                                entry !== null,
+                            )
+                        : undefined;
                     await updateOrderOnBackend({
                       status: pendingStatus,
                       courierPartner: pendingStatus === 'shipped' ? tempCourier : courierService,
                       trackingNumber: pendingStatus === 'shipped' ? tempTracking : trackingId,
                       sellerId: matchedSeller?.id,
+                      itemGettingPrices,
                     });
                   }}
                   className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-black px-4 py-3 text-sm font-bold text-white transition-all hover:bg-black/80 active:scale-95 disabled:opacity-50 dark:bg-white dark:text-black dark:hover:bg-white/80"
                 >
-                  {isUpdatingStatus ? 'Saving Changes...' : 'Save Changes'}
+                  {isUpdatingStatus
+                    ? 'Saving Changes...'
+                    : isConfirmStockFlow && pendingStatus === 'stock_confirmed'
+                      ? 'Confirm Stock & Capture Payment'
+                      : 'Save Changes'}
                 </button>
               </div>
             </div>
