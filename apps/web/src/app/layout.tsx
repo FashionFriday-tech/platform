@@ -121,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Dynamic theme & status bar color initialization for iOS Safari & PWAs */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);var c=d?'#000000':'#ffffff';var m=document.createElement('meta');m.name='theme-color';m.content=c;document.head.appendChild(m);var a=document.createElement('meta');a.name='apple-mobile-web-app-status-bar-style';a.content=d?'black-translucent':'default';document.head.appendChild(a);document.documentElement.style.backgroundColor=c;document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})()`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);var c=d?'#000000':'#ffffff';document.documentElement.style.backgroundColor=c;document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})()`,
           }}
         />
 
