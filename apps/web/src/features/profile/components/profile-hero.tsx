@@ -15,25 +15,31 @@ export function ProfileHero() {
   const loading = useAuthStore((state) => state.loading);
 
   if (loading) {
-    return <div className="m-8 h-96 animate-pulse rounded-4xl bg-zinc-800/10" />;
+    return <div className="m-8 h-96 animate-pulse rounded-none bg-zinc-800/10" />;
   }
 
   if (!user) {
     return (
       <section className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:pt-32">
-        <div className="border-border relative overflow-hidden rounded-[2.5rem] border bg-zinc-800/5 p-8 text-center md:p-16 dark:bg-zinc-800/20">
+        <div className="border-border relative overflow-hidden rounded-none border bg-zinc-800/5 p-8 text-center md:p-16 dark:bg-zinc-800/20">
           <h2 className="mb-6 text-3xl font-black tracking-tighter uppercase md:text-5xl">
             Unlock Your Style Dashboard
           </h2>
           <p className="text-foreground-muted mx-auto mb-10 max-w-xl text-sm leading-relaxed font-bold tracking-widest uppercase md:text-base">
             Login to track orders, manage your profile, and access exclusive loyalty perks.
           </p>
-          <Link
-            href="/login"
-            className="bg-foreground text-background inline-block rounded-full px-10 py-5 text-xs font-black tracking-[0.2em] uppercase hover:opacity-90"
-          >
-            Login / Join the Club
-          </Link>
+          <div className="group relative inline-flex">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+            />
+            <Link
+              href="/login"
+              className="bg-foreground text-background relative z-10 inline-flex -skew-x-[12deg] items-center justify-center border border-zinc-800 px-10 py-5 text-xs font-black tracking-[0.2em] uppercase hover:opacity-90 dark:border-zinc-300"
+            >
+              <span className="skew-x-[12deg]">Login / Join the Club</span>
+            </Link>
+          </div>
         </div>
       </section>
     );
@@ -59,19 +65,19 @@ export function ProfileHero() {
           animate={{ opacity: 1, y: 0 }}
           whileHover={{ rotateX: 4, rotateY: -4 }}
           transition={{ type: 'spring', stiffness: 120, damping: 14 }}
-          className="from-foreground via-foreground/90 to-foreground/80 text-background relative aspect-[1.6/1] overflow-hidden rounded-4xl bg-linear-to-br p-8 md:p-10"
+          className="from-foreground via-foreground/90 to-foreground/80 text-background relative aspect-[1.6/1] overflow-hidden rounded-none bg-linear-to-br p-8 md:p-10"
         >
           {/* Noise / Texture */}
           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/noisy.png')] opacity-10" />
 
           {/* Glow Edge */}
-          <div className="absolute inset-0 rounded-[2.5rem] ring-1 ring-white/10" />
+          <div className="absolute inset-0 rounded-none ring-1 ring-white/10" />
 
           {/* Card Content */}
           <div className="relative z-10 flex h-full flex-col justify-between">
             {/* Top */}
             <div className="flex items-center justify-between">
-              <div className="from-background/40 to-background/10 border-background/20 h-10 w-14 rounded-lg border bg-linear-to-br" />
+              <div className="from-background/40 to-background/10 border-background/20 h-10 w-14 rounded-none border bg-linear-to-br" />
               <div className="flex items-center gap-2 text-xs font-black tracking-widest uppercase">
                 {userData.tierName}
                 <CrownIcon size={18} />
@@ -112,7 +118,7 @@ export function ProfileHero() {
         {/* RIGHT: Stats + Perks */}
         <div className="flex flex-col gap-6">
           {/* Progress */}
-          <div className="border-border bg-background rounded-3xl border p-6">
+          <div className="border-border bg-background rounded-none border p-6">
             <div className="mb-3 flex justify-between text-xs font-bold tracking-widest uppercase">
               <span>Next Tier Progress</span>
               <span>{Math.round(progressPercentage)}%</span>
@@ -139,10 +145,18 @@ export function ProfileHero() {
           </div>
 
           {/* CTA */}
-          <button className="bg-foreground text-background mt-2 flex items-center justify-between rounded-full px-6 py-4 text-xs font-bold tracking-widest uppercase transition hover:opacity-90">
-            View All Benefits
-            <ArrowUpRightIcon size={16} />
-          </button>
+          <div className="group relative mt-2">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+            />
+            <button className="bg-foreground text-background relative z-10 flex w-full -skew-x-[12deg] items-center justify-between border border-zinc-800 px-6 py-4 text-xs font-bold tracking-widest uppercase transition hover:opacity-90 dark:border-zinc-300">
+              <span className="skew-x-[12deg]">View All Benefits</span>
+              <span className="skew-x-[12deg]">
+                <ArrowUpRightIcon size={16} />
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -151,7 +165,7 @@ export function ProfileHero() {
 
 function BenefitCard({ icon, title }: { icon: React.ReactNode; title: string }) {
   return (
-    <div className="border-border bg-background hover:bg-background-muted rounded-2xl border p-4 transition-colors">
+    <div className="border-border bg-background hover:bg-background-muted rounded-none border p-4 transition-colors">
       <div className="text-foreground mb-3">{icon}</div>
       <p className="text-foreground-muted text-[11px] font-bold tracking-widest uppercase">
         {title}
