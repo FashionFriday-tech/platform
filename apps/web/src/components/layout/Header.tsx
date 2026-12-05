@@ -345,13 +345,13 @@ export function Header() {
           <Link href="/search" aria-label="Search">
             <SearchIcon className="text-[25px]" />
           </Link>
-          <Link href="/" className="flex scale-110 items-center justify-center">
+          <Link href="/" className="flex items-center justify-center">
             <Image
               src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
-              width={32}
-              height={32}
-              alt="logo"
-              className="object-contain dark:invert"
+              width={44}
+              height={44}
+              alt="Fashion Friday"
+              className="h-11 w-11 object-contain dark:invert"
             />
           </Link>
           <Link href="/checkout/cart" className="relative">

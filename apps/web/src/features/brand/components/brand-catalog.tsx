@@ -41,14 +41,14 @@ export async function BrandCatalog({ brandName }: BrandCatalogProps): Promise<JS
             <div className="absolute right-4 bottom-4 h-1.5 w-1.5 bg-white/80 md:right-6 md:bottom-6" />
 
             {/* Centered Brand Lockup */}
-            <div className="relative z-10 flex w-full max-w-xl flex-row items-center justify-center gap-4 px-4 pb-8 sm:gap-8 md:gap-12">
-              <div className="relative flex h-10 w-24 items-center justify-center sm:h-14 sm:w-32 md:h-18 md:w-36">
+            <div className="relative z-10 flex w-full max-w-2xl flex-row items-center justify-center gap-4 px-4 pb-8 sm:gap-8 md:gap-12">
+              <div className="relative flex h-14 w-32 items-center justify-center sm:h-20 sm:w-44 md:h-24 md:w-52">
                 <div className="relative h-full w-full">
                   <Image
                     src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
                     alt="Fashion Friday"
                     fill
-                    sizes="(max-width: 640px) 96px, (max-width: 768px) 128px, 144px"
+                    sizes="(max-width: 640px) 128px, (max-width: 768px) 176px, 208px"
                     className="object-contain invert"
                   />
                 </div>
@@ -61,13 +61,13 @@ export async function BrandCatalog({ brandName }: BrandCatalogProps): Promise<JS
               </div>
 
               {brand.logo ? (
-                <div className="relative flex h-10 w-24 items-center justify-center sm:h-14 sm:w-32 md:h-18 md:w-36">
+                <div className="relative flex h-14 w-32 items-center justify-center sm:h-20 sm:w-44 md:h-24 md:w-52">
                   <div className="relative h-full w-full">
                     <Image
                       src={brand.logo}
                       alt={brand.name}
                       fill
-                      sizes="(max-width: 640px) 96px, (max-width: 768px) 128px, 144px"
+                      sizes="(max-width: 640px) 128px, (max-width: 768px) 176px, 208px"
                       className="object-contain invert"
                     />
                   </div>
