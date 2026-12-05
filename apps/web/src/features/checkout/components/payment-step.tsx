@@ -17,6 +17,7 @@ import {
   PackageIcon,
   RefreshCcwIcon,
   ShieldCheckIcon,
+  StarIcon,
   TruckIcon,
   VerifiedIcon,
   ZapIcon,
@@ -37,6 +38,7 @@ import { useCartStore } from '@/store/cart-store';
 import { useCheckoutPayment } from '../hooks/use-checkout-payment';
 import { CheckoutProgress } from './checkout-progress';
 import { CheckoutWhatsAppHelp } from './checkout-whatsapp-help';
+import { WhatsAppReviewsModal } from './whatsapp-reviews-modal';
 
 export function PaymentStep() {
   const {
@@ -59,6 +61,7 @@ export function PaymentStep() {
   const router = useRouter();
   const [isPlacing, setIsPlacing] = React.useState(false);
   const [paymentError, setPaymentError] = React.useState<string | null>(null);
+  const [showReviewsModal, setShowReviewsModal] = React.useState(false);
 
   const clearCart = useCartStore((state) => state.clearCart);
   const removeItemByProduct = useCartStore((state) => state.removeItemByProduct);
@@ -444,6 +447,43 @@ export function PaymentStep() {
             </div>
           )}
 
+          {/* Highlighted Customer Reviews Trust Banner (opens popup without leaving payment page) */}
+          <button
+            type="button"
+            onClick={() => {
+              setShowReviewsModal(true);
+            }}
+            className="group relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-2xl border-2 border-emerald-500/60 bg-gradient-to-r from-emerald-500/15 via-emerald-500/5 to-amber-500/10 p-3.5 text-left shadow-sm transition-all hover:border-emerald-500 hover:shadow-md active:scale-[0.99] sm:p-4"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-sm">
+                <VerifiedIcon size={20} />
+                <span className="absolute -top-1 -right-1 flex h-3 w-3">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
+                  <span className="relative inline-flex h-3 w-3 rounded-full bg-amber-400" />
+                </span>
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-foreground text-xs font-black tracking-wide uppercase sm:text-sm">
+                    1,000+ Verified Customer Reviews
+                  </span>
+                  <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black text-amber-600 dark:text-amber-400">
+                    4.9 <StarIcon size={10} className="fill-amber-500 text-amber-500" />
+                  </span>
+                </div>
+                <p className="text-foreground-muted mt-0.5 text-[11px] font-medium">
+                  Tap to view real WhatsApp delivery screenshots &amp; customer chats
+                </p>
+              </div>
+            </div>
+
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald-600 px-3 py-2 text-[10px] font-black tracking-wider text-white uppercase shadow-xs transition-colors group-hover:bg-emerald-500 sm:px-3.5 sm:text-xs">
+              View Proof
+              <ChevronRightIcon size={14} />
+            </span>
+          </button>
+
           {/* Payment Error / Dismiss Recovery Banner */}
           {paymentError && (
             <div className="space-y-3 rounded-2xl border border-red-500/30 bg-red-500/5 p-4">
@@ -683,11 +723,12 @@ export function PaymentStep() {
                 </div>
               </div>
 
-              <Link
-                href="/whatsapp-reviews"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-border/60 bg-background hover:border-foreground/30 flex items-start gap-3 rounded-2xl border p-3.5 transition-colors"
+              <button
+                type="button"
+                onClick={() => {
+                  setShowReviewsModal(true);
+                }}
+                className="flex cursor-pointer items-start gap-3 rounded-2xl border border-emerald-500/50 bg-emerald-500/5 p-3.5 text-left transition-colors hover:border-emerald-500 hover:bg-emerald-500/10"
               >
                 <CheckCircleIcon
                   size={18}
@@ -695,11 +736,11 @@ export function PaymentStep() {
                 />
                 <div>
                   <p className="text-foreground text-xs font-bold">Verified Customer Reviews</p>
-                  <p className="text-foreground-muted mt-0.5 text-[11px] leading-snug">
-                    View real customer feedback & delivery screenshots →
+                  <p className="mt-0.5 text-[11px] leading-snug font-semibold text-emerald-600 dark:text-emerald-400">
+                    View real WhatsApp feedback &amp; delivery screenshots →
                   </p>
                 </div>
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -839,6 +880,13 @@ export function PaymentStep() {
           </>
         )}
       </AnimatePresence>
+      {/* Verified WhatsApp Customer Reviews Popup */}
+      <WhatsAppReviewsModal
+        isOpen={showReviewsModal}
+        onClose={() => {
+          setShowReviewsModal(false);
+        }}
+      />
     </div>
   );
 }
