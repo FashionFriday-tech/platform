@@ -165,7 +165,10 @@ export function OrdersTable({ orders, sortField, sortDirection, onSort }: Orders
                 <Image
                   width={40}
                   height={40}
-                  src={order.items[0]?.productImage || '/images/placeholders/2.png'}
+                  src={
+                    order.items[0]?.productImage ||
+                    'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-letter-logo.webp'
+                  }
                   alt=""
                   className="h-10 w-10 flex-shrink-0 rounded-xl bg-black/5 object-cover dark:bg-white/10"
                 />

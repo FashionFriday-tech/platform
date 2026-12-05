@@ -35,7 +35,7 @@ export function LoginPage() {
         <div className="pointer-events-none mb-10 flex items-center gap-3">
           <div className="flex h-8 w-8 items-center justify-center overflow-hidden">
             <Image
-              src="/images/logos/ff-logo.png"
+              src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
               alt="Fashion Friday Logo"
               width={25}
               height={25}
