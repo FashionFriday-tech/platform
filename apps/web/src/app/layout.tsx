@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s | Fashion Friday',
   },
   description:
-    'India’s cult-favorite streetwear & sneaker destination. Discover hyped kicks, oversized fits, statement watches & luxury clogs curated for trendsetters.',
+    'Main character energy only. Shop India’s hottest streetwear, hype sneakers, oversized fits, statement watches & clogs at Fashion Friday. Cop the drop.',
   robots: {
     index: true,
     follow: true,
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     siteName: 'Fashion Friday',
     title: 'Fashion Friday | Streetwear, Sneakers & Watches India',
     description:
-      'India’s cult-favorite streetwear & sneaker destination. Discover hyped kicks, oversized fits, statement watches & luxury clogs curated for trendsetters.',
+      'Main character energy only. Shop India’s hottest streetwear, hype sneakers, oversized fits, statement watches & clogs at Fashion Friday. Cop the drop.',
     images: [
       {
         url: '/bg-hero.png',
@@ -93,7 +93,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Fashion Friday | Streetwear, Sneakers & Watches India',
     description:
-      'India’s cult-favorite streetwear & sneaker destination. Discover hyped kicks, oversized fits, statement watches & luxury clogs curated for trendsetters.',
+      'Main character energy only. Shop India’s hottest streetwear, hype sneakers, oversized fits, statement watches & clogs at Fashion Friday. Cop the drop.',
     images: ['/bg-hero.png'],
   },
   appleWebApp: {
