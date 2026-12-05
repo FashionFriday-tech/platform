@@ -347,7 +347,7 @@ export function Header() {
           </Link>
           <Link href="/" className="flex scale-110 items-center justify-center">
             <Image
-              src="/images/logos/ff-logo.png"
+              src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
               width={32}
               height={32}
               alt="logo"

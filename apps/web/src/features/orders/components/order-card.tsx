@@ -404,7 +404,10 @@ export function OrderCard({ order, item }: OrderCardProps) {
         <div className="bg-background-muted/50 border-border/40 flex items-center gap-4 rounded-2xl border p-3">
           <div className="bg-background border-border relative h-24 w-20 shrink-0 overflow-hidden rounded-lg border">
             <Image
-              src={item.image || '/images/placeholders/2.png'}
+              src={
+                item.image ||
+                'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-letter-logo.webp'
+              }
               alt={item.name || ''}
               fill
               className="object-cover"

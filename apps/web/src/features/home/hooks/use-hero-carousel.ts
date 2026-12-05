@@ -25,21 +25,21 @@ interface CampaignBanner {
 export const DEFAULT_HERO_CARDS: HeroCard[] = [
   {
     id: 'default-hero-1',
-    src: '/images/placeholders/1.png',
+    src: 'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-letter-logo.webp',
     title: 'New Season Drops',
     subtitle: 'Streetwear & Sneakers',
     linkUrl: '/new-arrivals',
   },
   {
     id: 'default-hero-2',
-    src: '/images/placeholders/2.png',
+    src: 'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-letter-logo.webp',
     title: 'Exclusive Collection',
     subtitle: 'Style That Moves',
     linkUrl: '/category/men',
   },
   {
     id: 'default-hero-3',
-    src: '/images/placeholders/3.png',
+    src: 'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-letter-logo.webp',
     title: 'Trending Footwear',
     subtitle: 'Step Into Friday',
     linkUrl: '/category/women',

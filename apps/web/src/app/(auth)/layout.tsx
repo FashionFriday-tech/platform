@@ -45,7 +45,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <span className="text-[10px] font-bold tracking-[0.2em] uppercase">Exit to Store</span>
           <div className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-black/60 backdrop-blur-md transition-all group-hover:border-white group-hover:bg-white group-hover:text-black sm:h-10 sm:w-10">
             <Image
-              src="/images/logos/ff-logo.png"
+              src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
               alt="Fashion Friday Logo"
               width={25}
               height={25}

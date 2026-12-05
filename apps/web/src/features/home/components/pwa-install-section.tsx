@@ -210,7 +210,7 @@ export default function PWAInstallSection() {
         >
           <Iphone
             className="w-[min(280px,calc(80vh*433/927))] drop-shadow-2xl transition-all sm:w-[min(320px,calc(80vh*433/927))] md:w-[min(350px,calc(80vh*433/927))] lg:w-[min(380px,calc(80vh*433/927))] xl:w-[min(400px,calc(80vh*433/927))]"
-            src="/images/model/ff-app-product-page.webp"
+            src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-app-view.webp"
           />
         </motion.div>
 

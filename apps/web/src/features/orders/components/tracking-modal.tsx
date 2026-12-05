@@ -176,7 +176,10 @@ export function TrackingModal({
             <div className="border-border/60 mb-6 flex items-center gap-3 rounded-2xl border p-3">
               <div className="bg-background-muted relative h-16 w-14 shrink-0 overflow-hidden rounded-lg">
                 <Image
-                  src={item.image || '/images/placeholders/2.png'}
+                  src={
+                    item.image ||
+                    'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-letter-logo.webp'
+                  }
                   alt={item.name || ''}
                   fill
                   className="object-cover"

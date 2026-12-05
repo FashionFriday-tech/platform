@@ -45,7 +45,7 @@ export async function BrandCatalog({ brandName }: BrandCatalogProps): Promise<JS
               <div className="relative flex h-10 w-24 items-center justify-center sm:h-14 sm:w-32 md:h-18 md:w-36">
                 <div className="relative h-full w-full">
                   <Image
-                    src="/images/logos/ff-logo.png"
+                    src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
                     alt="Fashion Friday"
                     fill
                     sizes="(max-width: 640px) 96px, (max-width: 768px) 128px, 144px"

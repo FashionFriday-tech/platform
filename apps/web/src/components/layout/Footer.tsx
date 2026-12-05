@@ -516,7 +516,7 @@ export default function Footer() {
               {/* OLD SET IMAGE LOGO */}
               <Link href="/" className="inline-block">
                 <Image
-                  src="/images/logos/ff-logo2.png"
+                  src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-word-logo.webp"
                   alt="Fashion Friday"
                   width={160}
                   height={45}

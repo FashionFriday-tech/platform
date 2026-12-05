@@ -135,7 +135,9 @@ export function OrderReviewStep() {
                 ) : (
                   cartItems.map((item) => {
                     const product = item.product;
-                    const mainImage = product?.mainImage || '/images/placeholders/2.png';
+                    const mainImage =
+                      product?.mainImage ||
+                      'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-letter-logo.webp';
                     const name = product?.name || 'Product';
                     const price = (product?.sellingPrice ?? 0) * item.quantity;
 
