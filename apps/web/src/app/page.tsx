@@ -31,6 +31,10 @@ export default async function HomePage() {
 
   return (
     <main>
+      <h1 className="sr-only">
+        Fashion Friday — Buy Streetwear, Trending Sneakers, Watches &amp; Oversized Apparel Online
+        in India
+      </h1>
       <Hero initialCampaigns={campaigns} initialBrands={brands} />
       <CategoriesSection initialCampaigns={campaigns} />
       <CollectionsSection initialCollections={collections} />

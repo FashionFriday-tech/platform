@@ -60,19 +60,25 @@ export function AnimatedLogo({ className = '' }: AnimatedLogoProps) {
       <span className="animate-zoom" style={{ animationDelay: '0s' }}>
         Fashion Friday
       </span>
-      <span className="animate-zoom tracking-[0.1em]" style={{ animationDelay: '5s' }}>
-        时尚星期五
-      </span>
-      <span className="animate-zoom font-hindi tracking-[0.05em]" style={{ animationDelay: '10s' }}>
-        फैशन फ्राइडे
-      </span>
       <span
-        className="animate-zoom font-arabic tracking-[0.05em]"
+        aria-hidden="true"
+        data-nosnippet=""
+        className="animate-zoom tracking-[0.1em] before:content-['时尚星期五']"
+        style={{ animationDelay: '5s' }}
+      />
+      <span
+        aria-hidden="true"
+        data-nosnippet=""
+        className="animate-zoom font-hindi tracking-[0.05em] before:content-['फैशन_फ्राइडे']"
+        style={{ animationDelay: '10s' }}
+      />
+      <span
+        aria-hidden="true"
+        data-nosnippet=""
+        className="animate-zoom font-arabic tracking-[0.05em] before:content-['فاشن_فرايدي']"
         style={{ animationDelay: '15s' }}
         dir="rtl"
-      >
-        فاشن فرايدي
-      </span>
+      />
     </div>
   );
 }

@@ -29,11 +29,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.fashionfriday.in'),
   title: {
-    default: 'Fashion Friday | Buy Streetwear, Sneakers & Hype Apparel India',
+    default: 'Fashion Friday | Streetwear, Sneakers & Watches India',
     template: '%s | Fashion Friday',
   },
   description:
-    'Shop India’s freshest streetwear, hype sneakers, oversized hoodies & luxury clogs at Fashion Friday. Pan-India Cash on Delivery (COD), express dispatch & 7-day hassle-free returns. Explore the weekly drop now!',
+    'Shop India’s hottest streetwear, trending sneakers, oversized hoodies, watches & clogs at Fashion Friday. Free prepaid shipping, pan-India COD & 3–7 day delivery.',
   keywords: [
     'Fashion Friday',
     'Fashion Friday India',
@@ -66,9 +66,9 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: 'https://www.fashionfriday.in',
     siteName: 'Fashion Friday',
-    title: 'Fashion Friday | Buy Streetwear, Sneakers & Hype Apparel India',
+    title: 'Fashion Friday | Streetwear, Sneakers & Watches India',
     description:
-      'Shop India’s freshest streetwear, hype sneakers, oversized hoodies & luxury clogs at Fashion Friday. Pan-India Cash on Delivery (COD), express dispatch & 7-day hassle-free returns.',
+      'Shop India’s hottest streetwear, trending sneakers, oversized hoodies, watches & clogs at Fashion Friday. Free prepaid shipping, pan-India COD & 3–7 day delivery.',
     images: [
       {
         url: '/images/logos/ff-app-icon.png',
@@ -80,9 +80,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Fashion Friday | Buy Streetwear, Sneakers & Hype Apparel India',
+    title: 'Fashion Friday | Streetwear, Sneakers & Watches India',
     description:
-      'Shop India’s freshest streetwear, hype sneakers, oversized hoodies & luxury clogs at Fashion Friday. Pan-India Cash on Delivery (COD) & express dispatch.',
+      'Shop India’s hottest streetwear, trending sneakers, oversized hoodies, watches & clogs at Fashion Friday. Free prepaid shipping & pan-India COD.',
     images: ['/images/logos/ff-app-icon.png'],
   },
   appleWebApp: {
