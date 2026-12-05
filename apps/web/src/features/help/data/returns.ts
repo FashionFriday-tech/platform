@@ -53,6 +53,7 @@ export const returnsData: PolicySection[] = [
     points: [
       'Customer Side: Returns are not accepted for customer-side issues due to shipping & handling costs; shipping is deducted for cancellations/RTOs',
       'Our Side: We cover all costs for damaged items or wrong products sent from our side (with 360° uncut unboxing video)',
+      'Exchanges (Select Products Only): Not applicable on all products. Where eligible, the customer bears the full two-way shipping cost (return delivery + resend packaging & shipping charges)',
       'Verification: Videos with cuts, edits, or missing sealed-label footage will be rejected',
     ],
   },
