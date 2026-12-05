@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import { HamburgerMenuIcon, MenuIcon } from '@ff/ui';
+import { HamburgerMenuIcon, HeartIcon, MenuIcon } from '@ff/ui';
 import { AnimatePresence, motion } from 'motion/react';
 
 import { useWishlist } from '../hooks/use-wishlist';
@@ -34,97 +34,130 @@ export function WishlistPage() {
   }, [wishlistItems, selectedCategory]);
 
   return (
-    <main className="bg-background text-foreground min-h-screen md:pt-20">
-      <div className="bg-background/95 sticky top-[3.5rem] z-40 pt-2 pb-4 backdrop-blur-xl md:top-[5rem]">
-        {/* Header Section */}
-        <header className="border-foreground/10 right-0 left-0 rounded-4xl border-b px-2">
-          <div className="mx-auto flex h-14 max-w-md items-center justify-between px-4">
-            {/* Left: Title + Count */}
-            <div className="flex items-center gap-2">
-              <h1 className="text-lg uppercase">Favorite Items</h1>
+    <main className="bg-background text-foreground min-h-screen pt-4 pb-28 md:pt-24">
+      {/* Sticky Editorial Header & Controls */}
+      <div className="bg-background/90 sticky top-[3.5rem] z-40 border-b border-transparent backdrop-blur-xl md:top-[5rem]">
+        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-8">
+          <header className="border-border/60 bg-background-muted/40 relative flex flex-wrap items-center justify-between gap-4 rounded-tl-3xl rounded-tr-md rounded-br-3xl rounded-bl-md border px-5 py-3.5 shadow-sm">
+            {/* Corner Accent */}
+            <span
+              aria-hidden="true"
+              className="bg-brand absolute top-2.5 left-2.5 h-1.5 w-1.5 rounded-full"
+            />
+
+            {/* Left: Title & Subtitle */}
+            <div className="flex items-center gap-3 pl-2">
+              <div className="border-border/60 bg-background flex h-9 w-9 -skew-x-[12deg] items-center justify-center rounded-tl-xl rounded-tr-xs rounded-br-xl rounded-bl-xs border">
+                <HeartIcon size={16} className="text-brand skew-x-[12deg]" />
+              </div>
+              <div>
+                <h1 className="text-lg font-black tracking-tighter uppercase italic sm:text-xl">
+                  Saved Drops
+                </h1>
+                <p className="text-foreground-subtle text-[10px] font-bold tracking-widest uppercase">
+                  Curated Favorites
+                </p>
+              </div>
             </div>
 
-            {/* Right: Layout Toggle + Count */}
-            <div className="flex items-center gap-4">
-              <div className="bg-background-muted flex items-center rounded-full p-1">
+            {/* Right: Skewed Layout Toggle + Item Count */}
+            <div className="flex items-center gap-3 sm:gap-4">
+              <div className="border-border/60 bg-background flex -skew-x-[12deg] items-center rounded-tl-lg rounded-tr-xs rounded-br-lg rounded-bl-xs border p-0.5">
                 <button
+                  type="button"
                   onClick={() => {
                     setLayoutMode('list');
                   }}
-                  className={`rounded-full p-1.5 transition-colors ${
+                  className={`rounded-tl-md rounded-tr-xs rounded-br-md rounded-bl-xs px-2.5 py-1.5 transition-colors ${
                     layoutMode === 'list'
                       ? 'bg-foreground text-background shadow-sm'
                       : 'text-foreground-subtle hover:text-foreground'
                   }`}
                   aria-label="List View"
                 >
-                  <HamburgerMenuIcon size={14} />
+                  <span className="block skew-x-[12deg]">
+                    <HamburgerMenuIcon size={14} />
+                  </span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => {
                     setLayoutMode('grid');
                   }}
-                  className={`rounded-full p-1.5 transition-colors ${
+                  className={`rounded-tl-md rounded-tr-xs rounded-br-md rounded-bl-xs px-2.5 py-1.5 transition-colors ${
                     layoutMode === 'grid'
                       ? 'bg-foreground text-background shadow-sm'
                       : 'text-foreground-subtle hover:text-foreground'
                   }`}
                   aria-label="Grid View"
                 >
-                  <MenuIcon size={14} />
+                  <span className="block skew-x-[12deg]">
+                    <MenuIcon size={14} />
+                  </span>
                 </button>
               </div>
-              <span className="px-2 py-0.5 text-3xl">
-                {itemCount} <span className="text-sm">Items</span>
-              </span>
-            </div>
-          </div>
-        </header>
 
-        {/* Categories Filter */}
-        {hasItems && (
-          <div className="hide-scrollbar mx-auto mt-4 flex max-w-7xl gap-2 overflow-x-auto px-4 sm:px-8">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => {
-                  setSelectedCategory(cat);
-                }}
-                className={`rounded-full px-4 py-1.5 text-xs font-bold tracking-wider whitespace-nowrap uppercase transition-colors ${
-                  selectedCategory === cat
-                    ? 'bg-foreground text-background'
-                    : 'bg-background-muted text-foreground border-border hover:bg-background-muted/80 border'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        )}
+              <div className="border-border/60 bg-foreground text-background flex -skew-x-[12deg] items-baseline gap-1.5 rounded-tl-lg rounded-tr-xs rounded-br-lg rounded-bl-xs border px-3.5 py-1">
+                <span className="skew-x-[12deg] text-lg font-black tracking-tight sm:text-xl">
+                  {itemCount}
+                </span>
+                <span className="skew-x-[12deg] text-[10px] font-bold tracking-widest uppercase opacity-80">
+                  {itemCount === 1 ? 'Item' : 'Items'}
+                </span>
+              </div>
+            </div>
+          </header>
+
+          {/* Skewed Category Filter Pills */}
+          {hasItems && (
+            <div className="hide-scrollbar mt-3 flex gap-2 overflow-x-auto py-1">
+              {categories.map((cat) => {
+                const isActive = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(cat);
+                    }}
+                    className={`-skew-x-[12deg] rounded-tl-lg rounded-tr-xs rounded-br-lg rounded-bl-xs border px-4 py-1.5 text-[11px] font-black tracking-wider whitespace-nowrap uppercase transition-all ${
+                      isActive
+                        ? 'border-foreground bg-foreground text-background shadow-sm'
+                        : 'border-border/60 bg-background-muted/50 text-foreground hover:border-foreground/50'
+                    }`}
+                  >
+                    <span className="block skew-x-[12deg]">{cat}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
 
-      <div className="mx-auto px-4 pt-4 pb-24 sm:px-8">
-        {/* Content Section */}
+      {/* Main Content */}
+      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-8">
         <AnimatePresence mode="wait">
           {hasItems ? (
             filteredItems.length > 0 ? (
               <motion.div
+                key={layoutMode}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.25 }}
                 className={
                   layoutMode === 'list'
-                    ? 'grid grid-cols-1 gap-x-4 gap-y-6 md:grid-cols-3 xl:gap-x-10'
-                    : 'grid grid-cols-1 gap-4 md:grid-cols-3 xl:gap-6'
+                    ? 'grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3'
+                    : 'grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6'
                 }
               >
                 {filteredItems.map((item) => (
                   <motion.div
                     key={item.id}
                     layout
-                    initial={{ opacity: 0, y: 15 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+                    exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.2 } }}
                   >
                     <WishlistCard
                       product={item}
@@ -140,17 +173,15 @@ export function WishlistPage() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="py-20 text-center"
+                className="border-border/50 bg-background-muted/20 mx-auto max-w-md rounded-tl-3xl rounded-tr-md rounded-br-3xl rounded-bl-md border py-16 text-center"
               >
-                <p className="text-foreground-subtle text-sm tracking-widest uppercase">
-                  No items in this category.
+                <p className="text-foreground-subtle text-xs font-black tracking-widest uppercase">
+                  No saved items in this category.
                 </p>
               </motion.div>
             )
           ) : (
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
-              <EmptyWishlist />
-            </motion.div>
+            <EmptyWishlist />
           )}
         </AnimatePresence>
       </div>
