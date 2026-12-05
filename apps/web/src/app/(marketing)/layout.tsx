@@ -4,17 +4,15 @@ import '@/app/globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Fashion Friday | Trendy Footwear & Fashion',
+    default: 'Help & Policies | Fashion Friday',
     template: '%s | Fashion Friday',
   },
   description:
-    'Fashion Friday offers trendy footwear and fashion accessories at affordable prices across India.',
+    'Fashion Friday help center, shipping policy, 7-day returns, COD payments, size guide, and customer support across India.',
   openGraph: {
     siteName: 'Fashion Friday',
     type: 'website',
-  },
-  alternates: {
-    canonical: 'https://fashionfriday.in',
+    locale: 'en_IN',
   },
 };
 

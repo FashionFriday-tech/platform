@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { getNewArrivalsProducts, getSearchResults } from '@/data/filter-engine';
 import { CatalogueClient, getCatalogueCampaigns } from '@/features/catalogue';
+import { buildPageMetadata } from '@/lib/seo';
 
 import { ProductsSearchHeader } from './products-search-header';
 
@@ -24,23 +25,21 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
   const query = raw.trim();
 
   if (!query) {
-    return {
-      title: 'Products Catalogue | Fashion Friday',
+    return buildPageMetadata({
+      title: 'Products Catalogue',
       description:
-        'Explore authentic hype sneakers, streetwear, watches, and luxury apparel at Fashion Friday.',
-    };
+        'Explore authentic hype sneakers, streetwear, watches, and luxury clogs at Fashion Friday. Pan-India Cash on Delivery (COD) & 7-day returns.',
+      path: '/products',
+    });
   }
 
   return {
-    title: `Products: "${query}" | Fashion Friday`,
-    description: `Shop products matching "${query}" at Fashion Friday. Authentic sneakers, streetwear, and luxury designer drops.`,
-    alternates: {
-      canonical: `https://fashionfriday.in/products?q=${encodeURIComponent(query)}`,
-    },
-    robots: {
-      index: false,
-      follow: true,
-    },
+    ...buildPageMetadata({
+      title: `Products: "${query}"`,
+      description: `Shop products matching "${query}" at Fashion Friday. Authentic sneakers, streetwear, and luxury drops with Pan-India COD.`,
+      path: `/products?q=${encodeURIComponent(query)}`,
+      noIndex: true,
+    }),
   };
 }
 

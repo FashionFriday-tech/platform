@@ -6,6 +6,7 @@ import ProductPageMaster, {
   getProductBySlug,
   getSimilarProducts,
 } from '@/features/product';
+import { buildBreadcrumbJsonLd, buildPageMetadata, SITE_URL } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -42,45 +43,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: 'Product Not Found | Fashion Friday' };
   }
 
-  const title = product.marketing?.seoTitle || `${product.name} | Fashion Friday`;
+  const title = product.marketing?.seoTitle || product.name;
   const description =
     product.marketing?.seoDescription ||
     product.description ||
-    `Shop ${product.name} at Fashion Friday. Premium quality, best pricing, and fast delivery.`;
+    `Shop ${product.name} at Fashion Friday. Pan-India COD, express dispatch & 7-day hassle-free returns.`;
   const mainImage = product.media?.mainImage || '/images/placeholder.jpg';
-  const pageUrl = `https://fashionfriday.in/product/${slug}`;
   const collections = product.marketing?.collections || [];
   const brand = Array.isArray(product.brand)
     ? product.brand[0]
     : (product.brand ?? 'Fashion Friday');
 
-  return {
+  return buildPageMetadata({
     title,
     description,
+    path: `/product/${slug}`,
+    image: mainImage,
     keywords: [product.name, brand, product.categoryId, ...collections].filter(Boolean),
-    alternates: {
-      canonical: pageUrl,
-    },
-    openGraph: {
-      title,
-      description,
-      url: pageUrl,
-      siteName: 'Fashion Friday',
-      type: 'website',
-      images: [
-        {
-          url: mainImage,
-          alt: product.name,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [mainImage],
-    },
-  };
+  });
 }
 
 export default async function Page({ params }: Props) {
@@ -100,7 +80,12 @@ export default async function Page({ params }: Props) {
     ? product.brand[0]
     : product.brand || 'Fashion Friday';
 
-  // JSON-LD Schema.org for Google Product Rich Snippets
+  const canonicalUrl = `${SITE_URL}/product/${slug}`;
+  const categoryLabel = product.categoryId
+    ? product.categoryId.charAt(0).toUpperCase() + product.categoryId.slice(1)
+    : 'Products';
+
+  // JSON-LD Schema.org for Google Product Rich Snippets & GEO Entity Extraction
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -112,27 +97,73 @@ export default async function Page({ params }: Props) {
     ].filter((url): url is string => Boolean(url && typeof url === 'string' && url.trim())),
     description: product.description,
     sku: product.id,
+    category: categoryLabel,
     brand: {
       '@type': 'Brand',
       name: brandName,
     },
     offers: {
       '@type': 'Offer',
-      url: `https://fashionfriday.in/product/${slug}`,
+      url: canonicalUrl,
       priceCurrency: 'INR',
       price: product.price.sellingPrice,
+      itemCondition: 'https://schema.org/NewCondition',
       availability:
         product.inventory.totalStock > 0
           ? 'https://schema.org/InStock'
           : 'https://schema.org/OutOfStock',
+      seller: {
+        '@id': `${SITE_URL}/#organization`,
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'IN',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 1,
+            maxValue: 2,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 2,
+            maxValue: 5,
+            unitCode: 'DAY',
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'IN',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 7,
+        returnMethod: 'https://schema.org/ReturnByMail',
+      },
     },
   };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    ...(product.categoryId
+      ? [{ name: categoryLabel, path: `/categories/${product.categoryId.toLowerCase()}` }]
+      : []),
+    { name: product.name, path: `/product/${slug}` },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ProductPageMaster
         product={product}

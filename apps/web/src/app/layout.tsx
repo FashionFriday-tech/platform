@@ -143,10 +143,39 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@context': 'https://schema.org',
               '@graph': [
                 {
-                  '@type': 'Organization',
+                  '@type': ['Organization', 'OnlineStore'],
                   '@id': 'https://www.fashionfriday.in/#organization',
                   name: 'Fashion Friday',
                   url: 'https://www.fashionfriday.in',
+                  description:
+                    'Indian online streetwear, hype sneakers, oversized apparel, watches, and luxury clogs store with pan-India Cash on Delivery (COD), express dispatch, and 7-day returns.',
+                  areaServed: {
+                    '@type': 'Country',
+                    name: 'India',
+                  },
+                  paymentAccepted: [
+                    'Cash on Delivery',
+                    'UPI',
+                    'Credit Card',
+                    'Debit Card',
+                    'Net Banking',
+                  ],
+                  currenciesAccepted: 'INR',
+                  contactPoint: {
+                    '@type': 'ContactPoint',
+                    telephone: '+91-7558969093',
+                    contactType: 'customer service',
+                    areaServed: 'IN',
+                    availableLanguage: ['English', 'Hindi'],
+                  },
+                  hasMerchantReturnPolicy: {
+                    '@type': 'MerchantReturnPolicy',
+                    applicableCountry: 'IN',
+                    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                    merchantReturnDays: 7,
+                    returnMethod: 'https://schema.org/ReturnByMail',
+                    returnFees: 'https://schema.org/FreeReturn',
+                  },
                   logo: {
                     '@type': 'ImageObject',
                     '@id': 'https://www.fashionfriday.in/#logo',

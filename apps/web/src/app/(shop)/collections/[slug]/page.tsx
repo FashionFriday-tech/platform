@@ -3,6 +3,7 @@ import { type Metadata } from 'next';
 
 import { CollectionDetails } from '@/features/collections';
 import { getAllCollections, getCollectionBySlug } from '@/features/collections/services/queries';
+import { buildBreadcrumbJsonLd, buildCollectionJsonLd, buildPageMetadata } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -28,26 +29,57 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const collection = await getCollectionBySlug(decodedSlug);
 
   if (!collection) {
-    return {
-      title: 'Collection Not Found | Fashion Friday',
+    return buildPageMetadata({
+      title: 'Collection Not Found',
       description: 'The requested collection could not be found.',
-    };
+      path: `/collections/${slug}`,
+      noIndex: true,
+    });
   }
 
-  return {
-    title: `${collection.name} Collection | Fashion Friday`,
-    description: `Explore the ${collection.name} collection at Fashion Friday. Discover our latest products and exclusive items.`,
-    openGraph: {
-      title: `${collection.name} Collection | Fashion Friday`,
-      description: `Explore the ${collection.name} collection at Fashion Friday.`,
-      images: collection.image ? [collection.image] : [],
-    },
-  };
+  return buildPageMetadata({
+    title: `${collection.name} Collection`,
+    description: `Explore the ${collection.name} collection at Fashion Friday. Shop curated streetwear, sneakers & accessories with Pan-India Cash on Delivery (COD) and 7-day returns.`,
+    path: `/collections/${slug}`,
+    image: collection.image || undefined,
+    keywords: [collection.name, `${collection.name} India`, 'Fashion Friday collection'],
+  });
 }
 
 export default async function CollectionPage({ params }: Props) {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
+  const collection = await getCollectionBySlug(decodedSlug);
+  const displayName =
+    collection?.name ||
+    decodedSlug
+      .split('-')
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ');
 
-  return <CollectionDetails collectionSlug={decodedSlug} />;
+  const collectionJsonLd = buildCollectionJsonLd({
+    name: `${displayName} Collection`,
+    description: `Shop the ${displayName} collection at Fashion Friday.`,
+    path: `/collections/${slug}`,
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Collections', path: '/collections' },
+    { name: displayName, path: `/collections/${slug}` },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <CollectionDetails collectionSlug={decodedSlug} />
+    </>
+  );
 }

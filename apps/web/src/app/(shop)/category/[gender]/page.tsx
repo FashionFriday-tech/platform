@@ -1,6 +1,8 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { GenderLanding } from '@/features/categories';
+import { buildBreadcrumbJsonLd, buildCollectionJsonLd, buildPageMetadata } from '@/lib/seo';
 
 // Production standard: 24h ISR cache, invalidated on-demand when categories/campaigns change
 export const revalidate = 86400;
@@ -12,6 +14,23 @@ export function generateStaticParams() {
 
 interface Props {
   params: Promise<{ gender: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { gender } = await params;
+  const label = gender.charAt(0).toUpperCase() + gender.slice(1).toLowerCase();
+
+  return buildPageMetadata({
+    title: `${label}'s Streetwear, Sneakers & Apparel`,
+    description: `Shop ${label.toLowerCase()}'s hype sneakers, oversized streetwear, watches & clogs at Fashion Friday. Pan-India Cash on Delivery (COD) & 7-day returns.`,
+    path: `/category/${gender}`,
+    keywords: [
+      `${label} streetwear India`,
+      `${label} sneakers online India`,
+      `${label} fashion`,
+      'Fashion Friday',
+    ],
+  });
 }
 
 export default async function StoreLandingPage({ params }: Props) {
@@ -46,7 +65,28 @@ export default async function StoreLandingPage({ params }: Props) {
     console.error('Failed to fetch initial category data on server:', err);
   }
 
+  const label = gender.charAt(0).toUpperCase() + gender.slice(1).toLowerCase();
+  const collectionJsonLd = buildCollectionJsonLd({
+    name: `${label}'s Collection`,
+    description: `Shop ${label.toLowerCase()}'s streetwear, sneakers & accessories at Fashion Friday.`,
+    path: `/category/${gender}`,
+  });
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: label, path: `/category/${gender}` },
+  ]);
+
   return (
-    <GenderLanding initialCategories={initialCategories} initialCampaigns={initialCampaigns} />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <GenderLanding initialCategories={initialCategories} initialCampaigns={initialCampaigns} />
+    </>
   );
 }

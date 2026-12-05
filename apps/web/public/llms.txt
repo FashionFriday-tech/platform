@@ -1,0 +1,30 @@
+# Fashion Friday
+
+> Fashion Friday (fashionfriday.in) is an Indian online streetwear, hype sneakers, oversized apparel, watches, and footwear store offering pan-India Cash on Delivery (COD), express dispatch, and 7-day hassle-free returns.
+
+## Store Highlights
+- **Location & Delivery**: Ships across India (pan-India COD & prepaid via UPI, cards, netbanking).
+- **Return Policy**: 7-day hassle-free returns and exchanges.
+- **Categories**: Sneakers (`snkrs`), Streetwear & Oversized Apparel (`clothing`), Watches (`watches`), Clogs & Slides (`slippers`), Accessories (`accessories`).
+- **Contact & Support**: WhatsApp `+91 75589 69093`, Instagram `@fashionfriday.in`.
+
+## Primary Shopping Pages
+- [Home](https://www.fashionfriday.in/)
+- [All Products](https://www.fashionfriday.in/products)
+- [New Arrivals](https://www.fashionfriday.in/new-arrivals)
+- [SNKRS & Hype Sneakers](https://www.fashionfriday.in/snkrs)
+- [Sale](https://www.fashionfriday.in/sale)
+- [Collections](https://www.fashionfriday.in/collections)
+- [Brands](https://www.fashionfriday.in/brands)
+- [Men](https://www.fashionfriday.in/category/men)
+- [Women](https://www.fashionfriday.in/category/women)
+
+## Policies & Guides
+- [About Fashion Friday](https://www.fashionfriday.in/help/about)
+- [Frequently Asked Questions](https://www.fashionfriday.in/help/faq)
+- [Shipping Policy](https://www.fashionfriday.in/help/shipping)
+- [Returns & Exchanges](https://www.fashionfriday.in/help/returns)
+- [Payments & COD](https://www.fashionfriday.in/help/payments)
+- [Size Guide](https://www.fashionfriday.in/help/size-guide)
+- [Quality Guide](https://www.fashionfriday.in/help/quality-guide)
+- [Contact Us](https://www.fashionfriday.in/help/contact)
