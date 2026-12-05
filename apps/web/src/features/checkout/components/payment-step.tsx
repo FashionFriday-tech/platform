@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
@@ -38,7 +39,11 @@ import { useCartStore } from '@/store/cart-store';
 import { useCheckoutPayment } from '../hooks/use-checkout-payment';
 import { CheckoutProgress } from './checkout-progress';
 import { CheckoutWhatsAppHelp } from './checkout-whatsapp-help';
-import { WhatsAppReviewsModal } from './whatsapp-reviews-modal';
+
+const WhatsAppReviewsModal = dynamic(
+  () => import('./whatsapp-reviews-modal').then((m) => m.WhatsAppReviewsModal),
+  { ssr: false },
+);
 
 export function PaymentStep() {
   const {
@@ -337,7 +342,15 @@ export function PaymentStep() {
             } else {
               toast.success('Payment verified! Your order has been placed.');
             }
-            router.push('/account/orders');
+            const successParams = new URLSearchParams({
+              orderId: String(order.id || ''),
+              orderNumber: String(order.orderNumber || ''),
+              method: isCod ? 'cod' : 'prepay',
+              paid: String(advancePaid ?? 0),
+              balance: String(balanceDue ?? 0),
+              total: String(order.finalAmount ?? totalAmount ?? 0),
+            });
+            router.replace(`/checkout/success?${successParams.toString()}`);
           } catch (verifyErr: any) {
             console.error('[PaymentStep] Payment verification error:', verifyErr);
             const msg = verifyErr.message || 'Payment verification failed. Please contact support.';
