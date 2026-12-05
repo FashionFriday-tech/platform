@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 
+import { SeoContentBlock } from '@/components/seo/seo-content-block';
 import { CategoryCatalog } from '@/features/categories';
 import { buildBreadcrumbJsonLd, buildCollectionJsonLd, buildPageMetadata } from '@/lib/seo';
 
@@ -71,6 +72,7 @@ export default async function Page({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <CategoryCatalog category={category} />
+      <SeoContentBlock topic={category} displayName={displayName} />
     </>
   );
 }

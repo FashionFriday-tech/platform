@@ -85,6 +85,9 @@ export default async function Page({ params }: Props) {
     ? product.categoryId.charAt(0).toUpperCase() + product.categoryId.slice(1)
     : 'Products';
 
+  const averageRating = product.rating?.averageRating ?? 0;
+  const totalReviews = product.rating?.totalReviews ?? 0;
+
   // JSON-LD Schema.org for Google Product Rich Snippets & GEO Entity Extraction
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -102,6 +105,17 @@ export default async function Page({ params }: Props) {
       '@type': 'Brand',
       name: brandName,
     },
+    ...(totalReviews > 0 && averageRating > 0
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: Number(averageRating.toFixed(1)),
+            reviewCount: totalReviews,
+            bestRating: 5,
+            worstRating: 1,
+          },
+        }
+      : {}),
     offers: {
       '@type': 'Offer',
       url: canonicalUrl,

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { SeoContentBlock } from '@/components/seo/seo-content-block';
 import { GenderLanding } from '@/features/categories';
 import { buildBreadcrumbJsonLd, buildCollectionJsonLd, buildPageMetadata } from '@/lib/seo';
 
@@ -87,6 +88,7 @@ export default async function StoreLandingPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <GenderLanding initialCategories={initialCategories} initialCampaigns={initialCampaigns} />
+      <SeoContentBlock topic={gender} displayName={`${label}'s Streetwear & Footwear`} />
     </>
   );
 }

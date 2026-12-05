@@ -3,6 +3,8 @@ import { type NextRequest, NextResponse } from 'next/server';
 
 import { timingSafeEqual } from 'node:crypto';
 
+import { submitIndexNow } from '@/lib/indexnow';
+
 const KNOWN_SECRETS = [
   'f2a7c9e1b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a4c6e8b0d2f4a6c8e0b2d4f6a8',
   'super-secret-token',
@@ -80,6 +82,10 @@ export function POST(request: NextRequest) {
         revalidateTag('products', 'max');
         revalidateTag('new-arrivals-products', 'max');
         revalidateTag('all-products', 'max');
+        const slug = tag.slice('product-'.length);
+        if (slug) {
+          void submitIndexNow([`/product/${slug}`]);
+        }
       }
 
       if (tag === 'home-campaigns' || tag.startsWith('home-')) {
@@ -97,6 +103,9 @@ export function POST(request: NextRequest) {
     if (path) {
       // Revalidate specifically the updated page route without destroying global layout caches
       revalidatePath(path, 'page');
+      if (path !== '/') {
+        void submitIndexNow([path]);
+      }
     }
 
     // 3. Fire-and-forget cache warming (allowing edge CDN to populate cache)

@@ -1,20 +1,21 @@
 import React from 'react';
 import type { Metadata } from 'next';
 
+import { SeoContentBlock } from '@/components/seo/seo-content-block';
 import { getProductsByCategory } from '@/data/filter-engine';
 import { CatalogueClient } from '@/features/catalogue';
+import { buildPageMetadata } from '@/lib/seo';
 
 // Production standard: 1h ISR cache, updated instantly via on-demand tag revalidation
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
-  title: 'SNKRS Vault | Fashion Friday',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'SNKRS Vault — Buy Hype Sneakers Online India',
   description:
-    'Step into the SNKRS Vault. Discover hyped releases, classic silhouettes, and authenticated sneakers at Fashion Friday.',
-  alternates: {
-    canonical: 'https://fashionfriday.in/snkrs',
-  },
-};
+    'Step into the SNKRS Vault at Fashion Friday. Shop trending sneakers in India with free prepaid shipping, pan-India Cash on Delivery (COD), and 3–7 day delivery.',
+  path: '/snkrs',
+  keywords: ['SNKRS India', 'Hype sneakers India', 'Buy sneakers online India', 'Fashion Friday'],
+});
 
 export default async function SnkrsPage() {
   const products = await getProductsByCategory('sneakers');
@@ -43,6 +44,8 @@ export default async function SnkrsPage() {
       <div className="w-full pt-6">
         <CatalogueClient initialProducts={products} categorySlug="sneakers" />
       </div>
+
+      <SeoContentBlock topic="sneakers" displayName="SNKRS & Sneakers" />
     </div>
   );
 }
