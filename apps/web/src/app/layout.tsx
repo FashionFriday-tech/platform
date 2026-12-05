@@ -33,7 +33,18 @@ export const metadata: Metadata = {
     template: '%s | Fashion Friday',
   },
   description:
-    'Shop India’s hottest streetwear, trending sneakers, oversized hoodies, watches & clogs at Fashion Friday. Free prepaid shipping, pan-India COD & 3–7 day delivery.',
+    'India’s cult-favorite streetwear & sneaker destination. Discover hyped kicks, oversized fits, statement watches & luxury clogs curated for trendsetters.',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   keywords: [
     'Fashion Friday',
     'Fashion Friday India',
@@ -68,13 +79,13 @@ export const metadata: Metadata = {
     siteName: 'Fashion Friday',
     title: 'Fashion Friday | Streetwear, Sneakers & Watches India',
     description:
-      'Shop India’s hottest streetwear, trending sneakers, oversized hoodies, watches & clogs at Fashion Friday. Free prepaid shipping, pan-India COD & 3–7 day delivery.',
+      'India’s cult-favorite streetwear & sneaker destination. Discover hyped kicks, oversized fits, statement watches & luxury clogs curated for trendsetters.',
     images: [
       {
-        url: '/images/logos/ff-app-icon.png',
+        url: '/bg-hero.png',
         width: 1200,
-        height: 1200,
-        alt: 'FASHION FRIDAY',
+        height: 630,
+        alt: 'Fashion Friday — Streetwear, Sneakers & Watches India',
       },
     ],
   },
@@ -82,8 +93,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Fashion Friday | Streetwear, Sneakers & Watches India',
     description:
-      'Shop India’s hottest streetwear, trending sneakers, oversized hoodies, watches & clogs at Fashion Friday. Free prepaid shipping & pan-India COD.',
-    images: ['/images/logos/ff-app-icon.png'],
+      'India’s cult-favorite streetwear & sneaker destination. Discover hyped kicks, oversized fits, statement watches & luxury clogs curated for trendsetters.',
+    images: ['/bg-hero.png'],
   },
   appleWebApp: {
     capable: true,
