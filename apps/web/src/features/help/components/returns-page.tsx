@@ -45,7 +45,7 @@ export function ReturnsPage() {
             {[
               {
                 title: 'Initiation',
-                desc: 'Request via Orders page with unboxing proof.',
+                desc: 'Send order ID & uncut 360° unboxing video on WhatsApp.',
               },
               {
                 title: 'Validation',
@@ -122,7 +122,7 @@ export function ReturnsPage() {
               MANDATORY VIDEO
             </span>
             <span className="rounded-lg border border-black/20 bg-black/10 px-4 py-2 text-[9px] font-black tracking-widest">
-              24H WINDOW
+              7-DAY WINDOW
             </span>
           </div>
         </div>

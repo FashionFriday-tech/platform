@@ -15,9 +15,12 @@ export const returnsData: PolicySection[] = [
     icon: FileCheckIcon,
     description: 'Standard criteria for a successful return request.',
     points: [
-      'Window: 48-72 hours from the delivery timestamp',
-      'Condition: Unused, unwashed, with all original tags attached',
-      'Exclusions: Innerwear, clearance sales, and custom orders are final sale',
+      'Window: Within 7 days from the delivery timestamp',
+      'Approved Reasons Only: Damaged/defective item or wrong product/item sent from our side',
+      'How to Initiate: Send your order ID & unboxing video on WhatsApp (+91 75589 69093)',
+      'Proof Required: Continuous, uncut 360° unboxing video showing the sealed package & label',
+      'Not Eligible: Customer-side issues (change of mind, fit/preference, etc.) cannot be returned due to shipping & handling costs',
+      'Condition: Unused, unwashed, with all original tags & packaging intact',
     ],
   },
   {
@@ -48,9 +51,9 @@ export const returnsData: PolicySection[] = [
     icon: TruckIcon,
     description: 'Clarity on who bears the transit costs.',
     points: [
-      'Customer Side: Shipping costs are deducted for cancellations/RTOs',
-      'Our Side: We cover all costs for manufacturing defects or wrong items',
-      'Exchanges: Flat processing fee applies for size-related swaps',
+      'Customer Side: Returns are not accepted for customer-side issues due to shipping & handling costs; shipping is deducted for cancellations/RTOs',
+      'Our Side: We cover all costs for damaged items or wrong products sent from our side (with 360° uncut unboxing video)',
+      'Verification: Videos with cuts, edits, or missing sealed-label footage will be rejected',
     ],
   },
 ];

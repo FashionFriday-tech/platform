@@ -5,9 +5,9 @@ import { ReturnsPage } from '@/features/help';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: '7-Day Returns & Exchanges Policy',
+  title: '7-Day Return Policy',
   description:
-    'Hassle-free 7-day returns and size exchanges at Fashion Friday. Learn how to initiate a return or exchange for sneakers, apparel, and accessories.',
+    'Fashion Friday 7-day return policy: returns approved for damaged or wrong items sent from our side with a mandatory uncut 360° unboxing video. Customer-side returns are not eligible.',
   path: '/help/returns',
 });
 
