@@ -78,10 +78,7 @@ export const CatalogueSidebar = ({
     const brandFromDb = brands.find(
       (b) => b.name.toLowerCase().replace(/[^a-z0-9]/g, '') === normalized,
     );
-    if (brandFromDb?.logo) {
-      return brandFromDb.logo;
-    }
-    return `/images/brand-logos/${normalized}.png`;
+    return brandFromDb?.logo || null;
   };
 
   const [brandSearch, setBrandSearch] = useState('');
