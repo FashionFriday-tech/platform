@@ -10,8 +10,8 @@ interface FeedProduct {
   name: string;
   description?: string;
   mainImage?: string;
-  sellingPrice?: number;
-  price?: { sellingPrice?: number };
+  sellingPrice?: number | string;
+  price?: { sellingPrice?: number | string };
   totalStock?: number;
   inventory?: { totalStock?: number };
   brand?: string | string[];
@@ -73,7 +73,9 @@ export async function GET() {
   const itemsXml = products
     .filter((p) => p?.slug && p?.name)
     .map((p) => {
-      const price = p.price?.sellingPrice ?? p.sellingPrice ?? 0;
+      const rawPrice = p.price?.sellingPrice ?? p.sellingPrice ?? 0;
+      const numericPrice = typeof rawPrice === 'number' ? rawPrice : Number.parseFloat(rawPrice);
+      const formattedPrice = Number.isFinite(numericPrice) ? numericPrice.toFixed(2) : '0.00';
       const stock = p.inventory?.totalStock ?? p.totalStock ?? 0;
       const availability = stock > 0 ? 'in_stock' : 'out_of_stock';
       const brand = Array.isArray(p.brand) ? p.brand[0] : p.brand || SITE_NAME;
@@ -92,7 +94,7 @@ export async function GET() {
         `      <g:image_link>${escapeXml(imageLink)}</g:image_link>`,
         `      <g:condition>new</g:condition>`,
         `      <g:availability>${availability}</g:availability>`,
-        `      <g:price>${price.toFixed(2)} INR</g:price>`,
+        `      <g:price>${formattedPrice} INR</g:price>`,
         `      <g:brand>${escapeXml(brand)}</g:brand>`,
         ...(p.categoryId
           ? [`      <g:product_type>${escapeXml(p.categoryId)}</g:product_type>`]
