@@ -101,17 +101,19 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
             suppressHydrationWarning
             onClick={handleWishlistToggle}
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-            className={`absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-110 active:scale-90 sm:top-3.5 sm:right-3.5 sm:h-9 sm:w-9 ${
+            className={`absolute top-3 right-3 z-10 flex h-8 w-8 -skew-x-[12deg] items-center justify-center border backdrop-blur-xs transition-all duration-300 hover:scale-105 active:scale-90 sm:top-3.5 sm:right-3.5 sm:h-9 sm:w-9 ${
               isWishlisted
-                ? 'bg-white/90 text-red-500 dark:bg-black/70 dark:text-red-500'
-                : 'bg-white/80 text-zinc-700 hover:bg-white hover:text-black dark:bg-black/55 dark:text-white/90 dark:hover:bg-black/80 dark:hover:text-white'
+                ? 'border-white/80 bg-black/75 text-white shadow-md'
+                : 'border-black/20 bg-white/35 text-black/80 hover:bg-white/60 dark:border-white/30 dark:bg-black/25 dark:text-white/90 dark:hover:bg-black/45'
             }`}
           >
-            {isWishlisted ? (
-              <HeartFilledIcon size={18} className="text-red-500 transition-transform" />
-            ) : (
-              <HeartIcon size={18} className="transition-colors" />
-            )}
+            <span className="skew-x-[12deg]">
+              {isWishlisted ? (
+                <HeartFilledIcon size={17} className="fill-white text-white transition-transform" />
+              ) : (
+                <HeartIcon size={17} className="transition-colors" />
+              )}
+            </span>
           </button>
         </div>
 
@@ -132,11 +134,13 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
                 {brandName}
               </span>
             )}
-            <span className="border-border flex items-center justify-center gap-1 rounded-full border px-2 py-0.5 font-bold text-blue-500 uppercase">
-              <StarBadgeIcon />{' '}
-              {product.attributes.quality === 'SEMI_UA'
-                ? 'Semi UA'
-                : product.attributes.quality?.replace(/_/g, ' ')}
+            <span className="border-border inline-flex -skew-x-[12deg] items-center justify-center border px-2 py-0.5 font-bold text-blue-500 uppercase">
+              <span className="flex skew-x-[12deg] items-center gap-1">
+                <StarBadgeIcon />{' '}
+                {product.attributes.quality === 'SEMI_UA'
+                  ? 'Semi UA'
+                  : product.attributes.quality?.replace(/_/g, ' ')}
+              </span>
             </span>
           </div>
 
