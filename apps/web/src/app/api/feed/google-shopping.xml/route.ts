@@ -18,6 +18,30 @@ interface FeedProduct {
   categoryId?: string;
 }
 
+const PRESERVED_UPPER_TOKENS = new Set(['XXL', 'XXXL', '2XL', '3XL', '4XL', 'LED', 'USB', 'HD']);
+
+/**
+ * Converts ALL-CAPS product names into clean Title Case so Google Merchant Center
+ * does not flag them for "Excessive capitalization [title]".
+ */
+function formatFeedTitle(rawTitle: string): string {
+  return rawTitle
+    .trim()
+    .replace(/\s+/g, ' ')
+    .split(' ')
+    .map((word) => {
+      const upper = word.toUpperCase();
+      if (PRESERVED_UPPER_TOKENS.has(upper)) {
+        return upper;
+      }
+      if (word === upper && /[A-Z]{2,}/.test(word)) {
+        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+      }
+      return word;
+    })
+    .join(' ');
+}
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -88,7 +112,7 @@ export async function GET() {
       return [
         '    <item>',
         `      <g:id>${escapeXml(p.id || p.slug)}</g:id>`,
-        `      <g:title>${escapeXml(p.name)}</g:title>`,
+        `      <g:title>${escapeXml(formatFeedTitle(p.name))}</g:title>`,
         `      <g:description>${escapeXml(description)}</g:description>`,
         `      <g:link>${escapeXml(link)}</g:link>`,
         `      <g:image_link>${escapeXml(imageLink)}</g:image_link>`,
