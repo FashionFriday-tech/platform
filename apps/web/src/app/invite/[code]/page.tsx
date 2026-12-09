@@ -41,7 +41,7 @@ export default function InviteLandingPage() {
           setReferrerName(res.referrerFirstName || 'a friend');
           setStatus('valid');
           setTimeout(() => {
-            router.replace('/signup');
+            router.replace('/login');
           }, 1200);
         } else {
           setStatus('invalid');

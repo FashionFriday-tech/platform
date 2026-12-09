@@ -621,7 +621,7 @@ export default function ReviewSection({
                       <button
                         onClick={() => {
                           setIsInfoOpen(false);
-                          router.push('/auth/login');
+                          router.push('/login');
                         }}
                         className="bg-foreground text-background flex-1 cursor-pointer rounded-xl py-3 text-xs font-black tracking-widest uppercase transition-all hover:opacity-90 active:scale-95"
                       >
