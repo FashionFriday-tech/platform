@@ -314,7 +314,7 @@ export function ProfilePage() {
                   </div>
                 </div>
 
-                <Link href="/profile/addresses" className="group mt-4 block">
+                <Link href="/account/addresses" className="group mt-4 block">
                   <div className="border-border bg-background hover:border-brand flex items-center justify-between rounded-3xl border p-3 px-4 transition-all hover:shadow-md">
                     <div className="flex items-center gap-3">
                       <div className="bg-background-muted group-hover:bg-brand group-hover:text-brand-foreground rounded-full p-2.5 transition-colors">
