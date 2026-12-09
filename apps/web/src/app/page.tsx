@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const heroImages = getHeroImageUrls(campaigns as CampaignItem[]);
   const title = 'Fashion Friday | Streetwear, Sneakers & Watches India';
   const description =
-    'Main character energy only. Shop India’s hottest streetwear, hype sneakers, oversized fits, statement watches & clogs at Fashion Friday. Cop the drop.';
+    'Shop India’s hottest streetwear, hype sneakers, oversized fits, statement watches & clogs at Fashion Friday. Cop the drop.';
 
   return {
     title: {
