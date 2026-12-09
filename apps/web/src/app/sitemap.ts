@@ -8,8 +8,25 @@ export const revalidate = 3600;
 
 interface SitemapProductItem {
   slug?: string;
+  mainImage?: string;
   updatedAt?: string;
   createdAt?: string;
+}
+
+const STATIC_POLICY_LAST_MOD = new Date('2026-12-09T00:00:00.000Z');
+
+function resolveImageUrl(image?: string): string | null {
+  if (!image || typeof image !== 'string') {
+    return null;
+  }
+  const trimmed = image.trim();
+  if (!trimmed) {
+    return null;
+  }
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
+  }
+  return `${SITE_URL}${trimmed.startsWith('/') ? trimmed : `/${trimmed}`}`;
 }
 
 async function getAllProductSlugs(): Promise<SitemapProductItem[]> {
@@ -73,6 +90,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/categories/watches', changeFrequency: 'daily', priority: 0.85 },
     { path: '/categories/slippers', changeFrequency: 'daily', priority: 0.8 },
     { path: '/categories/accessories', changeFrequency: 'daily', priority: 0.8 },
+    ...['men', 'women'].flatMap((gender) =>
+      ['sneakers', 'clothing', 'watches', 'slippers', 'accessories'].map((category) => ({
+        path: `/category/${gender}/${category}`,
+        changeFrequency: 'daily' as const,
+        priority: 0.85,
+      })),
+    ),
     { path: '/help', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/help/about', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/help/faq', changeFrequency: 'weekly', priority: 0.75 },
@@ -94,7 +118,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
-    lastModified: now,
+    lastModified: route.path.startsWith('/help') ? STATIC_POLICY_LAST_MOD : now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
@@ -141,11 +165,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!seenUrls.has(url)) {
       seenUrls.add(url);
       const lastMod = prod.updatedAt || prod.createdAt;
+      const imageUrl = resolveImageUrl(prod.mainImage);
       entries.push({
         url,
         lastModified: lastMod ? new Date(lastMod) : now,
         changeFrequency: 'daily',
         priority: 0.9,
+        ...(imageUrl ? { images: [imageUrl] } : {}),
       });
     }
   }

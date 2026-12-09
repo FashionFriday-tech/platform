@@ -2,6 +2,16 @@ import type { MetadataRoute } from 'next';
 
 import { SITE_URL } from '@/lib/seo';
 
+const DISALLOWED_PATHS = [
+  '/account/',
+  '/checkout/',
+  '/api/',
+  '/search',
+  '/login',
+  '/register',
+  '/~offline',
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -21,7 +31,7 @@ export default function robots(): MetadataRoute.Robots {
           'Applebot-Extended',
         ],
         allow: '/',
-        disallow: ['/account/', '/checkout/', '/api/', '/search', '/login', '/register'],
+        disallow: DISALLOWED_PATHS,
       },
       {
         // Block aggressive scraper bots that do not drive search/GEO traffic
@@ -39,14 +49,15 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/account/', '/checkout/', '/api/', '/search', '/login', '/register'],
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: 'Googlebot-Image',
         allow: ['/', '/icons/', '/images/', '/favicon*'],
+        disallow: ['/account/', '/checkout/', '/api/'],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    host: new URL(SITE_URL).host,
   };
 }
