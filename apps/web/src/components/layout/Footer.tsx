@@ -29,8 +29,8 @@ const TRUST_PILLARS = [
   },
   {
     icon: TruckIcon,
-    title: 'EXPRESS PAN-INDIA DELIVERY',
-    desc: 'Real-time tracked dispatch covering 19,000+ pin codes nationwide.',
+    title: '3–7 DAY PAN-INDIA DELIVERY',
+    desc: 'Tracked dispatch across 19,000+ pin codes with free prepaid shipping.',
   },
   {
     icon: LockIcon,
@@ -39,8 +39,8 @@ const TRUST_PILLARS = [
   },
   {
     icon: RefreshCcwIcon,
-    title: '7-DAY EFFORTLESS RETURNS',
-    desc: 'Instant doorstep pickup with seamless exchanges and refunds.',
+    title: '7-DAY PROTECTED RETURNS',
+    desc: 'Approved returns for damaged or wrong items with 360° unboxing video.',
   },
 ];
 
@@ -48,13 +48,14 @@ const FOOTER_COLUMNS = [
   {
     title: 'SHOP',
     links: [
-      { name: 'New Arrivals', href: '/collections/new-arrivals' },
-      { name: 'Best Sellers', href: '/collections/best-sellers' },
+      { name: 'New Arrivals', href: '/new-arrivals' },
+      { name: 'All Products', href: '/products' },
       { name: 'Men’s Essentials', href: '/category/men' },
       { name: 'Women’s Essentials', href: '/category/women' },
-      { name: 'Sneakers & Kicks', href: '/collections/footwear' },
-      { name: 'Streetwear & Hoodies', href: '/collections/apparel' },
-      { name: 'Accessories', href: '/collections/accessories' },
+      { name: 'Sneakers & Kicks', href: '/snkrs' },
+      { name: 'Streetwear & Hoodies', href: '/categories/clothing' },
+      { name: 'Watches', href: '/categories/watches' },
+      { name: 'Accessories', href: '/categories/accessories' },
       { name: 'Gift Cards', href: '/gift-cards' },
     ],
   },
@@ -63,7 +64,7 @@ const FOOTER_COLUMNS = [
     links: [
       { name: 'Track Order', href: '/account/orders' },
       { name: 'Returns & Exchange', href: '/help/returns' },
-      { name: 'Shipping Matrix', href: '/help/shipping' },
+      { name: 'Shipping Policy', href: '/help/shipping' },
       { name: 'Size Matrix & Guide', href: '/help/size-guide' },
       { name: 'Payment Options', href: '/help/payments' },
       { name: 'Help & FAQs', href: '/help/faq' },
@@ -74,11 +75,11 @@ const FOOTER_COLUMNS = [
     title: 'THE LABEL',
     links: [
       { name: 'About Fashion Friday', href: '/help/about' },
-      { name: 'The Authenticity Standard', href: '/help/about' },
-      { name: 'Content Partners', href: '/#content-partners' },
-      { name: 'Sustainability Mission', href: '/sustainability' },
-      { name: 'Store Locator', href: '/store-locator' },
-      { name: 'Careers & Culture', href: '/careers' },
+      { name: 'Quality & Authenticity', href: '/help/quality-guide' },
+      { name: 'Customer Reviews', href: '/whatsapp-reviews' },
+      { name: 'Shop by Brand', href: '/brands' },
+      { name: 'Collections', href: '/collections' },
+      { name: 'Sale & Drops', href: '/sale' },
     ],
   },
   {
@@ -88,8 +89,7 @@ const FOOTER_COLUMNS = [
       { name: 'Terms & Conditions', href: '/help/terms-conditions' },
       { name: 'Refund & Returns Policy', href: '/help/returns' },
       { name: 'Shipping Policy', href: '/help/shipping' },
-      { name: 'Cookie Policy', href: '/cookie-policy' },
-      { name: 'Legal Disclaimer', href: '/disclaimer' },
+      { name: 'Payments & COD Policy', href: '/help/payments' },
     ],
   },
 ];
