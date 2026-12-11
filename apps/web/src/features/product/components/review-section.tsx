@@ -71,8 +71,8 @@ export default function ReviewSection({
   const user = useAuthStore((state) => state.user);
 
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
-  const [totalReviews, setTotalReviews] = useState(4);
-  const [averageRating, setAverageRating] = useState(4.8);
+  const [totalReviews, setTotalReviews] = useState(0);
+  const [averageRating, setAverageRating] = useState(0);
   const [groupName, setGroupName] = useState<string | null>(modelGroup || null);
 
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -119,22 +119,22 @@ export default function ReviewSection({
         if (reviewList.length > 0) {
           setReviews(reviewList);
           setTotalReviews(Number(data?.totalReviews) || reviewList.length);
-          setAverageRating(Number(data?.averageRating) || 4.8);
+          setAverageRating(Number(data?.averageRating) || 0);
           if (data?.modelGroup) {
             setGroupName(data.modelGroup);
           }
         } else {
-          setReviews(
-            getDefaultRealisticReviews(productName, currentMainImage, currentColor, colorVariants),
-          );
+          setReviews([]);
+          setTotalReviews(0);
+          setAverageRating(0);
         }
       })
       .catch((err: unknown) => {
-        console.warn('[ReviewSection] Using realistic group reviews fallback:', err);
+        console.warn('[ReviewSection] Failed to load product reviews:', err);
         if (isMounted) {
-          setReviews(
-            getDefaultRealisticReviews(productName, currentMainImage, currentColor, colorVariants),
-          );
+          setReviews([]);
+          setTotalReviews(0);
+          setAverageRating(0);
         }
       });
 
@@ -957,71 +957,4 @@ export default function ReviewSection({
       </AnimatePresence>
     </div>
   );
-}
-
-function getDefaultRealisticReviews(
-  productName?: string,
-  mainImage?: string,
-  color?: string,
-  colorVariants?: ProductColorVariant[] | null,
-): ReviewItem[] {
-  const fallbackImg =
-    mainImage || 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800';
-  const defaultColorway = color || 'Original';
-  const safeVariants = Array.isArray(colorVariants) ? colorVariants : [];
-
-  const mockTemplates = [
-    {
-      name: 'Rahul M.',
-      initials: 'RM',
-      comment:
-        'Aggressive silhouette and the cushioning is top notch. Wore these all day with zero heel slip. Definitely true to size.',
-      rating: 5,
-      membership: 'platinum' as const,
-    },
-    {
-      name: 'Karan S.',
-      initials: 'KS',
-      comment:
-        'The finish and materials feel premium in hand. Texture matches the high-res studio photos perfectly. Arrived double-boxed.',
-      rating: 5,
-      membership: 'gold' as const,
-    },
-    {
-      name: 'Aman P.',
-      initials: 'AP',
-      comment:
-        'Total grail piece. Colorway pops cleanly with loose denim or neutral joggers. High quality stitching throughout.',
-      rating: 4,
-      membership: 'gold' as const,
-    },
-    {
-      name: 'Vikram D.',
-      initials: 'VD',
-      comment:
-        'Super comfortable straight out of the box with zero break-in time needed. The sole grip is fantastic and the fit is spot on.',
-      rating: 5,
-      membership: 'platinum' as const,
-    },
-  ];
-
-  return mockTemplates.map((item, idx) => {
-    const assignedVariant =
-      safeVariants.length > 0 ? safeVariants[idx % safeVariants.length] : null;
-
-    return {
-      id: `default-${idx + 1}`,
-      name: item.name,
-      initials: item.initials,
-      comment: item.comment,
-      image: assignedVariant?.mainImage || fallbackImg,
-      rating: item.rating,
-      membership: item.membership,
-      colorway: assignedVariant?.name?.split('-')?.[1]?.trim() || defaultColorway,
-      colorHex: assignedVariant?.colors?.[0] || '#000000',
-      productName: assignedVariant?.name || productName,
-      productId: assignedVariant?.id,
-      verified: true,
-    };
-  });
 }

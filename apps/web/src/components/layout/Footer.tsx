@@ -24,18 +24,18 @@ import { toast } from 'sonner';
 const TRUST_PILLARS = [
   {
     icon: ShieldCheckIcon,
-    title: '100% VERIFIED AUTHENTIC',
-    desc: 'Zero fake tolerance. Every garment & sneaker rigorously inspected.',
+    title: 'QUALITY INSPECTED',
+    desc: 'Every garment, watch & sneaker is inspected before dispatch.',
   },
   {
     icon: TruckIcon,
     title: '3–7 DAY PAN-INDIA DELIVERY',
-    desc: 'Tracked dispatch across 19,000+ pin codes with free prepaid shipping.',
+    desc: 'Tracked dispatch across India with free prepaid shipping.',
   },
   {
     icon: LockIcon,
-    title: 'MILITARY-GRADE ENCRYPTION',
-    desc: 'PCI-DSS certified 256-bit SSL encrypted payment infrastructure.',
+    title: 'SECURE RAZORPAY CHECKOUT',
+    desc: 'Encrypted HTTPS payments via UPI, cards, netbanking & COD.',
   },
   {
     icon: RefreshCcwIcon,

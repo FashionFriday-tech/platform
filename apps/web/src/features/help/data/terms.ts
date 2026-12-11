@@ -62,27 +62,27 @@ export const termsData: TermItem[] = [
   },
   {
     id: '06',
-    title: 'COD Security Protocol',
-    desc: 'Non-Refundable Deposit',
+    title: 'COD Advance Deposit',
+    desc: 'Pre-Dispatch Confirmation',
     icon: ShieldCheckIcon,
     content:
-      'All COD orders require a ₹200 non-refundable security deposit. This covers courier charges and is NOT deductible from the product value.',
+      'COD-eligible orders require a ₹200 advance deposit paid online via Razorpay. This ₹200 deposit is deducted from your total order balance due at delivery.',
   },
   {
     id: '07',
     title: 'Shipping & Logistics',
-    desc: 'Transit Liability',
+    desc: 'Transit Estimates',
     icon: TruckIcon,
     content:
-      'Delivery times are estimates, not guarantees. Delays due to weather or courier strikes are beyond our liability. Address accuracy is your responsibility.',
+      'Estimated delivery across India is 3–7 business days. Delays due to weather or courier disruptions are beyond our control. Address accuracy is the customer’s responsibility.',
   },
   {
     id: '08',
-    title: 'Returns & Responsibility',
-    desc: 'Exchange Protocols',
+    title: 'Returns & Exchanges',
+    desc: '7-Day Claim Window',
     icon: RefreshCcwIcon,
     content:
-      'Report issues within 24 hours. Wrong product sent? We pay. Wrong size ordered? You pay all shipping & processing. Items must be unused with tags.',
+      'Report damaged or wrong items within 7 days of delivery via WhatsApp (+91 75589 69093) with an uncut 360° unboxing video. Wrong/damaged item from our side: we cover shipping. Customer-side issues are not returnable; select-product exchanges require customer-paid two-way shipping.',
   },
   {
     id: '09',

@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import {
   ArrowUpRightIcon,
@@ -75,16 +76,16 @@ export function AboutPage() {
               </p>
 
               <p>
-                In 2020, <span className="font-bold text-white">Fashion Friday</span> was born out
-                of a rebellion. We saw a nation rising digitally but left behind aesthetically. We
-                decided to bridge that gap by sourcing the finest surplus and master-quality pieces
-                that don't just look the part—they feel the part.
+                <span className="font-bold text-white">Fashion Friday</span> (fashionfriday.in) is
+                an Indian online streetwear, sneaker, watch, and lifestyle store built for shoppers
+                across India. We curate sneakers, oversized apparel, watches, clogs, and everyday
+                accessories with transparent pricing and pan-India delivery.
               </p>
 
               <p className="text-white">
-                We aren't just selling clothes; we are providing the "Armor of Confidence" for the
-                next generation of Indian creators, entrepreneurs, and dreamers to stand tall on the
-                global stage.
+                Customers can shop directly online with free prepaid shipping via Razorpay (UPI,
+                cards, netbanking) or Cash on Delivery (₹200 advance deposit on eligible items), and
+                reach our support team anytime on WhatsApp (+91 75589 69093).
               </p>
             </div>
           </div>
@@ -103,7 +104,7 @@ export function AboutPage() {
               <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute right-8 bottom-8 left-8">
                 <p className="text-brand mb-2 text-sm font-black tracking-widest uppercase italic">
-                  Est. 2020
+                  India • Online Store
                 </p>
                 <p className="text-lg leading-tight font-medium text-white italic">
                   "Redefining what's possible for the Indian wardrobe."
@@ -120,36 +121,35 @@ export function AboutPage() {
           <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
             <div className="space-y-4">
               <ShieldCheckIcon size={40} className="text-brand-dark" />
-              <h4 className="text-xl font-black tracking-tighter uppercase">
-                Uncompromised Quality
-              </h4>
+              <h4 className="text-xl font-black tracking-tighter uppercase">Quality Checked</h4>
               <p className="text-sm leading-relaxed text-black/60">
-                Every piece undergoes a rigorous 12-point quality check. If it’s not master-grade,
-                it doesn’t make the cut.
+                Every sneaker, watch, and garment is inspected for condition and packaging before
+                dispatch.
               </p>
             </div>
             <div className="space-y-4">
               <GlobeIcon size={40} className="text-brand-dark" />
-              <h4 className="text-xl font-black tracking-tighter uppercase">Global Trends</h4>
+              <h4 className="text-xl font-black tracking-tighter uppercase">Curated Drops</h4>
               <p className="text-sm leading-relaxed text-black/60">
-                We track runways from Tokyo to Paris, bringing the most relevant streetwear to India
-                in real-time.
+                Streetwear silhouettes, sneakers, clogs, and watches curated for Indian style.
               </p>
             </div>
             <div className="space-y-4">
               <StarIcon size={40} className="text-brand-dark" />
-              <h4 className="text-xl font-black tracking-tighter uppercase">10k+ Community</h4>
+              <h4 className="text-xl font-black tracking-tighter uppercase">
+                Transparent Policies
+              </h4>
               <p className="text-sm leading-relaxed text-black/60">
-                More than customers, we are a brotherhood of style-conscious Indians across all 28
-                states.
+                Clear prepaid &amp; COD terms, live order tracking, and 7-day support for damaged or
+                wrong items.
               </p>
             </div>
             <div className="space-y-4">
               <ZapIcon size={40} className="text-brand-dark" />
-              <h4 className="text-xl font-black tracking-tighter uppercase">Fastest Shipping</h4>
+              <h4 className="text-xl font-black tracking-tighter uppercase">Pan-India Delivery</h4>
               <p className="text-sm leading-relaxed text-black/60">
-                Our logistics network ensures that whether you're in Mumbai or Mizoram, your style
-                arrives fast.
+                Estimated 3–7 business day delivery across India with free shipping on prepaid
+                orders.
               </p>
             </div>
           </div>
@@ -193,20 +193,26 @@ export function AboutPage() {
           </div>
 
           <div className="flex flex-col gap-6">
-            <button className="group relative overflow-hidden rounded-2xl bg-white px-12 py-8 text-xl font-black tracking-widest text-black uppercase transition-all hover:pr-16">
+            <Link
+              href="/products"
+              className="group relative overflow-hidden rounded-2xl bg-white px-12 py-8 text-xl font-black tracking-widest text-black uppercase transition-all hover:pr-16"
+            >
               <span className="relative z-10 flex items-center justify-between">
                 Explore The Drop{' '}
                 <ArrowUpRightIcon className="transition-transform group-hover:rotate-45" />
               </span>
               <div className="bg-brand absolute inset-0 translate-y-full transition-transform duration-500 group-hover:translate-y-0" />
-            </button>
+            </Link>
 
-            <button className="group rounded-2xl border border-white/20 px-12 py-8 text-xl font-black tracking-widest text-white uppercase backdrop-blur-sm transition-all hover:bg-white/10">
+            <Link
+              href="/help/contact"
+              className="group rounded-2xl border border-white/20 px-12 py-8 text-xl font-black tracking-widest text-white uppercase backdrop-blur-sm transition-all hover:bg-white/10"
+            >
               <span className="flex items-center justify-between">
-                Join the Community{' '}
+                Contact Support{' '}
                 <MoveRightIcon className="transition-transform group-hover:translate-x-2" />
               </span>
-            </button>
+            </Link>
           </div>
         </div>
       </section>

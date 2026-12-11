@@ -165,22 +165,37 @@ export function ContactPage() {
               </div>
 
               <div className="space-y-8">
-                <div className="group flex cursor-pointer items-center gap-6">
+                <a
+                  href="https://wa.me/917558969093"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex cursor-pointer items-center gap-6"
+                >
+                  <div className="bg-background border-border rounded-full border p-4 transition-transform group-hover:scale-110">
+                    <ArrowUpRightIcon size={20} />
+                  </div>
+                  <div>
+                    <span className="border-brand border-b text-sm font-black tracking-widest uppercase italic">
+                      WhatsApp Support: +91 75589 69093
+                    </span>
+                    <p className="text-foreground-subtle mt-1 text-[10px] font-bold tracking-wider uppercase">
+                      Order Help, Tracking &amp; Return Claims
+                    </p>
+                  </div>
+                </a>
+                <a
+                  href="https://instagram.com/fashionfriday.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex cursor-pointer items-center gap-6"
+                >
                   <div className="bg-background border-border rounded-full border p-4 transition-transform group-hover:scale-110">
                     <InstagramIcon size={20} />
                   </div>
                   <span className="border-brand border-b text-sm font-black tracking-widest uppercase italic">
                     @fashionfriday.in
                   </span>
-                </div>
-                <div className="group flex cursor-pointer items-center gap-6">
-                  <div className="bg-background border-border rounded-full border p-4 transition-transform group-hover:scale-110">
-                    <ArrowUpRightIcon size={20} />
-                  </div>
-                  <span className="border-brand border-b text-sm font-black tracking-widest uppercase italic">
-                    career@fashionfriday.com
-                  </span>
-                </div>
+                </a>
               </div>
             </div>
 
