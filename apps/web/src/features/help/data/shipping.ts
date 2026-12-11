@@ -47,8 +47,8 @@ export const shippingData: ShippingSection[] = [
     description: 'How your payment option applies to shipping.',
     details: [
       'Prepaid orders: Free pan-India shipping',
-      'COD orders: ₹200 advance deposit via Razorpay (deducted from balance)',
-      'COD is available only on COD-eligible products',
+      'COD orders: ₹200 extra non-refundable COD shipping fee paid upfront via Razorpay (not included in product price); full product amount due on delivery',
+      'COD courier costs are higher than standard delivery; upfront collection prevents shipping loss on cancellations/RTOs (eligible items only)',
     ],
   },
   {

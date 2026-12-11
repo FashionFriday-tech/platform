@@ -28,13 +28,13 @@ export const paymentData: PaymentSection[] = [
   },
   {
     id: 'cod-security',
-    title: 'COD Advance Deposit',
+    title: 'COD Shipping Charge',
     icon: BanknoteIcon,
-    description: 'How Cash on Delivery (COD) confirmation works.',
+    description: 'Extra COD courier & handling fee paid upfront.',
     details: [
-      '₹200 advance deposit paid online via Razorpay on COD-eligible items',
-      'Deducted from your total order balance due at delivery',
-      'COD availability depends on product eligibility at checkout',
+      '₹200 extra non-refundable COD shipping fee paid online via Razorpay (not included in product price)',
+      'Full product amount is payable in cash/UPI upon doorstep delivery',
+      'COD shipping costs are higher than standard prepaid delivery; upfront payment covers courier loss if cancelled',
     ],
   },
   {

@@ -646,19 +646,20 @@ export function PaymentStep() {
                 </div>
                 <div className="space-y-1">
                   <p className="text-xs font-bold tracking-wide text-orange-600 uppercase">
-                    COD Policy: ₹{payableAmount} Advance (Deducted from Total)
+                    COD Policy: ₹{payableAmount} Extra COD Shipping Fee
                   </p>
                   <p className="text-xs leading-relaxed text-orange-900/80 dark:text-orange-200/80">
-                    Why ₹{payableAmount} advance? It confirms genuine orders and prevents fake COD
-                    bookings.{' '}
+                    Why ₹{payableAmount} upfront? COD courier &amp; handling costs are higher than
+                    standard delivery, and collecting it now covers shipping if an order is
+                    cancelled.{' '}
                     <span className="font-bold text-orange-600 dark:text-orange-400">
-                      ₹{payableAmount} is deducted from your bill
+                      It is not included in the product price
                     </span>
-                    —you pay only{' '}
+                    —you pay the full product amount of{' '}
                     <span className="font-bold text-orange-600 dark:text-orange-400">
                       ₹{balanceDue}
                     </span>{' '}
-                    in cash on delivery.
+                    on delivery (Prepaid ships FREE).
                   </p>
                 </div>
                 <span className="text-background absolute -top-4 left-5 rounded-t-4xl bg-orange-500 px-8 text-xs font-semibold tracking-wider uppercase">
@@ -788,11 +789,11 @@ export function PaymentStep() {
                   {paymentMethod === 'cod' ? (
                     <>
                       <div className="flex justify-between text-orange-500">
-                        <span>Online Advance Deposit</span>
+                        <span>COD Shipping Fee (Pay Now)</span>
                         <span>₹{payableAmount}</span>
                       </div>
                       <div className="flex justify-between text-zinc-400">
-                        <span>Balance Due on Delivery</span>
+                        <span>Product Amount Due on Delivery</span>
                         <span>₹{balanceDue}</span>
                       </div>
                     </>
@@ -885,8 +886,8 @@ export function PaymentStep() {
                 </p>
                 <p>
                   <span className="font-black text-orange-500">COD (Cash on Delivery):</span>{' '}
-                  Requires a ₹200 advance deposit online to confirm the order. The remaining balance
-                  is payable in cash upon doorstep delivery.
+                  Requires an extra ₹200 non-refundable COD shipping charge online now (not included
+                  in product price). The full product amount is payable on doorstep delivery.
                 </p>
               </div>
             </motion.div>

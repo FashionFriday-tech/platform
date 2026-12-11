@@ -62,11 +62,11 @@ export const termsData: TermItem[] = [
   },
   {
     id: '06',
-    title: 'COD Advance Deposit',
-    desc: 'Pre-Dispatch Confirmation',
+    title: 'COD Shipping Charge',
+    desc: 'Extra Non-Refundable Fee',
     icon: ShieldCheckIcon,
     content:
-      'COD-eligible orders require a ₹200 advance deposit paid online via Razorpay. This ₹200 deposit is deducted from your total order balance due at delivery.',
+      'COD-eligible orders require an extra ₹200 non-refundable COD shipping & handling fee paid online via Razorpay. Because COD shipping costs more than standard prepaid delivery, this fee covers courier expenses on cancellations/RTOs and is NOT included in or deducted from the product price—the full product amount is payable on delivery.',
   },
   {
     id: '07',

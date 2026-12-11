@@ -84,8 +84,9 @@ export function AboutPage() {
 
               <p className="text-white">
                 Customers can shop directly online with free prepaid shipping via Razorpay (UPI,
-                cards, netbanking) or Cash on Delivery (₹200 advance deposit on eligible items), and
-                reach our support team anytime on WhatsApp (+91 75589 69093).
+                cards, netbanking) or Cash on Delivery (₹200 extra COD shipping fee paid upfront on
+                eligible items, with the full product amount payable on delivery), and reach our
+                support team anytime on WhatsApp (+91 75589 69093).
               </p>
             </div>
           </div>

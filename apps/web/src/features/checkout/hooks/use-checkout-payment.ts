@@ -144,11 +144,13 @@ export function useCheckoutPayment() {
     }
   }, [isCodEligible, paymentMethod]);
 
-  // For COD, the amount to collect online right now is ₹200 (or baseTotal if under ₹200 for testing)
-  const codPayableNow = Math.min(codAdvanceAmount, baseTotal > 0 ? baseTotal : codAdvanceAmount);
+  // For COD, ₹200 is an extra non-refundable COD shipping/handling fee paid online now;
+  // the full product amount (baseTotal) is payable upon delivery.
+  const codServiceFee = paymentMethod === 'cod' ? codAdvanceAmount : 0;
+  const codPayableNow = codAdvanceAmount;
   const payableAmount = paymentMethod === 'cod' ? codPayableNow : baseTotal;
-  const balanceDue = paymentMethod === 'cod' ? Math.max(0, baseTotal - codPayableNow) : 0;
-  const totalAmount = baseTotal;
+  const balanceDue = paymentMethod === 'cod' ? baseTotal : 0;
+  const totalAmount = baseTotal + codServiceFee;
 
   useEffect(() => {
     console.log('[useCheckoutPayment] Calculated pricing:', {
@@ -172,7 +174,7 @@ export function useCheckoutPayment() {
     setShippingAddress,
     isLoadingAddress,
     baseTotal,
-    codServiceFee: 0,
+    codServiceFee,
     codAdvanceAmount,
     codPayableNow,
     payableAmount,
