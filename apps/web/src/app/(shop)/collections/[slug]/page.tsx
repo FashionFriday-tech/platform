@@ -37,12 +37,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   }
 
+  const isEmpty = (collection.productCount ?? 0) <= 0;
+
   return buildPageMetadata({
     title: `${collection.name} Collection`,
-    description: `Explore the ${collection.name} collection at Fashion Friday. Shop curated streetwear, sneakers & accessories with Pan-India Cash on Delivery (COD) and 7-day returns.`,
+    description: `Explore the ${collection.name} collection at Fashion Friday. Shop curated streetwear, sneakers & accessories across India.`,
     path: `/collections/${slug}`,
     image: collection.image || undefined,
     keywords: [collection.name, `${collection.name} India`, 'Fashion Friday collection'],
+    noIndex: isEmpty,
   });
 }
 

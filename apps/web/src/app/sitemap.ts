@@ -126,7 +126,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seenUrls = new Set(entries.map((e) => e.url));
 
   for (const col of collections) {
-    if (!col?.slug) {
+    if (!col?.slug || (col.productCount ?? 0) <= 0) {
       continue;
     }
     const url = `${SITE_URL}/collections/${encodeURIComponent(col.slug.toLowerCase())}`;
