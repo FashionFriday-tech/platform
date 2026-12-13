@@ -32,7 +32,14 @@ export function CategoryCard({ category, onEdit, onDelete }: CategoryCardProps) 
           <div className="absolute inset-0 bg-black/10 transition-opacity group-hover:bg-black/30" />
 
           <div className="absolute right-0 bottom-0 left-0 flex flex-col gap-1 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 pt-12">
-            <h3 className="text-lg font-bold text-white drop-shadow-sm">{category.name}</h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-lg font-bold text-white drop-shadow-sm">{category.name}</h3>
+              {category.gender === 'Unisex' && (
+                <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase backdrop-blur-sm">
+                  Unisex
+                </span>
+              )}
+            </div>
             <div className="flex items-center gap-1.5 text-sm font-medium text-white/90 drop-shadow-sm">
               <PackageIcon className="h-4 w-4" />
               <span>{category.productCount} Products</span>

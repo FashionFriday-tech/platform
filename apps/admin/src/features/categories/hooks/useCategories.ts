@@ -130,9 +130,8 @@ export function useCategories() {
             name: c.name,
             slug: c.slug,
             image: c.image ?? '',
-            gender: (rawGender.charAt(0).toUpperCase() + rawGender.slice(1).toLowerCase()) as
-              | 'Men'
-              | 'Women',
+            gender: (rawGender.charAt(0).toUpperCase() +
+              rawGender.slice(1).toLowerCase()) as ProductCategory['gender'],
             productCount: c._count?.products ?? c.productCount ?? 0,
             sizes: Array.isArray(c.sizes) ? c.sizes : [],
           };
@@ -149,7 +148,9 @@ export function useCategories() {
   }, []);
 
   const filteredCategories = useMemo(() => {
-    let result = categories.filter((cat) => cat.gender === selectedGender);
+    let result = categories.filter(
+      (cat) => cat.gender === selectedGender || cat.gender === 'Unisex',
+    );
 
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
@@ -161,7 +162,9 @@ export function useCategories() {
 
   const handleReorderCategories = async (reorderedFiltered: ProductCategory[]) => {
     // Merge reordered subset into overall categories array
-    const otherCategories = categories.filter((c) => c.gender !== selectedGender);
+    const otherCategories = categories.filter(
+      (c) => c.gender !== selectedGender && c.gender !== 'Unisex',
+    );
     const newCategories = [...reorderedFiltered, ...otherCategories];
 
     setCategories(newCategories);
@@ -215,9 +218,8 @@ export function useCategories() {
             name: updated.name,
             slug: updated.slug,
             image: updated.image ?? '',
-            gender: (rawGender.charAt(0).toUpperCase() + rawGender.slice(1).toLowerCase()) as
-              | 'Men'
-              | 'Women',
+            gender: (rawGender.charAt(0).toUpperCase() +
+              rawGender.slice(1).toLowerCase()) as ProductCategory['gender'],
             sizes: updated.sizes ?? savedCategory.sizes ?? [],
           };
 
@@ -245,9 +247,8 @@ export function useCategories() {
             name: created.name,
             slug: created.slug,
             image: created.image ?? '',
-            gender: (rawGender.charAt(0).toUpperCase() + rawGender.slice(1).toLowerCase()) as
-              | 'Men'
-              | 'Women',
+            gender: (rawGender.charAt(0).toUpperCase() +
+              rawGender.slice(1).toLowerCase()) as ProductCategory['gender'],
             productCount: 0,
             sizes: created.sizes ?? savedCategory.sizes ?? [],
           },
