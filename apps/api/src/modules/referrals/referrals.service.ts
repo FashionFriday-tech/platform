@@ -42,8 +42,10 @@ export class ReferralsService {
     private readonly prisma: PrismaService,
     private readonly configService: ConfigService,
   ) {
-    this.rewardAmount = Number(this.configService.get('REFERRAL_REWARD_AMOUNT', 100));
-    this.returnWindowDays = Number(this.configService.get('REFERRAL_RETURN_WINDOW_DAYS', 7));
+    const rawReward = Number(this.configService.get('REFERRAL_REWARD_AMOUNT', 100));
+    const rawDays = Number(this.configService.get('REFERRAL_RETURN_WINDOW_DAYS', 7));
+    this.rewardAmount = Number.isFinite(rawReward) && rawReward >= 0 ? rawReward : 100;
+    this.returnWindowDays = Number.isFinite(rawDays) && rawDays >= 0 ? rawDays : 7;
   }
 
   /**
@@ -307,8 +309,15 @@ export class ReferralsService {
    * Called when an order transitions to DELIVERED.
    * Sets releaseAfter = now + returnWindowDays so the reward unlocks only after the return period.
    */
-  async scheduleReleaseOnDelivery(tx: Prisma.TransactionClient, orderId: string): Promise<void> {
-    const releaseAfter = new Date(Date.now() + this.returnWindowDays * 24 * 60 * 60 * 1000);
+  async scheduleReleaseOnDelivery(
+    tx: Prisma.TransactionClient | PrismaService['db'],
+    orderId: string,
+  ): Promise<void> {
+    const days =
+      Number.isFinite(this.returnWindowDays) && this.returnWindowDays >= 0
+        ? this.returnWindowDays
+        : 7;
+    const releaseAfter = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
     await tx.referralReward.updateMany({
       where: {
         orderId,
@@ -323,7 +332,10 @@ export class ReferralsService {
    * Called when an order is cancelled or fully refunded.
    * Cancels any PENDING referral reward for that order.
    */
-  async cancelRewardForOrder(tx: Prisma.TransactionClient, orderId: string): Promise<void> {
+  async cancelRewardForOrder(
+    tx: Prisma.TransactionClient | PrismaService['db'],
+    orderId: string,
+  ): Promise<void> {
     await tx.referralReward.updateMany({
       where: {
         orderId,

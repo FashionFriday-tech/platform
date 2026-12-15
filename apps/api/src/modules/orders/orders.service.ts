@@ -1723,15 +1723,6 @@ export class OrdersService {
         },
       });
 
-      if (dto.status === OrderStatus.DELIVERED && existing.status !== OrderStatus.DELIVERED) {
-        await this.referralsService?.scheduleReleaseOnDelivery(tx, orderId);
-      } else if (
-        dto.status === OrderStatus.CANCELLED &&
-        existing.status !== OrderStatus.CANCELLED
-      ) {
-        await this.referralsService?.cancelRewardForOrder(tx, orderId);
-      }
-
       // 6. Update linked User record if customer name provided
       if (dto.customer?.name && existing.userId) {
         try {
@@ -1758,6 +1749,24 @@ export class OrdersService {
         }
       }
     });
+
+    // Run referral reward scheduling/cancellation outside the order transaction so a referral
+    // error or missing table never blocks marking an order DELIVERED or CANCELLED.
+    try {
+      if (dto.status === OrderStatus.DELIVERED && existing.status !== OrderStatus.DELIVERED) {
+        await this.referralsService?.scheduleReleaseOnDelivery(this.prisma.db, orderId);
+      } else if (
+        dto.status === OrderStatus.CANCELLED &&
+        existing.status !== OrderStatus.CANCELLED
+      ) {
+        await this.referralsService?.cancelRewardForOrder(this.prisma.db, orderId);
+      }
+    } catch (referralErr: unknown) {
+      this.logger.warn(
+        `[OrdersService] Non-fatal referral status sync warning for order ${orderId}:`,
+        referralErr,
+      );
+    }
 
     const updated = await this.findOne(orderId);
 
