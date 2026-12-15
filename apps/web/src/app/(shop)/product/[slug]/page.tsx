@@ -1,11 +1,8 @@
 import { type Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
 import { getBrands } from '@/features/brand';
-import ProductPageMaster, {
-  EditorialError,
-  getProductBySlug,
-  getSimilarProducts,
-} from '@/features/product';
+import ProductPageMaster, { getProductBySlug, getSimilarProducts } from '@/features/product';
 import { buildBreadcrumbJsonLd, buildPageMetadata, SITE_URL } from '@/lib/seo';
 
 interface Props {
@@ -40,14 +37,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProductBySlug(slug);
 
   if (!product) {
-    return { title: 'Product Not Found' };
+    return {
+      title: 'Product Not Found',
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
   }
 
   const title = product.marketing?.seoTitle || product.name;
   const description =
     product.marketing?.seoDescription ||
     product.description ||
-    `Shop ${product.name} at Fashion Friday. Pan-India COD, express dispatch & 7-day hassle-free returns.`;
+    `Shop ${product.name} at Fashion Friday. Free prepaid shipping, pan-India COD & 3–7 day delivery.`;
   const mainImage = product.media?.mainImage || '/images/placeholder.jpg';
   const collections = product.marketing?.collections || [];
   const brand = Array.isArray(product.brand)
@@ -71,7 +74,7 @@ export default async function Page({ params }: Props) {
   ]);
 
   if (!product) {
-    return <EditorialError slug={slug} />;
+    notFound();
   }
 
   const similarProducts = await getSimilarProducts(product.categoryId, product.id);
