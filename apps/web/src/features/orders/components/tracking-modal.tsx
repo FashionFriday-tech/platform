@@ -214,7 +214,7 @@ export function TrackingModal({
                 onClick={handleOpenUniversal}
                 className="bg-background-muted hover:bg-background-muted/80 text-foreground flex w-full items-center justify-center gap-2 rounded-2xl py-2.5 text-xs font-semibold transition-all active:scale-[0.98]"
               >
-                <span>Direct Pre-filled Tracking (17TRACK)</span>
+                <span>Direct Pre-filled Tracking (AfterShip)</span>
                 <ChevronRightIcon size={14} />
               </button>
             </div>

@@ -72,7 +72,7 @@ function getOfficialCourierUrl(courier: string, trackingId: string): string {
 
 function getUniversalTrackingUrl(trackingId: string): string {
   const cleanId = encodeURIComponent(trackingId.trim());
-  return `https://t.17track.net/en#nums=${cleanId}`;
+  return `https://www.aftership.com/track/${cleanId}`;
 }
 
 export function OrderCard({ order, item }: OrderCardProps) {
