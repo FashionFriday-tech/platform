@@ -116,11 +116,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getBrands().catch(() => []),
   ]);
 
+  const homepageImages = products
+    .map((p) => resolveImageUrl(p.mainImage))
+    .filter((url): url is string => Boolean(url))
+    .slice(0, 8);
+
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
     lastModified: route.path.startsWith('/help') ? STATIC_POLICY_LAST_MOD : now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
+    ...(route.path === '' && homepageImages.length > 0 ? { images: homepageImages } : {}),
   }));
 
   const seenUrls = new Set(entries.map((e) => e.url));
