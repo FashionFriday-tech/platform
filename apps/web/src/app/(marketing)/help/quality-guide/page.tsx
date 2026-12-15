@@ -5,9 +5,9 @@ import { QualityGuidePage } from '@/features/help';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Quality & Authenticity Guide',
+  title: 'Materials & Care Guide',
   description:
-    'Explore Fashion Friday’s quality standards, materials, fabric GSM, and multi-point inspection process before every dispatch.',
+    'Explore Fashion Friday’s product care tips, packaging standards, and pre-dispatch inspection across footwear, streetwear, and watches.',
   path: '/help/quality-guide',
 });
 

@@ -34,7 +34,7 @@ export default async function SnkrsPage() {
                 SNKRS Collection
               </h1>
               <p className="text-foreground-muted mx-auto mt-2.5 max-w-lg text-xs font-bold tracking-widest uppercase md:text-sm">
-                Authentic, limited-edition, and iconic sneaker drops
+                Trending, limited-edition, and iconic sneaker drops
               </p>
             </div>
           </section>

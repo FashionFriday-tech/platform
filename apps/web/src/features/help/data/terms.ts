@@ -38,11 +38,11 @@ export const termsData: TermItem[] = [
   },
   {
     id: '03',
-    title: 'Quality Tier Disclosure',
-    desc: 'Manufacturing Classification',
+    title: 'Product Specifications',
+    desc: 'Catalog & Listing Details',
     icon: InfoIcon,
     content:
-      'Quality grades (OG, Surplus, UA, etc.) are internal classifications. These are non-retail grades and are not brand-authorized. You acknowledge the tier selected.',
+      'Product photos, descriptions, and available variants are displayed on each product page. Please review sizing and product details before placing an order.',
   },
   {
     id: '04',

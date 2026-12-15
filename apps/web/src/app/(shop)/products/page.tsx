@@ -28,7 +28,7 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
     return buildPageMetadata({
       title: 'Products Catalogue',
       description:
-        'Explore authentic hype sneakers, streetwear, watches, and luxury clogs at Fashion Friday. Pan-India Cash on Delivery (COD) & 7-day returns.',
+        'Explore trending sneakers, streetwear, watches, and clogs at Fashion Friday. Free prepaid shipping & pan-India Cash on Delivery (COD).',
       path: '/products',
     });
   }
@@ -36,7 +36,7 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
   return {
     ...buildPageMetadata({
       title: `Products: "${query}"`,
-      description: `Shop products matching "${query}" at Fashion Friday. Authentic sneakers, streetwear, and luxury drops with Pan-India COD.`,
+      description: `Shop products matching "${query}" at Fashion Friday. Trending sneakers, streetwear, watches, and clogs with pan-India COD.`,
       path: `/products?q=${encodeURIComponent(query)}`,
       noIndex: true,
     }),
