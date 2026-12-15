@@ -5,9 +5,9 @@ import { QualityGuidePage } from '@/features/help';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Materials & Care Guide',
+  title: 'Quality Guide',
   description:
-    'Explore Fashion Friday’s product care tips, packaging standards, and pre-dispatch inspection across footwear, streetwear, and watches.',
+    'Understand Fashion Friday’s product quality tiers (OG, Surplus, UA, Semi-UA, 10A, 7A), materials, and pre-dispatch inspection.',
   path: '/help/quality-guide',
 });
 

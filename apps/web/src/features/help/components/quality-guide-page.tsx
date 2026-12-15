@@ -1,107 +1,176 @@
 'use client';
-import React from 'react';
 
-import { BoxIcon, ShieldCheckIcon, SparklesIcon, TruckIcon } from '@ff/ui';
+import React, { useState } from 'react';
 
-const CARE_SECTIONS = [
-  {
-    id: 'footwear',
-    title: 'Footwear & Sneakers',
-    subtitle: 'Care & Inspection',
-    icon: SparklesIcon,
-    points: [
-      'Checked for clean stitching, sole bonding, and matching pair sizing before dispatch.',
-      'Spot-clean uppers with a soft brush and mild soap; avoid machine washing.',
-      'Store in a cool, dry place away from direct sunlight to preserve color and shape.',
-    ],
-  },
-  {
-    id: 'apparel',
-    title: 'Streetwear & Apparel',
-    subtitle: 'Fabric & Wash Care',
-    icon: BoxIcon,
-    points: [
-      'Wash inside out in cold water on a gentle cycle to protect prints and embroidery.',
-      'Avoid harsh bleach or high-heat tumble drying; air dry in shade.',
-      'Check our Size Guide for chest and length measurements before ordering.',
-    ],
-  },
-  {
-    id: 'watches',
-    title: 'Watches & Accessories',
-    subtitle: 'Protective Packaging',
-    icon: ShieldCheckIcon,
-    points: [
-      'Every watch and accessory is packed in cushioned protective boxing for safe transit.',
-      'Wipe metal straps and cases with a dry microfiber cloth after wear.',
-      'Keep away from strong magnets and harsh perfumes to maintain finish.',
-    ],
-  },
-  {
-    id: 'dispatch',
-    title: 'Pre-Dispatch Check',
-    subtitle: 'Every Order',
-    icon: TruckIcon,
-    points: [
-      'Each order is checked for correct size, colorway, and condition prior to packing.',
-      'Record a continuous, uncut 360° unboxing video from the sealed parcel for any transit issue.',
-      'Reach our support team on WhatsApp (+91 75589 69093) within 7 days of delivery.',
-    ],
-  },
-];
+import { ActivityIcon, ArrowDownIconIOS, FootprintsIcon, ShieldCheckIcon, WatchIcon } from '@ff/ui';
+
+import { ProductQuality } from '@/features/help/data/quality';
+
+// 1. Define the valid keys strictly based on your data
+type QualityCategory = keyof typeof ProductQuality;
 
 export function QualityGuidePage() {
+  // 2. Initialize with the strict type
+  const [activeCat, setActiveCat] = useState<QualityCategory>('footwear');
+
   return (
-    <div className="bg-background text-foreground selection:bg-brand min-h-screen pb-32 transition-colors duration-500 selection:text-black">
-      <header className="mx-auto max-w-6xl px-6 pt-32 pb-16 text-center">
-        <div className="border-border bg-background-muted text-foreground-subtle mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[10px] font-black tracking-[0.3em] uppercase">
-          Product Care &amp; Inspection
+    <div className="selection:bg-brand min-h-screen bg-[#050505] pb-32 font-sans text-[#f0f0f0] selection:text-black">
+      {/* 1. NEURAL HEADER */}
+      <header className="mx-auto flex h-screen max-w-7xl flex-col items-center justify-center px-6 pb-20 text-center">
+        <div className="bg-brand/10 border-brand/20 mb-10 flex items-center gap-2 rounded-full border px-5 py-2">
+          <ActivityIcon size={12} className="text-brand" />
+          <span className="text-brand text-[9px] font-black tracking-[0.4em] uppercase">
+            Quality Classification System
+          </span>
         </div>
-        <h1 className="text-5xl leading-[0.9] font-black tracking-tighter uppercase italic md:text-7xl">
-          Materials &amp; <span className="text-brand">Care Guide.</span>
+
+        <h1 className="mb-8 text-6xl leading-[0.72] font-black tracking-tighter uppercase md:text-[9vw]">
+          Product <br />
+          <span className="text-foreground/20 italic">Quality Guide</span>
         </h1>
-        <p className="text-foreground-muted mx-auto mt-6 max-w-xl text-sm leading-relaxed font-medium">
-          How we inspect and pack your orders before dispatch, plus simple care tips to keep your
-          sneakers, streetwear, and watches looking fresh.
+
+        <p className="max-w-2xl text-[11px] leading-relaxed font-bold tracking-widest uppercase opacity-50 md:text-xs">
+          Understand the real difference between <span className="text-foreground">OG</span>,{' '}
+          <span className="text-foreground">Surplus</span>,
+          <span className="text-foreground">7A</span> and other grades. <br />
+          No marketing lies. Just manufacturing truth.
         </p>
+        <div className="absolute bottom-30 left-1/2 -translate-x-1/2 transform animate-bounce md:bottom-20">
+          <ArrowDownIconIOS size={32} className="text-foreground-muted" />
+        </div>
       </header>
 
-      <main className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-6 md:grid-cols-2">
-        {CARE_SECTIONS.map((section) => {
-          const Icon = section.icon;
-          return (
-            <div
-              key={section.id}
-              className="border-border bg-background-muted/30 flex flex-col justify-between rounded-[2.5rem] border p-8 md:p-10"
+      {/* 2. CATEGORY NAV */}
+      <nav className="mb-24 flex justify-center px-6">
+        <div className="flex gap-1 overflow-x-auto rounded-full border border-white/5 bg-[#0f0f0f] p-1.5 shadow-2xl">
+          {(Object.keys(ProductQuality) as QualityCategory[]).map((cat) => (
+            <button
+              key={cat}
+              onClick={() => {
+                setActiveCat(cat);
+              }}
+              className={`rounded-full px-12 py-4 text-[10px] font-black tracking-widest whitespace-nowrap uppercase transition-all ${
+                activeCat === cat
+                  ? 'bg-brand text-black shadow-[0_0_30_rgba(var(--brand-rgb),0.3)]'
+                  : 'opacity-30 hover:opacity-100'
+              }`}
             >
-              <div>
-                <div className="mb-6 flex items-center justify-between">
-                  <div className="bg-background border-border text-brand rounded-2xl border p-3.5">
-                    <Icon size={22} />
-                  </div>
-                  <span className="text-foreground-subtle text-[10px] font-black tracking-widest uppercase">
-                    {section.subtitle}
+              <div className="flex items-center gap-2">
+                {cat === 'footwear' && <FootprintsIcon size={14} />}
+                {cat === 'watches' && <WatchIcon size={14} />}
+                {cat.toLowerCase() === 'apparel' && <WatchIcon size={14} />}
+                {cat}
+              </div>
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {/* 3. PROTOCOL LIST */}
+      <main className="mx-auto max-w-6xl space-y-6 px-6">
+        {(Object.prototype.hasOwnProperty.call(ProductQuality, activeCat)
+          ? ProductQuality[activeCat]
+          : []
+        ).map((item) => (
+          <div
+            key={item.id}
+            className={`group relative flex flex-col items-center gap-10 overflow-hidden rounded-[2.8rem] border bg-[#0a0a0a] p-8 transition-all duration-700 md:flex-row md:p-12 ${
+              item.id === 'og'
+                ? 'border-brand/40 from-brand/5 bg-linear-to-br to-transparent'
+                : 'hover:border-brand/30 border-white/5'
+            }`}
+          >
+            <div className="flex shrink-0 flex-col items-center justify-center">
+              <div className="relative flex h-28 w-28 items-center justify-center">
+                <svg className="absolute inset-0 h-full w-full -rotate-90">
+                  <circle
+                    cx="56"
+                    cy="56"
+                    r="50"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    fill="transparent"
+                    className="text-white/5"
+                  />
+                  <circle
+                    cx="56"
+                    cy="56"
+                    r="50"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    fill="transparent"
+                    className="text-brand"
+                    strokeDasharray="314"
+                    strokeDashoffset={314 - (314 * parseInt(item.accuracy)) / 100}
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span className="text-lg font-black italic">{item.accuracy}</span>
+              </div>
+              <p className="mt-4 text-[7px] font-black tracking-widest uppercase opacity-30">
+                Accuracy
+              </p>
+            </div>
+
+            <div className="flex-1 space-y-4 text-center md:text-left">
+              <div className="space-y-1">
+                <span className="text-brand text-[9px] font-black tracking-[0.4em] uppercase">
+                  {item.tier}
+                </span>
+                <h3 className="text-4xl leading-none font-black tracking-tighter uppercase italic md:text-5xl">
+                  {item.name}
+                </h3>
+              </div>
+              <p className="max-w-lg text-[12px] leading-relaxed font-medium uppercase italic opacity-50">
+                {item.detail}
+              </p>
+            </div>
+
+            <div className="grid w-full shrink-0 grid-cols-1 gap-2 md:w-56">
+              {item.tech.map((t) => (
+                <div
+                  key={t}
+                  className="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/5 px-5 py-2.5"
+                >
+                  <div className="bg-brand h-1.5 w-1.5 rounded-full shadow-[0_0_8px_rgba(var(--brand-rgb),0.8)]" />
+                  <span className="text-[9px] font-black tracking-widest uppercase opacity-60">
+                    {t}
                   </span>
                 </div>
-                <h2 className="mb-5 text-2xl font-black tracking-tight uppercase italic">
-                  {section.title}
-                </h2>
-                <ul className="space-y-3">
-                  {section.points.map((point) => (
-                    <li
-                      key={point}
-                      className="text-foreground-muted flex items-start gap-2.5 text-xs leading-relaxed font-medium"
-                    >
-                      <span className="bg-brand mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+              ))}
+            </div>
+          </div>
+        ))}
+      </main>
+
+      {/* 4. THE SURPLUS EXPLAINER */}
+      <section className="mx-auto mt-24 max-w-6xl px-6">
+        <div className="bg-foreground text-background relative overflow-hidden rounded-[3.5rem] p-8 md:p-20">
+          <div className="absolute top-0 right-0 p-10 opacity-5">
+            <ShieldCheckIcon size={350} />
+          </div>
+          <div className="relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-2">
+            <h2 className="text-6xl leading-[0.8] font-black tracking-tighter uppercase italic md:text-8xl">
+              Factory <br /> Exit <br /> Status.
+            </h2>
+            <div className="flex flex-col justify-center space-y-6">
+              <p className="text-xl leading-tight font-bold uppercase italic">
+                Surplus units are NOT reconstructions. They are genuine products that exited the
+                production cycle due to over-stocking, seasonal expiration, or minor aesthetic QC
+                failures.
+              </p>
+              <div className="flex gap-4">
+                <div className="rounded-full bg-black px-5 py-2 text-[10px] font-black tracking-widest text-white uppercase">
+                  Liquidated Stock
+                </div>
+                <div className="rounded-full bg-black px-5 py-2 text-[10px] font-black tracking-widest text-white uppercase">
+                  Authentic DNA
+                </div>
               </div>
             </div>
-          );
-        })}
-      </main>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
