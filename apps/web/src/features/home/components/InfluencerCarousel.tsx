@@ -176,6 +176,23 @@ export default function TrendingCoverflowPage({ initialCampaigns }: { initialCam
     return null;
   }
 
+  const handlePartnerClick = (rawLink: string) => {
+    const trimmed = (rawLink || '').trim();
+    if (!trimmed) {
+      return;
+    }
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+      window.open(trimmed, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (trimmed.startsWith('/')) {
+      router.push(trimmed);
+      return;
+    }
+    // External domain entered without protocol (e.g. "instagram.com/fashionfriday.in")
+    window.open(`https://${trimmed}`, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <section ref={sectionRef} className="bg w-full overflow-hidden py-12 sm:py-24">
       <div className="container mx-auto mb-6 flex flex-col items-center justify-center gap-4 px-6 sm:mb-16 md:flex-row md:items-end">
@@ -226,7 +243,7 @@ export default function TrendingCoverflowPage({ initialCampaigns }: { initialCam
                     <div
                       onClick={(e) => {
                         e.stopPropagation();
-                        router.push(product.link);
+                        handlePartnerClick(product.link);
                       }}
                       className={`flex h-16 w-16 scale-110 items-center justify-center rounded-full border-2 border-white text-white opacity-100 shadow-lg backdrop-blur-xs transition-all duration-500 ease-out group-hover:bg-white group-hover:text-black hover:scale-125`}
                     >
