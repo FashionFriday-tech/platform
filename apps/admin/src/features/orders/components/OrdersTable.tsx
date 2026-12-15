@@ -229,15 +229,28 @@ export function OrdersTable({ orders, sortField, sortDirection, onSort }: Orders
                       order.tracking?.courierService,
                       order.tracking?.trackingId,
                     );
+                    const hasValidUrl = url !== '#';
                     return (
                       <a
-                        href={url ?? '#'}
+                        href={url}
                         onClick={(e) => {
                           e.stopPropagation();
+                          if (!hasValidUrl) {
+                            e.preventDefault();
+                          }
                         }}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex w-24 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-500 active:scale-95"
+                        target={hasValidUrl ? '_blank' : undefined}
+                        rel={hasValidUrl ? 'noreferrer' : undefined}
+                        title={
+                          hasValidUrl
+                            ? `Track ${order.tracking?.trackingId}`
+                            : 'No tracking ID assigned'
+                        }
+                        className={`inline-flex w-24 items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm transition-all ${
+                          hasValidUrl
+                            ? 'bg-blue-600 text-white hover:bg-blue-500 active:scale-95'
+                            : 'cursor-not-allowed bg-black/10 text-black/40 dark:bg-white/10 dark:text-white/40'
+                        }`}
                       >
                         <svg
                           className="h-3 w-3"

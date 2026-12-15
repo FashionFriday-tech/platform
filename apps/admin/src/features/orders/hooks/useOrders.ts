@@ -181,6 +181,10 @@ export function useOrders() {
           },
           total: Number(o.finalAmount || o.totalAmount || 0),
           paymentType: o.paymentMethod?.toLowerCase() === 'cod' ? 'cod' : 'prepaid',
+          tracking: {
+            trackingId: o.trackingNumber || o.tracking?.trackingId || '',
+            courierService: o.courierPartner || o.tracking?.courierService || '',
+          },
           items:
             o.items?.map((item: any) => ({
               ...item,
