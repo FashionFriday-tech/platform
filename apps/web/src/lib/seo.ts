@@ -92,12 +92,18 @@ export function buildCollectionJsonLd({
   name,
   description,
   path,
+  images,
+  items,
 }: {
   name: string;
   description: string;
   path: string;
+  images?: string[];
+  items?: { name: string; url: string; image?: string }[];
 }) {
   const url = `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+  const validImages = (images || []).filter(Boolean);
+
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -108,6 +114,22 @@ export function buildCollectionJsonLd({
     isPartOf: {
       '@id': `${SITE_URL}/#website`,
     },
+    ...(validImages.length > 0 ? { image: validImages } : {}),
+    ...(items && items.length > 0
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: items.length,
+            itemListElement: items.map((item, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              url: item.url,
+              name: item.name,
+              ...(item.image ? { image: item.image } : {}),
+            })),
+          },
+        }
+      : {}),
   };
 }
 

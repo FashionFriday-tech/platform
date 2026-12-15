@@ -126,7 +126,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: route.path.startsWith('/help') ? STATIC_POLICY_LAST_MOD : now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
-    ...(route.path === '' && homepageImages.length > 0 ? { images: homepageImages } : {}),
+    ...((route.path === '' || route.path === '/new-arrivals') && homepageImages.length > 0
+      ? { images: homepageImages }
+      : {}),
   }));
 
   const seenUrls = new Set(entries.map((e) => e.url));

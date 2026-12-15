@@ -1,8 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
 
+import { getProductsByBrand } from '@/data/filter-engine';
 import { BrandCatalog, getBrandBySlug, getBrands } from '@/features/brand';
-import { buildBreadcrumbJsonLd, buildCollectionJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildCollectionJsonLd,
+  buildPageMetadata,
+  SITE_URL,
+} from '@/lib/seo';
 
 interface Props {
   params: Promise<{ brand: string }>;
@@ -31,27 +37,55 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { brand } = await params;
-  const brandData = await getBrandBySlug(brand);
+  const [brandData, brandProducts] = await Promise.all([
+    getBrandBySlug(brand),
+    getProductsByBrand(brand, 0, 4).catch(() => []),
+  ]);
   const displayName = brandData?.name || formatLabel(brand);
+  const productImages = brandProducts
+    .map((p) => p.media?.mainImage)
+    .filter((img): img is string => Boolean(img?.trim()));
 
-  return buildPageMetadata({
+  const baseMeta = buildPageMetadata({
     title: `Buy ${displayName} Online India`,
-    description: `Shop authentic ${displayName} sneakers, streetwear & accessories at Fashion Friday. Pan-India Cash on Delivery (COD), express dispatch & 7-day returns.`,
+    description: `Shop ${displayName} sneakers, streetwear & accessories at Fashion Friday. Pan-India Cash on Delivery (COD) & free prepaid shipping.`,
     path: `/brands/${brand}`,
-    image: brandData?.logo || undefined,
+    image: productImages[0] || brandData?.logo || undefined,
     keywords: [displayName, `${displayName} India`, `Buy ${displayName} online`, 'Fashion Friday'],
   });
+
+  if (productImages.length > 1 && baseMeta.openGraph) {
+    baseMeta.openGraph.images = productImages.map((url) => ({
+      url,
+      alt: `${displayName} at Fashion Friday`,
+    }));
+  }
+
+  return baseMeta;
 }
 
 export default async function Page({ params }: Props) {
   const { brand } = await params;
-  const brandData = await getBrandBySlug(brand);
+  const [brandData, brandProducts] = await Promise.all([
+    getBrandBySlug(brand),
+    getProductsByBrand(brand, 0, 8).catch(() => []),
+  ]);
   const displayName = brandData?.name || formatLabel(brand);
+
+  const productImages = brandProducts
+    .map((p) => p.media?.mainImage)
+    .filter((img): img is string => Boolean(img?.trim()));
 
   const collectionJsonLd = buildCollectionJsonLd({
     name: displayName,
     description: `Shop ${displayName} products at Fashion Friday.`,
     path: `/brands/${brand}`,
+    images: productImages,
+    items: brandProducts.map((p) => ({
+      name: p.name,
+      url: `${SITE_URL}/product/${p.slug}`,
+      image: p.media?.mainImage,
+    })),
   });
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
