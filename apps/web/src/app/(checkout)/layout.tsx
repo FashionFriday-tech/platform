@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 
 export const metadata = {
-  title: 'Checkout | Fashion Friday',
+  title: 'Checkout',
   description:
     'Complete your order quickly and securely at Fashion Friday. Enter shipping details, choose payment, and confirm your purchase.',
   openGraph: {

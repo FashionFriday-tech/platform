@@ -1,6 +1,7 @@
 import React from 'react';
 import { type Metadata } from 'next';
 
+import { getProductsByCollection } from '@/data/filter-engine';
 import { CollectionDetails } from '@/features/collections';
 import { getAllCollections, getCollectionBySlug } from '@/features/collections/services/queries';
 import { buildBreadcrumbJsonLd, buildCollectionJsonLd, buildPageMetadata } from '@/lib/seo';
@@ -26,7 +27,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
-  const collection = await getCollectionBySlug(decodedSlug);
+  const [collection, products] = await Promise.all([
+    getCollectionBySlug(decodedSlug),
+    getProductsByCollection(decodedSlug).catch(() => []),
+  ]);
 
   if (!collection) {
     return buildPageMetadata({
@@ -37,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   }
 
-  const isEmpty = (collection.productCount ?? 0) <= 0;
+  const isEmpty = (collection.productCount ?? 0) <= 0 || products.length === 0;
 
   return buildPageMetadata({
     title: `${collection.name} Collection`,

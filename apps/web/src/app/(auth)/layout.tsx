@@ -7,7 +7,7 @@ import ImageCarousel from '@/components/ui/sections/ImageCarousel';
 import '@/app/globals.css';
 
 export const metadata: Metadata = {
-  title: 'Sign in | Fashion Friday',
+  title: 'Sign In',
   description: 'Secure login and account access for Fashion Friday customers.',
   robots: {
     index: false,
