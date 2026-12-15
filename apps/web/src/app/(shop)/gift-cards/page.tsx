@@ -5,7 +5,7 @@ import { GiftCardsPage } from '@/features/gift-cards';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Fashion Friday Gift Cards',
+  title: 'Digital Gift Cards',
   description:
     'Send Fashion Friday digital gift cards for sneakers, oversized streetwear, watches, and clogs across India.',
   path: '/gift-cards',

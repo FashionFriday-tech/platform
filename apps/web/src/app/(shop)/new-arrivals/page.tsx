@@ -3,32 +3,17 @@ import type { Metadata } from 'next';
 
 import { getNewArrivalsProducts } from '@/data/filter-engine';
 import { CatalogueClient } from '@/features/catalogue';
+import { buildPageMetadata } from '@/lib/seo';
 
 // Production standard: 1h ISR cache, updated instantly via on-demand tag revalidation
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
-  title: 'New Arrivals | Fashion Friday',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'New Arrivals — Latest Streetwear & Sneaker Drops',
   description:
-    'Explore the freshest drops at Fashion Friday. Shop newly arrived sneakers, streetwear, watches, and luxury apparel.',
-  alternates: {
-    canonical: 'https://fashionfriday.in/new-arrivals',
-  },
-  openGraph: {
-    title: 'New Arrivals | Fashion Friday',
-    description:
-      'Explore the freshest drops at Fashion Friday. Shop newly arrived sneakers, streetwear, watches, and luxury apparel.',
-    url: 'https://fashionfriday.in/new-arrivals',
-    siteName: 'Fashion Friday',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'New Arrivals | Fashion Friday',
-    description:
-      'Explore the freshest drops at Fashion Friday. Shop newly arrived sneakers, streetwear, watches, and luxury apparel.',
-  },
-};
+    'Explore the freshest drops at Fashion Friday. Shop newly arrived sneakers, streetwear, watches, and oversized apparel across India.',
+  path: '/new-arrivals',
+});
 
 export default async function NewArrivalsPage() {
   // Fetch initial batch of newest arrivals (dynamic pagination loads subsequent pages on demand)

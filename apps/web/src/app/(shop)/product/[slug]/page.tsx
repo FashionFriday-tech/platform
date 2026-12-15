@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProductBySlug(slug);
 
   if (!product) {
-    return { title: 'Product Not Found | Fashion Friday' };
+    return { title: 'Product Not Found' };
   }
 
   const title = product.marketing?.seoTitle || product.name;

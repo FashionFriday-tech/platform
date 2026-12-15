@@ -2,11 +2,14 @@ import React from 'react';
 import type { Metadata } from 'next';
 
 import { CollectionsPage } from '@/features/collections';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Collections | Fashion Friday',
-  description: 'Explore all of our fashion collections.',
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Curated Collections',
+  description:
+    'Explore curated streetwear, sneaker, watch, and accessory collections at Fashion Friday India.',
+  path: '/collections',
+});
 
 export default async function CollectionsRoute() {
   const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3002';

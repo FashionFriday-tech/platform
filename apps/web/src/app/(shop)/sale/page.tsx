@@ -3,18 +3,17 @@ import type { Metadata } from 'next';
 
 import { getNewArrivalsProducts } from '@/data/filter-engine';
 import { CatalogueClient } from '@/features/catalogue';
+import { buildPageMetadata } from '@/lib/seo';
 
 // Production standard: 1h ISR cache, updated instantly via on-demand tag revalidation
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
-  title: 'Sale & Special Offers | Fashion Friday',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Sale & Special Offers',
   description:
-    'Discover exclusive deals and discounted drops across sneakers, streetwear, and luxury essentials at Fashion Friday.',
-  alternates: {
-    canonical: 'https://fashionfriday.in/sale',
-  },
-};
+    'Discover exclusive deals and discounted drops across sneakers, streetwear, watches, and clogs at Fashion Friday.',
+  path: '/sale',
+});
 
 export default async function SalePage() {
   const products = await getNewArrivalsProducts(24, 0);
