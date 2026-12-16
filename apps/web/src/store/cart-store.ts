@@ -10,6 +10,7 @@ import {
   updateCartQuantityAction,
 } from '@/features/cart/services/cart.actions';
 import { type AddToCartInput, type CartItem } from '@/features/cart/types';
+import { cartItemToGa4Item, trackAddToCart } from '@/lib/analytics/ga4';
 
 /**
  * Consolidate duplicate cart items that have the same product and size.
@@ -139,6 +140,22 @@ export const useCartStore = create<CartState>()(
 
         // Optimistic UI update with consolidated items
         set({ items: consolidateCartItems(optimisticItems) });
+
+        // Track GA4 add_to_cart event
+        const trackedProduct =
+          input.product || (existingIndex >= 0 ? currentItems[existingIndex]?.product : undefined);
+        if (trackedProduct) {
+          trackAddToCart(
+            cartItemToGa4Item({
+              id: input.productId,
+              productId: input.productId,
+              size,
+              color,
+              quantity: addQty,
+              product: trackedProduct,
+            }),
+          );
+        }
 
         // Check if user is authenticated (either explicitly passed or via session tokens)
         const isAuthed =
