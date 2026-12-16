@@ -528,6 +528,24 @@ export default function Footer() {
                 essentials curated for the new generation across India.
               </p>
 
+              <address className="mt-4 space-y-1 text-xs leading-relaxed font-medium text-zinc-400 not-italic">
+                <p className="font-bold text-zinc-200">FASHION FRIDAY</p>
+                <p>Forza Mall, Chembra Road, Near Tirur Bus Stand</p>
+                <p>Tirur, Kerala 676101, India</p>
+                <p className="pt-1">
+                  <a
+                    href="mailto:support@fashionfriday.in"
+                    className="transition-colors hover:text-white"
+                  >
+                    support@fashionfriday.in
+                  </a>
+                  {' · '}
+                  <a href="tel:+917558969093" className="transition-colors hover:text-white">
+                    +91 75589 69093
+                  </a>
+                </p>
+              </address>
+
               {/* SOCIAL ICONS WITH OFFICIAL BRAND COLORS: Centered on small device, left on desktop */}
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 {SOCIAL_LINKS.map((social, idx) => (
