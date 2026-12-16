@@ -10,6 +10,7 @@ export interface CartProduct {
   sizes?: string[];
   colors?: string[];
   status?: string;
+  isCodAvailable?: boolean;
 }
 
 export interface CartItem {
