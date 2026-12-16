@@ -32,6 +32,7 @@ export class CartService {
             sizes: true,
             colors: true,
             status: true,
+            isCodAvailable: true,
           },
         },
       },
