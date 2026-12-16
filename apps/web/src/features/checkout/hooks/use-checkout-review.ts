@@ -21,6 +21,7 @@ import {
   clearPendingReferralCode,
   getPendingReferralCode,
 } from '@/features/referrals/utils/referral-storage';
+import { getSafeErrorMessage } from '@/lib/error-utils';
 import { useAuthStore } from '@/store/auth-store';
 import { useCartStore } from '@/store/cart-store';
 import { useWishlistStore } from '@/store/wishlist-store';
@@ -197,12 +198,18 @@ export function useCheckoutReview() {
         setPendingAddress(data);
         setShowAddressDrawer(false);
         try {
-          await sendOtpAction(cleanPhone);
+          const otpRes = await sendOtpAction(cleanPhone);
+          if (!otpRes.success) {
+            toast.error(otpRes.error);
+            setShowAddressDrawer(true);
+            return;
+          }
           setShowOTPModal(true);
           toast.success(`OTP sent to +91 ${formatPhone334(cleanPhone)} via WhatsApp`);
         } catch (err: unknown) {
-          const msg = err instanceof Error ? err.message : 'Failed to send verification code';
-          toast.error(msg);
+          toast.error(
+            getSafeErrorMessage(err, 'Failed to send verification code. Please try again.'),
+          );
           setShowAddressDrawer(true);
         }
         return;
@@ -276,19 +283,27 @@ export function useCheckoutReview() {
       setIsVerifyingOtp(true);
 
       try {
-        const verifyRes = await verifyOtpAction(cleanPhone, otp);
+        const verifyResult = await verifyOtpAction(cleanPhone, otp);
+        if (!verifyResult.success) {
+          throw new Error(verifyResult.error);
+        }
+        const verifyRes = verifyResult.data;
         let authUser = verifyRes.user;
 
         if (verifyRes.isNewUser) {
           // Automatic account signup without asking email or separate page
           const pendingRefCode = getPendingReferralCode();
-          const signupRes = await signupAction(
+          const signupResult = await signupAction(
             cleanPhone,
             targetAddress.recipientName.trim(),
             `${cleanPhone}@fashionfriday.in`,
             verifyRes.otpToken,
             pendingRefCode,
           );
+          if (!signupResult.success) {
+            throw new Error(signupResult.error);
+          }
+          const signupRes = signupResult.data;
           clearPendingReferralCode();
           authUser = signupRes.user;
 
@@ -351,7 +366,7 @@ export function useCheckoutReview() {
         setIsLoggedIn(true);
         toast.success('Account verified & address saved successfully!');
       } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : 'Invalid OTP. Please try again.';
+        const msg = getSafeErrorMessage(err, 'Invalid OTP. Please try again.');
         throw new Error(msg);
       } finally {
         setIsVerifyingOtp(false);
@@ -369,7 +384,10 @@ export function useCheckoutReview() {
       return;
     }
     const cleanPhone = cleanPhoneDigits(targetAddress.primaryPhone);
-    await sendOtpAction(cleanPhone);
+    const res = await sendOtpAction(cleanPhone);
+    if (!res.success) {
+      throw new Error(res.error);
+    }
     toast.success(`New verification code sent to +91 ${formatPhone334(cleanPhone)} via WhatsApp`);
   }, [pendingAddress, address]);
 
@@ -386,12 +404,18 @@ export function useCheckoutReview() {
       const cleanPhone = cleanPhoneDigits(address.primaryPhone);
       setPendingAddress(address);
       void sendOtpAction(cleanPhone)
-        .then(() => {
+        .then((res) => {
+          if (!res.success) {
+            toast.error(res.error);
+            return;
+          }
           setShowOTPModal(true);
           toast.success(`OTP sent to +91 ${formatPhone334(cleanPhone)} via WhatsApp`);
         })
         .catch((err: unknown) => {
-          toast.error(err instanceof Error ? err.message : 'Failed to send OTP');
+          toast.error(
+            getSafeErrorMessage(err, 'Failed to send verification code. Please try again.'),
+          );
         });
     } else {
       if (typeof window !== 'undefined') {
