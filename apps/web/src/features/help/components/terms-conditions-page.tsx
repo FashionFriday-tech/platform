@@ -109,14 +109,17 @@ export function TermsConditionsPage() {
           <div className="space-y-2">
             <h5 className="text-xs font-black tracking-widest uppercase">16. Contact Protocol</h5>
             <p className="text-[10px] font-bold uppercase opacity-40">
-              Legal Business Name: [Your Company Name]
+              Legal Business Name: FASHION FRIDAY
             </p>
             <p className="text-[10px] font-bold uppercase opacity-40">
-              Support: support@yourdomain.com
+              Address: Forza Mall, Chembra Road, Near Tirur Bus Stand, Tirur, Kerala 676101, India
+            </p>
+            <p className="text-[10px] font-bold uppercase opacity-40">
+              Support: support@fashionfriday.in | +91 75589 69093
             </p>
           </div>
           <p className="mt-10 text-[8px] font-black tracking-[0.4em] uppercase opacity-20">
-            © 2026 Architect Systems // All Protocols Active.
+            © 2026 FASHION FRIDAY. All Rights Reserved.
           </p>
         </div>
       </footer>
