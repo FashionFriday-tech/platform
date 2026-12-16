@@ -135,7 +135,7 @@ export function useCheckoutPayment() {
     if (cartItems.length === 0) {
       return false;
     }
-    return cartItems.every((item) => Boolean((item.product as any)?.isCodAvailable));
+    return cartItems.every((item) => Boolean(item.product?.isCodAvailable));
   }, [cartItems]);
 
   useEffect(() => {
