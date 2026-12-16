@@ -172,6 +172,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     'Net Banking',
                   ],
                   currenciesAccepted: 'INR',
+                  email: 'support@fashionfriday.in',
+                  address: {
+                    '@type': 'PostalAddress',
+                    streetAddress: 'Forza Mall, Chembra Road, Near Tirur Bus Stand',
+                    addressLocality: 'Tirur',
+                    addressRegion: 'Kerala',
+                    postalCode: '676101',
+                    addressCountry: 'IN',
+                  },
                   contactPoint: {
                     '@type': 'ContactPoint',
                     telephone: '+91-7558969093',
