@@ -216,6 +216,7 @@ export default function ProductPageMaster({
         totalStock,
         sizes: product.attributes?.sizes ?? [],
         colors: product.attributes?.colors ?? [],
+        isCodAvailable: product.isCodAvailable,
       },
     });
     return true;
@@ -245,6 +246,7 @@ export default function ProductPageMaster({
       totalStock,
       sizes: product.attributes?.sizes ?? [],
       colors: product.attributes?.colors ?? [],
+      isCodAvailable: product.isCodAvailable,
     };
 
     const singleItem: CartItem = {
