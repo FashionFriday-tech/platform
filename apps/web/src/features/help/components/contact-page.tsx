@@ -7,6 +7,8 @@ import {
   ChevronRightIcon,
   HandshakeIcon,
   InstagramIcon,
+  MailIcon,
+  MapPinIcon,
   SendIcon,
   SparklesIcon,
   StoreIcon,
@@ -184,6 +186,22 @@ export function ContactPage() {
                   </div>
                 </a>
                 <a
+                  href="mailto:support@fashionfriday.in"
+                  className="group flex cursor-pointer items-center gap-6"
+                >
+                  <div className="bg-background border-border rounded-full border p-4 transition-transform group-hover:scale-110">
+                    <MailIcon size={20} />
+                  </div>
+                  <div>
+                    <span className="border-brand border-b text-sm font-black tracking-widest uppercase italic">
+                      support@fashionfriday.in
+                    </span>
+                    <p className="text-foreground-subtle mt-1 text-[10px] font-bold tracking-wider uppercase">
+                      Official Support &amp; Grievance Email
+                    </p>
+                  </div>
+                </a>
+                <a
                   href="https://instagram.com/fashionfriday.in"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -196,6 +214,21 @@ export function ContactPage() {
                     @fashionfriday.in
                   </span>
                 </a>
+                <div className="flex items-start gap-6">
+                  <div className="bg-background border-border rounded-full border p-4">
+                    <MapPinIcon size={20} />
+                  </div>
+                  <div>
+                    <span className="text-sm font-black tracking-widest uppercase italic">
+                      FASHION FRIDAY
+                    </span>
+                    <address className="text-foreground-subtle mt-1 text-[11px] leading-relaxed font-bold tracking-wider uppercase not-italic">
+                      Forza Mall, Chembra Road, Near Tirur Bus Stand
+                      <br />
+                      Tirur, Kerala 676101, India
+                    </address>
+                  </div>
+                </div>
               </div>
             </div>
 
