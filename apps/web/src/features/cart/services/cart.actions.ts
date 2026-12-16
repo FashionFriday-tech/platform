@@ -110,6 +110,7 @@ interface RawCartItem {
     sizes?: string[];
     colors?: string[];
     status?: string;
+    isCodAvailable?: boolean;
   } | null;
 }
 
@@ -135,6 +136,7 @@ function fromRawCartItem(raw: RawCartItem): CartItem | null {
       sizes: raw.product.sizes || [],
       colors: raw.product.colors || [],
       status: raw.product.status || 'PUBLISHED',
+      isCodAvailable: Boolean(raw.product.isCodAvailable),
     },
   };
 }
