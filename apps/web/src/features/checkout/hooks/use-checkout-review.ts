@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 import { toast } from 'sonner';
@@ -21,6 +21,7 @@ import {
   clearPendingReferralCode,
   getPendingReferralCode,
 } from '@/features/referrals/utils/referral-storage';
+import { cartItemToGa4Item, trackBeginCheckout } from '@/lib/analytics/ga4';
 import { useAuthStore } from '@/store/auth-store';
 import { useCartStore } from '@/store/cart-store';
 import { useWishlistStore } from '@/store/wishlist-store';
@@ -107,6 +108,20 @@ export function useCheckoutReview() {
   useEffect(() => {
     setIsLoggedIn(!!user);
   }, [user]);
+
+  const hasTrackedBeginCheckoutRef = useRef(false);
+  useEffect(() => {
+    if (!isMounted || hasTrackedBeginCheckoutRef.current || activeCartItems.length === 0) {
+      return;
+    }
+    hasTrackedBeginCheckoutRef.current = true;
+    const gaItems = activeCartItems.map(cartItemToGa4Item);
+    const checkoutValue = activeCartItems.reduce(
+      (sum, item) => sum + (item.product?.sellingPrice ?? 0) * (item.quantity || 1),
+      0,
+    );
+    trackBeginCheckout(gaItems, checkoutValue);
+  }, [isMounted, activeCartItems]);
 
   // Load saved addresses for authenticated users and set default/active
   useEffect(() => {
