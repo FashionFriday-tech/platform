@@ -27,6 +27,7 @@ import { useBrands } from '@/features/brand';
 import { type CartItem, type CartProduct, useCart } from '@/features/cart';
 import WhatsAppReviewsSection from '@/features/home/components/WhyChooseUs';
 import { useWishlist } from '@/features/wishlist';
+import { trackViewItem } from '@/lib/analytics/ga4';
 import { fetcher } from '@/lib/api-client';
 import { getBrandLogo } from '@/lib/brand-logo';
 import { useCartStore } from '@/store/cart-store';
@@ -107,10 +108,23 @@ export default function ProductPageMaster({
   const shouldShowSizeSelector = !isGenericOrSingleSize && displaySizes.length > 1;
 
   const isSoldOut = (product.inventory?.totalStock ?? 1) <= 0;
+  const trackedViewItemRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!productId) {
       return;
+    }
+
+    if (trackedViewItemRef.current !== productId) {
+      trackedViewItemRef.current = productId;
+      trackViewItem({
+        item_id: product.id,
+        item_name: product.name,
+        ...(brandName ? { item_brand: brandName } : {}),
+        ...(product.categoryId ? { item_category: product.categoryId } : {}),
+        price: product.price?.sellingPrice ?? 0,
+        quantity: 1,
+      });
     }
     // Track product click/view for logged-in user
     void fetcher(`/products/${productId}/track-click`, { method: 'POST' }).catch(() => {
