@@ -31,6 +31,7 @@ import {
   createOrderAction,
   verifyPaymentAction,
 } from '@/features/orders/services/orders.actions';
+import { cartItemToGa4Item, savePendingPurchaseSnapshot } from '@/lib/analytics/ga4';
 import { api } from '@/lib/api-client';
 import { loadRazorpayScript } from '@/lib/load-razorpay';
 import { useAuthStore } from '@/store/auth-store';
@@ -342,6 +343,13 @@ export function PaymentStep() {
             } else {
               toast.success('Payment verified! Your order has been placed.');
             }
+            const transactionId = String(order.orderNumber || order.id || '');
+            const finalTotal = Number(order.finalAmount ?? totalAmount ?? 0);
+            savePendingPurchaseSnapshot(
+              transactionId,
+              cartItems.map(cartItemToGa4Item),
+              finalTotal,
+            );
             const successParams = new URLSearchParams({
               orderId: String(order.id || ''),
               orderNumber: String(order.orderNumber || ''),

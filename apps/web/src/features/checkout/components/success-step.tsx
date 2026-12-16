@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -17,6 +17,8 @@ import {
 } from '@ff/ui';
 import { motion } from 'motion/react';
 import { toast } from 'sonner';
+
+import { consumePendingPurchaseSnapshot, trackPurchase } from '@/lib/analytics/ga4';
 
 const WhatsAppReviewsModal = dynamic(
   () => import('./whatsapp-reviews-modal').then((m) => m.WhatsAppReviewsModal),
@@ -47,6 +49,19 @@ export function SuccessStep() {
 
   const [copied, setCopied] = useState(false);
   const [showReviewsModal, setShowReviewsModal] = useState(false);
+
+  const transactionId = orderNumber || orderId;
+  useEffect(() => {
+    if (!transactionId) {
+      return;
+    }
+    const items = consumePendingPurchaseSnapshot(transactionId);
+    trackPurchase({
+      transactionId,
+      value: total,
+      items,
+    });
+  }, [transactionId, total]);
 
   const displayOrderRef = orderNumber ? `#${orderNumber}` : orderId ? `#${orderId}` : null;
 
