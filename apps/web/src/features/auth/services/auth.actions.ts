@@ -5,6 +5,14 @@ import { cookies, headers } from 'next/headers';
 import type { UpdateUserBaseInput } from '@ff/schemas';
 
 import type { SendOtpResponse, SignupResponse, VerifyOtpResponse } from '@/lib/api-client';
+import { getSafeErrorMessage } from '@/lib/error-utils';
+
+export type AuthActionResult<T> = { success: true; data: T } | { success: false; error: string };
+
+async function extractApiError(res: Response, fallback: string): Promise<string> {
+  const body: unknown = await res.json().catch(() => null);
+  return getSafeErrorMessage(body, fallback);
+}
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002';
 
@@ -119,46 +127,70 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}): Promi
   return response;
 }
 
-export async function sendOtpAction(phone: string): Promise<SendOtpResponse> {
-  const headerStore = await headers();
-  const clientIp = headerStore.get('x-forwarded-for') || headerStore.get('x-real-ip') || '';
+export async function sendOtpAction(phone: string): Promise<AuthActionResult<SendOtpResponse>> {
+  try {
+    const headerStore = await headers();
+    const clientIp = headerStore.get('x-forwarded-for') || headerStore.get('x-real-ip') || '';
 
-  const res = await fetch(`${API_URL}/auth/send-otp`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(clientIp ? { 'x-forwarded-for': clientIp } : {}),
-    },
-    body: JSON.stringify({ phone }),
-  });
+    const res = await fetch(`${API_URL}/auth/send-otp`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(clientIp ? { 'x-forwarded-for': clientIp } : {}),
+      },
+      body: JSON.stringify({ phone }),
+    });
 
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(error.message || 'Failed to send OTP');
+    if (!res.ok) {
+      return {
+        success: false,
+        error: await extractApiError(res, 'Failed to send verification code. Please try again.'),
+      };
+    }
+
+    const data = (await res.json()) as SendOtpResponse;
+    return { success: true, data };
+  } catch (err) {
+    console.error('[sendOtpAction] Unexpected error:', err);
+    return {
+      success: false,
+      error: 'Unable to send verification code right now. Please try again.',
+    };
   }
-
-  return res.json();
 }
 
-export async function verifyOtpAction(phone: string, otp: string): Promise<VerifyOtpResponse> {
-  const res = await fetch(`${API_URL}/auth/verify-otp`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ phone, otp }),
-  });
+export async function verifyOtpAction(
+  phone: string,
+  otp: string,
+): Promise<AuthActionResult<VerifyOtpResponse>> {
+  try {
+    const res = await fetch(`${API_URL}/auth/verify-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone, otp }),
+    });
 
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(error.message || 'Failed to verify OTP');
+    if (!res.ok) {
+      return {
+        success: false,
+        error: await extractApiError(res, 'Invalid verification code. Please try again.'),
+      };
+    }
+
+    const data = (await res.json()) as VerifyOtpResponse;
+
+    if (data.accessToken && data.refreshToken) {
+      await setAuthCookies(data.accessToken, data.refreshToken);
+    }
+
+    return { success: true, data };
+  } catch (err) {
+    console.error('[verifyOtpAction] Unexpected error:', err);
+    return {
+      success: false,
+      error: 'Unable to verify code right now. Please try again.',
+    };
   }
-
-  const data: VerifyOtpResponse = await res.json();
-
-  if (data.accessToken && data.refreshToken) {
-    await setAuthCookies(data.accessToken, data.refreshToken);
-  }
-
-  return data;
 }
 
 export async function signupAction(
@@ -167,33 +199,43 @@ export async function signupAction(
   email?: string,
   otpToken?: string,
   referralCode?: string,
-): Promise<SignupResponse> {
-  const cleanDigits = phone.replace(/\D/g, '');
-  const userEmail = email?.trim() || `${cleanDigits}@fashionfriday.in`;
-  const res = await fetch(`${API_URL}/auth/signup`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      phone,
-      name,
-      email: userEmail,
-      otpToken,
-      ...(referralCode ? { referralCode } : {}),
-    }),
-  });
+): Promise<AuthActionResult<SignupResponse>> {
+  try {
+    const cleanDigits = phone.replace(/\D/g, '');
+    const userEmail = email?.trim() || `${cleanDigits}@fashionfriday.in`;
+    const res = await fetch(`${API_URL}/auth/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        phone,
+        name,
+        email: userEmail,
+        otpToken,
+        ...(referralCode ? { referralCode } : {}),
+      }),
+    });
 
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(error.message || 'Signup failed');
+    if (!res.ok) {
+      return {
+        success: false,
+        error: await extractApiError(res, 'Could not complete signup. Please try again.'),
+      };
+    }
+
+    const data = (await res.json()) as SignupResponse;
+
+    if (data.accessToken && data.refreshToken) {
+      await setAuthCookies(data.accessToken, data.refreshToken);
+    }
+
+    return { success: true, data };
+  } catch (err) {
+    console.error('[signupAction] Unexpected error:', err);
+    return {
+      success: false,
+      error: 'Unable to complete signup right now. Please try again.',
+    };
   }
-
-  const data: SignupResponse = await res.json();
-
-  if (data.accessToken && data.refreshToken) {
-    await setAuthCookies(data.accessToken, data.refreshToken);
-  }
-
-  return data;
 }
 
 export async function sendEmailOtpAction(): Promise<SendOtpResponse> {
