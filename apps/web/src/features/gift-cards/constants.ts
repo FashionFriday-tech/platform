@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { FacebookIcon, InstagramIcon } from '@ff/ui';
+import { FacebookIcon, InstagramIcon, YoutubeIcon } from '@ff/ui';
 
 import { SOCIAL_PROFILES } from '@/config/social';
 
@@ -17,6 +17,17 @@ export const initialSocialTasks: SocialTask[] = [
     actionLabel: 'Follow us',
     placeholder: 'Your Instagram Handle',
     cardStyle: 'bg-gradient-to-bl from-[#833ab4] via-[#fd1d1d] to-[#fcb045]',
+  },
+  {
+    id: 'soc-3',
+    platform: 'YouTube',
+    profileUrl: SOCIAL_PROFILES.youtube,
+    icon: React.createElement(YoutubeIcon, { size: 32 }),
+    rewardAmount: 100,
+    status: 'idle',
+    actionLabel: 'Subscribe',
+    placeholder: 'Your Channel Name',
+    cardStyle: 'bg-gradient-to-tr from-red-600 to-red-900',
   },
   {
     id: 'soc-4',

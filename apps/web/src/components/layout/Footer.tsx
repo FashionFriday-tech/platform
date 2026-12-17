@@ -16,6 +16,7 @@ import {
   ShieldCheckIcon,
   TruckIcon,
   WhatsAppIcon,
+  YoutubeIcon,
 } from '@ff/ui';
 import { toast } from 'sonner';
 
@@ -109,6 +110,13 @@ const SOCIAL_LINKS = [
     label: 'WhatsApp',
     colorClass:
       'text-[#25D366] border-[#25D366]/40 hover:bg-[#25D366] hover:text-white hover:border-[#25D366] hover:shadow-[0_0_15px_rgba(37,211,102,0.4)]',
+  },
+  {
+    icon: YoutubeIcon,
+    href: SOCIAL_PROFILES.youtube,
+    label: 'YouTube',
+    colorClass:
+      'text-[#FF0000] border-[#FF0000]/40 hover:bg-[#FF0000] hover:text-white hover:border-[#FF0000] hover:shadow-[0_0_15px_rgba(255,0,0,0.4)]',
   },
   {
     icon: FacebookIcon,

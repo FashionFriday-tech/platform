@@ -13,6 +13,7 @@ import {
   InstagramIcon,
   UserIcon,
   WhatsAppIcon,
+  YoutubeIcon,
 } from '@ff/ui';
 import { AnimatePresence, motion } from 'motion/react';
 
@@ -410,6 +411,18 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                 >
                   <span className="skew-x-[12deg]">
                     <InstagramIcon className="h-4 w-4" />
+                  </span>
+                </a>
+                <a
+                  href={SOCIAL_PROFILES.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#FF0000]/30 bg-[#FF0000]/10 text-[#FF0000] transition-all hover:scale-105 hover:border-[#FF0000]/60 hover:bg-[#FF0000]/20 active:scale-95"
+                  aria-label="Watch on YouTube"
+                  title="YouTube"
+                >
+                  <span className="skew-x-[12deg]">
+                    <YoutubeIcon className="h-4.5 w-4.5" />
                   </span>
                 </a>
                 <a
