@@ -29,9 +29,9 @@ export function HelpHub() {
       {/* 1. HERO SECTION */}
       <section className="flex h-screen items-center justify-center px-6">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 pb-32 text-center md:pb-0">
-          <h2 className="text-7xl leading-[0.8] font-black tracking-tighter uppercase italic md:text-[10rem]">
+          <h1 className="text-7xl leading-[0.8] font-black tracking-tighter uppercase italic md:text-[10rem]">
             How can we <span className="text-foreground-subtle">Help You?</span>
-          </h2>
+          </h1>
           <p className="text-foreground-muted mx-auto max-w-xl text-sm md:text-xl">
             Our support team and resources are available 24/7 to ensure your experience is seamless.
           </p>

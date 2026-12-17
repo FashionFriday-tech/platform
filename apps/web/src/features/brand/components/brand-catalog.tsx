@@ -62,6 +62,7 @@ export async function BrandCatalog({ brandName }: BrandCatalogProps): Promise<JS
 
               {brand.logo ? (
                 <div className="relative flex h-14 w-32 items-center justify-center sm:h-20 sm:w-44 md:h-24 md:w-52">
+                  <h1 className="sr-only">{brand.name}</h1>
                   <div className="relative h-full w-full">
                     <Image
                       src={brand.logo}
