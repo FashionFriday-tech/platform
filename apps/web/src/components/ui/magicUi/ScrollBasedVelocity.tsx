@@ -180,6 +180,7 @@ function ScrollVelocityRowImpl({
             key={i}
             ref={i === 0 ? blockRef : null}
             aria-hidden={i !== 0}
+            inert={i !== 0}
             className="inline-flex shrink-0 items-center"
           >
             {children}
