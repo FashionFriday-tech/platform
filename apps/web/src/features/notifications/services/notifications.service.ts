@@ -1,4 +1,5 @@
 import { fetchUserOrdersAction } from '@/features/orders/services/orders.actions';
+import { useAuthStore } from '@/store/auth-store';
 
 import { type Notification } from '../types';
 
@@ -151,6 +152,10 @@ async function fetchPromoNotifications(): Promise<Notification[]> {
  * Fetch dynamic order status notifications for the current authenticated user
  */
 async function fetchOrderNotifications(): Promise<Notification[]> {
+  if (!useAuthStore.getState().user) {
+    return [];
+  }
+
   const readIds = getReadNotificationIds();
 
   try {
@@ -221,7 +226,7 @@ async function fetchOrderNotifications(): Promise<Notification[]> {
       };
     });
   } catch (err) {
-    console.error('[Notifications] Failed to fetch order notifications:', err);
+    console.warn('[Notifications] Order notifications fallback:', err);
     return [];
   }
 }
