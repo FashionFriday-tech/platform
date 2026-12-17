@@ -11,6 +11,14 @@ async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   // Enable trust proxy so Express extracts the real client IP from reverse proxies (Render / Cloudflare)
   app.set('trust proxy', 1);
+  app.disable('x-powered-by');
+  app.use((_req: unknown, res: any, next: () => void) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+    next();
+  });
   app.enableCors({
     origin: (origin, callback) => {
       if (
