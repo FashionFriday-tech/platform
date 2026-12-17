@@ -66,7 +66,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/catalog',
-        destination: '/catalogue',
+        destination: '/products',
+        permanent: true,
+      },
+      {
+        source: '/catalogue',
+        destination: '/products',
         permanent: true,
       },
     ];
