@@ -5,6 +5,8 @@ import Link from 'next/link';
 
 import { ArrowDownIconIOS, ArrowUpRightIcon, MailIcon, MessageIcon, PhoneIcon } from '@ff/ui';
 
+import { SOCIAL_PROFILES } from '@/config/social';
+
 import { helpSections } from '../constants';
 
 export function HelpHub() {
@@ -45,7 +47,7 @@ export function HelpHub() {
       {/* 2. LIVE SUPPORT GRID (WhatsApp & Chat) */}
       <section className="mb-10 grid h-auto grid-cols-1 gap-4 md:h-64 md:grid-cols-2 lg:grid-cols-3">
         <Link
-          href="https://wa.me/+917558969093"
+          href={SOCIAL_PROFILES.whatsapp}
           className="border-border group flex items-center justify-between rounded-4xl border p-12 transition-all duration-500 hover:bg-[#25D366]"
         >
           <div className="flex items-center gap-6">

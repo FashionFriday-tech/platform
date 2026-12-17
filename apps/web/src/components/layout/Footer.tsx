@@ -15,11 +15,11 @@ import {
   RefreshCcwIcon,
   ShieldCheckIcon,
   TruckIcon,
-  TwitterIcon,
   WhatsAppIcon,
-  YoutubeIcon,
 } from '@ff/ui';
 import { toast } from 'sonner';
+
+import { SOCIAL_PROFILES } from '@/config/social';
 
 const TRUST_PILLARS = [
   {
@@ -94,39 +94,25 @@ const FOOTER_COLUMNS = [
   },
 ];
 
-// Brand colors for social icons
+// Brand colors for verified social icons
 const SOCIAL_LINKS = [
   {
     icon: InstagramIcon,
-    href: 'https://instagram.com/fashionfriday.in',
+    href: SOCIAL_PROFILES.instagram,
     label: 'Instagram',
     colorClass:
       'text-[#E1306C] border-[#E1306C]/40 hover:bg-[#E1306C] hover:text-white hover:border-[#E1306C] hover:shadow-[0_0_15px_rgba(225,48,108,0.4)]',
   },
   {
     icon: WhatsAppIcon,
-    href: 'https://wa.me/917558969093',
+    href: SOCIAL_PROFILES.whatsapp,
     label: 'WhatsApp',
     colorClass:
       'text-[#25D366] border-[#25D366]/40 hover:bg-[#25D366] hover:text-white hover:border-[#25D366] hover:shadow-[0_0_15px_rgba(37,211,102,0.4)]',
   },
   {
-    icon: YoutubeIcon,
-    href: 'https://youtube.com/@fashionfriday',
-    label: 'YouTube',
-    colorClass:
-      'text-[#FF0000] border-[#FF0000]/40 hover:bg-[#FF0000] hover:text-white hover:border-[#FF0000] hover:shadow-[0_0_15px_rgba(255,0,0,0.4)]',
-  },
-  {
-    icon: TwitterIcon,
-    href: 'https://x.com/fashionfriday.in',
-    label: 'X (Twitter)',
-    colorClass:
-      'text-white border-zinc-700 hover:bg-white hover:text-black hover:border-white hover:shadow-[0_0_15px_rgba(255,255,255,0.3)]',
-  },
-  {
     icon: FacebookIcon,
-    href: 'https://facebook.com/fashionfriday.in',
+    href: SOCIAL_PROFILES.facebook,
     label: 'Facebook',
     colorClass:
       'text-[#1877F2] border-[#1877F2]/40 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] hover:shadow-[0_0_15px_rgba(24,119,242,0.4)]',

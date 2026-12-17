@@ -17,6 +17,8 @@ import {
 } from '@ff/ui';
 import { toast } from 'sonner';
 
+import { SOCIAL_PROFILES } from '@/config/social';
+
 interface InteractionCardProps {
   icon: React.ReactNode;
   title: string;
@@ -260,7 +262,7 @@ export function ContactPage() {
 
               <div className="space-y-8">
                 <a
-                  href="https://wa.me/917558969093"
+                  href={SOCIAL_PROFILES.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex cursor-pointer items-center gap-6"
@@ -294,7 +296,7 @@ export function ContactPage() {
                   </div>
                 </a>
                 <a
-                  href="https://instagram.com/fashionfriday.in"
+                  href={SOCIAL_PROFILES.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex cursor-pointer items-center gap-6"

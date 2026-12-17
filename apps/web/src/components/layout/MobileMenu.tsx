@@ -11,16 +11,15 @@ import {
   ChevronLeftIcon,
   FacebookIcon,
   InstagramIcon,
-  TwitterIcon,
   UserIcon,
   WhatsAppIcon,
-  YoutubeIcon,
 } from '@ff/ui';
 import { AnimatePresence, motion } from 'motion/react';
 
 import { updateStatusThemeColor } from '@/app/providers/theme-provider';
 import { AnimatedLogo } from '@/components/ui/animated-logo';
 import { SearchBox } from '@/components/ui/search-box';
+import { SOCIAL_PROFILES } from '@/config/social';
 import { usePwaInstall } from '@/lib/pwa/usePwaInstall';
 import { useAuthStore } from '@/store/auth-store';
 
@@ -390,7 +389,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
               {/* Social Icons with brand colors - centered above action buttons */}
               <div className="flex items-center justify-center gap-2.5">
                 <a
-                  href="https://wa.me/+917558969093"
+                  href={SOCIAL_PROFILES.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#25D366]/30 bg-[#25D366]/10 text-[#25D366] transition-all hover:scale-105 hover:border-[#25D366]/60 hover:bg-[#25D366]/20 active:scale-95"
@@ -402,7 +401,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   </span>
                 </a>
                 <a
-                  href="https://instagram.com/fashionfriday.in"
+                  href={SOCIAL_PROFILES.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#E1306C]/30 bg-[#E1306C]/10 text-[#E1306C] transition-all hover:scale-105 hover:border-[#E1306C]/60 hover:bg-[#E1306C]/20 active:scale-95"
@@ -414,19 +413,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   </span>
                 </a>
                 <a
-                  href="https://youtube.com/fashionfriday.store"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#FF0000]/30 bg-[#FF0000]/10 text-[#FF0000] transition-all hover:scale-105 hover:border-[#FF0000]/60 hover:bg-[#FF0000]/20 active:scale-95"
-                  aria-label="Watch on YouTube"
-                  title="YouTube"
-                >
-                  <span className="skew-x-[12deg]">
-                    <YoutubeIcon className="h-4.5 w-4.5" />
-                  </span>
-                </a>
-                <a
-                  href="https://facebook.com/fashionfriday.in"
+                  href={SOCIAL_PROFILES.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#1877F2]/30 bg-[#1877F2]/10 text-[#1877F2] transition-all hover:scale-105 hover:border-[#1877F2]/60 hover:bg-[#1877F2]/20 active:scale-95"
@@ -435,18 +422,6 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                 >
                   <span className="skew-x-[12deg]">
                     <FacebookIcon className="h-4 w-4" />
-                  </span>
-                </a>
-                <a
-                  href="https://x.com/fashionfriday.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-border/60 bg-foreground/5 text-foreground hover:bg-foreground/10 hover:border-foreground/40 flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border transition-all hover:scale-105 active:scale-95 dark:border-white/40 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
-                  aria-label="Follow on X (Twitter)"
-                  title="X (Twitter)"
-                >
-                  <span className="skew-x-[12deg]">
-                    <TwitterIcon className="h-3.5 w-3.5" />
                   </span>
                 </a>
               </div>
