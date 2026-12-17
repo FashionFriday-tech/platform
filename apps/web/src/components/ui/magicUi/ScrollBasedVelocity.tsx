@@ -94,12 +94,16 @@ function ScrollVelocityRowImpl({
       return;
     }
 
+    let rafId = 0;
     const updateSizes = () => {
-      const cw = container.offsetWidth || 0;
-      const bw = block.scrollWidth || 0;
-      unitWidth.set(bw);
-      const nextCopies = bw > 0 ? Math.max(3, Math.ceil(cw / bw) + 2) : 1;
-      setNumCopies((prev) => (prev === nextCopies ? prev : nextCopies));
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const cw = container.offsetWidth || 0;
+        const bw = block.scrollWidth || 0;
+        unitWidth.set(bw);
+        const nextCopies = bw > 0 ? Math.max(3, Math.ceil(cw / bw) + 2) : 1;
+        setNumCopies((prev) => (prev === nextCopies ? prev : nextCopies));
+      });
     };
 
     updateSizes();
@@ -129,6 +133,7 @@ function ScrollVelocityRowImpl({
     handlePRM();
 
     return () => {
+      cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
       document.removeEventListener('visibilitychange', handleVisibility);

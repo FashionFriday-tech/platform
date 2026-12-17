@@ -10,51 +10,6 @@ export function AnimatedLogo({ className = '' }: AnimatedLogoProps) {
       className={`relative inline-grid items-center justify-items-center text-center ${className}`}
       style={{ gridTemplateColumns: '1fr', gridTemplateRows: '1fr' }}
     >
-      <style>
-        {`
-          .font-arabic {
-            font-family: var(--font-cairo), system-ui, -apple-system, sans-serif;
-            font-weight: 800;
-          }
-          .font-hindi {
-            font-family: var(--font-hind), system-ui, -apple-system, sans-serif;
-            font-weight: 700;
-          }
-
-          @keyframes luxury-text-roll {
-            0% { 
-              opacity: 0; 
-              transform: translate3d(0, 8px, 0); 
-            }
-            3.5% { 
-              opacity: 1; 
-              transform: translate3d(0, 0, 0); 
-            }
-            21.5% { 
-              opacity: 1; 
-              transform: translate3d(0, 0, 0); 
-            }
-            25% { 
-              opacity: 0; 
-              transform: translate3d(0, -8px, 0); 
-            }
-            25.01%, 100% { 
-              opacity: 0; 
-              transform: translate3d(0, 8px, 0); 
-            }
-          }
-
-          .animate-zoom {
-            animation: luxury-text-roll 20s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-            grid-column: 1 / -1;
-            grid-row: 1 / -1;
-            opacity: 0;
-            will-change: transform, opacity;
-            transform: translate3d(0, 0, 0);
-            backface-visibility: hidden;
-          }
-        `}
-      </style>
       <span className="animate-zoom" style={{ animationDelay: '0s' }}>
         Fashion Friday
       </span>
