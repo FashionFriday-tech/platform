@@ -1,5 +1,6 @@
 import React from 'react';
 import { type Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
 import { getProductsByCollection } from '@/data/filter-engine';
 import { CollectionDetails } from '@/features/collections';
@@ -24,21 +25,24 @@ export async function generateStaticParams() {
   }
 }
 
+function safeDecodeSlug(slug: string): string {
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    return slug;
+  }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const decodedSlug = decodeURIComponent(slug);
+  const decodedSlug = safeDecodeSlug(slug);
   const [collection, products] = await Promise.all([
     getCollectionBySlug(decodedSlug),
     getProductsByCollection(decodedSlug).catch(() => []),
   ]);
 
   if (!collection) {
-    return buildPageMetadata({
-      title: 'Collection Not Found',
-      description: 'The requested collection could not be found.',
-      path: `/collections/${slug}`,
-      noIndex: true,
-    });
+    notFound();
   }
 
   const isEmpty = (collection.productCount ?? 0) <= 0 || products.length === 0;
@@ -55,14 +59,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CollectionPage({ params }: Props) {
   const { slug } = await params;
-  const decodedSlug = decodeURIComponent(slug);
+  const decodedSlug = safeDecodeSlug(slug);
   const collection = await getCollectionBySlug(decodedSlug);
-  const displayName =
-    collection?.name ||
-    decodedSlug
-      .split('-')
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(' ');
+
+  if (!collection) {
+    notFound();
+  }
+
+  const displayName = collection.name;
 
   const collectionJsonLd = buildCollectionJsonLd({
     name: `${displayName} Collection`,

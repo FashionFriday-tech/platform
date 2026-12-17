@@ -33,14 +33,23 @@ export class BrandsRepository {
   }
 
   async findActiveBySlug(slug: string) {
-    const cleanSlug = decodeURIComponent(slug).toLowerCase().trim();
+    let cleanSlug = slug.toLowerCase().trim();
+    try {
+      cleanSlug = decodeURIComponent(slug).toLowerCase().trim();
+    } catch {
+      // Keep raw slug if malformed percent-encoding
+    }
     const withoutHyphens = cleanSlug.replace(/-/g, '');
+    const withSpaces = cleanSlug.replace(/-/g, ' ');
+    const withHyphens = cleanSlug.replace(/\s+/g, '-');
     return this.prisma.db.brand.findFirst({
       where: {
         OR: [
           { slug: { equals: cleanSlug, mode: 'insensitive' } },
-          { name: { equals: cleanSlug, mode: 'insensitive' } },
+          { slug: { equals: withHyphens, mode: 'insensitive' } },
           { slug: { equals: withoutHyphens, mode: 'insensitive' } },
+          { name: { equals: cleanSlug, mode: 'insensitive' } },
+          { name: { equals: withSpaces, mode: 'insensitive' } },
         ],
         isActive: true,
       },

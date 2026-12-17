@@ -176,6 +176,7 @@ export function SearchBox({
               setIsFocused(false);
             }}
             autoFocus={autoFocus}
+            aria-label="Search products"
             placeholder={isFocused && !query ? placeholders[placeholderIndex] : ''}
             className="w-full bg-transparent text-xs font-medium text-zinc-800 outline-none placeholder:text-zinc-400 placeholder:uppercase sm:text-sm dark:text-zinc-100 dark:placeholder:text-zinc-500"
           />

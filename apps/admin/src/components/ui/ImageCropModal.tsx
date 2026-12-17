@@ -206,16 +206,12 @@ export function ImageCropModal({
       targetHeight,
     );
 
-    // Convert canvas to Blob (webp format with 90% quality)
-    outCanvas.toBlob(
-      (blob) => {
-        if (blob) {
-          onCropComplete(blob);
-        }
-      },
-      'image/webp',
-      0.9,
-    );
+    // Export lossless PNG from canvas so backend encodes a single lossless WebP without double compression
+    outCanvas.toBlob((blob) => {
+      if (blob) {
+        onCropComplete(blob);
+      }
+    }, 'image/png');
   };
 
   const presets = [

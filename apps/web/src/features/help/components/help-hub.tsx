@@ -5,6 +5,8 @@ import Link from 'next/link';
 
 import { ArrowDownIconIOS, ArrowUpRightIcon, MailIcon, MessageIcon, PhoneIcon } from '@ff/ui';
 
+import { SOCIAL_PROFILES } from '@/config/social';
+
 import { helpSections } from '../constants';
 
 export function HelpHub() {
@@ -29,9 +31,9 @@ export function HelpHub() {
       {/* 1. HERO SECTION */}
       <section className="flex h-screen items-center justify-center px-6">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 pb-32 text-center md:pb-0">
-          <h2 className="text-7xl leading-[0.8] font-black tracking-tighter uppercase italic md:text-[10rem]">
+          <h1 className="text-7xl leading-[0.8] font-black tracking-tighter uppercase italic md:text-[10rem]">
             How can we <span className="text-foreground-subtle">Help You?</span>
-          </h2>
+          </h1>
           <p className="text-foreground-muted mx-auto max-w-xl text-sm md:text-xl">
             Our support team and resources are available 24/7 to ensure your experience is seamless.
           </p>
@@ -45,7 +47,7 @@ export function HelpHub() {
       {/* 2. LIVE SUPPORT GRID (WhatsApp & Chat) */}
       <section className="mb-10 grid h-auto grid-cols-1 gap-4 md:h-64 md:grid-cols-2 lg:grid-cols-3">
         <Link
-          href="https://wa.me/+917558969093"
+          href={SOCIAL_PROFILES.whatsapp}
           className="border-border group flex items-center justify-between rounded-4xl border p-12 transition-all duration-500 hover:bg-[#25D366]"
         >
           <div className="flex items-center gap-6">

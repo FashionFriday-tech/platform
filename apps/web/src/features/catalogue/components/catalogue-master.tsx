@@ -28,6 +28,7 @@ const SORT_OPTIONS = [
 interface CatalogueClientProps {
   initialProducts: Product[];
   categorySlug: string;
+  gender?: string;
   brandName?: string;
   collectionSlug?: string;
   isNewArrivals?: boolean;
@@ -37,6 +38,7 @@ interface CatalogueClientProps {
 export function CatalogueClient({
   initialProducts,
   categorySlug,
+  gender,
   brandName,
   collectionSlug,
   isNewArrivals,
@@ -61,6 +63,7 @@ export function CatalogueClient({
   } = useCatalogue({
     initialProducts,
     categorySlug,
+    gender,
     brandName,
     collectionSlug,
     isNewArrivals,

@@ -36,5 +36,11 @@ export async function CategoryPage({ gender, category }: CategoryPageProps): Pro
     return isCorrectGender;
   });
 
-  return <CatalogueClient categorySlug={formattedCategory} initialProducts={initialProducts} />;
+  return (
+    <CatalogueClient
+      categorySlug={formattedCategory}
+      gender={formattedGender}
+      initialProducts={initialProducts}
+    />
+  );
 }

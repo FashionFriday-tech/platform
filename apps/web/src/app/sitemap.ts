@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import { getBrands } from '@/features/brand';
 import { getAllCollections } from '@/features/collections/services/queries';
+import { BUYING_GUIDES } from '@/features/guides';
 import { SITE_URL } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -105,6 +106,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/help/payments', changeFrequency: 'monthly', priority: 0.65 },
     { path: '/help/size-guide', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/help/quality-guide', changeFrequency: 'monthly', priority: 0.65 },
+    { path: '/guides', changeFrequency: 'weekly', priority: 0.75 },
+    ...BUYING_GUIDES.map((guide) => ({
+      path: `/guides/${guide.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     { path: '/help/contact', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/help/privacy-policy', changeFrequency: 'yearly', priority: 0.4 },
     { path: '/help/terms-conditions', changeFrequency: 'yearly', priority: 0.4 },

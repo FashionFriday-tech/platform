@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { getAllCollections } from '@/features/collections/services/queries';
+import { BUYING_GUIDES } from '@/features/guides';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -48,6 +49,8 @@ export async function GET() {
 ${collectionLines}
 
 ## Policies & Guides
+- [Buying Guides](${SITE_URL}/guides)
+${BUYING_GUIDES.map((guide) => `- [${guide.title}](${SITE_URL}/guides/${guide.slug})`).join('\n')}
 - [About Us](${SITE_URL}/help/about)
 - [Frequently Asked Questions](${SITE_URL}/help/faq)
 - [Shipping Policy](${SITE_URL}/help/shipping)

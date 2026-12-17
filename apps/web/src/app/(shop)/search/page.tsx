@@ -57,6 +57,7 @@ export default function SearchPage() {
 
   return (
     <div className="bg-background text-foreground min-h-[calc(100vh-80px)] w-full">
+      <h1 className="sr-only">Search Products</h1>
       {/* 1. SINGLE FIXED TOP SEARCH BAR (Identical style to Home Hero section) */}
       <div className="bg-background/95 border-border/40 sticky top-14 z-30 w-full border-b px-4 py-3 backdrop-blur-xl sm:px-6 lg:top-20 lg:px-12">
         <div className="mx-auto w-full max-w-4xl">

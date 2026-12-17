@@ -25,15 +25,14 @@ export async function getBrandBySlug(slug: string): Promise<Brand | null> {
     return null;
   }
 
-  const cleanSlug = decodeURIComponent(slug).toLowerCase().trim();
-
   try {
+    const cleanSlug = decodeURIComponent(slug).toLowerCase().trim();
     const data = await fetcher<Brand>(`/brands/${encodeURIComponent(cleanSlug)}`);
     if (data?.name) {
       return data;
     }
   } catch (error) {
-    console.warn(`Failed to fetch brand [${cleanSlug}] from backend:`, error);
+    console.warn(`Failed to fetch brand [${slug}] from backend:`, error);
   }
 
   return null;

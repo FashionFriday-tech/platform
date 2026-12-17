@@ -172,7 +172,7 @@ export function ShippingPage() {
           </Link>
         </div>
         <p className="text-[9px] font-black tracking-[0.4em] opacity-20">
-          ARCHITECT SYSTEMS // 2026 LOGISTICS
+          FASHION FRIDAY // 2026 LOGISTICS
         </p>
       </nav>
     </div>

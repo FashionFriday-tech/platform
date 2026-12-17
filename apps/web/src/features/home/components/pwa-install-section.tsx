@@ -231,13 +231,13 @@ export default function PWAInstallSection() {
             </span>
           </motion.span>
 
-          <motion.h1
+          <motion.h2
             variants={fadeInUp}
             className="text-foreground text-4xl font-semibold md:text-5xl"
           >
             Your Daily Drop <br />
             <span className="text-zinc-500 dark:text-zinc-400">On Your Homescreen.</span>
-          </motion.h1>
+          </motion.h2>
 
           <motion.p
             variants={fadeInUp}
@@ -255,7 +255,7 @@ export default function PWAInstallSection() {
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold uppercase">{title}</h4>
+                  <h3 className="text-sm font-bold uppercase">{title}</h3>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400">{desc}</p>
                 </div>
               </div>

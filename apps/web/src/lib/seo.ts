@@ -29,11 +29,16 @@ export function buildPageMetadata({
 }: BuildPageMetadataOptions): Metadata {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   const canonicalUrl = `${SITE_URL}${normalizedPath === '/' ? '' : normalizedPath}`;
-  const cleanTitle = title.replace(/\s*\|\s*Fashion Friday\s*$/i, '').trim();
-  const ogTitle = `${cleanTitle} | ${SITE_NAME}`;
+  let cleanTitle = title.trim();
+  const suffixPattern = /\s*[|–—:-]\s*Fashion Friday$/i;
+  while (suffixPattern.test(cleanTitle)) {
+    cleanTitle = cleanTitle.replace(suffixPattern, '').trim();
+  }
+  const isSiteNameOnly = /^Fashion Friday$/i.test(cleanTitle);
+  const ogTitle = isSiteNameOnly || !cleanTitle ? SITE_NAME : `${cleanTitle} | ${SITE_NAME}`;
 
   return {
-    title: cleanTitle,
+    title: isSiteNameOnly || !cleanTitle ? { absolute: SITE_NAME } : cleanTitle,
     description,
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {

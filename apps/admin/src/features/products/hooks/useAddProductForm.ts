@@ -718,7 +718,7 @@ export function useAddProductForm(initialData?: Product, options?: UseAddProduct
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)+/g, '');
     setSeoSlug(slug);
-    setSeoTitle(`Buy ${productName} - Fashion Friday`);
+    setSeoTitle(`Buy ${productName}`);
     setSeoDesc(
       `Shop the latest ${productName}. ${productDesc.substring(0, 50)}... Fast shipping, great deals, and premium materials. Buy now at Fashion Friday.`,
     );

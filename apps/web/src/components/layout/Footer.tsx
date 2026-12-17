@@ -15,11 +15,12 @@ import {
   RefreshCcwIcon,
   ShieldCheckIcon,
   TruckIcon,
-  TwitterIcon,
   WhatsAppIcon,
   YoutubeIcon,
 } from '@ff/ui';
 import { toast } from 'sonner';
+
+import { SOCIAL_PROFILES } from '@/config/social';
 
 const TRUST_PILLARS = [
   {
@@ -75,6 +76,7 @@ const FOOTER_COLUMNS = [
     title: 'THE LABEL',
     links: [
       { name: 'About Fashion Friday', href: '/help/about' },
+      { name: 'Buying Guides', href: '/guides' },
       { name: 'Quality Guide', href: '/help/quality-guide' },
       { name: 'Customer Reviews', href: '/whatsapp-reviews' },
       { name: 'Shop by Brand', href: '/brands' },
@@ -94,39 +96,32 @@ const FOOTER_COLUMNS = [
   },
 ];
 
-// Brand colors for social icons
+// Brand colors for verified social icons
 const SOCIAL_LINKS = [
   {
     icon: InstagramIcon,
-    href: 'https://instagram.com/fashionfriday.in',
+    href: SOCIAL_PROFILES.instagram,
     label: 'Instagram',
     colorClass:
       'text-[#E1306C] border-[#E1306C]/40 hover:bg-[#E1306C] hover:text-white hover:border-[#E1306C] hover:shadow-[0_0_15px_rgba(225,48,108,0.4)]',
   },
   {
     icon: WhatsAppIcon,
-    href: 'https://wa.me/917558969093',
+    href: SOCIAL_PROFILES.whatsapp,
     label: 'WhatsApp',
     colorClass:
       'text-[#25D366] border-[#25D366]/40 hover:bg-[#25D366] hover:text-white hover:border-[#25D366] hover:shadow-[0_0_15px_rgba(37,211,102,0.4)]',
   },
   {
     icon: YoutubeIcon,
-    href: 'https://youtube.com/@fashionfriday',
+    href: SOCIAL_PROFILES.youtube,
     label: 'YouTube',
     colorClass:
       'text-[#FF0000] border-[#FF0000]/40 hover:bg-[#FF0000] hover:text-white hover:border-[#FF0000] hover:shadow-[0_0_15px_rgba(255,0,0,0.4)]',
   },
   {
-    icon: TwitterIcon,
-    href: 'https://x.com/fashionfriday.in',
-    label: 'X (Twitter)',
-    colorClass:
-      'text-white border-zinc-700 hover:bg-white hover:text-black hover:border-white hover:shadow-[0_0_15px_rgba(255,255,255,0.3)]',
-  },
-  {
     icon: FacebookIcon,
-    href: 'https://facebook.com/fashionfriday.in',
+    href: SOCIAL_PROFILES.facebook,
     label: 'Facebook',
     colorClass:
       'text-[#1877F2] border-[#1877F2]/40 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] hover:shadow-[0_0_15px_rgba(24,119,242,0.4)]',
@@ -528,6 +523,24 @@ export default function Footer() {
                 essentials curated for the new generation across India.
               </p>
 
+              <address className="mt-4 space-y-1 text-xs leading-relaxed font-medium text-zinc-400 not-italic">
+                <p className="font-bold text-zinc-200">FASHION FRIDAY</p>
+                <p>Forza Mall, Chembra Road, Near Tirur Bus Stand</p>
+                <p>Tirur, Kerala 676101, India</p>
+                <p className="pt-1">
+                  <a
+                    href="mailto:support@fashionfriday.in"
+                    className="transition-colors hover:text-white"
+                  >
+                    support@fashionfriday.in
+                  </a>
+                  {' · '}
+                  <a href="tel:+917558969093" className="transition-colors hover:text-white">
+                    +91 75589 69093
+                  </a>
+                </p>
+              </address>
+
               {/* SOCIAL ICONS WITH OFFICIAL BRAND COLORS: Centered on small device, left on desktop */}
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 {SOCIAL_LINKS.map((social, idx) => (
@@ -618,14 +631,14 @@ export default function Footer() {
 
       {/* 4. BOTTOM SUB-FOOTER BAR (With mobile clearance) */}
       <div className="container mx-auto px-4">
-        <div className="flex flex-col items-center justify-between gap-8 pt-6 pb-24 text-[11px] font-medium text-zinc-500 sm:pb-8 lg:flex-row lg:gap-4">
+        <div className="flex flex-col items-center justify-between gap-8 pt-6 pb-24 text-[11px] font-medium text-zinc-400 sm:pb-8 lg:flex-row lg:gap-4">
           <div className="order-1 flex flex-1 justify-center text-center lg:order-1 lg:justify-start lg:text-left">
             &copy; {new Date().getFullYear()} FASHION FRIDAY. ALL RIGHTS RESERVED. MADE FOR INDIAN
             CULTURE.
           </div>
 
           <div className="order-3 flex flex-1 flex-col items-center justify-center gap-3 lg:order-2">
-            <span className="text-[9px] font-bold tracking-[0.2em] text-zinc-600 uppercase">
+            <span className="text-[9px] font-bold tracking-[0.2em] text-zinc-400 uppercase">
               Design & Developed By
             </span>
             <Link

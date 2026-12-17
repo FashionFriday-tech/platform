@@ -28,6 +28,7 @@ interface InfiniteColumnProps {
   duration: number;
   reverse?: boolean;
   active?: boolean;
+  duplicateForLoop?: boolean;
   onSelectImage?: (src: string) => void;
 }
 
@@ -38,10 +39,11 @@ const InfiniteColumn = ({
   duration,
   reverse = false,
   active = false,
+  duplicateForLoop = false,
   onSelectImage,
 }: InfiniteColumnProps) => {
-  // Two identical copies guarantee a 100% seamless mathematical loop at -50%
-  const loopImages = [...images, ...images];
+  // Duplicate on client mount so SSR HTML stays compact while keeping a seamless -50% CSS loop
+  const loopImages = duplicateForLoop ? [...images, ...images] : images;
 
   return (
     <div
@@ -87,6 +89,7 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
       : [],
   );
   const [isMounted, setIsMounted] = useState(!!initialReviews && initialReviews.length > 0);
+  const [isHydrated, setIsHydrated] = useState(false);
   const [isInView, setIsInView] = useState(true);
   const [activeReviewIndex, setActiveReviewIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
@@ -107,6 +110,7 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
 
   useEffect(() => {
     setIsMounted(true);
+    setIsHydrated(true);
     if (initialReviews && initialReviews.length > 0) {
       setReviews(initialReviews.slice(0, 20).map((r) => r.imageUrl));
       return;
@@ -296,6 +300,7 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
                         images={col1}
                         duration={65}
                         active={isInView}
+                        duplicateForLoop={isHydrated}
                         onSelectImage={handleSelectImage}
                       />
                     )}
@@ -307,6 +312,7 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
                         duration={85}
                         reverse={true}
                         active={isInView}
+                        duplicateForLoop={isHydrated}
                         onSelectImage={handleSelectImage}
                       />
                     )}
@@ -317,6 +323,7 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
                         images={col3}
                         duration={72}
                         active={isInView}
+                        duplicateForLoop={isHydrated}
                         onSelectImage={handleSelectImage}
                       />
                     )}

@@ -46,7 +46,7 @@ export function CartStep() {
                       Seems like you haven't added anything yet.
                     </p>
                     <Link
-                      href="/catalogue"
+                      href="/products"
                       className="border-border bg-foreground text-background hover:bg-foreground/90 inline-flex h-12 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border px-8 shadow-lg transition-all active:scale-95 dark:border-white/10"
                     >
                       <span className="skew-x-[12deg] text-xs font-black tracking-widest uppercase">

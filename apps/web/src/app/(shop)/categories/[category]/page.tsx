@@ -71,6 +71,7 @@ export default async function Page({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      <h1 className="sr-only">{displayName}</h1>
       <CategoryCatalog category={category} />
       <SeoContentBlock topic={category} displayName={displayName} />
     </>

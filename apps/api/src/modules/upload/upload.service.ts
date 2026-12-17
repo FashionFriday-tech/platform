@@ -84,28 +84,24 @@ export class UploadService {
     let fileExtension = file.originalname.split('.').pop() || 'bin';
     let contentType = file.mimetype;
 
-    // Optimize images to webp automatically and crop to correct ratio
+    // Convert images to lossless WebP without degrading quality
     if (contentType.startsWith('image/')) {
       try {
-        // WhatsApp reviews & product request screenshots: convert to webp but keep full original dimensions (no resize/crop)
-        if (folder === 'whatsapp-reviews' || folder === 'product-requests') {
-          processedBuffer = await sharp(file.buffer).webp({ quality: 90 }).toBuffer();
-          fileExtension = 'webp';
-          contentType = 'image/webp';
-        } else if (folder === 'brands' || folder === 'brand-logos') {
+        if (folder === 'brands' || folder === 'brand-logos') {
           // Brand logos: 1:1 square ratio with transparent padding so logos are never cropped
           processedBuffer = await sharp(file.buffer)
             .resize({
               width: 800,
               height: 800,
               fit: 'contain',
+              withoutEnlargement: true,
               background: { r: 0, g: 0, b: 0, alpha: 0 },
             })
-            .webp({ quality: 90 })
+            .webp({ lossless: true })
             .toBuffer();
           fileExtension = 'webp';
           contentType = 'image/webp';
-        } else {
+        } else if (folder?.startsWith('campaigns')) {
           let width = 900;
           let height = 1200;
 
@@ -124,9 +120,6 @@ export class UploadService {
           } else if (folder === 'campaigns/whatsapp-reviews') {
             width = 800;
             height = 600; // 4:3
-          } else if (folder?.startsWith('campaigns')) {
-            width = 900;
-            height = 1200;
           }
 
           processedBuffer = await sharp(file.buffer)
@@ -135,10 +128,16 @@ export class UploadService {
               height,
               fit: 'cover',
               position: 'center',
+              withoutEnlargement: true,
             })
-            .webp({ quality: 80 })
+            .webp({ lossless: true })
             .toBuffer();
 
+          fileExtension = 'webp';
+          contentType = 'image/webp';
+        } else {
+          // Products, WhatsApp reviews & other uploads: preserve full resolution in lossless WebP
+          processedBuffer = await sharp(file.buffer).webp({ lossless: true }).toBuffer();
           fileExtension = 'webp';
           contentType = 'image/webp';
         }
@@ -196,6 +195,7 @@ export class UploadService {
           Key: fullPath,
           Body: processedBuffer,
           ContentType: contentType,
+          CacheControl: 'public, max-age=31536000, immutable',
         }),
       );
 

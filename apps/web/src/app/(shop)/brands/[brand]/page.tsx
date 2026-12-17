@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
 import { getProductsByBrand } from '@/data/filter-engine';
 import { BrandCatalog, getBrandBySlug, getBrands } from '@/features/brand';
@@ -16,13 +17,6 @@ interface Props {
 
 export const dynamicParams = true;
 
-function formatLabel(slug: string) {
-  return decodeURIComponent(slug)
-    .split('-')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-}
-
 export async function generateStaticParams() {
   try {
     const brands = await getBrands();
@@ -37,11 +31,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { brand } = await params;
-  const [brandData, brandProducts] = await Promise.all([
-    getBrandBySlug(brand),
-    getProductsByBrand(brand, 0, 4).catch(() => []),
-  ]);
-  const displayName = brandData?.name || formatLabel(brand);
+  const brandData = await getBrandBySlug(brand);
+
+  if (!brandData) {
+    notFound();
+  }
+
+  const brandProducts = await getProductsByBrand(brandData.name, 0, 4).catch(() => []);
+  const displayName = brandData.name;
+  const canonicalPath = `/brands/${brandData.slug || brand}`;
   const productImages = brandProducts
     .map((p) => p.media?.mainImage)
     .filter((img): img is string => Boolean(img?.trim()));
@@ -49,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const baseMeta = buildPageMetadata({
     title: `Buy ${displayName} Online India`,
     description: `Shop ${displayName} sneakers, streetwear & accessories at Fashion Friday. Pan-India Cash on Delivery (COD) & free prepaid shipping.`,
-    path: `/brands/${brand}`,
+    path: canonicalPath,
     image: productImages[0] || brandData?.logo || undefined,
     keywords: [displayName, `${displayName} India`, `Buy ${displayName} online`, 'Fashion Friday'],
   });
@@ -66,11 +64,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { brand } = await params;
-  const [brandData, brandProducts] = await Promise.all([
-    getBrandBySlug(brand),
-    getProductsByBrand(brand, 0, 8).catch(() => []),
-  ]);
-  const displayName = brandData?.name || formatLabel(brand);
+  const brandData = await getBrandBySlug(brand);
+
+  if (!brandData) {
+    notFound();
+  }
+
+  const brandProducts = await getProductsByBrand(brandData.name, 0, 8).catch(() => []);
+  const displayName = brandData.name;
+  const canonicalPath = `/brands/${brandData.slug || brand}`;
 
   const productImages = brandProducts
     .map((p) => p.media?.mainImage)
@@ -79,7 +81,7 @@ export default async function Page({ params }: Props) {
   const collectionJsonLd = buildCollectionJsonLd({
     name: displayName,
     description: `Shop ${displayName} products at Fashion Friday.`,
-    path: `/brands/${brand}`,
+    path: canonicalPath,
     images: productImages,
     items: brandProducts.map((p) => ({
       name: p.name,
@@ -91,7 +93,7 @@ export default async function Page({ params }: Props) {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Brands', path: '/brands' },
-    { name: displayName, path: `/brands/${brand}` },
+    { name: displayName, path: canonicalPath },
   ]);
 
   return (

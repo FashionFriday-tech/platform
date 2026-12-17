@@ -14,6 +14,7 @@ import {
   clearPendingReferralCode,
   getPendingReferralCode,
 } from '@/features/referrals/utils/referral-storage';
+import { getSafeErrorMessage } from '@/lib/error-utils';
 import { useAuthStore } from '@/store/auth-store';
 import { useCartStore } from '@/store/cart-store';
 import { useWishlistStore } from '@/store/wishlist-store';
@@ -147,13 +148,23 @@ export function useAuthFlow() {
 
     try {
       if (step === 'PHONE') {
-        const res = await sendOtpAction(phoneNumber);
+        const result = await sendOtpAction(phoneNumber);
+        if (!result.success) {
+          toast.error(result.error);
+          return;
+        }
+        const res = result.data;
         setStep('OTP');
         setResendCount(1);
         startTimer(res.cooldownSeconds || 60);
         toast.success('Verification code sent to your WhatsApp!');
       } else if (step === 'OTP') {
-        const response = await verifyOtpAction(phoneNumber, otp.join(''));
+        const verifyResult = await verifyOtpAction(phoneNumber, otp.join(''));
+        if (!verifyResult.success) {
+          toast.error(verifyResult.error);
+          return;
+        }
+        const response = verifyResult.data;
         setOtpToken(response.otpToken);
 
         if (response.isNewUser) {
@@ -176,13 +187,18 @@ export function useAuthFlow() {
         }
       } else {
         const pendingRefCode = getPendingReferralCode();
-        const response = await signupAction(
+        const signupResult = await signupAction(
           phoneNumber,
           profile.name,
           profile.email,
           otpToken,
           pendingRefCode,
         );
+        if (!signupResult.success) {
+          toast.error(signupResult.error);
+          return;
+        }
+        const response = signupResult.data;
         clearPendingReferralCode();
         console.log('[AuthFlow] Signup successful, saving tokens...');
         if (response.accessToken && response.refreshToken) {
@@ -199,9 +215,7 @@ export function useAuthFlow() {
       }
     } catch (error: unknown) {
       console.error('[AuthFlow] Auth Error:', error);
-      const err = error as Error;
-      const message = err.message || 'Something went wrong';
-      toast.error(message);
+      toast.error(getSafeErrorMessage(error, 'Something went wrong. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -224,7 +238,12 @@ export function useAuthFlow() {
     }
     setLoading(true);
     try {
-      const res = await sendOtpAction(phoneNumber);
+      const result = await sendOtpAction(phoneNumber);
+      if (!result.success) {
+        toast.error(result.error);
+        return;
+      }
+      const res = result.data;
       setOtp(['', '', '', '', '', '']);
       const nextCount = resendCount + 1;
       setResendCount(nextCount);
@@ -234,11 +253,7 @@ export function useAuthFlow() {
       setTimer(cooldown);
       toast.success('Verification code resent to your WhatsApp!');
     } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
-      const message =
-        err.response?.data?.message ||
-        (error instanceof Error ? error.message : 'Failed to resend OTP');
-      toast.error(message);
+      toast.error(getSafeErrorMessage(error, 'Failed to resend OTP. Please try again.'));
     } finally {
       setLoading(false);
     }

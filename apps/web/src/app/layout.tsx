@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Cairo, Geist, Geist_Mono, Hind } from 'next/font/google';
 
 import { Toaster } from 'sonner';
 
@@ -9,6 +9,7 @@ import { Header } from '@/components/layout/Header';
 import { MaintenanceGuard } from '@/components/layout/MaintenanceGuard';
 import { StoreInitializer } from '@/components/layout/StoreInitializer';
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
+import { SAME_AS_URLS } from '@/config/social';
 
 import { SmoothScrollProvider } from './providers/smooth-scroll-provider';
 import { ThemeProvider } from './providers/theme-provider';
@@ -24,6 +25,22 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
+  display: 'swap',
+  preload: false,
+});
+
+const cairo = Cairo({
+  subsets: ['arabic', 'latin'],
+  weight: ['800', '900'],
+  variable: '--font-cairo',
+  display: 'swap',
+  preload: false,
+});
+
+const hind = Hind({
+  subsets: ['devanagari', 'latin'],
+  weight: ['700'],
+  variable: '--font-hind',
   display: 'swap',
   preload: false,
 });
@@ -117,13 +134,14 @@ export const metadata: Metadata = {
       { url: '/apple-touch-icon-precomposed.png', sizes: '180x180', type: 'image/png' },
     ],
   },
+  other: {
+    'p:domain_verify': 'cbca4fff740cc23937f8cc9aae2bb180',
+  },
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: 'cover',
 };
 
@@ -174,6 +192,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     'Net Banking',
                   ],
                   currenciesAccepted: 'INR',
+                  email: 'support@fashionfriday.in',
+                  address: {
+                    '@type': 'PostalAddress',
+                    streetAddress: 'Forza Mall, Chembra Road, Near Tirur Bus Stand',
+                    addressLocality: 'Tirur',
+                    addressRegion: 'Kerala',
+                    postalCode: '676101',
+                    addressCountry: 'IN',
+                  },
                   contactPoint: {
                     '@type': 'ContactPoint',
                     telephone: '+91-7558969093',
@@ -199,7 +226,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     height: '96',
                   },
                   image: 'https://www.fashionfriday.in/images/logos/ff-app-icon.png',
-                  sameAs: ['https://instagram.com/fashionfriday.in', 'https://wa.me/917558969093'],
+                  sameAs: SAME_AS_URLS,
                 },
                 {
                   '@type': 'WebSite',
@@ -226,7 +253,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-background text-foreground min-h-screen font-sans antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} ${hind.variable} bg-background text-foreground min-h-screen font-sans antialiased`}
         suppressHydrationWarning
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>

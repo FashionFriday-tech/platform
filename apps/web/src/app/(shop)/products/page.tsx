@@ -82,6 +82,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
 
   return (
     <div className="flex w-full flex-col">
+      <h1 className="sr-only">
+        {rawQuery ? `Search results for ${rawQuery}` : 'Products Catalogue'}
+      </h1>
       {/* Top sticky search input bar next to header */}
       <ProductsSearchHeader
         initialQuery={rawQuery}
