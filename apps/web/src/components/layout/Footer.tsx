@@ -76,6 +76,7 @@ const FOOTER_COLUMNS = [
     title: 'THE LABEL',
     links: [
       { name: 'About Fashion Friday', href: '/help/about' },
+      { name: 'Buying Guides', href: '/guides' },
       { name: 'Quality Guide', href: '/help/quality-guide' },
       { name: 'Customer Reviews', href: '/whatsapp-reviews' },
       { name: 'Shop by Brand', href: '/brands' },
