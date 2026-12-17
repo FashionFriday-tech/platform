@@ -95,7 +95,7 @@ export function SearchBox({
       <div
         onClick={onClick}
         className={cn(
-          'relative flex w-full -skew-x-[12deg] cursor-pointer items-center overflow-hidden rounded-none border border-black/40 bg-white px-5 py-2.5 transition-all duration-200 hover:border-black/70 active:scale-98 sm:-skew-x-[14deg] dark:border-white/40 dark:bg-black dark:hover:border-white/70',
+          'border-border/40 bg-background hover:border-border/70 relative flex w-full -skew-x-[12deg] cursor-pointer items-center overflow-hidden rounded-none border px-5 py-2.5 transition-all duration-200 active:scale-98 sm:-skew-x-[14deg]',
           className,
         )}
       >
@@ -109,7 +109,7 @@ export function SearchBox({
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -8, filter: 'blur(2px)' }}
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute truncate text-xs font-medium text-zinc-600 uppercase select-none sm:text-sm dark:text-zinc-300"
+                className="text-foreground-muted absolute truncate text-xs font-medium uppercase select-none sm:text-sm"
               >
                 {placeholders[placeholderIndex]}
               </motion.span>
@@ -127,7 +127,7 @@ export function SearchBox({
         inputRef.current?.focus();
       }}
       className={cn(
-        'relative flex w-full -skew-x-[12deg] cursor-text items-center overflow-hidden rounded-none border border-black/40 bg-white px-5 py-2.5 transition-all duration-200 focus-within:border-black focus-within:ring-1 focus-within:ring-black/30 sm:-skew-x-[14deg] dark:border-white/40 dark:bg-black dark:focus-within:border-white dark:focus-within:ring-white/30',
+        'bg-background relative flex w-full -skew-x-[12deg] cursor-text items-center overflow-hidden rounded-none border border-black/40 px-5 py-2.5 transition-all duration-200 focus-within:border-black focus-within:ring-1 focus-within:ring-black/30 sm:-skew-x-[14deg] dark:border-white/40 dark:focus-within:border-white dark:focus-within:ring-white/30',
         className,
       )}
     >
@@ -155,7 +155,7 @@ export function SearchBox({
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   exit={{ opacity: 0, y: -8, filter: 'blur(2px)' }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute truncate text-xs font-medium text-zinc-600 uppercase select-none sm:text-sm dark:text-zinc-400"
+                  className="text-foreground-muted absolute truncate text-xs font-medium uppercase select-none sm:text-sm"
                 >
                   {placeholders[placeholderIndex]}
                 </motion.span>
