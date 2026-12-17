@@ -74,7 +74,7 @@ export default function HomeFeedbackSection() {
           </div>
 
           {/* Crossed Banner 2 */}
-          <div className="pointer-events-none absolute bottom-[30%] -left-[40%] z-10 flex w-[180%] rotate-6 overflow-hidden border-y border-white/20 bg-[#FF0000] py-3 whitespace-nowrap select-none">
+          <div className="pointer-events-none absolute bottom-[30%] -left-[40%] z-10 flex w-[180%] rotate-6 overflow-hidden border-y border-white/20 bg-[#CC0000] py-3 whitespace-nowrap select-none">
             <div className="animate-marquee flex w-max gap-8 px-4 text-[10px] font-black tracking-[0.3em] text-white uppercase">
               {Array(8)
                 .fill('HELP US DEFINE FASHION • ')
