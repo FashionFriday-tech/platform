@@ -289,7 +289,11 @@ export function InteractiveMarqueeTrack({
         {/* Set 1 */}
         <div className="flex shrink-0 items-center gap-4 px-2 sm:gap-6 sm:px-3">{children}</div>
         {/* Set 2 (Identical mirror for infinite 3D wrap) */}
-        <div className="flex shrink-0 items-center gap-4 px-2 sm:gap-6 sm:px-3" aria-hidden="true">
+        <div
+          className="flex shrink-0 items-center gap-4 px-2 sm:gap-6 sm:px-3"
+          aria-hidden="true"
+          inert
+        >
           {children}
         </div>
       </div>
