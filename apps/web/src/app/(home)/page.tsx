@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 
 import Footer from '@/components/layout/Footer';
-import HomeFeedbackSection from '@/components/ui/sections/HomeFeedback';
 import {
   CategoriesSection,
   CollectionsSection,
+  DeferredHomeSections,
   Hero,
   InfluencerCarousel,
-  PWAInstallSection,
   ShopByBrand,
   TrendingSection,
   WhyChooseUs,
@@ -91,6 +90,57 @@ export default async function HomePage() {
     getHomeReviews(),
   ]);
 
+  const activeCampaigns = campaigns
+    .filter((c) => c?.isActive)
+    .map((c) => ({
+      id: c.id,
+      title: c.title,
+      mediaUrl: c.mediaUrl,
+      mediaType: c.mediaType,
+      linkUrl: c.linkUrl,
+      placement: c.placement,
+      isActive: c.isActive,
+    }));
+
+  const heroCampaigns = activeCampaigns.filter((c) => c.placement === 'home-carousel');
+  const categoryCampaigns = activeCampaigns.filter((c) => c.placement === 'home-categories');
+  const trendingCampaigns = activeCampaigns.filter((c) => c.placement === 'trending-products');
+  const influencerCampaigns = activeCampaigns.filter((c) => c.placement === 'content-partners');
+
+  const activeBrands = brands.filter((b) => b.isActive !== false);
+  const heroBrands = activeBrands.map((b) => ({
+    id: b.id,
+    name: b.name,
+    slug: b.slug,
+    logo: b.logo,
+    color: '',
+    categories: [] as typeof b.categories,
+    isActive: b.isActive,
+  }));
+  const shopByBrandItems = activeBrands.map((b) => ({
+    id: b.id,
+    name: b.name,
+    slug: b.slug,
+    logo: b.logo,
+    poster: b.poster,
+    color: b.color,
+    categories: [] as typeof b.categories,
+    isActive: b.isActive,
+  }));
+
+  const slimCollections = collections.map((c) => ({
+    id: c.id,
+    name: c.name,
+    slug: c.slug,
+    image: c.image,
+    productCount: c.productCount,
+  }));
+
+  const slimReviews = reviews.map((r) => ({
+    id: r.id,
+    imageUrl: r.imageUrl,
+  }));
+
   const heroImages = getHeroImageUrls(campaigns);
   const webPageJsonLd = {
     '@context': 'https://schema.org',
@@ -116,15 +166,14 @@ export default async function HomePage() {
         Fashion Friday — Buy Streetwear, Trending Sneakers, Watches &amp; Oversized Apparel Online
         in India
       </h1>
-      <Hero initialCampaigns={campaigns} initialBrands={brands} />
-      <CategoriesSection initialCampaigns={campaigns} />
-      <CollectionsSection initialCollections={collections} />
-      <TrendingSection initialCampaigns={campaigns} />
-      <ShopByBrand initialBrands={brands} />
-      <InfluencerCarousel initialCampaigns={campaigns} />
-      <WhyChooseUs initialReviews={reviews} />
-      <PWAInstallSection />
-      <HomeFeedbackSection />
+      <Hero initialCampaigns={heroCampaigns} initialBrands={heroBrands} />
+      <CategoriesSection initialCampaigns={categoryCampaigns} />
+      <CollectionsSection initialCollections={slimCollections} />
+      <TrendingSection initialCampaigns={trendingCampaigns} />
+      <ShopByBrand initialBrands={shopByBrandItems} />
+      <InfluencerCarousel initialCampaigns={influencerCampaigns} />
+      <WhyChooseUs initialReviews={slimReviews} />
+      <DeferredHomeSections />
       <Footer />
     </main>
   );
