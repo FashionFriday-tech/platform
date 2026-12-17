@@ -1,5 +1,5 @@
 import { Gender, Prisma, ProductStatus } from '@ff/database';
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 
 import { PrismaService } from '../../../database/prisma.service';
 import { ProductsRepository } from '../products.repository';
@@ -497,7 +497,7 @@ export class PublicProductsService {
   async getProductBySlug(slug: string) {
     const product = await this.productsRepository.findBySlug(slug);
     if (!product) {
-      return null;
+      throw new NotFoundException('Product not found');
     }
 
     const currentProduct = product as any;
