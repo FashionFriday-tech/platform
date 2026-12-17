@@ -12,14 +12,12 @@ export function AnimatedLogo({ className = '' }: AnimatedLogoProps) {
     >
       <style>
         {`
-          @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&family=Hind:wght@700&display=swap');
-          
           .font-arabic {
-            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+            font-family: var(--font-cairo), system-ui, -apple-system, sans-serif;
             font-weight: 800;
           }
           .font-hindi {
-            font-family: 'Hind', system-ui, -apple-system, sans-serif;
+            font-family: var(--font-hind), system-ui, -apple-system, sans-serif;
             font-weight: 700;
           }
 

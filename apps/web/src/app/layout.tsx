@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Cairo, Geist, Geist_Mono, Hind } from 'next/font/google';
 
 import { Toaster } from 'sonner';
 
@@ -23,6 +23,22 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
+  display: 'swap',
+  preload: false,
+});
+
+const cairo = Cairo({
+  subsets: ['arabic', 'latin'],
+  weight: ['800', '900'],
+  variable: '--font-cairo',
+  display: 'swap',
+  preload: false,
+});
+
+const hind = Hind({
+  subsets: ['devanagari', 'latin'],
+  weight: ['700'],
+  variable: '--font-hind',
   display: 'swap',
   preload: false,
 });
@@ -235,7 +251,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-background text-foreground min-h-screen font-sans antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} ${hind.variable} bg-background text-foreground min-h-screen font-sans antialiased`}
         suppressHydrationWarning
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
