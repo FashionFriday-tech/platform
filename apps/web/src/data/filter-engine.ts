@@ -348,7 +348,7 @@ export const getProductsByCategory = async (
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3002';
     const genderParam = gender ? `&gender=${encodeURIComponent(gender.toLowerCase())}` : '';
     const res = await fetch(
-      `${API_URL}/products/category/${encodeURIComponent(cleanCategory)}?take=100${genderParam}`,
+      `${API_URL}/products/category/${encodeURIComponent(cleanCategory)}?take=24${genderParam}`,
       {
         signal: AbortSignal.timeout(8000),
         next: { revalidate: 86400, tags: [`category-products-${cleanCategory}`] },

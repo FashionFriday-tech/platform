@@ -49,8 +49,7 @@ export const useCatalogue = ({
     return null;
   }, []);
 
-  const initialThreshold =
-    collectionSlug || (categorySlug && categorySlug !== 'all' && !isNewArrivals) ? 100 : 24;
+  const initialThreshold = collectionSlug ? 100 : 24;
 
   const [allProducts, setAllProducts] = useState<Product[]>(
     () => initialCached?.products ?? initialProducts,
