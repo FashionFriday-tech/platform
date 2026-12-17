@@ -267,7 +267,7 @@ export function extractFacets(products: Product[]) {
 export const getProductBySlug = async (slug: string): Promise<Product | undefined> => {
   try {
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3002';
-    const res = await fetch(`${API_URL}/products/${slug}`, {
+    const res = await fetch(`${API_URL}/products/${encodeURIComponent(slug)}`, {
       signal: AbortSignal.timeout(8000),
       next: { revalidate: false, tags: [`product-${slug}`, 'products'] },
     });
@@ -275,6 +275,9 @@ export const getProductBySlug = async (slug: string): Promise<Product | undefine
       return undefined;
     }
     const p = await res.json();
+    if (!p || typeof p !== 'object') {
+      return undefined;
+    }
     return mapDbProductToSchema(p);
   } catch (err) {
     console.error('getProductBySlug error:', err);
