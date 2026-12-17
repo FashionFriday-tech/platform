@@ -195,6 +195,7 @@ export class UploadService {
           Key: fullPath,
           Body: processedBuffer,
           ContentType: contentType,
+          CacheControl: 'public, max-age=31536000, immutable',
         }),
       );
 

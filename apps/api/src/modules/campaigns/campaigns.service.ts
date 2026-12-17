@@ -6,22 +6,38 @@ import { UploadService } from '../upload/upload.service';
 
 @Injectable()
 export class CampaignsService {
+  private static readonly CACHE_TTL_MS = 5 * 60 * 1000;
+  private activeCampaignsCache: { data: any[]; expiresAt: number } | null = null;
+  private allCampaignsCache: { data: any[]; expiresAt: number } | null = null;
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly uploadService: UploadService,
   ) {}
 
   async getAllCampaigns() {
-    return this.prisma.db.campaign.findMany({
+    const now = Date.now();
+    if (this.allCampaignsCache && this.allCampaignsCache.expiresAt > now) {
+      return this.allCampaignsCache.data;
+    }
+    const data = await this.prisma.db.campaign.findMany({
       orderBy: { createdAt: 'desc' },
     });
+    this.allCampaignsCache = { data, expiresAt: now + CampaignsService.CACHE_TTL_MS };
+    return data;
   }
 
   async getActiveCampaigns() {
-    return this.prisma.db.campaign.findMany({
+    const now = Date.now();
+    if (this.activeCampaignsCache && this.activeCampaignsCache.expiresAt > now) {
+      return this.activeCampaignsCache.data;
+    }
+    const data = await this.prisma.db.campaign.findMany({
       where: { isActive: true },
       orderBy: { createdAt: 'desc' },
     });
+    this.activeCampaignsCache = { data, expiresAt: now + CampaignsService.CACHE_TTL_MS };
+    return data;
   }
 
   async createCampaign(data: {
@@ -114,6 +130,8 @@ export class CampaignsService {
   }
 
   private triggerCampaignRevalidations() {
+    this.activeCampaignsCache = null;
+    this.allCampaignsCache = null;
     void triggerRevalidation('home-campaigns', '/');
     void triggerRevalidation('catalogue-campaigns', '/products');
     void triggerRevalidation('catalogue-campaigns', '/new-arrivals');
