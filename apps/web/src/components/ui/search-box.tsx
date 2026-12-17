@@ -155,7 +155,7 @@ export function SearchBox({
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   exit={{ opacity: 0, y: -8, filter: 'blur(2px)' }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute truncate text-xs font-medium text-zinc-500/80 uppercase select-none sm:text-sm dark:text-zinc-400/80"
+                  className="absolute truncate text-xs font-medium text-zinc-600 uppercase select-none sm:text-sm dark:text-zinc-400"
                 >
                   {placeholders[placeholderIndex]}
                 </motion.span>
