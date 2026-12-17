@@ -10,12 +10,20 @@ export async function GET(request: Request) {
     const brand = searchParams.get('brand') || undefined;
     const collection = searchParams.get('collection') || undefined;
     const category = searchParams.get('category') || undefined;
+    const gender = searchParams.get('gender')?.trim().toLowerCase() || undefined;
 
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3002';
 
     let url = '';
-    if (category && category !== 'all' && !collection && !brand) {
-      url = `${API_URL}/products/category/${encodeURIComponent(category)}?skip=${skip}&take=${take}`;
+    if (category && category.toLowerCase() !== 'all' && !collection && !brand) {
+      const catParams = new URLSearchParams({
+        skip: String(skip),
+        take: String(take),
+      });
+      if (gender) {
+        catParams.set('gender', gender);
+      }
+      url = `${API_URL}/products/category/${encodeURIComponent(category.trim().toLowerCase())}?${catParams.toString()}`;
     } else {
       const queryParams = new URLSearchParams({
         skip: String(skip),
@@ -31,7 +39,8 @@ export async function GET(request: Request) {
     }
 
     const res = await fetch(url, {
-      next: { revalidate: 86400, tags: ['products'] },
+      signal: AbortSignal.timeout(8000),
+      next: { revalidate: 3600, tags: ['products'] },
       headers: { 'Content-Type': 'application/json' },
     });
 

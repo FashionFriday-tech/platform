@@ -20,6 +20,7 @@ interface UseCatalogueProps {
   initialProducts: Product[];
   initialFilters?: Record<string, string[]>;
   categorySlug?: string;
+  gender?: string;
   brandName?: string;
   collectionSlug?: string;
   isNewArrivals?: boolean;
@@ -29,6 +30,7 @@ export const useCatalogue = ({
   initialProducts,
   initialFilters = {},
   categorySlug,
+  gender,
   brandName,
   collectionSlug,
   isNewArrivals,
@@ -47,9 +49,18 @@ export const useCatalogue = ({
     return null;
   }, []);
 
+  const initialThreshold =
+    collectionSlug || (categorySlug && categorySlug !== 'all' && !isNewArrivals) ? 100 : 24;
+
   const [allProducts, setAllProducts] = useState<Product[]>(
     () => initialCached?.products ?? initialProducts,
   );
+  const allProductsRef = useRef<Product[]>(allProducts);
+
+  useEffect(() => {
+    allProductsRef.current = allProducts;
+  }, [allProducts]);
+
   const [activeFilters, setActiveFilters] = useState<Record<string, string[]>>(() =>
     initialCached?.activeFilters && Object.keys(initialCached.activeFilters).length > 0
       ? initialCached.activeFilters
@@ -58,16 +69,12 @@ export const useCatalogue = ({
   const [sortBy, setSortBy] = useState<string>(() => initialCached?.sortBy || 'newest');
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(() =>
-    initialCached
-      ? initialCached.hasMore
-      : collectionSlug
-        ? initialProducts.length >= 100
-        : initialProducts.length >= 24,
+    initialCached ? initialCached.hasMore : initialProducts.length >= initialThreshold,
   );
 
   const isRestoredRef = useRef(Boolean(initialCached));
   const prevCategoryKeyRef = useRef(
-    `${categorySlug || ''}-${brandName || ''}-${collectionSlug || ''}-${isNewArrivals ? '1' : '0'}`,
+    `${categorySlug || ''}-${gender || ''}-${brandName || ''}-${collectionSlug || ''}-${isNewArrivals ? '1' : '0'}`,
   );
 
   // Restore previous catalogue state & scroll location if returning from a product detail page
@@ -103,22 +110,30 @@ export const useCatalogue = ({
 
   // Sync when initialProducts or category/brand/collection props change
   useEffect(() => {
-    const currentKey = `${categorySlug || ''}-${brandName || ''}-${collectionSlug || ''}-${isNewArrivals ? '1' : '0'}`;
+    const currentKey = `${categorySlug || ''}-${gender || ''}-${brandName || ''}-${collectionSlug || ''}-${isNewArrivals ? '1' : '0'}`;
     const categoryChanged = prevCategoryKeyRef.current !== currentKey;
     prevCategoryKeyRef.current = currentKey;
 
     if (categoryChanged) {
       isRestoredRef.current = false;
       setAllProducts(initialProducts);
-      setHasMore(collectionSlug ? initialProducts.length >= 100 : initialProducts.length >= 24);
+      setHasMore(initialProducts.length >= initialThreshold);
       return;
     }
 
     if (!isRestoredRef.current) {
       setAllProducts(initialProducts);
-      setHasMore(collectionSlug ? initialProducts.length >= 100 : initialProducts.length >= 24);
+      setHasMore(initialProducts.length >= initialThreshold);
     }
-  }, [initialProducts, collectionSlug, categorySlug, brandName, isNewArrivals]);
+  }, [
+    initialProducts,
+    initialThreshold,
+    collectionSlug,
+    categorySlug,
+    gender,
+    brandName,
+    isNewArrivals,
+  ]);
 
   // Keep saved catalogue state synced as products or filters change
   useEffect(() => {
@@ -212,6 +227,9 @@ export const useCatalogue = ({
       if (!isNewArrivals && !collectionSlug && categorySlug && categorySlug !== 'all') {
         params.set('category', categorySlug);
       }
+      if (gender) {
+        params.set('gender', gender);
+      }
 
       const res = await fetch(`/api/products?${params.toString()}`);
       if (!res.ok) {
@@ -221,6 +239,14 @@ export const useCatalogue = ({
 
       const json = await res.json();
       let newItems: Product[] = json.data || [];
+
+      if (gender) {
+        const targetGender = gender.toLowerCase();
+        newItems = newItems.filter((p: Product) => {
+          const pGender = p.gender?.toLowerCase() || 'unisex';
+          return pGender === targetGender || pGender === 'unisex';
+        });
+      }
 
       // Defense-in-depth: if collectionSlug is present, strictly filter to ensure products belong to this collection
       if (collectionSlug) {
@@ -237,17 +263,16 @@ export const useCatalogue = ({
         });
       }
 
-      if (newItems.length === 0) {
+      const existingIds = new Set(allProductsRef.current.map((p) => p.id));
+      const uniqueNew = newItems.filter((p) => !existingIds.has(p.id));
+
+      if (uniqueNew.length === 0) {
         setHasMore(false);
       } else {
         setAllProducts((prev) => {
-          const existingIds = new Set(prev.map((p) => p.id));
-          const uniqueNew = newItems.filter((p) => !existingIds.has(p.id));
-          if (uniqueNew.length === 0) {
-            setHasMore(false);
-            return prev;
-          }
-          return [...prev, ...uniqueNew];
+          const prevIds = new Set(prev.map((p) => p.id));
+          const toAdd = uniqueNew.filter((p) => !prevIds.has(p.id));
+          return toAdd.length > 0 ? [...prev, ...toAdd] : prev;
         });
 
         if (json.meta && typeof json.meta.hasMore === 'boolean') {
@@ -269,6 +294,7 @@ export const useCatalogue = ({
     brandName,
     collectionSlug,
     categorySlug,
+    gender,
     isNewArrivals,
   ]);
 
