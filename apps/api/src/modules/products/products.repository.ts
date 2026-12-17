@@ -1,4 +1,4 @@
-import { generateBrandId, Prisma } from '@ff/database';
+import { Gender, generateBrandId, Prisma } from '@ff/database';
 import { Injectable } from '@nestjs/common';
 
 import { PrismaService } from '../../database/prisma.service';
@@ -20,7 +20,9 @@ export class ProductsRepository {
     skip?: number;
     take?: number;
     where?: Prisma.ProductWhereInput;
-    orderBy?: Prisma.ProductOrderByWithRelationInput;
+    orderBy?:
+      | Prisma.ProductOrderByWithRelationInput
+      | Prisma.ProductOrderByWithRelationInput[];
   }) {
     const { skip, take, where, orderBy } = params;
 
@@ -51,7 +53,9 @@ export class ProductsRepository {
     skip?: number;
     take?: number;
     where?: Prisma.ProductWhereInput;
-    orderBy?: Prisma.ProductOrderByWithRelationInput;
+    orderBy?:
+      | Prisma.ProductOrderByWithRelationInput
+      | Prisma.ProductOrderByWithRelationInput[];
   }) {
     const { skip, take, where, orderBy } = params;
 
@@ -80,20 +84,33 @@ export class ProductsRepository {
     return { brands, categories };
   }
 
-  async findMatchingCategoryIds(categoryIdentifier: string): Promise<string[]> {
+  async findMatchingCategoryIds(categoryIdentifier: string, gender?: Gender): Promise<string[]> {
     const clean = categoryIdentifier.trim().toLowerCase();
     const baseSlug = clean.replace(/^(men|women)-/, '');
 
     const categories = await this.prisma.db.category.findMany({
       where: {
-        OR: [
-          { id: categoryIdentifier },
-          { slug: { equals: clean, mode: 'insensitive' } },
-          { slug: { equals: baseSlug, mode: 'insensitive' } },
-          { slug: { contains: baseSlug, mode: 'insensitive' } },
-          { name: { equals: clean, mode: 'insensitive' } },
-          { name: { equals: baseSlug, mode: 'insensitive' } },
-          { name: { contains: baseSlug, mode: 'insensitive' } },
+        AND: [
+          {
+            OR: [
+              { id: categoryIdentifier },
+              { slug: { equals: clean, mode: 'insensitive' } },
+              { slug: { equals: baseSlug, mode: 'insensitive' } },
+              { slug: { contains: baseSlug, mode: 'insensitive' } },
+              { name: { equals: clean, mode: 'insensitive' } },
+              { name: { equals: baseSlug, mode: 'insensitive' } },
+              { name: { contains: baseSlug, mode: 'insensitive' } },
+            ],
+          },
+          ...(gender
+            ? [
+                {
+                  gender: {
+                    in: [gender, Gender.UNISEX],
+                  },
+                },
+              ]
+            : []),
         ],
       },
       select: { id: true },

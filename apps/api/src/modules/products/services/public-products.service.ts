@@ -500,8 +500,16 @@ export class PublicProductsService {
   async getProductsByCategory(categorySlug: string, skip = 0, take = 10, gender?: string) {
     const clean = categorySlug.trim().toLowerCase();
     const baseSlug = clean.replace(/^(men|women)-/, '');
+    const upperGender = gender?.trim().toUpperCase();
+    const validGender: Gender | undefined =
+      upperGender === Gender.MEN || upperGender === Gender.WOMEN || upperGender === Gender.UNISEX
+        ? (upperGender as Gender)
+        : undefined;
 
-    const categoryIds = await this.productsRepository.findMatchingCategoryIds(categorySlug);
+    const categoryIds = await this.productsRepository.findMatchingCategoryIds(
+      categorySlug,
+      validGender,
+    );
 
     const where: Prisma.ProductWhereInput = {
       status: ProductStatus.PUBLISHED,
@@ -516,10 +524,10 @@ export class PublicProductsService {
               { category: { name: { contains: baseSlug, mode: 'insensitive' } } },
             ],
           }),
-      ...(gender
+      ...(validGender
         ? {
             gender: {
-              in: [gender.toUpperCase() as Gender, Gender.UNISEX],
+              in: validGender === Gender.UNISEX ? [Gender.UNISEX] : [validGender, Gender.UNISEX],
             },
           }
         : {}),
@@ -529,7 +537,7 @@ export class PublicProductsService {
       skip,
       take,
       where,
-      orderBy: { createdAt: 'desc' as const },
+      orderBy: [{ createdAt: 'desc' as const }, { id: 'asc' as const }] as any,
     });
     return this.paginate(result, skip, take);
   }
