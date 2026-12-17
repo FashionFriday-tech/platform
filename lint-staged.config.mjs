@@ -1,4 +1,14 @@
+import fs from 'node:fs';
 import path from 'node:path';
+
+function hasEslintConfig(pkgDir) {
+  const fullDir = path.join(process.cwd(), pkgDir);
+  return (
+    fs.existsSync(path.join(fullDir, 'eslint.config.mjs')) ||
+    fs.existsSync(path.join(fullDir, 'eslint.config.js')) ||
+    fs.existsSync(path.join(fullDir, 'eslint.config.cjs'))
+  );
+}
 
 export default {
   // Type check TypeScript files
@@ -16,9 +26,9 @@ export default {
         byPkg.get(pkg).push(file);
       }
     }
-    const lintCmds = [...byPkg.entries()].map(
-      ([pkg, files]) => `pnpm --dir ${pkg} exec eslint --fix ${files.join(' ')}`,
-    );
+    const lintCmds = [...byPkg.entries()]
+      .filter(([pkg]) => hasEslintConfig(pkg))
+      .map(([pkg, files]) => `pnpm --dir ${pkg} exec eslint --fix ${files.join(' ')}`);
     return [...lintCmds, `pnpm exec prettier --write ${filenames.join(' ')}`];
   },
 
