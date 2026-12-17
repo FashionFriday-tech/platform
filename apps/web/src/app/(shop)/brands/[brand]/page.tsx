@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
 import { getProductsByBrand } from '@/data/filter-engine';
 import { BrandCatalog, getBrandBySlug, getBrands } from '@/features/brand';
@@ -15,13 +16,6 @@ interface Props {
 }
 
 export const dynamicParams = true;
-
-function formatLabel(slug: string) {
-  return decodeURIComponent(slug)
-    .split('-')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-}
 
 export async function generateStaticParams() {
   try {
@@ -41,7 +35,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     getBrandBySlug(brand),
     getProductsByBrand(brand, 0, 4).catch(() => []),
   ]);
-  const displayName = brandData?.name || formatLabel(brand);
+
+  if (!brandData) {
+    notFound();
+  }
+
+  const displayName = brandData.name;
   const productImages = brandProducts
     .map((p) => p.media?.mainImage)
     .filter((img): img is string => Boolean(img?.trim()));
@@ -70,7 +69,12 @@ export default async function Page({ params }: Props) {
     getBrandBySlug(brand),
     getProductsByBrand(brand, 0, 8).catch(() => []),
   ]);
-  const displayName = brandData?.name || formatLabel(brand);
+
+  if (!brandData) {
+    notFound();
+  }
+
+  const displayName = brandData.name;
 
   const productImages = brandProducts
     .map((p) => p.media?.mainImage)
