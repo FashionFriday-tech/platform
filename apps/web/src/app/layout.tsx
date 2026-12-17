@@ -7,6 +7,7 @@ import { Header } from '@/components/layout/Header';
 import { MaintenanceGuard } from '@/components/layout/MaintenanceGuard';
 import { StoreInitializer } from '@/components/layout/StoreInitializer';
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
+import { SAME_AS_URLS } from '@/config/social';
 
 import { SmoothScrollProvider } from './providers/smooth-scroll-provider';
 import { ThemeProvider } from './providers/theme-provider';
@@ -115,6 +116,9 @@ export const metadata: Metadata = {
       { url: '/apple-touch-icon-precomposed.png', sizes: '180x180', type: 'image/png' },
     ],
   },
+  other: {
+    'p:domain_verify': 'cbca4fff740cc23937f8cc9aae2bb180',
+  },
 };
 
 export const viewport: Viewport = {
@@ -204,7 +208,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     height: '96',
                   },
                   image: 'https://www.fashionfriday.in/images/logos/ff-app-icon.png',
-                  sameAs: ['https://instagram.com/fashionfriday.in', 'https://wa.me/917558969093'],
+                  sameAs: SAME_AS_URLS,
                 },
                 {
                   '@type': 'WebSite',
