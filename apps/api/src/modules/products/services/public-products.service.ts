@@ -94,7 +94,41 @@ export class PublicProductsService {
     };
 
     if (brand) {
-      const decoded = decodeURIComponent(brand).trim();
+      let decoded = brand.trim();
+      try {
+        decoded = decodeURIComponent(brand).trim();
+      } catch {
+        // Keep raw brand query if malformed percent-encoding
+      }
+      const normalized = decoded.toLowerCase();
+      const withSpaces = normalized.replace(/-/g, ' ');
+      const withHyphens = normalized.replace(/\s+/g, '-');
+      const withoutHyphens = normalized.replace(/-/g, '');
+
+      let canonicalBrandName: string | undefined;
+      let canonicalBrandSlug: string | undefined;
+      try {
+        const matchedBrand = await this.prisma.db.brand.findFirst({
+          where: {
+            OR: [
+              { slug: { equals: normalized, mode: 'insensitive' } },
+              { slug: { equals: withHyphens, mode: 'insensitive' } },
+              { slug: { equals: withoutHyphens, mode: 'insensitive' } },
+              { name: { equals: decoded, mode: 'insensitive' } },
+              { name: { equals: withSpaces, mode: 'insensitive' } },
+            ],
+            isActive: true,
+          },
+          select: { name: true, slug: true },
+        });
+        if (matchedBrand) {
+          canonicalBrandName = matchedBrand.name;
+          canonicalBrandSlug = matchedBrand.slug;
+        }
+      } catch {
+        // ignore
+      }
+
       const titleCase = decoded
         .split(/[\s-]+/)
         .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
@@ -109,13 +143,19 @@ export class PublicProductsService {
             decoded.replace(/-/g, ' ').toUpperCase(),
             decoded.replace(/-/g, ' ').toLowerCase(),
             titleCase,
-          ].filter(Boolean),
+            canonicalBrandName,
+            canonicalBrandName?.toUpperCase(),
+            canonicalBrandName?.toLowerCase(),
+            canonicalBrandSlug,
+          ].filter((v): v is string => Boolean(v)),
         ),
       );
 
       where.OR = [
         { brand: { hasSome: variants } },
-        { name: { contains: decoded.replace(/-/g, ' '), mode: 'insensitive' } },
+        {
+          name: { contains: canonicalBrandName ?? decoded.replace(/-/g, ' '), mode: 'insensitive' },
+        },
       ];
     }
 
