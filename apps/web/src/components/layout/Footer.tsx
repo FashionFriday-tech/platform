@@ -552,8 +552,8 @@ export default function Footer() {
                     aria-label={social.label}
                     className={`flex h-10 w-10 -skew-x-[12deg] items-center justify-center overflow-hidden border bg-zinc-900/70 transition-all duration-200 hover:-translate-y-1 hover:scale-105 ${social.colorClass}`}
                   >
-                    <span className="skew-x-[12deg]">
-                      <social.icon size={18} />
+                    <span className="skew-x-[12deg]" aria-hidden="true">
+                      <social.icon size={18} aria-hidden="true" />
                     </span>
                   </Link>
                 ))}
@@ -593,7 +593,7 @@ export default function Footer() {
           {/* D. ACCEPTED PAYMENT METHODS AS ACCURATE SVG LOGOS IN SINGLE ROW AUTO-SCROLL */}
           <div className="mb-10 flex flex-col gap-4 border-y border-zinc-800/80 py-4.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <span className="shrink-0 text-[10px] font-black tracking-[0.2em] text-zinc-500 uppercase">
+              <span className="shrink-0 text-[10px] font-black tracking-[0.2em] text-zinc-400 uppercase">
                 SECURE PAYMENTS:
               </span>
               <div className="payment-marquee-mask relative w-full min-w-0 overflow-hidden">
