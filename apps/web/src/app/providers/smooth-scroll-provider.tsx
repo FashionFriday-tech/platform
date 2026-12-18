@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -21,29 +21,44 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       return;
     }
 
-    const lenis = new Lenis({
-      duration: 1.8,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.8,
+    let cancelled = false;
+    let animId = 0;
+    let lenisInstance: Lenis | null = null;
+
+    void import('lenis').then(({ default: LenisCtor }) => {
+      if (cancelled) {
+        return;
+      }
+
+      const lenis = new LenisCtor({
+        duration: 1.8,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 0.8,
+      });
+
+      lenisInstance = lenis;
+      (window as unknown as { lenis?: typeof lenis }).lenis = lenis;
+
+      const raf = (time: number) => {
+        lenis.raf(time);
+        animId = requestAnimationFrame(raf);
+      };
+
+      animId = requestAnimationFrame(raf);
     });
 
-    (window as unknown as { lenis?: Lenis }).lenis = lenis;
-
-    let animId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      animId = requestAnimationFrame(raf);
-    }
-
-    animId = requestAnimationFrame(raf);
-
     return () => {
-      cancelAnimationFrame(animId);
-      delete (window as unknown as { lenis?: Lenis }).lenis;
-      lenis.destroy();
+      cancelled = true;
+      if (animId) {
+        cancelAnimationFrame(animId);
+      }
+      if (lenisInstance) {
+        delete (window as unknown as { lenis?: typeof lenisInstance }).lenis;
+        lenisInstance.destroy();
+      }
     };
   }, []);
 
