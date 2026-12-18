@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { SeoContentBlock } from '@/components/seo/seo-content-block';
 import { CategoryPage } from '@/features/categories';
 import { buildBreadcrumbJsonLd, buildCollectionJsonLd, buildPageMetadata } from '@/lib/seo';
 
@@ -83,7 +82,6 @@ export default async function Page({ params }: Props) {
         {genderLabel}&apos;s {categoryLabel}
       </h1>
       <CategoryPage gender={gender} category={category} />
-      <SeoContentBlock topic={category} displayName={`${genderLabel}'s ${categoryLabel}`} />
     </>
   );
 }

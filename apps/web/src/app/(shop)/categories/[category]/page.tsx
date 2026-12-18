@@ -1,7 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
 
-import { SeoContentBlock } from '@/components/seo/seo-content-block';
 import { CategoryCatalog } from '@/features/categories';
 import { buildBreadcrumbJsonLd, buildCollectionJsonLd, buildPageMetadata } from '@/lib/seo';
 
@@ -73,7 +72,6 @@ export default async function Page({ params }: Props) {
       />
       <h1 className="sr-only">{displayName}</h1>
       <CategoryCatalog category={category} />
-      <SeoContentBlock topic={category} displayName={displayName} />
     </>
   );
 }

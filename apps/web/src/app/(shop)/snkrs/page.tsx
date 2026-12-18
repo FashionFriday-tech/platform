@@ -1,7 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
 
-import { SeoContentBlock } from '@/components/seo/seo-content-block';
 import { getProductsByCategory } from '@/data/filter-engine';
 import { CatalogueClient } from '@/features/catalogue';
 import { buildPageMetadata } from '@/lib/seo';
@@ -44,8 +43,6 @@ export default async function SnkrsPage() {
       <div className="w-full pt-6">
         <CatalogueClient initialProducts={products} categorySlug="sneakers" />
       </div>
-
-      <SeoContentBlock topic="sneakers" displayName="SNKRS & Sneakers" />
     </div>
   );
 }
