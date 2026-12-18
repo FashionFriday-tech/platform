@@ -6,10 +6,8 @@ import {
   CollectionsSection,
   DeferredHomeSections,
   Hero,
-  InfluencerCarousel,
   ShopByBrand,
   TrendingSection,
-  WhyChooseUs,
 } from '@/features/home';
 import {
   getHomeBrands,
@@ -171,9 +169,10 @@ export default async function HomePage() {
       <CollectionsSection initialCollections={slimCollections} />
       <TrendingSection initialCampaigns={trendingCampaigns} />
       <ShopByBrand initialBrands={shopByBrandItems} />
-      <InfluencerCarousel initialCampaigns={influencerCampaigns} />
-      <WhyChooseUs initialReviews={slimReviews} />
-      <DeferredHomeSections />
+      <DeferredHomeSections
+        influencerCampaigns={influencerCampaigns}
+        initialReviews={slimReviews}
+      />
       <Footer />
     </main>
   );
