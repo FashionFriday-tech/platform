@@ -1,14 +1,12 @@
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 
 import Footer from '@/components/layout/Footer';
-import {
-  CategoriesSection,
-  CollectionsSection,
-  DeferredHomeSections,
-  Hero,
-  ShopByBrand,
-  TrendingSection,
-} from '@/features/home';
+import { CategoriesSection, DeferredHomeSections, Hero } from '@/features/home';
+
+const CollectionsSection = dynamic(() => import('@/features/home/components/collections-section'));
+const TrendingSection = dynamic(() => import('@/features/home/components/TrendingSection'));
+const ShopByBrand = dynamic(() => import('@/features/home/components/ShopByBrands'));
 import {
   getHomeBrands,
   getHomeCampaigns,

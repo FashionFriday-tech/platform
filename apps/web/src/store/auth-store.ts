@@ -73,7 +73,9 @@ export const useAuthStore = create<AuthState>()(
               set({ user: null });
             }
           }
-          console.error('Failed to fetch user:', error);
+          if (process.env.NODE_ENV === 'development') {
+            console.warn('Failed to fetch user:', error);
+          }
         } finally {
           set({ loading: false });
         }

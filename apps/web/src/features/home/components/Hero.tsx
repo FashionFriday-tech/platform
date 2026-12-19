@@ -242,7 +242,7 @@ export default function Hero({
                         alt={card.title || 'Hero banner'}
                         fill
                         priority={isActive}
-                        loading={isActive || isPeek ? 'eager' : 'lazy'}
+                        loading={isActive ? 'eager' : 'lazy'}
                         fetchPriority={isActive ? 'high' : 'auto'}
                         sizes="(max-width: 1024px) 85vw, 40vw"
                         className="object-cover"

@@ -135,7 +135,7 @@ export function useHeroCarousel(initialCampaigns?: CampaignBanner[]) {
     }
     timerRef.current = setInterval(() => {
       setCurrentIndex((prev) => prev + 1);
-    }, 3000);
+    }, 6500);
   }, [isPlaying, isInView]);
 
   const pauseTimer = useCallback(() => {

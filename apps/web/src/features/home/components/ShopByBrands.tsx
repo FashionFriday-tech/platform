@@ -13,7 +13,7 @@ const FEATURED_BRAND_NAMES = ['nike', 'adidas', 'zara', 'crocs', 'new balance', 
 
 export default function ShopByBrands({ initialBrands }: { initialBrands?: Brand[] }) {
   const { brands } = useBrands(initialBrands);
-  const [isInView, setIsInView] = useState(true);
+  const [isInView, setIsInView] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   const containerRef = useCallback((node: HTMLDivElement | null) => {

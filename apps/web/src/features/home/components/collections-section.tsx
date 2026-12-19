@@ -60,7 +60,7 @@ export default function CollectionsSection({
 }) {
   const [collections, setCollections] = useState<CollectionItem[]>(initialCollections || []);
   const [isLoading, setIsLoading] = useState(!initialCollections);
-  const [isInView, setIsInView] = useState(true);
+  const [isInView, setIsInView] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   const containerRef = useCallback((node: HTMLDivElement | null) => {

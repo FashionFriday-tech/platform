@@ -105,9 +105,10 @@ export function SearchBox({
             <AnimatePresence mode="wait">
               <motion.span
                 key={placeholderIndex}
-                initial={{ opacity: 0, y: 8, filter: 'blur(2px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -8, filter: 'blur(2px)' }}
+                aria-hidden="true"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="text-foreground-muted absolute truncate text-xs font-medium uppercase select-none sm:text-sm"
               >
@@ -151,9 +152,10 @@ export function SearchBox({
               <AnimatePresence mode="wait">
                 <motion.span
                   key={placeholderIndex}
-                  initial={{ opacity: 0, y: 8, filter: 'blur(2px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -8, filter: 'blur(2px)' }}
+                  aria-hidden="true"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                   className="text-foreground-muted absolute truncate text-xs font-medium uppercase select-none sm:text-sm"
                 >
