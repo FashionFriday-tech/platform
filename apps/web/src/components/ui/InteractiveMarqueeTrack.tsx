@@ -99,17 +99,21 @@ export function InteractiveMarqueeTrack({
       return;
     }
 
-    let animId: number;
+    let animId = 0;
     let prevTime: number | null = null;
+    let cancelled = false;
 
     const step = (time: number) => {
+      if (cancelled) {
+        return;
+      }
       if (prevTime === null) {
         prevTime = time;
       }
       const delta = Math.min((time - prevTime) / 1000, 0.1);
       prevTime = time;
 
-      if (!userInteractingRef.current) {
+      if (!userInteractingRef.current && !document.hidden) {
         const cycle = cycleWidthRef.current;
         if (cycle > 0) {
           const move = speed * delta;
@@ -131,10 +135,19 @@ export function InteractiveMarqueeTrack({
       animId = requestAnimationFrame(step);
     };
 
-    animId = requestAnimationFrame(step);
+    // Defer rAF startup slightly so initial hydration & LCP are never blocked
+    const startTimer = setTimeout(() => {
+      if (!cancelled) {
+        animId = requestAnimationFrame(step);
+      }
+    }, 800);
 
     return () => {
-      cancelAnimationFrame(animId);
+      cancelled = true;
+      clearTimeout(startTimer);
+      if (animId) {
+        cancelAnimationFrame(animId);
+      }
     };
   }, [direction, speed, isPaused]);
 

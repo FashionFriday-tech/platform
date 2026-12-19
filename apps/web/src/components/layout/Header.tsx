@@ -108,7 +108,24 @@ export function Header() {
         // Silent fallback to defaults
       }
     };
-    void fetchMarqueeCampaigns();
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const idleId = window.requestIdleCallback(
+        () => {
+          void fetchMarqueeCampaigns();
+        },
+        { timeout: 1500 },
+      );
+      return () => {
+        window.cancelIdleCallback(idleId);
+      };
+    }
+
+    const timer = setTimeout(() => {
+      void fetchMarqueeCampaigns();
+    }, 1000);
+    return () => {
+      clearTimeout(timer);
+    };
   }, [pathname]);
 
   // Hide header on login and signup pages
@@ -214,8 +231,9 @@ export function Header() {
                       style={{
                         clipPath: 'polygon(26px 0%, 100% 0%, calc(100% - 26px) 100%, 0% 100%)',
                       }}
-                      className={`mx-1 flex items-center gap-3 px-12 py-2 text-white transition-all ${item.isRed ? 'bg-[#CC0000]' : 'bg-[#0052FF]'
-                        }`}
+                      className={`mx-1 flex items-center gap-3 px-12 py-2 text-white transition-all ${
+                        item.isRed ? 'bg-[#CC0000]' : 'bg-[#0052FF]'
+                      }`}
                     >
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
                       <span className="text-[10px] font-black tracking-[0.25em] uppercase">
@@ -239,8 +257,9 @@ export function Header() {
       {/* MOBILE UI */}
       <div
         style={{ paddingTop: 'max(env(safe-area-inset-top, 0px), 0px)' }}
-        className={`bg-background text-foreground sticky top-0 z-50 flex w-full flex-col transition-colors duration-200 lg:hidden ${pathname === '/' || pathname.startsWith('/categor') ? '' : 'border-border/20 border-b'
-          }`}
+        className={`bg-background text-foreground sticky top-0 z-50 flex w-full flex-col transition-colors duration-200 lg:hidden ${
+          pathname === '/' || pathname.startsWith('/categor') ? '' : 'border-border/20 border-b'
+        }`}
       >
         <div className="relative flex h-14 w-full items-center justify-between px-4">
           {pathname?.startsWith('/product/') ? (
@@ -321,8 +340,9 @@ export function Header() {
                       style={{
                         clipPath: 'polygon(18px 0%, 100% 0%, calc(100% - 18px) 100%, 0% 100%)',
                       }}
-                      className={`mx-1 flex h-full items-center gap-2 px-8 text-white ${item.isRed ? 'bg-[#CC0000]' : 'bg-[#0052FF]'
-                        }`}
+                      className={`mx-1 flex h-full items-center gap-2 px-8 text-white ${
+                        item.isRed ? 'bg-[#CC0000]' : 'bg-[#0052FF]'
+                      }`}
                     >
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
                       <span className="text-[9px] font-black tracking-[0.22em] uppercase">
