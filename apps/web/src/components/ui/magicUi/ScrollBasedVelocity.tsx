@@ -106,8 +106,6 @@ function ScrollVelocityRowImpl({
       });
     };
 
-    updateSizes();
-
     const ro = new ResizeObserver(updateSizes);
     ro.observe(container);
     ro.observe(block);
