@@ -57,7 +57,7 @@ export function POST(request: NextRequest) {
       searchParams.get('secret') ?? request.headers.get('x-revalidate-secret') ?? bearerToken;
 
     const tag = searchParams.get('tag');
-    const path = searchParams.get('path') ?? '/';
+    const path = searchParams.get('path');
 
     // 1. Guard against unauthorized requests
     if (!isAuthorizedSecret(secret)) {
@@ -79,9 +79,6 @@ export function POST(request: NextRequest) {
       revalidateTag(tag, 'max');
 
       if (tag.startsWith('product-')) {
-        revalidateTag('products', 'max');
-        revalidateTag('new-arrivals-products', 'max');
-        revalidateTag('all-products', 'max');
         const slug = tag.slice('product-'.length);
         if (slug) {
           void submitIndexNow([`/product/${slug}`]);
@@ -108,26 +105,12 @@ export function POST(request: NextRequest) {
       }
     }
 
-    // 3. Fire-and-forget cache warming (allowing edge CDN to populate cache)
-    const appUrl =
-      process.env.NEXT_PUBLIC_APP_URL ??
-      (process.env.NODE_ENV === 'production'
-        ? 'https://fashionfriday.in'
-        : 'http://127.0.0.1:3000');
-    const targetUrl = `${appUrl}${path.startsWith('/') ? path : '/' + path}`;
-
-    void fetch(targetUrl, {
-      method: 'GET',
-    }).catch((err: unknown) => {
-      console.warn('Cache warming fetch error:', err);
-    });
-
     return NextResponse.json(
       {
         revalidated: true,
         tag,
         path,
-        warmed: true,
+        warmed: false,
         timestamp: Date.now(),
       },
       { headers: CORS_HEADERS },
