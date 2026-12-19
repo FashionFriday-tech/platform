@@ -38,7 +38,7 @@ const MAIN_NAV_ITEMS = [
   { label: 'Sale', href: '/sale', isRed: true },
   { label: 'SNKRS', href: '/snkrs' },
   { label: 'Brands', href: '/brands' },
-  { label: 'Trending', href: '/collections/best-sellers' },
+  { label: 'Trending', href: '/new-arrivals' },
 ];
 
 const ACCOUNT_LINKS = [
@@ -201,7 +201,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
             initial={{ x: '-100%' }}
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
-            transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+            transition={{ type: 'tween', duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
             onTouchCancel={handleTouchEnd}
