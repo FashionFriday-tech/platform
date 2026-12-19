@@ -153,6 +153,18 @@
     -webkit-user-select: text;
     user-select: text;
   }
+
+  /* Instant mobile tap response: eliminate double-tap zoom delay on interactive elements */
+  a,
+  button,
+  [role='button'],
+  input,
+  select,
+  textarea,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 /* =================================================
