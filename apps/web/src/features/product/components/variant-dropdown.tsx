@@ -271,7 +271,6 @@ export default function VariantDropdown({ variants = [], currentSlug }: VariantD
                 {safeVariants.map((v) => {
                   const isCurrent = v.slug === currentSlug;
                   const label = extractColorLabel(v);
-                  const hexes = extractColorHexes(v);
                   const isSoldOut = (v.totalStock ?? 1) <= 0;
 
                   return (
@@ -310,30 +309,6 @@ export default function VariantDropdown({ variants = [], currentSlug }: VariantD
                             </span>
                           )}
                         </div>
-                      </div>
-
-                      {/* Crossed Design Color Box */}
-                      <div className="flex w-full items-center justify-center py-0.5">
-                        <span
-                          aria-label={label}
-                          className={`relative block h-2 w-full shrink-0 -skew-x-[12deg] rounded-[2px] border shadow-xs transition-all duration-200 ${
-                            isCurrent
-                              ? 'ring-1.5 scale-105 border-black ring-black dark:border-white dark:ring-white'
-                              : 'border-black/20 opacity-75 group-hover:scale-105 group-hover:border-black/50 group-hover:opacity-100 dark:border-white/30 dark:group-hover:border-white/70'
-                          }`}
-                          style={{
-                            background:
-                              hexes.length > 1
-                                ? `linear-gradient(135deg, ${hexes[0]} 50%, ${hexes[1]} 50%)`
-                                : hexes[0] || '#71717a',
-                          }}
-                        >
-                          {isSoldOut && (
-                            <span className="absolute inset-0 flex items-center justify-center overflow-hidden">
-                              <span className="h-0.5 w-full -rotate-45 bg-rose-500/90" />
-                            </span>
-                          )}
-                        </span>
                       </div>
                     </Link>
                   );
