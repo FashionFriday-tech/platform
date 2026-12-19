@@ -1,12 +1,7 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { ArrowUpRightIcon } from '@ff/ui';
-
-import { fetcher } from '@/lib/api-client';
 
 export default function CategoryCarousel({ initialCampaigns }: { initialCampaigns?: any[] }) {
   const getMappedCategories = (banners: any[]) => {
@@ -48,31 +43,7 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
     return mapped;
   };
 
-  const [cards, setCards] = useState<any[]>(
-    initialCampaigns ? getMappedCategories(initialCampaigns) : [],
-  );
-  const [isMounted, setIsMounted] = useState(!!initialCampaigns);
-
-  useEffect(() => {
-    setIsMounted(true);
-    if (initialCampaigns) {
-      return;
-    }
-    const loadCategories = async () => {
-      try {
-        const data = await fetcher<any[]>('/campaigns');
-        if (Array.isArray(data) && data.length > 0) {
-          const categoryBanners = getMappedCategories(data);
-          if (categoryBanners.length > 0) {
-            setCards(categoryBanners);
-          }
-        }
-      } catch (err: unknown) {
-        console.error('Failed to load category banners from API:', err);
-      }
-    };
-    void loadCategories();
-  }, [initialCampaigns]);
+  const cards = initialCampaigns ? getMappedCategories(initialCampaigns) : [];
 
   return (
     <section
@@ -120,14 +91,7 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
             }
           `}</style>
 
-          {!isMounted ? (
-            <>
-              {/* Category skeleton placeholders */}
-              <div className="aspect-[3/4] w-full animate-pulse bg-black/5 dark:bg-white/5" />
-              <div className="aspect-[3/4] w-full animate-pulse bg-black/5 dark:bg-white/5" />
-              <div className="aspect-[3/4] w-full animate-pulse bg-black/5 dark:bg-white/5" />
-            </>
-          ) : cards.length > 0 ? (
+          {cards.length > 0 ? (
             cards.map((cat, idx) => (
               <article
                 key={cat.id}

@@ -1,6 +1,6 @@
 'use client';
 
-import { type JSX, useRef, useState } from 'react';
+import { type JSX, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -44,6 +44,19 @@ export default function Hero({
   };
 
   // Touch & Pointer Gesture Tracking
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => {
+      setIsDesktop(mq.matches);
+    };
+    update();
+    mq.addEventListener('change', update);
+    return () => {
+      mq.removeEventListener('change', update);
+    };
+  }, []);
+
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const touchStartXRef = useRef<number | null>(null);
@@ -271,7 +284,7 @@ export default function Hero({
           <InteractiveMarqueeTrack
             direction="left"
             speed={35}
-            isPaused={!isInView}
+            isPaused={!isInView || !isDesktop}
             className="h-[75vh]"
           >
             {cards.map((card, idx) => (
