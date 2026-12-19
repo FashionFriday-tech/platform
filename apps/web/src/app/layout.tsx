@@ -156,6 +156,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
 
+        {/* Preconnect to API origin to avoid DNS/TLS handshake delay on initial requests */}
+        <link rel="preconnect" href="https://api.fashionfriday.in" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://api.fashionfriday.in" />
+
         {/* Google Search Favicon Standards (multiples of 48px square + ICO) */}
         <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
         <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />

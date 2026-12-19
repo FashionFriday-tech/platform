@@ -135,11 +135,11 @@ export default function CoverflowCarousel({ products }: { products: Product[] })
                     href={`/product/${product.slug}`}
                     className="block h-full w-full cursor-pointer"
                   >
-                    <CardContent product={product} isActive={isActive} />
+                    <CardContent product={product} />
                   </Link>
                 ) : (
                   <div className="h-full w-full cursor-pointer">
-                    <CardContent product={product} isActive={isActive} />
+                    <CardContent product={product} />
                   </div>
                 )}
               </motion.div>
@@ -152,16 +152,15 @@ export default function CoverflowCarousel({ products }: { products: Product[] })
 }
 
 // Sub-component for cleaner code
-function CardContent({ product, isActive }: { product: Product; isActive: boolean }) {
+function CardContent({ product }: { product: Product }) {
   return (
     <div className="relative h-full w-full">
       <Image
         src={product.image}
         alt={product.title}
         fill
-        sizes="(max-width: 768px) 300px, 400px"
+        sizes="(max-width: 768px) 245px, 340px"
         className="object-cover"
-        priority={isActive}
       />
       {/* Optional Title Overlay on Hover */}
       <div className="absolute inset-0 flex items-end bg-black/20 p-6 opacity-0 transition-opacity hover:opacity-100">

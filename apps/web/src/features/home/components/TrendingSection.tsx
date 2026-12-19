@@ -1,12 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
 import { ArrowUpRightIcon } from '@ff/ui';
 
-import CoverflowCarousel, { type Product } from '@/components/ui/carousel/CoverflowCarousel';
+import type { Product } from '@/components/ui/carousel/CoverflowCarousel';
 import { fetcher } from '@/lib/api-client';
+
+const CoverflowCarousel = dynamic(() => import('@/components/ui/carousel/CoverflowCarousel'));
 
 interface CampaignBanner {
   id: string;
