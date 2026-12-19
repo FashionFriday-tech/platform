@@ -11,6 +11,7 @@ export interface Product {
   id: number;
   title: string;
   slug: string;
+  href?: string;
   image: string;
 }
 
@@ -132,7 +133,7 @@ export default function CoverflowCarousel({ products }: { products: Product[] })
               >
                 {isActive ? (
                   <Link
-                    href={`/product/${product.slug}`}
+                    href={product.href || `/product/${product.slug}`}
                     className="block h-full w-full cursor-pointer"
                   >
                     <CardContent product={product} />

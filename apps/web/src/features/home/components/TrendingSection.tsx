@@ -28,14 +28,22 @@ export default function TrendingSection({
 }) {
   const getMappedBanners = (data: CampaignBanner[]) => {
     const trendingBanners = data.filter((b) => b.placement === 'trending-products' && b.isActive);
-    return trendingBanners.map((b, idx) => ({
-      id: idx + 1,
-      title: b.title,
-      slug:
-        b.linkUrl.replace('/products?search=', '') ||
-        b.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      image: b.mediaUrl,
-    }));
+    return trendingBanners.map((b, idx) => {
+      const rawLink = (b.linkUrl || '').trim();
+      const href = rawLink.startsWith('/')
+        ? rawLink
+        : rawLink
+          ? `/products?q=${encodeURIComponent(rawLink)}`
+          : `/products?q=${encodeURIComponent(b.title)}`;
+
+      return {
+        id: idx + 1,
+        title: b.title,
+        slug: b.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        href,
+        image: b.mediaUrl,
+      };
+    });
   };
 
   const [products, setProducts] = useState<Product[]>(
