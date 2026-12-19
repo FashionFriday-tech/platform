@@ -70,7 +70,6 @@ export class BrandsService {
   }
 
   private triggerBrandsRevalidation() {
-    void triggerRevalidation('brands');
     void triggerRevalidation('brands', '/brands');
   }
 }

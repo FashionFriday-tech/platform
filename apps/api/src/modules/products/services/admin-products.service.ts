@@ -882,7 +882,6 @@ export class AdminProductsService {
     for (const b of brands) {
       if (b) {
         const brandSlug = String(b).toLowerCase();
-        void triggerRevalidation(`brand-products-${brandSlug}`);
         void triggerRevalidation(`brand-products-${brandSlug}`, `/brands/${brandSlug}`);
       }
     }
@@ -890,7 +889,6 @@ export class AdminProductsService {
     // 4. Revalidate categories and similar products
     if (categorySlug) {
       void triggerRevalidation(`similar-products-${categorySlug}`);
-      void triggerRevalidation(`category-products-${categorySlug}`);
       void triggerRevalidation(`category-products-${categorySlug}`, `/categories/${categorySlug}`);
       if (gender) {
         if (gender === 'unisex') {

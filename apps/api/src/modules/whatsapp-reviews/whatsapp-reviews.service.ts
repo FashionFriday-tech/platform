@@ -115,7 +115,6 @@ export class WhatsAppReviewsService {
   }
 
   private triggerReviewsRevalidation() {
-    void triggerRevalidation('home-reviews');
     void triggerRevalidation('home-reviews', '/whatsapp-reviews');
   }
 }

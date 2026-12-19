@@ -69,7 +69,6 @@ export class CategoriesService {
   }
 
   private triggerCategoriesRevalidation() {
-    void triggerRevalidation('home-categories');
     void triggerRevalidation('home-categories', '/men');
     void triggerRevalidation('home-categories', '/women');
   }

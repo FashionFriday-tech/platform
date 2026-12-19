@@ -80,7 +80,6 @@ export class FaqService {
   }
 
   private triggerFaqRevalidation() {
-    void triggerRevalidation('help-faq');
     void triggerRevalidation('help-faq', '/help/faq');
   }
 }
