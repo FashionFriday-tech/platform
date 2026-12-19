@@ -1,4 +1,5 @@
 import { type CartItem } from '@/features/cart';
+import { SITE_URL } from '@/lib/seo';
 
 export type CheckoutStep = 'cart' | 'review' | 'payment';
 
@@ -32,7 +33,7 @@ const STEP_LABELS: Record<CheckoutStep, string> = {
 
 /**
  * Builds a pre-filled wa.me link with non-sensitive checkout context
- * (step, item titles/sizes, total, and optional payment error) so support can help quickly.
+ * (step, items with size/color/link one by one, total, and optional payment error) so support can help quickly.
  */
 export function buildCheckoutWhatsAppUrl({
   step,
@@ -43,27 +44,34 @@ export function buildCheckoutWhatsAppUrl({
 }: BuildCheckoutWhatsAppUrlParams): string {
   const supportNumber = getWhatsAppSupportNumber();
 
-  const itemSummary = items
-    .slice(0, 3)
-    .map((item) => {
-      const name = item.product?.name || 'Item';
-      const size = item.size ? ` (Size: ${item.size})` : '';
-      const qty = item.quantity && item.quantity > 1 ? ` x${item.quantity}` : '';
-      return `${name}${size}${qty}`;
-    })
-    .join(', ');
-
-  const extraCount = items.length > 3 ? ` +${items.length - 3} more` : '';
+  const itemLines = items.map((item, index) => {
+    const name = item.product?.name || 'Item';
+    const details: string[] = [];
+    if (item.size) {
+      details.push(`Size: ${item.size}`);
+    }
+    if (item.color) {
+      details.push(`Color: ${item.color}`);
+    }
+    const meta = details.length > 0 ? ` (${details.join(', ')})` : '';
+    const qty = item.quantity && item.quantity > 1 ? ` x${item.quantity}` : '';
+    const slug = item.product?.slug;
+    const link = slug ? `\n   ${SITE_URL}/product/${encodeURIComponent(slug)}` : '';
+    return `${index + 1}. ${name}${meta}${qty}${link}`;
+  });
 
   const lines: string[] = [
     `Hi Fashion Friday Team, I need help during checkout (${STEP_LABELS[step]}).`,
   ];
 
-  if (itemSummary) {
-    lines.push(`Items: ${itemSummary}${extraCount}`);
+  if (itemLines.length > 0) {
+    lines.push('');
+    lines.push('Items:');
+    lines.push(...itemLines);
   }
 
   if (typeof totalAmount === 'number' && totalAmount > 0) {
+    lines.push('');
     lines.push(`Order Total: ₹${totalAmount.toLocaleString('en-IN')}`);
   }
 
