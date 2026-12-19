@@ -430,9 +430,9 @@ export default function Footer() {
 
             <div className="relative z-10 grid skew-x-[6deg] grid-cols-1 items-center gap-8 sm:skew-x-[8deg] lg:grid-cols-12 lg:gap-12">
               <div className="text-center lg:col-span-7 lg:text-left">
-                <h3 className="text-3xl font-black tracking-tighter text-white uppercase italic sm:text-4xl md:text-5xl">
+                <h2 className="text-3xl font-black tracking-tighter text-white uppercase italic sm:text-4xl md:text-5xl">
                   NEVER MISS A DROP.
-                </h3>
+                </h2>
                 <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed font-medium text-zinc-400 sm:text-sm lg:mx-0">
                   Join the underground. Get secret drop links, restock alerts, and member-only
                   private sales delivered straight to your inbox before the general release.
@@ -451,13 +451,16 @@ export default function Footer() {
                   <form onSubmit={handleSubscribe} className="flex flex-col gap-3">
                     <div className="relative flex -skew-x-[12deg] items-center overflow-hidden rounded-none border border-zinc-700 bg-black/80 transition-all focus-within:border-zinc-400 focus-within:ring-1 focus-within:ring-zinc-400">
                       <input
+                        id="footer-newsletter-email"
+                        name="email"
                         type="email"
                         value={email}
                         onChange={(e) => {
                           setEmail(e.target.value);
                         }}
+                        aria-label="Email address for drop alerts"
                         placeholder="ENTER YOUR EMAIL ADDRESS"
-                        className="w-full skew-x-[12deg] bg-transparent px-4 py-3.5 text-xs font-semibold text-white uppercase outline-none placeholder:text-zinc-500"
+                        className="w-full skew-x-[12deg] bg-transparent px-4 py-3.5 text-xs font-semibold text-white uppercase outline-none placeholder:text-zinc-400"
                         required
                       />
                       <button
@@ -470,7 +473,7 @@ export default function Footer() {
                         </span>
                       </button>
                     </div>
-                    <p className="text-center text-[10px] font-medium tracking-wide text-zinc-500 uppercase lg:text-left">
+                    <p className="text-center text-[10px] font-medium tracking-wide text-zinc-400 uppercase lg:text-left">
                       No spam. Only high-heat drops & private archive access.
                     </p>
                   </form>
@@ -494,9 +497,9 @@ export default function Footer() {
                     <pillar.icon size={18} />
                   </div>
                   <div>
-                    <h4 className="text-[11px] font-black tracking-wider text-white uppercase">
+                    <h3 className="text-[11px] font-black tracking-wider text-white uppercase">
                       {pillar.title}
-                    </h4>
+                    </h3>
                     <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">{pillar.desc}</p>
                   </div>
                 </div>
@@ -564,9 +567,9 @@ export default function Footer() {
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
               {FOOTER_COLUMNS.map((col) => (
                 <div key={col.title} className="flex flex-col">
-                  <h4 className="mb-4 text-[11px] font-black tracking-[0.25em] text-white uppercase">
+                  <h3 className="mb-4 text-[11px] font-black tracking-[0.25em] text-white uppercase">
                     {col.title}
-                  </h4>
+                  </h3>
                   <ul className="space-y-2.5">
                     {col.links.map((link) => (
                       <li key={link.name}>
@@ -661,7 +664,6 @@ export default function Footer() {
                 width={80}
                 height={20}
                 className="h-4 w-auto"
-                priority
               />
             </Link>
           </div>

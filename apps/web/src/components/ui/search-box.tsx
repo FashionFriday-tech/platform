@@ -165,6 +165,8 @@ export function SearchBox({
 
           <input
             ref={inputRef}
+            id="ff-search-input"
+            name="search"
             type="text"
             value={query}
             onChange={handleChange}
