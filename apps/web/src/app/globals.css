@@ -371,12 +371,20 @@
 }
 
 .font-arabic {
-  font-family: var(--font-cairo), system-ui, -apple-system, sans-serif;
+  font-family:
+    var(--font-cairo),
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-weight: 800;
 }
 
 .font-hindi {
-  font-family: var(--font-hind), system-ui, -apple-system, sans-serif;
+  font-family:
+    var(--font-hind),
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-weight: 700;
 }
 
@@ -412,4 +420,19 @@
   will-change: transform, opacity;
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
+}
+
+@keyframes ff-placeholder-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-ff-placeholder {
+  animation: ff-placeholder-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

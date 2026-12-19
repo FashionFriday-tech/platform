@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 
 import { CloseIcon, SearchIcon } from '@ff/ui';
-import { AnimatePresence, motion } from 'motion/react';
 
 import { cn } from '@/lib/utils';
 
@@ -102,19 +101,13 @@ export function SearchBox({
         <div className="flex w-full skew-x-[12deg] items-center gap-3 sm:skew-x-[14deg]">
           <SearchIcon className="h-4.5 w-4.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
           <div className="relative flex h-5 w-full items-center overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={placeholderIndex}
-                aria-hidden="true"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="text-foreground-muted absolute truncate text-xs font-medium uppercase select-none sm:text-sm"
-              >
-                {placeholders[placeholderIndex]}
-              </motion.span>
-            </AnimatePresence>
+            <span
+              key={placeholderIndex}
+              aria-hidden="true"
+              className="animate-ff-placeholder text-foreground-muted absolute truncate text-xs font-medium uppercase select-none sm:text-sm"
+            >
+              {placeholders[placeholderIndex]}
+            </span>
           </div>
         </div>
       </div>
@@ -149,19 +142,13 @@ export function SearchBox({
           {/* Animated rotating placeholder when input is empty and unfocused */}
           {!query && !isFocused && (
             <div className="pointer-events-none absolute inset-0 flex items-center">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={placeholderIndex}
-                  aria-hidden="true"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-foreground-muted absolute truncate text-xs font-medium uppercase select-none sm:text-sm"
-                >
-                  {placeholders[placeholderIndex]}
-                </motion.span>
-              </AnimatePresence>
+              <span
+                key={placeholderIndex}
+                aria-hidden="true"
+                className="animate-ff-placeholder text-foreground-muted absolute truncate text-xs font-medium uppercase select-none sm:text-sm"
+              >
+                {placeholders[placeholderIndex]}
+              </span>
             </div>
           )}
 

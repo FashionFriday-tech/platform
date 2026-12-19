@@ -16,9 +16,23 @@ export function StoreInitializer() {
   const syncCart = useCartStore((state) => state.syncWithServer);
 
   useEffect(() => {
-    void refreshUser();
-    syncSettings();
-    void autoSyncCustomerPushSubscription(user?.id);
+    const runInit = () => {
+      void refreshUser();
+      syncSettings();
+      void autoSyncCustomerPushSubscription(user?.id);
+    };
+
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const idleId = window.requestIdleCallback(runInit, { timeout: 1500 });
+      return () => {
+        window.cancelIdleCallback(idleId);
+      };
+    }
+
+    const timer = setTimeout(runInit, 800);
+    return () => {
+      clearTimeout(timer);
+    };
   }, [refreshUser, syncSettings, user?.id]);
 
   useEffect(() => {
