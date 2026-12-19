@@ -53,27 +53,34 @@ export function InteractiveMarqueeTrack({
     userInteractingRef.current = isInteracting;
   }, [isInteracting]);
 
-  // Measure cycle width (one set of children width)
-  const measure = () => {
+  // Track cycle width via ResizeObserver to avoid forced reflows inside rAF
+  useEffect(() => {
     const track = trackRef.current;
     if (!track) {
       return;
     }
-    // We render 2 identical sets inside the track, so 1 cycle is exactly half the track width
-    const totalWidth = track.scrollWidth;
-    if (totalWidth > 0) {
-      cycleWidthRef.current = totalWidth / 2;
-    }
-  };
 
-  useEffect(() => {
-    measure();
-    const handleResize = () => {
-      measure();
+    const updateWidth = (width: number) => {
+      if (width > 0) {
+        cycleWidthRef.current = width / 2;
+      } else {
+        cycleWidthRef.current = 0;
+      }
     };
-    window.addEventListener('resize', handleResize);
+
+    const ro = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) {
+        return;
+      }
+      // Prefer borderBoxSize width from ResizeObserver (zero forced reflow)
+      const boxWidth = entry.borderBoxSize?.[0]?.inlineSize ?? entry.contentRect.width;
+      updateWidth(boxWidth);
+    });
+
+    ro.observe(track);
     return () => {
-      window.removeEventListener('resize', handleResize);
+      ro.disconnect();
     };
   }, [children]);
 
@@ -86,8 +93,12 @@ export function InteractiveMarqueeTrack({
     track.style.transform = `translate3d(${-val}px, 0, 0)`;
   };
 
-  // Continuous auto-run loop via requestAnimationFrame
+  // Continuous auto-run loop via requestAnimationFrame (skip layout reads in loop)
   useEffect(() => {
+    if (isPaused) {
+      return;
+    }
+
     let animId: number;
     let prevTime: number | null = null;
 
@@ -98,11 +109,7 @@ export function InteractiveMarqueeTrack({
       const delta = Math.min((time - prevTime) / 1000, 0.1);
       prevTime = time;
 
-      if (!isPaused && !userInteractingRef.current) {
-        if (cycleWidthRef.current <= 0) {
-          measure();
-        }
-
+      if (!userInteractingRef.current) {
         const cycle = cycleWidthRef.current;
         if (cycle > 0) {
           const move = speed * delta;
