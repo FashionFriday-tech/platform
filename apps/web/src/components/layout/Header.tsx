@@ -63,7 +63,12 @@ export function Header() {
   useEffect(() => {
     window.addEventListener('open-search', handleOpenSearch);
     window.addEventListener('open-menu', handleOpenMobileMenu);
+    // Preload MobileMenu chunk on idle so first tap opens immediately
+    const preloadTimer = setTimeout(() => {
+      void import('./MobileMenu');
+    }, 1500);
     return () => {
+      clearTimeout(preloadTimer);
       window.removeEventListener('open-search', handleOpenSearch);
       window.removeEventListener('open-menu', handleOpenMobileMenu);
     };
@@ -178,21 +183,29 @@ export function Header() {
             <AnimatedLogo className="text-2xl font-black tracking-tighter uppercase lg:text-3xl" />
           </Link>
 
-          <div className="text-foreground z-50 flex items-center gap-4">
+          <div className="text-foreground z-50 flex items-center gap-1 sm:gap-2">
             <Link
               href="/search"
-              className="text-foreground hover:text-brand hidden items-center gap-2 text-[10px] font-black tracking-widest uppercase transition-colors lg:flex"
+              className="text-foreground hover:text-brand hidden h-10 w-10 items-center justify-center text-[10px] font-black tracking-widest uppercase transition-colors lg:flex"
               aria-label="Search"
             >
               <SearchIcon className="text-2xl" />
             </Link>
-            <Link href="/account/wishlist" aria-label="Wishlist">
+            <Link
+              href="/account/wishlist"
+              aria-label="Wishlist"
+              className="flex h-10 w-10 items-center justify-center"
+            >
               <WishlistIcon className="hover:text-brand text-2xl transition-colors" />
             </Link>
-            <Link href="/checkout/cart" className="relative" aria-label="Shopping Cart">
+            <Link
+              href="/checkout/cart"
+              className="relative flex h-10 w-10 items-center justify-center"
+              aria-label="Shopping Cart"
+            >
               <ShoppingBagIcon className="hover:text-brand text-2xl transition-colors" />
               {isMounted && itemCount > 0 && (
-                <span className="bg-brand text-brand-foreground absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-black">
+                <span className="bg-brand text-brand-foreground absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-black">
                   {itemCount}
                 </span>
               )}
@@ -200,7 +213,7 @@ export function Header() {
             <Link
               href="/account"
               aria-label="My Account"
-              className="hover:text-brand flex items-center transition-colors"
+              className="hover:text-brand flex h-10 w-10 items-center justify-center transition-colors"
             >
               {user ? (
                 user.avatarUrl && user.avatarUrl !== '' ? (
@@ -364,17 +377,25 @@ export function Header() {
       </div>
 
       {!isBottomNavHidden && (
-        <nav className="bg-background/95 border-border/40 fixed inset-x-0 bottom-0 z-[100] flex h-[calc(3.25rem+var(--bottom-nav-safe-pb))] items-center justify-between border-t px-6 pb-[var(--bottom-nav-safe-pb)] backdrop-blur-md lg:hidden">
-          <Link href="/category/men" aria-label="Men's Category">
+        <nav className="bg-background/95 border-border/40 fixed inset-x-0 bottom-0 z-[100] flex h-[calc(3.25rem+var(--bottom-nav-safe-pb))] items-center justify-between border-t px-4 pb-[var(--bottom-nav-safe-pb)] backdrop-blur-md lg:hidden">
+          <Link
+            href="/category/men"
+            aria-label="Men's Category"
+            className="flex h-11 min-w-11 items-center justify-center"
+          >
             <CategoryIcon className="text-[25px]" />
           </Link>
-          <Link href="/search" aria-label="Search">
+          <Link
+            href="/search"
+            aria-label="Search"
+            className="flex h-11 min-w-11 items-center justify-center"
+          >
             <SearchIcon className="text-[25px]" />
           </Link>
           <Link
             href="/"
             aria-label="Fashion Friday Home"
-            className="flex items-center justify-center"
+            className="flex h-11 min-w-11 items-center justify-center"
           >
             <Image
               src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
@@ -384,15 +405,23 @@ export function Header() {
               className="h-11 w-11 object-contain dark:invert"
             />
           </Link>
-          <Link href="/checkout/cart" className="relative" aria-label="Shopping Cart">
+          <Link
+            href="/checkout/cart"
+            className="relative flex h-11 min-w-11 items-center justify-center"
+            aria-label="Shopping Cart"
+          >
             <ShoppingBagIcon className="text-[25px]" />
             {isMounted && itemCount > 0 && (
-              <span className="bg-brand text-brand-foreground absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-black">
+              <span className="bg-brand text-brand-foreground absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-black">
                 {itemCount}
               </span>
             )}
           </Link>
-          <Link href="/account" aria-label="My Account">
+          <Link
+            href="/account"
+            aria-label="My Account"
+            className="flex h-11 min-w-11 items-center justify-center"
+          >
             <UserIcon className="text-[25px]" />
           </Link>
         </nav>

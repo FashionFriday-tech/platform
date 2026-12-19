@@ -582,7 +582,7 @@ export default function Footer() {
                           </span>
                           <ArrowUpRightIcon
                             size={12}
-                            className="opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                            className="hidden opacity-0 transition-opacity duration-200 md:inline-block md:group-hover:opacity-100"
                           />
                         </Link>
                       </li>
