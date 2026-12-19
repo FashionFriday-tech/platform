@@ -1214,8 +1214,8 @@ export function useAddProductForm(initialData?: Product, options?: UseAddProduct
         }
       }
 
-      if (combinedSizes.length > 0) {
-        return sortSizes(combinedSizes);
+      if (matchingCats.length > 0) {
+        return combinedSizes.length > 0 ? sortSizes(combinedSizes) : [];
       }
       return getCategorySizes(category, 'unisex');
     }
@@ -1236,8 +1236,10 @@ export function useAddProductForm(initialData?: Product, options?: UseAddProduct
           c.slug.toLowerCase() === targetCat,
       );
 
-    if (matched && Array.isArray(matched.sizes) && matched.sizes.length > 0) {
-      return sortSizes(matched.sizes);
+    if (matched) {
+      return Array.isArray(matched.sizes) && matched.sizes.length > 0
+        ? sortSizes(matched.sizes)
+        : [];
     }
     return getCategorySizes(category, gender);
   }, [category, gender, apiCategories, selectedCategoryId]);

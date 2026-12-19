@@ -473,7 +473,7 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
         errors.quality = 'Please select a quality grade';
       }
 
-      if (sizes.length === 0) {
+      if (availableSizes.length > 0 && sizes.length === 0) {
         errors.sizes = 'Please select at least one available size';
       }
 
@@ -663,7 +663,10 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
           : undefined,
         gender: gender.toUpperCase() === 'WOMAN' ? 'WOMEN' : gender.toUpperCase(),
         attributes: {
-          sizes: sizes.length > 0 ? sizes.map((s) => s.trim().toUpperCase()) : [],
+          sizes:
+        availableSizes.length > 0 && sizes.length > 0
+          ? sizes.map((s) => s.trim().toUpperCase())
+          : [],
           colors:
             selectedColors.length > 0
               ? selectedColors.map((c) => c.hex)
@@ -1871,7 +1874,10 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-8 pt-2 md:grid-cols-2">
+              <div
+                className={`grid grid-cols-1 gap-8 pt-2 ${availableSizes.length > 0 ? 'md:grid-cols-2' : 'md:grid-cols-1'}`}
+              >
+                {availableSizes.length > 0 && (
                 <div ref={sizeRef}>
                   <div className="flex items-center justify-between">
                     <LabelWithTick
@@ -1982,6 +1988,7 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
                   </div>
                   <FieldErrorMessage error={fieldErrors.sizes} />
                 </div>
+                )}
 
                 <div ref={qualityRef} className="relative">
                   <LabelWithTick
