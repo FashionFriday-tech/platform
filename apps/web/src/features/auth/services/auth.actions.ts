@@ -276,7 +276,10 @@ export async function getMeAction(): Promise<SignupResponse['user'] | null> {
       return null;
     }
 
-    const res = await fetchWithAuth('/auth/me', { method: 'GET' });
+    const res = await fetchWithAuth('/auth/me', {
+      method: 'GET',
+      signal: AbortSignal.timeout(5000),
+    });
     if (!res.ok) {
       return null;
     }

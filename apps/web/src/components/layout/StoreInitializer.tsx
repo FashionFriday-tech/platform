@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { autoSyncCustomerPushSubscription } from '@/features/notifications/services/push-sync';
 import { useAuthStore } from '@/store/auth-store';
@@ -15,11 +15,18 @@ export function StoreInitializer() {
   const syncWishlist = useWishlistStore((state) => state.syncWithServer);
   const syncCart = useCartStore((state) => state.syncWithServer);
 
+  const hasInitializedRef = useRef(false);
+
   useEffect(() => {
+    if (hasInitializedRef.current) {
+      return;
+    }
+    hasInitializedRef.current = true;
+
     const runInit = () => {
       void refreshUser();
       syncSettings();
-      void autoSyncCustomerPushSubscription(user?.id);
+      void autoSyncCustomerPushSubscription(useAuthStore.getState().user?.id);
     };
 
     if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
@@ -33,7 +40,7 @@ export function StoreInitializer() {
     return () => {
       clearTimeout(timer);
     };
-  }, [refreshUser, syncSettings, user?.id]);
+  }, [refreshUser, syncSettings]);
 
   useEffect(() => {
     if (user?.id) {
