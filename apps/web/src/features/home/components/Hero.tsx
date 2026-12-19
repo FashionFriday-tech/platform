@@ -145,7 +145,7 @@ export default function Hero({
                 priority
                 loading="eager"
                 fetchPriority="high"
-                sizes="(max-width: 1024px) 85vw, 450px"
+                sizes="(max-width: 1024px) 85vw, 40vw"
                 className="object-cover"
               />
               {/* Luxury luminous shine sweep */}
@@ -255,7 +255,7 @@ export default function Hero({
                         priority={isActive}
                         loading={isActive ? 'eager' : 'lazy'}
                         fetchPriority={isActive ? 'high' : 'auto'}
-                        sizes="(max-width: 1024px) 85vw, 450px"
+                        sizes="(max-width: 1024px) 85vw, 40vw"
                         className="object-cover"
                       />
                       {/* Active card luxury shine animation */}
@@ -295,9 +295,9 @@ export default function Hero({
                   src={card.src}
                   alt={card.title || 'Hero image'}
                   fill
-                  sizes="(max-width: 1024px) 60vw, 40vw"
+                  sizes="(max-width: 1024px) 85vw, 40vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                  priority={idx < 2}
+                  priority={idx === 0}
                 />
                 {/* Desktop hover shine */}
                 <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden opacity-0 transition-opacity duration-300 group-hover:opacity-100">

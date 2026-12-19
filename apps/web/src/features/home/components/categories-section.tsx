@@ -141,7 +141,6 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover object-top"
-                      priority
                     />
                     {/* Subtle vignette gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent transition-opacity duration-500 group-hover:opacity-95" />
