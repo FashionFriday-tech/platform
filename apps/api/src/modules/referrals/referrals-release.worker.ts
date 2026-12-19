@@ -24,15 +24,27 @@ export class ReferralsReleaseWorker implements OnApplicationBootstrap, OnModuleD
   ) {}
 
   onApplicationBootstrap() {
+    const rawInterval = process.env.REFERRALS_RELEASE_INTERVAL_MS?.trim();
+    const parsedInterval = rawInterval ? Number(rawInterval) : Number.NaN;
+    const intervalMs =
+      Number.isFinite(parsedInterval) && parsedInterval >= 0 ? parsedInterval : 86400000;
+
+    if (intervalMs === 0) {
+      this.logger.log(
+        `[ReferralsReleaseWorker] Scheduled release disabled via REFERRALS_RELEASE_INTERVAL_MS=0.`,
+      );
+      return;
+    }
+
     // Initial warmup 30s after startup
     setTimeout(() => {
       void this.runCycle('startup');
     }, 30000);
 
-    // Run every 1 hour (3,600,000 ms)
+    // Run every 24 hours by default (86,400,000 ms) so serverless DBs can scale to zero
     this.timer = setInterval(() => {
       void this.runCycle('scheduled');
-    }, 3600000);
+    }, intervalMs);
   }
 
   onModuleDestroy() {
