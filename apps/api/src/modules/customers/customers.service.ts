@@ -170,13 +170,28 @@ export class CustomersService {
   }
 
   async createCustomer(name: string, phone: string) {
-    const phoneDigits = phone.replace(/[^0-9]/g, '');
-    const email = `nan-${phoneDigits}`;
+    const cleanDigits = phone.replace(/\D/g, '').slice(-10);
+    if (cleanDigits.length !== 10 || !/^[6-9]\d{9}$/.test(cleanDigits)) {
+      throw new BadRequestException('Please enter a valid 10-digit Indian mobile number.');
+    }
 
-    // Check if user already exists
+    const normalizedPhone = `+91${cleanDigits}`;
+    const email = `nan-${cleanDigits}`;
+
+    // Check if user already exists under any phone format (+91, +91 , 91, or 10-digit)
     const existing = await this.prisma.db.user.findFirst({
       where: {
-        OR: [{ email }, { phone }],
+        OR: [
+          { phone: normalizedPhone },
+          { phone: `+91 ${cleanDigits}` },
+          { phone: `91${cleanDigits}` },
+          { phone: cleanDigits },
+          { phone },
+          { email },
+          { email: `nan-91${cleanDigits}` },
+          { email: `${cleanDigits}@fashionfriday.in` },
+          { email: `91${cleanDigits}@fashionfriday.in` },
+        ],
       },
     });
 
@@ -191,7 +206,7 @@ export class CustomersService {
         id: shortId,
         name,
         email,
-        phone,
+        phone: normalizedPhone,
         role: UserRole.CUSTOMER,
         accountStatus: 'ACTIVE',
         isPhoneVerified: true,

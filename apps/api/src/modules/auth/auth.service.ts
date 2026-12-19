@@ -367,6 +367,7 @@ export class AuthService {
           OR: [
             { phone },
             { phone: cleanDigits },
+            { phone: `91${cleanDigits}` },
             { phone: `+91${cleanDigits}` },
             { phone: `+91 ${cleanDigits}` },
           ],
@@ -526,7 +527,7 @@ export class AuthService {
 
   async signup(dto: SignupDto) {
     const { phone, email, name, otpToken, referralCode } = dto;
-    const cleanDigits = phone.replace(/\D/g, '');
+    const cleanDigits = phone.replace(/\D/g, '').slice(-10);
     const userEmail = email?.trim() || `${cleanDigits}@fashionfriday.in`;
 
     // 1. Verify otpToken
@@ -544,7 +545,14 @@ export class AuthService {
     try {
       existingUser = await this.prisma.db.user.findFirst({
         where: {
-          OR: [{ phone }, { email: userEmail }],
+          OR: [
+            { phone },
+            { phone: cleanDigits },
+            { phone: `91${cleanDigits}` },
+            { phone: `+91${cleanDigits}` },
+            { phone: `+91 ${cleanDigits}` },
+            { email: userEmail },
+          ],
         },
       });
     } catch {
