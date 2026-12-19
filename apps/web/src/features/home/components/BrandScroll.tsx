@@ -16,13 +16,7 @@ import { cn } from '@/lib/utils';
 const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-');
 
 // --- Reusable Sub-component ---
-const BrandList = ({
-  logos,
-  priorityStart = false,
-}: {
-  logos: Brand[];
-  priorityStart?: boolean;
-}) => (
+const BrandList = ({ logos }: { logos: Brand[] }) => (
   <>
     {logos.map(({ name, logo, slug }, idx) => (
       <div key={`${slug || name}-${idx}`} className="mx-2 shrink-0 sm:mx-3.5 md:mx-6 lg:mx-8">
@@ -37,7 +31,6 @@ const BrandList = ({
               fill
               sizes="(max-width: 640px) 36px, (max-width: 768px) 40px, 64px"
               className="object-contain invert-0 dark:invert"
-              priority={priorityStart && idx < 4}
             />
           ) : (
             <span className="flex h-full w-full items-center justify-center text-[10px] font-bold uppercase sm:text-xs">
@@ -75,7 +68,7 @@ export default function BrandScroll({
         <ScrollVelocityContainer className="flex w-full flex-col gap-1 sm:gap-2">
           {/* Row 1: First Half (Moving Right) */}
           <ScrollVelocityRow baseVelocity={0.8} direction={1}>
-            <BrandList logos={BRAND_ROW_A} priorityStart />
+            <BrandList logos={BRAND_ROW_A} />
           </ScrollVelocityRow>
 
           {/* Row 2: Second Half (Moving Left) */}

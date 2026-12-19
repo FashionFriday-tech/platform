@@ -82,8 +82,13 @@ export function useHeroCarousel(initialCampaigns?: CampaignBanner[]) {
     }
   }, []);
 
-  // Always re-sync live campaigns on client mount to ensure real-time updates in PWA/browser
+  const hasInitialBannersRef = useRef(mappedInitial.length > 0);
+
+  // Skip redundant client fetch when SSR/ISR already provided hero banners
   useEffect(() => {
+    if (hasInitialBannersRef.current) {
+      return;
+    }
     const loadHeroBanners = async () => {
       try {
         const data = await fetcher<CampaignBanner[]>('/campaigns');
