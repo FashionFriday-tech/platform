@@ -5,7 +5,7 @@ import { getAllCollections } from '@/features/collections/services/queries';
 import { BUYING_GUIDES } from '@/features/guides';
 import { SITE_URL } from '@/lib/seo';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 interface SitemapProductItem {
   slug?: string;
@@ -40,7 +40,7 @@ async function getAllProductSlugs(): Promise<SitemapProductItem[]> {
     // Paginate up to 2,000 products safely for the sitemap
     for (let page = 0; page < 20; page++) {
       const res = await fetch(`${API_URL}/products?skip=${skip}&take=${take}`, {
-        next: { revalidate: 3600, tags: ['products'] },
+        next: { revalidate: 86400, tags: ['products'] },
       });
       if (!res.ok) {
         break;

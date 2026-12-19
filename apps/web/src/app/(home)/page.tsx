@@ -16,7 +16,7 @@ import {
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
 // Production standard: 1h ISR cache, invalidated instantly on-demand when campaigns/collections update
-export const revalidate = 86400;
+export const revalidate = 604800;
 
 interface CampaignItem {
   mediaUrl?: string;

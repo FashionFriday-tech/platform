@@ -4,7 +4,7 @@ import { getAllCollections } from '@/features/collections/services/queries';
 import { BUYING_GUIDES } from '@/features/guides';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export async function GET() {
   const collections = await getAllCollections().catch(() => []);

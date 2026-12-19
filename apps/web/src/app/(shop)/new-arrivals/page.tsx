@@ -11,7 +11,7 @@ import {
 } from '@/lib/seo';
 
 // Production standard: 1h ISR cache, updated instantly via on-demand tag revalidation
-export const revalidate = 86400;
+export const revalidate = 604800;
 
 export async function generateMetadata(): Promise<Metadata> {
   const products = await getNewArrivalsProducts(6, 0).catch(() => []);

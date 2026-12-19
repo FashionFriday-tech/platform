@@ -5,7 +5,7 @@ import { GenderLanding } from '@/features/categories';
 import { buildBreadcrumbJsonLd, buildCollectionJsonLd, buildPageMetadata } from '@/lib/seo';
 
 // Production standard: 24h ISR cache, invalidated on-demand when categories/campaigns change
-export const revalidate = 86400;
+export const revalidate = 604800;
 export const dynamicParams = true;
 
 export function generateStaticParams() {

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 interface FeedProduct {
   id: string;
@@ -70,7 +70,7 @@ export async function GET() {
   try {
     for (let page = 0; page < 20; page++) {
       const res = await fetch(`${API_URL}/products?skip=${skip}&take=${take}`, {
-        next: { revalidate: 3600, tags: ['products'] },
+        next: { revalidate: 86400, tags: ['products'] },
       });
       if (!res.ok) {
         break;
