@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 
 import { fetchProducts } from '@/features/products/services/api';
 import { type Product } from '@/features/products/types';
+import { usePincodeLookup } from '@/hooks/usePincodeLookup';
 import { fetcher } from '@/lib/api-client';
 import { formatColorLabel } from '@/lib/format-color';
 
@@ -117,6 +118,15 @@ export function CreateCustomerOrderModal({
   const [newAddrDistrict, setNewAddrDistrict] = useState('');
   const [newAddrState, setNewAddrState] = useState('');
   const [newAddrPincode, setNewAddrPincode] = useState('');
+  const { detectedRegion: newAddrDetectedRegion, isLoadingRegion: isLoadingNewAddrRegion } =
+    usePincodeLookup(newAddrPincode, ({ district, state }) => {
+      if (district) {
+        setNewAddrDistrict(district);
+      }
+      if (state) {
+        setNewAddrState(state);
+      }
+    });
   const [isSavingAddress, setIsSavingAddress] = useState(false);
   const [addressErrors, setAddressErrors] = useState<Record<string, string>>({});
 
@@ -1057,17 +1067,46 @@ export function CreateCustomerOrderModal({
                       </label>
                       <input
                         type="text"
+                        inputMode="numeric"
                         placeholder="6-digit pin code"
                         maxLength={6}
                         value={newAddrPincode}
                         onChange={(e) => {
-                          setNewAddrPincode(e.target.value);
+                          setNewAddrPincode(e.target.value.replace(/\D/g, '').slice(0, 6));
                         }}
                         className="w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-xs text-black outline-none focus:border-black/30 dark:border-white/10 dark:bg-[#111] dark:text-white"
                       />
                       {addressErrors.pincode && (
                         <p className="mt-1 text-[11px] text-red-500">{addressErrors.pincode}</p>
                       )}
+                    </div>
+
+                    <div>
+                      <div className="mb-1 flex items-center justify-between gap-2">
+                        <label className="text-xs font-semibold text-black/70 dark:text-white/70">
+                          Detected Region
+                        </label>
+                        {isLoadingNewAddrRegion ? (
+                          <span className="shrink-0 text-[10px] font-semibold text-black/40 dark:text-white/40">
+                            Detecting...
+                          </span>
+                        ) : newAddrDetectedRegion &&
+                          newAddrDetectedRegion !== 'UNKNOWN PINCODE' ? (
+                          <span className="shrink-0 text-[10px] font-bold tracking-wider whitespace-nowrap text-emerald-500 uppercase">
+                            Auto-Detected
+                          </span>
+                        ) : null}
+                      </div>
+                      <input
+                        type="text"
+                        readOnly
+                        tabIndex={-1}
+                        value={newAddrDetectedRegion}
+                        placeholder={
+                          isLoadingNewAddrRegion ? 'Detecting...' : 'Waiting for 6 digits...'
+                        }
+                        className="w-full cursor-default rounded-xl border border-black/10 bg-black/[0.03] px-3 py-2 text-xs font-medium text-black/80 outline-none select-none dark:border-white/10 dark:bg-white/[0.03] dark:text-white/80"
+                      />
                     </div>
 
                     <div>

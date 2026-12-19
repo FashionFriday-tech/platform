@@ -6,6 +6,7 @@ import Image from 'next/image';
 
 import { CloseIcon, LoaderIcon, ShoppingBagIcon } from '@ff/ui';
 
+import { usePincodeLookup } from '@/hooks/usePincodeLookup';
 import { api } from '@/lib/api-client';
 import { getSecureRandomId } from '@/lib/security/random';
 
@@ -94,6 +95,17 @@ export function EditOrderModal({
   const [district, setDistrict] = useState('');
   const [state, setState] = useState('');
   const [pincode, setPincode] = useState('');
+  const { detectedRegion, isLoadingRegion } = usePincodeLookup(
+    pincode,
+    ({ district: detectedDistrict, state: detectedState }) => {
+      if (detectedDistrict) {
+        setDistrict(detectedDistrict);
+      }
+      if (detectedState) {
+        setState(detectedState);
+      }
+    },
+  );
 
   // Form States - Items
   const [items, setItems] = useState<EditableItem[]>([]);
@@ -956,10 +968,35 @@ export function EditOrderModal({
                     <label className="mb-1 block text-xs font-bold text-zinc-500">Pincode *</label>
                     <input
                       type="text"
+                      inputMode="numeric"
+                      maxLength={6}
                       value={pincode}
-                      onChange={(e) => setPincode(e.target.value)}
+                      onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                       placeholder="6-digit pincode"
                       className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-black outline-none focus:border-black dark:border-zinc-800 dark:bg-zinc-800 dark:text-white dark:focus:border-white"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="mb-1 flex items-center justify-between gap-2">
+                      <label className="text-xs font-bold text-zinc-500">Detected Region</label>
+                      {isLoadingRegion ? (
+                        <span className="shrink-0 text-[10px] font-semibold text-zinc-400">
+                          Detecting...
+                        </span>
+                      ) : detectedRegion && detectedRegion !== 'UNKNOWN PINCODE' ? (
+                        <span className="shrink-0 text-[10px] font-bold tracking-wider whitespace-nowrap text-emerald-500 uppercase">
+                          Auto-Detected
+                        </span>
+                      ) : null}
+                    </div>
+                    <input
+                      type="text"
+                      readOnly
+                      tabIndex={-1}
+                      value={detectedRegion}
+                      placeholder={isLoadingRegion ? 'Detecting...' : 'Waiting for 6 digits...'}
+                      className="w-full cursor-default rounded-xl border border-zinc-200 bg-zinc-100/70 px-4 py-2.5 text-xs font-semibold text-zinc-700 outline-none select-none dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-300"
                     />
                   </div>
                 </div>

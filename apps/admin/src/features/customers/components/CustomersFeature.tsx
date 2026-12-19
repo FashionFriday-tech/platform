@@ -30,7 +30,7 @@ export default function CustomersFeature() {
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [name, setName] = useState('');
-  const [phone, setPhone] = useState('+91');
+  const [phoneDigits, setPhoneDigits] = useState('');
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -39,9 +39,8 @@ export default function CustomersFeature() {
     if (!name.trim() || name.trim().length < 4) {
       errors.name = 'Name must be at least 4 characters long';
     }
-    // Must match ^\+91[6-9]\d{9}$
-    if (!phone.trim() || !/^\+91[6-9]\d{9}$/.test(phone)) {
-      errors.phone = 'Phone must start with +91 followed by a valid 10-digit Indian mobile number';
+    if (!/^[6-9]\d{9}$/.test(phoneDigits)) {
+      errors.phone = 'Enter a valid 10-digit Indian mobile number (+91 is added automatically)';
     }
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
@@ -53,11 +52,11 @@ export default function CustomersFeature() {
       return;
     }
     setIsSubmitting(true);
-    const success = await addCustomer({ name, phone });
+    const success = await addCustomer({ name: name.trim(), phone: `+91${phoneDigits}` });
     setIsSubmitting(false);
     if (success) {
       setName('');
-      setPhone('+91');
+      setPhoneDigits('');
       setFormErrors({});
       setIsAddModalOpen(false);
     }
@@ -189,26 +188,26 @@ export default function CustomersFeature() {
                   <label className="mb-1.5 block text-xs font-semibold tracking-wider text-black/60 uppercase dark:text-white/60">
                     WhatsApp Number
                   </label>
-                  <div className="relative">
-                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+                  <div className="relative flex items-center">
+                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center gap-1.5 pl-4">
                       <PhoneIcon className="h-4 w-4 text-black/30 dark:text-white/30" />
+                      <span className="border-r border-black/10 pr-2 text-sm font-semibold text-black/70 dark:border-white/10 dark:text-white/70">
+                        +91
+                      </span>
                     </div>
                     <input
-                      type="text"
-                      placeholder="e.g., +919876543210"
-                      value={phone}
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      placeholder="9876543210"
+                      value={phoneDigits}
                       onChange={(e) => {
-                        let value = e.target.value;
-                        if (!value.startsWith('+91')) {
-                          if (value.startsWith('+9') || value.startsWith('+') || value === '') {
-                            value = '+91';
-                          } else {
-                            value = '+91' + value.replace(/^\+?9?1?/, '');
-                          }
-                        }
-                        setPhone(value);
+                        const raw = e.target.value.replace(/\D/g, '');
+                        const digits =
+                          raw.length > 10 && raw.startsWith('91') ? raw.slice(-10) : raw.slice(0, 10);
+                        setPhoneDigits(digits);
                       }}
-                      className="block w-full rounded-xl border border-black/5 bg-[#f8f9fa] py-2.5 pr-4 pl-11 text-sm text-black placeholder-black/30 outline-none focus:border-black/20 focus:bg-white dark:border-white/5 dark:bg-[#1a1a1a] dark:text-white dark:placeholder-white/30 dark:focus:border-white/20 dark:focus:bg-[#222222]"
+                      className="block w-full rounded-xl border border-black/5 bg-[#f8f9fa] py-2.5 pr-4 pl-[4.75rem] text-sm text-black placeholder-black/30 outline-none focus:border-black/20 focus:bg-white dark:border-white/5 dark:bg-[#1a1a1a] dark:text-white dark:placeholder-white/30 dark:focus:border-white/20 dark:focus:bg-[#222222]"
                     />
                   </div>
                   {formErrors.phone && (
