@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -19,7 +20,9 @@ import { useCart } from '@/features/cart';
 import { useNotifications } from '@/features/notifications/hooks/use-notifications';
 import { useAuthStore } from '@/store/auth-store';
 
-import { MobileMenu } from './MobileMenu';
+const MobileMenu = dynamic(() => import('./MobileMenu').then((m) => m.MobileMenu), {
+  ssr: false,
+});
 
 // --- Helper Functions ---
 const getInitials = (name: string) => {
@@ -42,8 +45,10 @@ export function Header() {
     pathname?.startsWith('/product/') || pathname?.startsWith('/checkout') || pathname === '/cart';
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [hasLoadedMenu, setHasLoadedMenu] = useState(false);
 
   const handleOpenMobileMenu = useCallback(() => {
+    setHasLoadedMenu(true);
     setIsMobileMenuOpen(true);
   }, []);
 
@@ -373,12 +378,14 @@ export function Header() {
         </nav>
       )}
 
-      <MobileMenu
-        isOpen={isMobileMenuOpen}
-        onClose={handleCloseMobileMenu}
-        onOpenSearch={handleOpenSearch}
-        unreadCount={unreadCount}
-      />
+      {hasLoadedMenu && (
+        <MobileMenu
+          isOpen={isMobileMenuOpen}
+          onClose={handleCloseMobileMenu}
+          onOpenSearch={handleOpenSearch}
+          unreadCount={unreadCount}
+        />
+      )}
     </>
   );
 }
