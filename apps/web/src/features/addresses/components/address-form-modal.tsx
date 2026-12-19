@@ -48,7 +48,7 @@ export const AddressFormModal = ({
         </div>
 
         <div className="no-scrollbar space-y-6 overflow-y-auto p-4">
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="relative">
               <FormInput
                 label="Pincode"
@@ -69,21 +69,25 @@ export const AddressFormModal = ({
                 />
               )}
             </div>
-            <FormInput
-              label="Detected Region"
-              placeholder="waiting for pincode..."
-              value={formData.district ? `${formData.district}, ${formData.state ?? ''}` : ''}
-              readOnly
-              badge={
-                formData.district ? (
-                  <span className="text-[8px] font-bold tracking-wider text-emerald-500 uppercase opacity-80">
-                    Auto-Detected
-                  </span>
-                ) : (
-                  <span className="text-foreground-subtle text-[8px] opacity-40">Auto</span>
-                )
-              }
-            />
+            <div className="sm:col-span-2">
+              <FormInput
+                label="Detected Region"
+                placeholder="Waiting for 6 digits..."
+                value={formData.district ? `${formData.district}, ${formData.state ?? ''}` : ''}
+                readOnly
+                badge={
+                  formData.district ? (
+                    <span className="shrink-0 whitespace-nowrap text-[9px] font-bold tracking-wider text-emerald-500 uppercase">
+                      Auto-Detected
+                    </span>
+                  ) : (
+                    <span className="text-foreground-subtle shrink-0 text-[9px] whitespace-nowrap opacity-40">
+                      Auto
+                    </span>
+                  )
+                }
+              />
+            </div>
           </div>
 
           <div className="space-y-4">

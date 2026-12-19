@@ -142,7 +142,6 @@ export function AddressFormDrawer({
             setDetectedRegion(region);
             setFormData((prev) => ({
               ...prev,
-              city: prev.city || district || po.Block || '',
               district: district || prev.district || '',
               state: state || prev.state || '',
             }));
@@ -348,7 +347,7 @@ export function AddressFormDrawer({
                 </div>
 
                 <div className="custom-scrollbar flex-1 space-y-4 overflow-y-auto px-4 md:px-12">
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <InputBox
                       label="Pincode"
                       value={formData.pincode}
@@ -360,21 +359,25 @@ export function AddressFormDrawer({
                       type="text"
                       required
                     />
-                    <InputBox
-                      label="Detected Region"
-                      value={detectedRegion}
-                      readOnly
-                      placeholder={isLoadingRegion ? 'Detecting...' : 'Waiting for 6 digits...'}
-                      badge={
-                        isLoadingRegion ? (
-                          <LoaderIcon size={11} className="text-brand animate-spin" />
-                        ) : detectedRegion && detectedRegion !== 'UNKNOWN PINCODE' ? (
-                          <span className="text-[8px] font-bold tracking-wider text-emerald-500 uppercase">
-                            Auto-Detected
-                          </span>
-                        ) : null
-                      }
-                    />
+                    <div className="sm:col-span-2">
+                      <InputBox
+                        label="Detected Region"
+                        value={detectedRegion}
+                        readOnly
+                        placeholder={
+                          isLoadingRegion ? 'Detecting...' : 'Waiting for 6 digits...'
+                        }
+                        badge={
+                          isLoadingRegion ? (
+                            <LoaderIcon size={11} className="text-brand shrink-0 animate-spin" />
+                          ) : detectedRegion && detectedRegion !== 'UNKNOWN PINCODE' ? (
+                            <span className="shrink-0 whitespace-nowrap text-[9px] font-bold tracking-wider text-emerald-500 uppercase">
+                              Auto-Detected
+                            </span>
+                          ) : null
+                        }
+                      />
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
@@ -501,9 +504,9 @@ function InputBox({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="flex h-4 items-center justify-between px-1">
-        <label className="text-foreground flex items-center gap-1 text-[11px] font-bold tracking-wide uppercase">
-          <span>{label}</span>
+      <div className="flex min-h-4 items-center justify-between gap-2 px-1">
+        <label className="text-foreground flex min-w-0 items-center gap-1 text-[11px] font-bold tracking-wide uppercase">
+          <span className="truncate">{label}</span>
           {required && (
             <Asterisk
               size={11}
