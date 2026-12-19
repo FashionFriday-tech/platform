@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import type { Brand } from '@ff/schemas';
-import { motion } from 'motion/react';
 
 import { InteractiveMarqueeTrack } from '@/components/ui/InteractiveMarqueeTrack';
 import { SearchBox } from '@/components/ui/search-box';
@@ -200,23 +199,8 @@ export default function Hero({
                 const translateX = `calc(-50% + ${offset * 103}% + ${dragX}px)`;
 
                 return (
-                  <motion.div
+                  <div
                     key={virtualIndex}
-                    animate={{
-                      x: translateX,
-                      y: '-50%',
-                      scale: isActive ? 1 : isPeek ? 0.92 : 0.82,
-                      opacity: isActive ? 1 : isPeek ? 0.92 : 0,
-                    }}
-                    initial={false}
-                    transition={
-                      isDragging
-                        ? { duration: 0 }
-                        : {
-                            duration: 0.6,
-                            ease: [0.16, 1, 0.3, 1],
-                          }
-                    }
                     onClick={() => {
                       if (Math.abs(dragX) > 8) {
                         return;
@@ -231,8 +215,13 @@ export default function Hero({
                       ...mobileCardStyle,
                       zIndex: isActive ? 20 : isPeek ? 10 : 0,
                       transformStyle: 'preserve-3d',
+                      transform: `translate3d(${translateX}, -50%, 0) scale(${isActive ? 1 : isPeek ? 0.92 : 0.82})`,
+                      opacity: isActive ? 1 : isPeek ? 0.92 : 0,
+                      transition: isDragging
+                        ? 'none'
+                        : 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
                     }}
-                    className={`pointer-events-auto absolute top-1/2 left-1/2 overflow-hidden ${
+                    className={`pointer-events-auto absolute top-1/2 left-1/2 overflow-hidden will-change-transform ${
                       isPeek ? 'cursor-pointer hover:opacity-100' : ''
                     }`}
                   >
@@ -268,7 +257,7 @@ export default function Hero({
                         </div>
                       )}
                     </Link>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
