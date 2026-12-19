@@ -37,8 +37,20 @@ export class OrdersReconciliationWorker implements OnApplicationBootstrap, OnMod
   ) {}
 
   onApplicationBootstrap() {
+    const rawInterval = process.env.RECONCILIATION_INTERVAL_MS?.trim();
+    const parsedInterval = rawInterval ? Number(rawInterval) : Number.NaN;
+    const intervalMs =
+      Number.isFinite(parsedInterval) && parsedInterval >= 0 ? parsedInterval : 3600000;
+
+    if (intervalMs === 0) {
+      this.logger.log(
+        `[OrdersReconciliationWorker] Scheduled reconciliation disabled via RECONCILIATION_INTERVAL_MS=0 (Node: ${this.instanceId}).`,
+      );
+      return;
+    }
+
     this.logger.log(
-      `[OrdersReconciliationWorker] Initializing automated payment reconciliation worker (Node: ${this.instanceId})...`,
+      `[OrdersReconciliationWorker] Initializing automated payment reconciliation worker (Node: ${this.instanceId}, interval: ${intervalMs}ms)...`,
     );
 
     // Initial warmup run 15 seconds after startup
@@ -46,10 +58,10 @@ export class OrdersReconciliationWorker implements OnApplicationBootstrap, OnMod
       void this.runReconciliationCycle('startup');
     }, 15000);
 
-    // Schedule recurring reconciliation every 5 minutes (300,000 ms)
+    // Schedule recurring reconciliation (default: every 1 hour / 3,600,000 ms so serverless DBs can scale to zero)
     this.timer = setInterval(() => {
       void this.runReconciliationCycle('scheduled');
-    }, 300000);
+    }, intervalMs);
   }
 
   onModuleDestroy() {
