@@ -4,8 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { BellIcon, CloseIcon, ShoppingBagIcon } from '@ff/ui';
-import { Trash2 } from 'lucide-react';
+import { BellIcon, CloseIcon, HeartFilledIcon, ShoppingBagIcon } from '@ff/ui';
 import { AnimatePresence, motion } from 'motion/react';
 import { toast } from 'sonner';
 
@@ -26,11 +25,6 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
 
   const isInStock = product.inStock !== false;
   const productSizes = (product as WishlistProductItem).availableSizes || ['Standard'];
-
-  const discount =
-    product.originalPrice && product.originalPrice > product.price
-      ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
-      : 0;
 
   const handleAddToCartClick = () => {
     if (!isInStock) {
@@ -68,9 +62,9 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
 
   if (layoutMode === 'grid') {
     return (
-      <article className="border-border/60 bg-background-muted/20 hover:border-foreground/40 group relative flex flex-col overflow-hidden rounded-xl border transition-colors duration-200">
-        {/* Image Frame */}
-        <div className="bg-background-muted relative aspect-[4/5] w-full overflow-hidden">
+      <article className="bg-background-muted/20 group relative flex flex-col overflow-hidden rounded-none">
+        {/* 1:1 Image Frame */}
+        <div className="bg-background-muted relative aspect-square w-full overflow-hidden rounded-none">
           <Link href={`/product/${product.slug}`} className="relative block h-full w-full">
             <Image
               src={product.image || '/images/placeholder.png'}
@@ -81,15 +75,11 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
             />
           </Link>
 
-          {/* Top Badges & Delete */}
+          {/* Sold Out & Active Favorite Button */}
           <div className="pointer-events-none absolute inset-x-2.5 top-2.5 z-10 flex items-start justify-between">
             {!isInStock ? (
-              <span className="bg-background/90 text-foreground rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">
-                Sold Out
-              </span>
-            ) : discount > 0 ? (
-              <span className="bg-brand text-brand-foreground rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase shadow-xs">
-                {discount}% OFF
+              <span className="bg-background/90 text-foreground -skew-x-[12deg] rounded-none px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">
+                <span className="block skew-x-[12deg]">Sold Out</span>
               </span>
             ) : (
               <span />
@@ -98,16 +88,18 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
             <button
               type="button"
               onClick={() => onRemove?.(product.id)}
-              className="bg-background/90 text-foreground-subtle border-border/60 pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border shadow-sm backdrop-blur-sm transition-colors hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-500"
+              className="bg-foreground text-background pointer-events-auto flex h-8 w-8 -skew-x-[12deg] items-center justify-center rounded-none shadow-sm transition-colors hover:bg-red-600 hover:text-white"
               aria-label="Remove from favorites"
               title="Remove from favorites"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <span className="skew-x-[12deg]">
+                <HeartFilledIcon size={14} className="fill-current" />
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Bottom Info & CTA */}
+        {/* Bottom Info & Crossed Sharp CTA */}
         <div className="flex flex-1 flex-col justify-between gap-3 p-3.5">
           <div>
             <Link href={`/product/${product.slug}`}>
@@ -131,10 +123,12 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
             type="button"
             disabled={!isInStock}
             onClick={handleAddToCartClick}
-            className="bg-foreground text-background hover:bg-foreground/90 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg py-2 text-[10px] font-black tracking-widest uppercase transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+            className="bg-foreground text-background hover:bg-foreground/90 flex w-full -skew-x-[12deg] cursor-pointer items-center justify-center rounded-none py-2 text-[10px] font-black tracking-widest uppercase transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {isInStock ? <ShoppingBagIcon size={12} /> : <BellIcon size={12} />}
-            <span>{isInStock ? 'Add to Cart' : 'Notify Me'}</span>
+            <span className="flex skew-x-[12deg] items-center gap-1.5">
+              {isInStock ? <ShoppingBagIcon size={12} /> : <BellIcon size={12} />}
+              <span>{isInStock ? 'Add to Cart' : 'Notify Me'}</span>
+            </span>
           </button>
         </div>
 
@@ -145,7 +139,7 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
-              className="bg-background/95 absolute inset-0 z-20 flex flex-col items-center justify-center rounded-xl p-4 backdrop-blur-md"
+              className="bg-background/95 absolute inset-0 z-20 flex flex-col items-center justify-center rounded-none p-4 backdrop-blur-md"
             >
               <button
                 type="button"
@@ -168,9 +162,9 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
                     onClick={() => {
                       addToCartWithSize(size);
                     }}
-                    className="border-border bg-background hover:bg-foreground hover:text-background h-8 min-w-9 rounded-md border px-2.5 text-xs font-bold transition-colors"
+                    className="border-border bg-background hover:bg-foreground hover:text-background h-8 min-w-9 -skew-x-[12deg] rounded-none border px-2.5 text-xs font-bold transition-colors"
                   >
-                    {size}
+                    <span className="block skew-x-[12deg]">{size}</span>
                   </button>
                 ))}
               </div>
@@ -183,9 +177,9 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
 
   // --- LIST MODE ---
   return (
-    <article className="border-border/60 bg-background-muted/20 hover:border-foreground/40 group relative flex w-full items-stretch gap-4 rounded-xl border p-3.5 transition-colors duration-200">
-      {/* Left: Clean Rounded Image Container */}
-      <div className="bg-background-muted relative aspect-square w-28 shrink-0 overflow-hidden rounded-lg sm:w-32">
+    <article className="bg-background-muted/20 group relative flex w-full items-stretch gap-4 rounded-none p-3.5">
+      {/* Left: Sharp 1:1 Image Container */}
+      <div className="bg-background-muted relative aspect-square w-28 shrink-0 overflow-hidden rounded-none sm:w-32">
         <Link href={`/product/${product.slug}`} className="relative block h-full w-full">
           <Image
             src={product.image || '/images/placeholder.png'}
@@ -196,22 +190,16 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
           />
         </Link>
 
-        {discount > 0 && isInStock && (
-          <div className="bg-brand text-brand-foreground absolute top-2 left-2 z-10 rounded-md px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase shadow-xs">
-            {discount}% OFF
-          </div>
-        )}
-
         {!isInStock && (
           <div className="bg-background/70 absolute inset-0 z-10 flex items-center justify-center backdrop-blur-[1px]">
-            <span className="bg-background text-foreground rounded-md px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase">
-              Sold Out
+            <span className="bg-background text-foreground -skew-x-[12deg] rounded-none px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase">
+              <span className="block skew-x-[12deg]">Sold Out</span>
             </span>
           </div>
         )}
       </div>
 
-      {/* Right: Product Details & CTA */}
+      {/* Right: Product Details & Crossed Sharp CTA */}
       <div className="relative flex min-w-0 flex-1 flex-col justify-between py-0.5">
         <div>
           <div className="flex items-start justify-between gap-2">
@@ -223,11 +211,13 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
             <button
               type="button"
               onClick={() => onRemove?.(product.id)}
-              className="text-foreground-subtle border-border/60 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-500"
+              className="bg-foreground text-background flex h-8 w-8 shrink-0 -skew-x-[12deg] items-center justify-center rounded-none shadow-sm transition-colors hover:bg-red-600 hover:text-white"
               aria-label="Remove from favorites"
               title="Remove from favorites"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <span className="skew-x-[12deg]">
+                <HeartFilledIcon size={14} className="fill-current" />
+              </span>
             </button>
           </div>
 
@@ -243,25 +233,27 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
           </div>
         </div>
 
-        {/* Clean Rounded CTA */}
-        <div className="mt-3">
+        {/* Crossed Sharp CTA */}
+        <div className="mt-3 px-1">
           <button
             type="button"
             disabled={!isInStock}
             onClick={handleAddToCartClick}
-            className="bg-foreground text-background hover:bg-foreground/90 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg py-2 text-[10px] font-black tracking-widest uppercase transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:text-[11px]"
+            className="bg-foreground text-background hover:bg-foreground/90 flex w-full -skew-x-[12deg] cursor-pointer items-center justify-center rounded-none py-2 text-[10px] font-black tracking-widest uppercase transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:text-[11px]"
           >
-            {isInStock ? (
-              <>
-                <ShoppingBagIcon size={13} />
-                Add to Cart
-              </>
-            ) : (
-              <>
-                <BellIcon size={13} />
-                Notify Me
-              </>
-            )}
+            <span className="flex skew-x-[12deg] items-center gap-2">
+              {isInStock ? (
+                <>
+                  <ShoppingBagIcon size={13} />
+                  Add to Cart
+                </>
+              ) : (
+                <>
+                  <BellIcon size={13} />
+                  Notify Me
+                </>
+              )}
+            </span>
           </button>
         </div>
 
@@ -272,7 +264,7 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-background/95 absolute inset-0 z-20 flex flex-col items-center justify-center rounded-lg backdrop-blur-md"
+              className="bg-background/95 absolute inset-0 z-20 flex flex-col items-center justify-center rounded-none backdrop-blur-md"
             >
               <button
                 type="button"
@@ -295,9 +287,9 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
                     onClick={() => {
                       addToCartWithSize(size);
                     }}
-                    className="border-border bg-background hover:bg-foreground hover:text-background h-7 min-w-8 rounded-md border px-2 text-[11px] font-bold transition-colors"
+                    className="border-border bg-background hover:bg-foreground hover:text-background h-7 min-w-8 -skew-x-[12deg] rounded-none border px-2 text-[11px] font-bold transition-colors"
                   >
-                    {size}
+                    <span className="block skew-x-[12deg]">{size}</span>
                   </button>
                 ))}
               </div>
