@@ -28,7 +28,7 @@ export async function GET() {
 > ${SITE_NAME} (fashionfriday.in) is an Indian online streetwear, sneakers, oversized apparel, watches, and footwear store serving shoppers across India.
 
 ## Store Highlights
-- **Delivery & Shipping**: Ships pan-India in 3–7 business days (1–2 business days handling). Free shipping on prepaid orders via Razorpay (UPI, cards, netbanking).
+- **Delivery & Shipping**: Dispatched in 24–48 hours; delivered pan-India in 2–7 working days depending on location and local courier serviceability. Free shipping on prepaid orders via Razorpay (UPI, cards, netbanking). COD on eligible items carries a ₹200 non-refundable shipping fee.
 - **Cash on Delivery (COD)**: Available on COD-eligible items with an extra ₹200 non-refundable COD shipping charge paid upfront via Razorpay (not included in the product price); full product amount payable on delivery.
 - **Return & Exchange Policy**: Returns accepted within 7 days of delivery for damaged items or wrong products sent from our side (requires a continuous, uncut 360° unboxing video from the sealed package via WhatsApp). Select-product exchanges are available with the customer bearing full two-way return and resend shipping costs.
 - **Support & Social**: WhatsApp \`+91 75589 69093\`, Instagram \`@fashionfriday.in\`.

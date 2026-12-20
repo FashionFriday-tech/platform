@@ -30,11 +30,11 @@ export const paymentData: PaymentSection[] = [
     id: 'cod-security',
     title: 'COD Shipping Charge',
     icon: BanknoteIcon,
-    description: 'Extra COD courier & handling fee paid upfront.',
+    description: 'Non-refundable ₹200 COD shipping fee (prepaid orders get free shipping).',
     details: [
-      '₹200 extra non-refundable COD shipping fee paid online via Razorpay (not included in product price)',
+      'Prepaid orders include FREE shipping; COD-eligible items require a ₹200 non-refundable COD shipping fee paid online via Razorpay (not deducted from the product price)',
       'Full product amount is payable in cash/UPI upon doorstep delivery',
-      'COD shipping costs are higher than standard prepaid delivery; upfront payment covers courier loss if cancelled',
+      'Why we collect ₹200 upfront: it prevents fake or unverified orders—if a customer cancels or refuses a COD parcel, we lose ₹200+ in two-way courier charges (across 1,000 cancellations, that is ₹2,00,000+ in losses)',
     ],
   },
   {

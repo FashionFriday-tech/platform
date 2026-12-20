@@ -77,7 +77,7 @@ export function buildCheckoutWhatsAppUrl({
 
   if (step === 'payment' && paymentMethod) {
     lines.push(
-      `Payment Option: ${paymentMethod === 'cod' ? 'Cash on Delivery (₹200 Advance)' : 'UPI / Online Payment'}`,
+      `Payment Option: ${paymentMethod === 'cod' ? 'Cash on Delivery (₹200 Non-Refundable Shipping Fee)' : 'UPI / Online Payment'}`,
     );
   }
 

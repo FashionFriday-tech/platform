@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildPageMetadata({
     title: `Buy ${displayName} Online India`,
-    description: `Shop the latest ${displayName.toLowerCase()} at Fashion Friday. Pan-India Cash on Delivery (COD), express dispatch & 7-day hassle-free returns.`,
+    description: `Shop the latest ${displayName.toLowerCase()} at Fashion Friday. Free prepaid shipping, COD on eligible items, 24–48h dispatch & 2–7 working day delivery.`,
     path: `/categories/${category}`,
     keywords: [
       displayName,

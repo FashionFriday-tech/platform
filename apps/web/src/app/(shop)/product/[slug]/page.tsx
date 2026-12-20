@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     product.marketing?.seoDescription ||
     product.description ||
-    `Shop ${product.name} at Fashion Friday. Free prepaid shipping, pan-India COD & 3–7 day delivery.`;
+    `Shop ${product.name} at Fashion Friday. Free prepaid shipping, 24–48h dispatch & 2–7 working day delivery.`;
   const mainImage = product.media?.mainImage || '/images/placeholder.jpg';
   const collections = product.marketing?.collections || [];
   const brand = Array.isArray(product.brand)

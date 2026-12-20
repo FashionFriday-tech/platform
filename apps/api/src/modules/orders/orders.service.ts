@@ -1460,6 +1460,50 @@ export class OrdersService {
     });
   }
 
+  async trackGuestOrder(orderNumber: string, phone: string) {
+    const cleanOrderNumber = orderNumber.trim();
+    const normalizedPhone = phone.replace(/\D/g, '').slice(-10);
+
+    if (!cleanOrderNumber || normalizedPhone.length < 10) {
+      throw new BadRequestException('Please enter a valid Order ID and 10-digit phone number.');
+    }
+
+    const order = await this.prisma.db.order.findFirst({
+      where: {
+        orderNumber: { equals: cleanOrderNumber, mode: 'insensitive' },
+      },
+      include: {
+        items: true,
+        user: { select: { phone: true } },
+      },
+    });
+
+    if (!order) {
+      throw new NotFoundException('Order not found. Please check your Order ID and phone number.');
+    }
+
+    const shippingAddr = (order.shippingAddress || {}) as Record<string, unknown>;
+    const userPhone = (order.user?.phone || '').replace(/\D/g, '').slice(-10);
+    const shippingPhone = (typeof shippingAddr.phone === 'string' ? shippingAddr.phone : '')
+      .replace(/\D/g, '')
+      .slice(-10);
+
+    if (normalizedPhone !== userPhone && normalizedPhone !== shippingPhone) {
+      throw new NotFoundException('Order not found. Please check your Order ID and phone number.');
+    }
+
+    const { user: _user, shippingAddress: _addr, ...safeOrder } = order;
+    return {
+      ...safeOrder,
+      shippingAddress: {
+        name: typeof shippingAddr.name === 'string' ? shippingAddr.name : undefined,
+        city: typeof shippingAddr.city === 'string' ? shippingAddr.city : undefined,
+        state: typeof shippingAddr.state === 'string' ? shippingAddr.state : undefined,
+        pincode: typeof shippingAddr.pincode === 'string' ? shippingAddr.pincode : undefined,
+      },
+    };
+  }
+
   async findOne(id: string) {
     const includeConfig = {
       items: {

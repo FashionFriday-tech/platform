@@ -49,9 +49,17 @@ export default function ProductPageMaster({
   initialBrands?: Brand[];
 }): JSX.Element {
   const router = useRouter();
-  const [selectedSize, setSelectedSize] = useState<string | null>(
-    () => product.attributes?.sizes?.[0] ?? null,
+  const displaySizes = product.attributes?.sizes ?? [];
+  const isGenericOrSingleSize =
+    displaySizes.length === 0 ||
+    (displaySizes.length === 1 &&
+      /^(one[- ]?size|free[- ]?size|standard|os)$/i.test(displaySizes[0]?.trim()));
+  const shouldShowSizeSelector = !isGenericOrSingleSize && displaySizes.length > 1;
+  const [selectedSize, setSelectedSize] = useState<string | null>(() =>
+    shouldShowSizeSelector ? null : (displaySizes[0] ?? 'Standard'),
   );
+  const [sizeError, setSizeError] = useState(false);
+  const sizeSelectorRef = useRef<HTMLDivElement>(null);
   const [showWatchingPopup, setShowWatchingPopup] = useState(false);
   const mainCtaRef = useRef<HTMLElement>(null);
   const [showStickyCTA, setShowStickyCTA] = useState(true);
@@ -100,12 +108,7 @@ export default function ProductPageMaster({
   const [failedLogo, setFailedLogo] = useState<string | null>(null);
   const hasLogoError = Boolean(brandLogo && failedLogo === brandLogo);
 
-  const displaySizes = product.attributes?.sizes ?? [];
-  const isGenericOrSingleSize =
-    displaySizes.length === 0 ||
-    (displaySizes.length === 1 &&
-      /^(one[- ]?size|free[- ]?size|standard|os)$/i.test(displaySizes[0]?.trim()));
-  const shouldShowSizeSelector = !isGenericOrSingleSize && displaySizes.length > 1;
+  // Resolve sizes cleanly
 
   const isSoldOut = (product.inventory?.totalStock ?? 1) <= 0;
   const trackedViewItemRef = useRef<string | null>(null);
@@ -187,16 +190,25 @@ export default function ProductPageMaster({
     });
   };
 
+  const requireSelectedSize = (): string | null => {
+    if (shouldShowSizeSelector && !selectedSize) {
+      setSizeError(true);
+      toast.error('Please select a size before continuing');
+      sizeSelectorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return null;
+    }
+    return selectedSize || displaySizes[0] || 'Standard';
+  };
+
   const handleAddToCart = (): boolean => {
     const totalStock = product.inventory?.totalStock ?? 10;
     if (totalStock <= 0) {
       toast.error('This product is currently out of stock');
       return false;
     }
-    const chosenSize =
-      selectedSize || (displaySizes && displaySizes.length > 0 ? displaySizes[0] : 'Standard');
-    if (!selectedSize && displaySizes && displaySizes.length > 0) {
-      setSelectedSize(displaySizes[0]);
+    const chosenSize = requireSelectedSize();
+    if (!chosenSize) {
+      return false;
     }
     const chosenColor = product.attributes?.colors?.[0] || 'Standard';
 
@@ -228,10 +240,9 @@ export default function ProductPageMaster({
       toast.error('This product is currently out of stock');
       return;
     }
-    const chosenSize =
-      selectedSize || (displaySizes && displaySizes.length > 0 ? displaySizes[0] : 'Standard');
-    if (!selectedSize && displaySizes && displaySizes.length > 0) {
-      setSelectedSize(displaySizes[0]);
+    const chosenSize = requireSelectedSize();
+    if (!chosenSize) {
+      return;
     }
     const chosenColor = product.attributes?.colors?.[0] || 'Standard';
 
@@ -482,11 +493,29 @@ export default function ProductPageMaster({
             />
 
             {shouldShowSizeSelector && (
-              <div className="space-y-4">
-                <div className="flex items-end justify-between">
-                  <label className="text-[10px] font-black tracking-widest uppercase">
-                    Select Size {product.categoryId === 'SNEAKERS' ? '(EU)' : ''}
-                  </label>
+              <div
+                ref={sizeSelectorRef}
+                className={`space-y-4 ${sizeError ? 'rounded-xl p-2 ring-1 ring-red-500/70' : ''}`}
+              >
+                <div className="flex items-end justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="text-[10px] font-black tracking-widest uppercase">
+                      Select Size {product.categoryId === 'SNEAKERS' ? '(EU)' : ''}
+                    </label>
+                    {selectedSize ? (
+                      <span className="text-foreground text-[11px] font-bold tracking-wider uppercase">
+                        · Selected: {selectedSize}
+                      </span>
+                    ) : (
+                      <span
+                        className={`text-[10px] font-bold uppercase ${
+                          sizeError ? 'text-red-500' : 'text-foreground-muted'
+                        }`}
+                      >
+                        · Required
+                      </span>
+                    )}
+                  </div>
                   <Link
                     href="/help/size-guide"
                     className="text-foreground-subtle text-[9px] font-black uppercase underline"
@@ -506,6 +535,7 @@ export default function ProductPageMaster({
                       type="button"
                       onClick={() => {
                         setSelectedSize(size);
+                        setSizeError(false);
                       }}
                       className={`-skew-x-[12deg] cursor-pointer overflow-hidden border py-1 text-center transition-all duration-200 active:scale-95 lg:flex-1 lg:px-2 ${
                         selectedSize === size
@@ -617,11 +647,15 @@ export default function ProductPageMaster({
 
             <div className="grid grid-cols-2 gap-3 pt-4">
               {[
-                { icon: <TruckIcon size={18} />, label: 'Fast Delivery', sub: '2-4 Business Days' },
+                {
+                  icon: <TruckIcon size={18} />,
+                  label: '2–7 Working Days',
+                  sub: 'After 24–48h dispatch',
+                },
                 {
                   icon: <RefreshCcwIcon size={18} />,
-                  label: '7 Day Returns',
-                  sub: 'Hassle-free policy',
+                  label: 'Damaged Item Return',
+                  sub: 'Unboxing video • T&C apply',
                 },
                 {
                   icon: <ShieldCheckIcon size={18} />,
@@ -658,9 +692,10 @@ export default function ProductPageMaster({
                 {product.isCodAvailable ? (
                   <>
                     <strong className="text-foreground font-bold">
-                      Cash on Delivery Available:
+                      COD Available (Eligible Item):
                     </strong>{' '}
-                    ₹200 advance deposit required at checkout.
+                    ₹200 non-refundable COD shipping fee at checkout (prevents fake/cancelled
+                    orders).
                   </>
                 ) : (
                   <>

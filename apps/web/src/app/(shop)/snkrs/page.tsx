@@ -11,7 +11,7 @@ export const revalidate = 604800;
 export const metadata: Metadata = buildPageMetadata({
   title: 'SNKRS Vault — Buy Hype Sneakers Online India',
   description:
-    'Step into the SNKRS Vault at Fashion Friday. Shop trending sneakers in India with free prepaid shipping, pan-India Cash on Delivery (COD), and 3–7 day delivery.',
+    'Step into the SNKRS Vault at Fashion Friday. Shop trending sneakers in India with free prepaid shipping, COD on eligible items, and 2–7 working day delivery after 24–48h dispatch.',
   path: '/snkrs',
   keywords: ['SNKRS India', 'Hype sneakers India', 'Buy sneakers online India', 'Fashion Friday'],
 });

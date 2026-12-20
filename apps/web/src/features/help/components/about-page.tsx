@@ -149,8 +149,8 @@ export function AboutPage() {
               <ZapIcon size={40} className="text-brand-dark" />
               <h4 className="text-xl font-black tracking-tighter uppercase">Pan-India Delivery</h4>
               <p className="text-sm leading-relaxed text-black/60">
-                Estimated 3–7 business day delivery across India with free shipping on prepaid
-                orders.
+                Estimated 2–7 working day delivery after 24–48h dispatch with free shipping on
+                prepaid orders.
               </p>
             </div>
           </div>

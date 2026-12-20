@@ -19,7 +19,7 @@ const SEO_CONTENT_MAP: Record<string, SeoCopyEntry> = {
   sneakers: {
     heading: 'Buy Trending Sneakers Online in India — Fashion Friday',
     paragraphs: [
-      'Explore curated sneakers at Fashion Friday with pan-India Cash on Delivery (COD), priority prepaid dispatch, and 3–7 business day delivery across India.',
+      'Explore curated sneakers at Fashion Friday with COD on eligible items, free prepaid shipping, 24–48h dispatch, and 2–7 working day delivery across India.',
       'Every pair undergoes multi-point quality inspection before dispatch. Check your UK/EU/US fit in our Size Guide before ordering, and enjoy 7-day returns for damaged or wrong items with an uncut 360° unboxing video.',
     ],
     faqs: [
@@ -31,7 +31,7 @@ const SEO_CONTENT_MAP: Record<string, SeoCopyEntry> = {
       {
         question: 'How long does sneaker delivery take across India?',
         answer:
-          'Orders are dispatched within 1–2 business days and delivered in 3–7 business days across India.',
+          'Orders are dispatched within 24–48 hours and delivered in 2–7 working days across India depending on your location and local courier serviceability.',
       },
       {
         question: 'What is the return policy for sneakers?',
@@ -50,7 +50,7 @@ const SEO_CONTENT_MAP: Record<string, SeoCopyEntry> = {
     heading: 'Oversized Streetwear & Apparel Online India',
     paragraphs: [
       'Shop heavyweight oversized t-shirts, streetwear hoodies, cargos, and urban apparel curated for Indian weather and street style at Fashion Friday.',
-      'We ship across India in 3–7 business days with free shipping on prepaid orders and pan-India Cash on Delivery (COD).',
+      'We ship across India in 2–7 working days after 24–48h dispatch, with free shipping on prepaid orders and COD on eligible items.',
     ],
     faqs: [
       {
@@ -75,13 +75,13 @@ const SEO_CONTENT_MAP: Record<string, SeoCopyEntry> = {
     heading: 'Buy Trending Watches Online India — Fashion Friday',
     paragraphs: [
       'Discover statement digital, analog, and sport watches at Fashion Friday. Every watch is inspected and securely packed before dispatch.',
-      'Enjoy free shipping on prepaid orders, pan-India Cash on Delivery (COD), and 3–7 business day delivery.',
+      'Enjoy free shipping on prepaid orders, COD on eligible items, 24–48h dispatch, and 2–7 working day delivery.',
     ],
     faqs: [
       {
         question: 'Do watches ship safely across India?',
         answer:
-          'Yes, every watch is packed in protective cushioning and dispatched within 1–2 business days for 3–7 day delivery across India.',
+          'Yes, every watch is packed in protective cushioning and dispatched within 24–48 hours for 2–7 working day delivery across India.',
       },
       {
         question: 'What if I receive a damaged or wrong watch?',
@@ -98,7 +98,7 @@ const SEO_CONTENT_MAP: Record<string, SeoCopyEntry> = {
   slippers: {
     heading: 'Clogs, Slides & Everyday Footwear India',
     paragraphs: [
-      'Shop lightweight clogs, cushioned slides, and everyday street footwear at Fashion Friday with pan-India delivery in 3–7 business days.',
+      'Shop lightweight clogs, cushioned slides, and everyday street footwear at Fashion Friday with 24–48h dispatch and pan-India delivery in 2–7 working days.',
       'Prepaid orders ship free across India, and Cash on Delivery (COD) is available nationwide.',
     ],
     faqs: [
@@ -117,7 +117,7 @@ const SEO_CONTENT_MAP: Record<string, SeoCopyEntry> = {
   accessories: {
     heading: 'Streetwear Accessories, Eyewear & Essentials India',
     paragraphs: [
-      'Complete your rotation with curated eyewear, caps, bags, and everyday essentials from Fashion Friday. Fast 3–7 business day delivery across India with COD and free prepaid shipping.',
+      'Complete your rotation with curated eyewear, caps, bags, and everyday essentials from Fashion Friday. 24–48h dispatch and 2–7 working day delivery across India with free prepaid shipping.',
     ],
     faqs: [
       {
@@ -144,13 +144,13 @@ function getSeoContent(topic: string, displayName: string): SeoCopyEntry {
     heading: `Shop ${displayName} Online in India — Fashion Friday`,
     paragraphs: [
       `Explore ${displayName} at Fashion Friday — India’s destination for hype sneakers, oversized streetwear, watches, clogs, and urban accessories.`,
-      'Enjoy free shipping on prepaid orders, pan-India Cash on Delivery (COD), 3–7 business day delivery, and 7-day returns for damaged or wrong items with an uncut 360° unboxing video.',
+      'Enjoy free shipping on prepaid orders, COD on eligible items (₹200 non-refundable fee), 2–7 working day delivery after 24–48h dispatch, and 7-day returns for damaged or wrong items with an uncut 360° unboxing video (T&C apply).',
     ],
     faqs: [
       {
         question: `Does Fashion Friday deliver ${displayName} across India?`,
         answer:
-          'Yes, we ship pan-India within 3–7 business days. Prepaid orders get free shipping, and Cash on Delivery (COD) is available nationwide.',
+          'Yes, we ship pan-India within 2–7 working days after 24–48h dispatch. Prepaid orders get free shipping, and Cash on Delivery (COD) is available on eligible items.',
       },
       {
         question: 'How do returns and exchanges work?',
