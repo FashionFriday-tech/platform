@@ -58,14 +58,16 @@ const InfiniteColumn = ({
       }
     >
       {loopImages.map((src, i) => (
-        <div
+        <button
           key={i}
+          type="button"
           onClick={() => onSelectImage?.(src)}
-          className="group relative aspect-[9/19] w-full cursor-pointer overflow-hidden rounded-none border border-white/10 bg-white/5 opacity-80 transition-all duration-300 hover:border-white/30 hover:opacity-100 hover:shadow-2xl"
+          aria-label={`View customer review ${i + 1}`}
+          className="group relative aspect-[9/19] w-full cursor-pointer overflow-hidden rounded-none border border-white/10 bg-white/5 text-left opacity-80 transition-all duration-300 hover:border-white/30 hover:opacity-100 hover:shadow-2xl"
         >
           <img
             src={src}
-            alt={`Customer Review ${i}`}
+            alt={`Customer Review ${i + 1}`}
             className="h-full w-full object-cover object-top"
             loading="lazy"
           />
@@ -75,7 +77,7 @@ const InfiniteColumn = ({
               View Chat
             </span>
           </div>
-        </div>
+        </button>
       ))}
     </div>
   );
@@ -274,9 +276,9 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
               </span>
               <h2 className="text-4xl leading-[0.9] font-black tracking-tighter uppercase italic sm:text-5xl lg:text-6xl">
                 Defined by <br />
-                <span className="text-zinc-500 dark:text-zinc-400">The Trust</span>
+                <span className="text-zinc-600 dark:text-zinc-300">The Trust</span>
               </h2>
-              <p className="mt-4 max-w-md text-xs leading-relaxed font-medium text-zinc-600 sm:text-sm dark:text-zinc-400">
+              <p className="mt-4 max-w-md text-xs leading-relaxed font-medium text-zinc-700 sm:text-sm dark:text-zinc-300">
                 Quality-checked drops from trusted suppliers, backed by thousands of customers with
                 fast tracked delivery across India.
               </p>
