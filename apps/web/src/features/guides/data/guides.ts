@@ -104,7 +104,7 @@ export const BUYING_GUIDES: BuyingGuide[] = [
         id: 'ordering-and-delivery',
         heading: '4. Ordering, Payments & Unboxing Check',
         paragraphs: [
-          'Fashion Friday dispatches orders across India in 3–7 business days (with 1–2 days handling). Prepaid orders via Razorpay include free shipping, while Cash on Delivery carries a ₹200 upfront non-refundable COD shipping charge.',
+          'Fashion Friday dispatches orders within 24–48 hours and delivers across India in 2–7 working days depending on location and local courier serviceability. Prepaid orders via Razorpay include free shipping, while Cash on Delivery (eligible items only) carries a ₹200 upfront non-refundable COD shipping charge.',
           'When your box arrives, always record a continuous, uncut 360° unboxing video before breaking the seal—this protects your eligibility under our 7-day return policy if an item arrives damaged or incorrect.',
         ],
       },
