@@ -74,6 +74,16 @@ const nextConfig: NextConfig = {
         destination: '/products',
         permanent: true,
       },
+      {
+        source: '/help/terms-of-service',
+        destination: '/help/terms-conditions',
+        permanent: true,
+      },
+      {
+        source: '/track-order',
+        destination: '/account/orders',
+        permanent: true,
+      },
     ];
   },
 
