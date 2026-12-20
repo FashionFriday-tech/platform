@@ -54,7 +54,15 @@ export default function BrandScroll({
 
   const activeBrands = brands.filter((b) => b.isActive !== false);
   if (isLoading || activeBrands.length === 0) {
-    return null;
+    return (
+      <div
+        aria-hidden="true"
+        className={cn(
+          'min-h-[80px] w-full overflow-hidden py-0 sm:min-h-[92px] lg:min-h-[108px] lg:py-2',
+          className,
+        )}
+      />
+    );
   }
 
   // Logic to split the array into two rows for the marquee
