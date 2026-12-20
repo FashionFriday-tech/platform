@@ -500,7 +500,7 @@ export default function Footer() {
                     <h3 className="text-[11px] font-black tracking-wider text-white uppercase">
                       {pillar.title}
                     </h3>
-                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">{pillar.desc}</p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-300">{pillar.desc}</p>
                   </div>
                 </div>
               </div>
@@ -521,12 +521,12 @@ export default function Footer() {
                   className="h-9 w-auto invert dark:invert-0"
                 />
               </Link>
-              <p className="mt-4 max-w-sm text-xs leading-relaxed font-medium text-zinc-400">
+              <p className="mt-4 max-w-sm text-xs leading-relaxed font-medium text-zinc-300">
                 Style That Moves. High-grade streetwear, limited sneaker editions, and luxury daily
                 essentials curated for the new generation across India.
               </p>
 
-              <address className="mt-4 space-y-1 text-xs leading-relaxed font-medium text-zinc-400 not-italic">
+              <address className="mt-4 space-y-1 text-xs leading-relaxed font-medium text-zinc-300 not-italic">
                 <p className="font-bold text-zinc-200">FASHION FRIDAY</p>
                 <p>Forza Mall, Chembra Road, Near Tirur Bus Stand</p>
                 <p>Tirur, Kerala 676101, India</p>
@@ -575,7 +575,7 @@ export default function Footer() {
                       <li key={link.name}>
                         <Link
                           href={link.href}
-                          className="group inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors duration-200 hover:text-white"
+                          className="group inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 transition-colors duration-200 hover:text-white"
                         >
                           <span className="transition-transform duration-200 group-hover:translate-x-0.5">
                             {link.name}
@@ -634,7 +634,7 @@ export default function Footer() {
 
       {/* 4. BOTTOM SUB-FOOTER BAR (With mobile clearance) */}
       <div className="container mx-auto px-4">
-        <div className="flex flex-col items-center justify-between gap-8 pt-6 pb-24 text-[11px] font-medium text-zinc-400 sm:pb-8 lg:flex-row lg:gap-4">
+        <div className="flex flex-col items-center justify-between gap-8 pt-6 pb-24 text-[11px] font-medium text-zinc-300 sm:pb-8 lg:flex-row lg:gap-4">
           <div className="order-1 flex flex-1 justify-center text-center lg:order-1 lg:justify-start lg:text-left">
             &copy; {new Date().getFullYear()} FASHION FRIDAY. ALL RIGHTS RESERVED. MADE FOR INDIAN
             CULTURE.

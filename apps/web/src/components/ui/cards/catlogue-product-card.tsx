@@ -22,10 +22,16 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
   const { isItemWishlisted, toggleWishlist } = useWishlist();
 
   const [mounted, setMounted] = React.useState(false);
+  const rawImage = product.media?.mainImage?.trim() || product.media?.liveImages?.[0]?.trim() || '';
+  const [imgSrc, setImgSrc] = React.useState<string>(rawImage || '/images/placeholder.png');
 
   React.useEffect(() => {
     setMounted(true);
   }, []);
+
+  React.useEffect(() => {
+    setImgSrc(rawImage || '/images/placeholder.png');
+  }, [rawImage]);
 
   const productId = product.id;
   const isWishlisted = mounted ? isItemWishlisted(productId) : false;
@@ -69,21 +75,46 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
 
   return (
     <div className="group relative cursor-pointer">
+      {/* Favorite Button (sibling to Link, never nested inside <a>) */}
+      <button
+        type="button"
+        suppressHydrationWarning
+        onClick={handleWishlistToggle}
+        aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+        className="absolute top-2.5 right-2.5 z-10 flex h-9 w-9 cursor-pointer items-center justify-center border-0 bg-transparent transition-transform duration-200 hover:scale-110 active:scale-90 sm:top-3 sm:right-3 sm:h-10 sm:w-10"
+      >
+        {isWishlisted ? (
+          <HeartFilledIcon
+            size={24}
+            className="fill-white text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] transition-transform"
+          />
+        ) : (
+          <HeartIcon
+            size={24}
+            className="text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] transition-colors"
+          />
+        )}
+      </button>
+
       <Link
         href={`/product/${product.slug}`}
-        prefetch={false}
         onClick={handleCardClick}
-        className="block cursor-pointer"
+        className="block w-full cursor-pointer"
       >
-        <div className="bg-background-muted relative aspect-4/5 overflow-hidden rounded-xl lg:rounded-2xl">
+        <div className="bg-background-muted relative aspect-4/5 w-full overflow-hidden rounded-xl lg:rounded-2xl">
           <Image
-            src={product.media.mainImage || '/images/placeholder.png'}
+            src={imgSrc}
             alt={product.name}
             fill
+            onError={() => {
+              if (imgSrc !== '/images/placeholder.png') {
+                setImgSrc('/images/placeholder.png');
+              }
+            }}
             className={`object-cover transition-transform duration-700 group-hover:scale-105 ${
               (product.inventory?.totalStock ?? 1) <= 0 ? 'opacity-80 grayscale-[25%]' : ''
             }`}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
           />
 
           {/* Sold Out Badge */}
@@ -94,27 +125,6 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
               </span>
             </div>
           )}
-
-          {/* Favorite Button */}
-          <button
-            type="button"
-            suppressHydrationWarning
-            onClick={handleWishlistToggle}
-            aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-            className="absolute top-2.5 right-2.5 z-10 flex h-9 w-9 items-center justify-center border-0 bg-transparent transition-transform duration-200 hover:scale-110 active:scale-90 sm:top-3 sm:right-3 sm:h-10 sm:w-10"
-          >
-            {isWishlisted ? (
-              <HeartFilledIcon
-                size={24}
-                className="fill-white text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] transition-transform"
-              />
-            ) : (
-              <HeartIcon
-                size={24}
-                className="text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] transition-colors"
-              />
-            )}
-          </button>
         </div>
 
         <div className="mt-1 px-1">

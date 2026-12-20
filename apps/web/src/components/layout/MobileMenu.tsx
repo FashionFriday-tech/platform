@@ -222,7 +222,12 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                 <ChevronLeftIcon className="h-6 w-6 -translate-x-0.5" />
               </button>
 
-              <Link href="/" onClick={onClose} className="flex items-center justify-center">
+              <Link
+                href="/"
+                onClick={onClose}
+                aria-label="Fashion Friday Home"
+                className="flex items-center justify-center"
+              >
                 <AnimatedLogo className="text-center text-xl font-black tracking-tighter uppercase" />
               </Link>
 
@@ -339,8 +344,9 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                     key={item.label}
                     href={item.href}
                     onClick={onClose}
-                    className={`group hover:bg-foreground/5 flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-black tracking-wide uppercase transition-all active:scale-98 ${item.isRed ? 'text-destructive' : 'text-foreground'
-                      }`}
+                    className={`group hover:bg-foreground/5 flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-black tracking-wide uppercase transition-all active:scale-98 ${
+                      item.isRed ? 'text-destructive' : 'text-foreground'
+                    }`}
                   >
                     <span>{item.label}</span>
                     <div className="flex items-center gap-2">
@@ -496,10 +502,11 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                           onClick={() => {
                             setSelectedPlatformTab('android');
                           }}
-                          className={`flex-1 rounded-lg py-1 text-[11px] font-bold transition-all ${selectedPlatformTab === 'android'
-                            ? 'bg-foreground text-background shadow-xs'
-                            : 'text-foreground/60 hover:text-foreground'
-                            }`}
+                          className={`flex-1 rounded-lg py-1 text-[11px] font-bold transition-all ${
+                            selectedPlatformTab === 'android'
+                              ? 'bg-foreground text-background shadow-xs'
+                              : 'text-foreground/60 hover:text-foreground'
+                          }`}
                         >
                           Android
                         </button>
@@ -508,10 +515,11 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                           onClick={() => {
                             setSelectedPlatformTab('ios');
                           }}
-                          className={`flex-1 rounded-lg py-1 text-[11px] font-bold transition-all ${selectedPlatformTab === 'ios'
-                            ? 'bg-foreground text-background shadow-xs'
-                            : 'text-foreground/60 hover:text-foreground'
-                            }`}
+                          className={`flex-1 rounded-lg py-1 text-[11px] font-bold transition-all ${
+                            selectedPlatformTab === 'ios'
+                              ? 'bg-foreground text-background shadow-xs'
+                              : 'text-foreground/60 hover:text-foreground'
+                          }`}
                         >
                           iPhone / iPad
                         </button>
@@ -520,10 +528,11 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                           onClick={() => {
                             setSelectedPlatformTab('desktop');
                           }}
-                          className={`flex-1 rounded-lg py-1 text-[11px] font-bold transition-all ${selectedPlatformTab === 'desktop'
-                            ? 'bg-foreground text-background shadow-xs'
-                            : 'text-foreground/60 hover:text-foreground'
-                            }`}
+                          className={`flex-1 rounded-lg py-1 text-[11px] font-bold transition-all ${
+                            selectedPlatformTab === 'desktop'
+                              ? 'bg-foreground text-background shadow-xs'
+                              : 'text-foreground/60 hover:text-foreground'
+                          }`}
                         >
                           Computer
                         </button>

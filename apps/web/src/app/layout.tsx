@@ -273,7 +273,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <AppErrorBoundary name="root-content">{children}</AppErrorBoundary>
             </MaintenanceGuard>
             <Toaster
-              position="top-center"
+              position="bottom-center"
               closeButton
               toastOptions={{
                 style: {

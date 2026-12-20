@@ -320,6 +320,7 @@ export function Header() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
             <Link
               href="/"
+              aria-label="Fashion Friday Home"
               className="flex items-center whitespace-nowrap transition-transform active:scale-95"
             >
               <AnimatedLogo className="text-xl font-black tracking-tighter uppercase sm:text-2xl" />

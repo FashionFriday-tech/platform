@@ -26,6 +26,42 @@ interface UseCatalogueProps {
   isNewArrivals?: boolean;
 }
 
+const FILTER_QUERY_KEYS = [
+  'category',
+  'brand',
+  'quality',
+  'color',
+  'size',
+  'price',
+  'gender',
+  'stock',
+] as const;
+
+function parseFiltersFromUrl(): {
+  filters: Record<string, string[]>;
+  sort: string | null;
+} {
+  if (typeof window === 'undefined') {
+    return { filters: {}, sort: null };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const filters: Record<string, string[]> = {};
+  for (const key of FILTER_QUERY_KEYS) {
+    const raw = params.get(key);
+    if (raw) {
+      const vals = raw
+        .split(',')
+        .map((v) => v.trim())
+        .filter(Boolean);
+      if (vals.length > 0) {
+        filters[key] = vals;
+      }
+    }
+  }
+  const sort = params.get('sort');
+  return { filters, sort };
+}
+
 export const useCatalogue = ({
   initialProducts,
   initialFilters = {},
@@ -60,12 +96,21 @@ export const useCatalogue = ({
     allProductsRef.current = allProducts;
   }, [allProducts]);
 
-  const [activeFilters, setActiveFilters] = useState<Record<string, string[]>>(() =>
-    initialCached?.activeFilters && Object.keys(initialCached.activeFilters).length > 0
-      ? initialCached.activeFilters
-      : initialFilters,
+  const urlInit = useMemo(() => parseFiltersFromUrl(), []);
+
+  const [activeFilters, setActiveFilters] = useState<Record<string, string[]>>(() => {
+    if (initialCached?.activeFilters && Object.keys(initialCached.activeFilters).length > 0) {
+      return initialCached.activeFilters;
+    }
+    if (Object.keys(urlInit.filters).length > 0) {
+      return urlInit.filters;
+    }
+    return initialFilters;
+  });
+  const [sortBy, setSortByState] = useState<string>(
+    () => initialCached?.sortBy || urlInit.sort || 'newest',
   );
-  const [sortBy, setSortBy] = useState<string>(() => initialCached?.sortBy || 'newest');
+  const hasInteractedWithFiltersRef = useRef(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(() =>
     initialCached ? initialCached.hasMore : initialProducts.length >= initialThreshold,
@@ -93,7 +138,7 @@ export const useCatalogue = ({
             setActiveFilters(cached.activeFilters);
           }
           if (cached.sortBy) {
-            setSortBy(cached.sortBy);
+            setSortByState(cached.sortBy);
           }
           setHasMore(cached.hasMore);
         }
@@ -134,7 +179,7 @@ export const useCatalogue = ({
     isNewArrivals,
   ]);
 
-  // Keep saved catalogue state synced as products or filters change
+  // Keep saved catalogue state & URL query parameters synced as products, filters, or sort change
   useEffect(() => {
     if (typeof window === 'undefined') {
       return;
@@ -147,7 +192,57 @@ export const useCatalogue = ({
       sortBy,
       hasMore,
     });
+
+    const params = new URLSearchParams(window.location.search);
+    for (const filterKey of FILTER_QUERY_KEYS) {
+      params.delete(filterKey);
+    }
+    for (const [filterKey, values] of Object.entries(activeFilters)) {
+      if (values && values.length > 0) {
+        params.set(filterKey, values.join(','));
+      }
+    }
+    if (sortBy && sortBy !== 'newest') {
+      params.set('sort', sortBy);
+    } else {
+      params.delete('sort');
+    }
+    const queryStr = params.toString();
+    const nextUrl = `${window.location.pathname}${queryStr ? `?${queryStr}` : ''}${window.location.hash}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(null, '', nextUrl);
+    }
   }, [allProducts, activeFilters, sortBy, hasMore]);
+
+  // Scroll back to top of grid when user changes filters or sort
+  const scrollToTopOnFilter = useCallback(() => {
+    if (typeof window !== 'undefined' && window.scrollY > 120) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  const setActiveFiltersWithScroll = useCallback(
+    (
+      updater:
+        | Record<string, string[]>
+        | ((prev: Record<string, string[]>) => Record<string, string[]>),
+    ) => {
+      hasInteractedWithFiltersRef.current = true;
+      setActiveFilters(updater);
+      scrollToTopOnFilter();
+    },
+    [scrollToTopOnFilter],
+  );
+
+  const setSortBy = useCallback(
+    (value: string) => {
+      hasInteractedWithFiltersRef.current = true;
+      setSortByState(value);
+      scrollToTopOnFilter();
+    },
+    [scrollToTopOnFilter],
+  );
 
   // Passive throttled scroll listener to keep scrollY up to date
   useEffect(() => {
@@ -425,49 +520,61 @@ export const useCatalogue = ({
     return sorted;
   }, [allProducts, activeFilters, sortBy]);
 
-  const handleFilterChange = useCallback((key: string, value: string, isSingleSelect = false) => {
-    setActiveFilters((prev) => {
-      const currentValues = Object.prototype.hasOwnProperty.call(prev, key) ? prev[key] : [];
-      if (isSingleSelect) {
-        // Toggle if same value is clicked again
-        if (currentValues[0] === value) {
+  const handleFilterChange = useCallback(
+    (key: string, value: string, isSingleSelect = false) => {
+      hasInteractedWithFiltersRef.current = true;
+      setActiveFilters((prev) => {
+        const currentValues = Object.prototype.hasOwnProperty.call(prev, key) ? prev[key] : [];
+        if (isSingleSelect) {
+          // Toggle if same value is clicked again
+          if (currentValues[0] === value) {
+            const { [key]: _, ...rest } = prev;
+            return rest;
+          }
+          return { ...prev, [key]: [value] };
+        }
+        const newValues = currentValues.includes(value)
+          ? currentValues.filter((v) => v !== value)
+          : [...currentValues, value];
+
+        if (newValues.length === 0) {
           const { [key]: _, ...rest } = prev;
           return rest;
         }
-        return { ...prev, [key]: [value] };
-      }
-      const newValues = currentValues.includes(value)
-        ? currentValues.filter((v) => v !== value)
-        : [...currentValues, value];
-
-      if (newValues.length === 0) {
-        const { [key]: _, ...rest } = prev;
-        return rest;
-      }
-      return { ...prev, [key]: newValues };
-    });
-  }, []);
+        return { ...prev, [key]: newValues };
+      });
+      scrollToTopOnFilter();
+    },
+    [scrollToTopOnFilter],
+  );
 
   const clearFilters = useCallback(() => {
+    hasInteractedWithFiltersRef.current = true;
     setActiveFilters({});
-  }, []);
+    scrollToTopOnFilter();
+  }, [scrollToTopOnFilter]);
 
-  const removeFilterValue = useCallback((key: string, value: string) => {
-    setActiveFilters((prev) => {
-      const currentValues = prev[key] || [];
-      const newValues = currentValues.filter((v) => v !== value);
-      if (newValues.length === 0) {
-        const { [key]: _, ...rest } = prev;
-        return rest;
-      }
-      return { ...prev, [key]: newValues };
-    });
-  }, []);
+  const removeFilterValue = useCallback(
+    (key: string, value: string) => {
+      hasInteractedWithFiltersRef.current = true;
+      setActiveFilters((prev) => {
+        const currentValues = prev[key] || [];
+        const newValues = currentValues.filter((v) => v !== value);
+        if (newValues.length === 0) {
+          const { [key]: _, ...rest } = prev;
+          return rest;
+        }
+        return { ...prev, [key]: newValues };
+      });
+      scrollToTopOnFilter();
+    },
+    [scrollToTopOnFilter],
+  );
 
   return {
     products: filteredAndSortedProducts,
     activeFilters,
-    setActiveFilters,
+    setActiveFilters: setActiveFiltersWithScroll,
     handleFilterChange,
     clearFilters,
     removeFilterValue,

@@ -236,12 +236,12 @@ export default function PWAInstallSection() {
             className="text-foreground text-4xl font-semibold md:text-5xl"
           >
             Your Daily Drop <br />
-            <span className="text-zinc-500 dark:text-zinc-400">On Your Homescreen.</span>
+            <span className="text-zinc-600 dark:text-zinc-300">On Your Homescreen.</span>
           </motion.h2>
 
           <motion.p
             variants={fadeInUp}
-            className="max-w-md text-sm text-zinc-600 dark:text-zinc-400"
+            className="max-w-md text-sm text-zinc-700 dark:text-zinc-300"
           >
             Native-app experience. Faster loads, offline access, instant notifications and exclusive
             drops.
@@ -256,7 +256,7 @@ export default function PWAInstallSection() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold uppercase">{title}</h3>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400">{desc}</p>
+                  <p className="text-xs text-zinc-700 dark:text-zinc-300">{desc}</p>
                 </div>
               </div>
             ))}
