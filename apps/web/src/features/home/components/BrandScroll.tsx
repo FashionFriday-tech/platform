@@ -29,6 +29,8 @@ const BrandList = ({ logos }: { logos: Brand[] }) => (
               src={logo}
               alt={name}
               fill
+              loading="lazy"
+              fetchPriority="low"
               sizes="(max-width: 640px) 36px, (max-width: 768px) 40px, 64px"
               className="object-contain invert-0 dark:invert"
             />

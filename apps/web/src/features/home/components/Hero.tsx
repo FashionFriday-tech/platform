@@ -256,8 +256,8 @@ export default function Hero({
                         alt={card.title || 'Hero banner'}
                         fill
                         priority={isActive}
-                        loading={isActive || isPeek ? 'eager' : 'lazy'}
-                        fetchPriority={isActive ? 'high' : 'auto'}
+                        loading={isActive ? 'eager' : 'lazy'}
+                        fetchPriority={isActive ? 'high' : 'low'}
                         sizes="(max-width: 1024px) 85vw, 40vw"
                         className="object-cover"
                       />
@@ -301,7 +301,7 @@ export default function Hero({
                   sizes="(max-width: 1024px) 85vw, 40vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
                   priority={idx === 0}
-                  loading={idx < 4 ? 'eager' : 'lazy'}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
                 />
                 {/* Desktop hover shine */}
                 <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden opacity-0 transition-opacity duration-300 group-hover:opacity-100">
