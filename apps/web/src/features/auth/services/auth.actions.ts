@@ -83,6 +83,7 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}): Promi
         return fetch(`${API_URL}${endpoint}`, {
           ...options,
           headers: buildHeaders(authHeaders),
+          signal: AbortSignal.timeout(5000),
         });
       }
       return response;
@@ -96,6 +97,7 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}): Promi
           'Content-Type': 'application/json',
           Authorization: `Bearer ${refreshToken}`,
         },
+        signal: AbortSignal.timeout(4000),
       });
 
       if (refreshRes.ok) {
@@ -111,8 +113,12 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}): Promi
 
     // Store the promise so other concurrent requests can await it
     refreshPromises.set(refreshToken, refreshPromise);
-    const success = await refreshPromise;
-    refreshPromises.delete(refreshToken); // Cleanup after it completes
+    let success = false;
+    try {
+      success = await refreshPromise;
+    } finally {
+      refreshPromises.delete(refreshToken); // Always cleanup even if refresh throws
+    }
 
     // Retry original request if refresh succeeded
     if (success) {
@@ -120,6 +126,7 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}): Promi
       response = await fetch(`${API_URL}${endpoint}`, {
         ...options,
         headers: buildHeaders(authHeaders),
+        signal: AbortSignal.timeout(5000),
       });
     }
   }
@@ -278,7 +285,7 @@ export async function getMeAction(): Promise<SignupResponse['user'] | null> {
 
     const res = await fetchWithAuth('/auth/me', {
       method: 'GET',
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(4000),
     });
     if (!res.ok) {
       return null;
