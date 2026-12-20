@@ -7,7 +7,11 @@ export default function ProductPerks({ isCodAvailable = false }: { isCodAvailabl
     isCodAvailable
       ? { icon: <CreditCardIcon size={18} />, title: 'COD Available', desc: '₹200 advance deposit' }
       : { icon: <CreditCardIcon size={18} />, title: 'Prepaid Only', desc: 'UPI & Cards only' },
-    { icon: <ShieldCheckIcon size={18} />, title: 'Original Product', desc: '100% Authentic' },
+    {
+      icon: <ShieldCheckIcon size={18} />,
+      title: 'Quality Checked',
+      desc: 'Inspected before dispatch',
+    },
   ];
 
   return (

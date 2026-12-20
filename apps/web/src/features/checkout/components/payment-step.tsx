@@ -725,7 +725,7 @@ export function PaymentStep() {
                   className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
                 />
                 <div>
-                  <p className="text-foreground text-xs font-bold">100% Authentic</p>
+                  <p className="text-foreground text-xs font-bold">Quality Checked</p>
                   <p className="text-foreground-muted mt-0.5 text-[11px] leading-snug">
                     Quality checked before dispatch with instant order confirmation.
                   </p>

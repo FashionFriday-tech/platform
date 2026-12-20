@@ -270,14 +270,14 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
               className="flex w-full flex-col items-center text-center lg:items-start lg:text-left"
             >
               <span className="mb-4 inline-block -skew-x-[12deg] bg-[#FF0000] px-3 py-1 text-[10px] font-black tracking-[0.25em] text-white uppercase">
-                <span className="inline-block skew-x-[12deg]">100% Verified • Pan-India</span>
+                <span className="inline-block skew-x-[12deg]">Quality Checked • Pan-India</span>
               </span>
               <h2 className="text-4xl leading-[0.9] font-black tracking-tighter uppercase italic sm:text-5xl lg:text-6xl">
                 Defined by <br />
                 <span className="text-zinc-500 dark:text-zinc-400">The Trust</span>
               </h2>
               <p className="mt-4 max-w-md text-xs leading-relaxed font-medium text-zinc-600 sm:text-sm dark:text-zinc-400">
-                100% authentic drops from verified sellers, trusted by thousands of customers with
+                Quality-checked drops from trusted suppliers, backed by thousands of customers with
                 fast tracked delivery across India.
               </p>
             </motion.div>

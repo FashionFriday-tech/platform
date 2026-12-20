@@ -230,7 +230,7 @@ export function WhatsAppReviewsModal({ isOpen, onClose }: WhatsAppReviewsModalPr
             {/* Footer */}
             <div className="border-border bg-background/95 flex items-center justify-between gap-3 border-t px-5 py-3.5 backdrop-blur-md sm:px-6">
               <p className="text-foreground-muted text-[11px] font-medium">
-                100% authentic orders • Pan-India tracked delivery
+                Verified customer orders • Pan-India tracked delivery
               </p>
               <button
                 type="button"

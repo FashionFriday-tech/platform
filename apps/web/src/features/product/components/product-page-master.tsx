@@ -625,8 +625,8 @@ export default function ProductPageMaster({
                 },
                 {
                   icon: <ShieldCheckIcon size={18} />,
-                  label: '100% Authentic',
-                  sub: 'Quality checked',
+                  label: 'Quality Checked',
+                  sub: 'Verified before dispatch',
                 },
                 { icon: <StarIcon size={18} />, label: 'Top Rated', sub: '4.8/5 Star Rating' },
               ].map((perk, i) => (
