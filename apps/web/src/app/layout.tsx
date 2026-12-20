@@ -5,6 +5,7 @@ import { Toaster } from 'sonner';
 
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import { MicrosoftClarity } from '@/components/analytics/MicrosoftClarity';
+import { AppErrorBoundary } from '@/components/error-boundary';
 import { Header } from '@/components/layout/Header';
 import { MaintenanceGuard } from '@/components/layout/MaintenanceGuard';
 import { StoreInitializer } from '@/components/layout/StoreInitializer';
@@ -148,7 +149,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" translate="no" className="dark notranslate" suppressHydrationWarning>
       <head>
         {/* Dynamic theme & status bar color initialization for iOS Safari & PWAs */}
         <script
@@ -269,7 +270,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ServiceWorkerRegister />
             <MaintenanceGuard>
               <Header />
-              {children}
+              <AppErrorBoundary name="root-content">{children}</AppErrorBoundary>
             </MaintenanceGuard>
             <Toaster
               position="top-center"
