@@ -78,7 +78,7 @@ export function Header() {
     'FREE SHIPPING ON PRE PAY • COD available +200 advance',
   );
   const [blueMarquee, setBlueMarquee] = useState(
-    'NEW DROPS EVERY FRIDAY • 100% VERIFIED AUTHENTIC • EXPRESS DELIVERY',
+    'NEW DROPS EVERY FRIDAY • QUALITY CHECKED • EXPRESS DELIVERY',
   );
   const [redLink, setRedLink] = useState<string | null>(null);
   const [blueLink, setBlueLink] = useState<string | null>(null);
