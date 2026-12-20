@@ -26,7 +26,7 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
 
   if (!query) {
     return buildPageMetadata({
-      title: 'Products Catalogue',
+      title: 'All Products',
       description:
         'Explore trending sneakers, streetwear, watches, and clogs at Fashion Friday. Free prepaid shipping & pan-India Cash on Delivery (COD).',
       path: '/products',
@@ -35,7 +35,7 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
 
   return {
     ...buildPageMetadata({
-      title: `Products: "${query}"`,
+      title: `Search results for "${query}"`,
       description: `Shop products matching "${query}" at Fashion Friday. Trending sneakers, streetwear, watches, and clogs with pan-India COD.`,
       path: `/products?q=${encodeURIComponent(query)}`,
       noIndex: true,
@@ -82,9 +82,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
 
   return (
     <div className="flex w-full flex-col">
-      <h1 className="sr-only">
-        {rawQuery ? `Search results for ${rawQuery}` : 'Products Catalogue'}
-      </h1>
       {/* Top sticky search input bar next to header */}
       <ProductsSearchHeader
         initialQuery={rawQuery}
