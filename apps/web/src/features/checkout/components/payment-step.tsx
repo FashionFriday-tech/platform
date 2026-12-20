@@ -620,7 +620,7 @@ export function PaymentStep() {
                   <p className="mt-0.5 text-[9px] font-bold tracking-widest uppercase opacity-60">
                     {!isCodEligible
                       ? 'Not eligible for items in your cart'
-                      : 'Pay ₹200 Advance Online + Balance on Delivery'}
+                      : 'Pay ₹200 Non-Refundable COD Fee Online + Full Price on Delivery'}
                   </p>
                 </div>
               </div>
@@ -738,9 +738,10 @@ export function PaymentStep() {
                   className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
                 />
                 <div>
-                  <p className="text-foreground text-xs font-bold">Easy Returns & Exchange</p>
+                  <p className="text-foreground text-xs font-bold">Damaged / Wrong Item Returns</p>
                   <p className="text-foreground-muted mt-0.5 text-[11px] leading-snug">
-                    Hassle-free size exchange and return support on eligible orders.
+                    Covered by us for our errors; customer-side issues bear return shipping (T&amp;C
+                    apply).
                   </p>
                 </div>
               </div>

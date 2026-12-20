@@ -75,7 +75,7 @@ export function Header() {
   }, [handleOpenSearch, handleOpenMobileMenu]);
 
   const [redMarquee, setRedMarquee] = useState(
-    'FREE SHIPPING ON PRE PAY • COD available +200 advance',
+    'FREE SHIPPING ON PREPAID • COD ON ELIGIBLE ITEMS (₹200 NON-REFUNDABLE FEE)',
   );
   const [blueMarquee, setBlueMarquee] = useState(
     'NEW DROPS EVERY FRIDAY • QUALITY CHECKED • EXPRESS DELIVERY',

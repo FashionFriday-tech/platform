@@ -30,8 +30,8 @@ const TRUST_PILLARS = [
   },
   {
     icon: TruckIcon,
-    title: '3–7 DAY PAN-INDIA DELIVERY',
-    desc: 'Tracked dispatch across India with free prepaid shipping.',
+    title: '2–7 WORKING DAYS DELIVERY',
+    desc: 'Dispatched in 24–48h. Free shipping on prepaid orders.',
   },
   {
     icon: LockIcon,
@@ -40,8 +40,8 @@ const TRUST_PILLARS = [
   },
   {
     icon: RefreshCcwIcon,
-    title: '7-DAY PROTECTED RETURNS',
-    desc: 'Approved returns for damaged or wrong items with 360° unboxing video.',
+    title: 'DAMAGED / WRONG ITEM RETURNS',
+    desc: 'Within 7 days with 360° unboxing video (T&C apply).',
   },
 ];
 
