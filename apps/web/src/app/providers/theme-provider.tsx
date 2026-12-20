@@ -23,26 +23,40 @@ export function updateStatusThemeColor(isDark: boolean) {
     document.body.style.colorScheme = isDark ? 'dark' : 'light';
   }
 
-  // 2. WebKit bug workaround: remove all existing theme-color meta tags completely
-  // Calling setAttribute on existing tag does not trigger Safari status bar / toolbar repaint
-  document.querySelectorAll('meta[name="theme-color"]').forEach((el) => {
-    el.remove();
-  });
+  // 2. Update existing theme-color meta tags in place without calling .remove(),
+  // because React 19 / Next.js 16 owns those <head> HostHoistable nodes and calling
+  // .remove() causes removeChild(null) crashes on client-side navigation.
+  const themeMetas = document.querySelectorAll('meta[name="theme-color"]');
+  if (themeMetas.length > 0) {
+    themeMetas.forEach((el) => {
+      if (el.getAttribute('content') !== color) {
+        el.setAttribute('content', color);
+      }
+    });
+  } else {
+    const meta = document.createElement('meta');
+    meta.setAttribute('name', 'theme-color');
+    meta.setAttribute('content', color);
+    document.head.appendChild(meta);
+  }
 
-  // 3. Create fresh theme-color meta tag
-  const meta = document.createElement('meta');
-  meta.setAttribute('name', 'theme-color');
-  meta.setAttribute('content', color);
-  document.head.appendChild(meta);
-
-  // 4. Update iOS apple-mobile-web-app-status-bar-style
-  document.querySelectorAll('meta[name="apple-mobile-web-app-status-bar-style"]').forEach((el) => {
-    el.remove();
-  });
-  const appleMeta = document.createElement('meta');
-  appleMeta.setAttribute('name', 'apple-mobile-web-app-status-bar-style');
-  appleMeta.setAttribute('content', isDark ? 'black-translucent' : 'default');
-  document.head.appendChild(appleMeta);
+  // 3. Update iOS apple-mobile-web-app-status-bar-style in place (no .remove())
+  const statusBarStyle = isDark ? 'black-translucent' : 'default';
+  const appleMetas = document.querySelectorAll(
+    'meta[name="apple-mobile-web-app-status-bar-style"]',
+  );
+  if (appleMetas.length > 0) {
+    appleMetas.forEach((el) => {
+      if (el.getAttribute('content') !== statusBarStyle) {
+        el.setAttribute('content', statusBarStyle);
+      }
+    });
+  } else {
+    const appleMeta = document.createElement('meta');
+    appleMeta.setAttribute('name', 'apple-mobile-web-app-status-bar-style');
+    appleMeta.setAttribute('content', statusBarStyle);
+    document.head.appendChild(appleMeta);
+  }
 }
 
 function ThemeColorWatcher() {
