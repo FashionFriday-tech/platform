@@ -2,11 +2,23 @@ import { CreditCardIcon, RefreshCcwIcon, ShieldCheckIcon, TruckIcon } from '@ff/
 
 export default function ProductPerks({ isCodAvailable = false }: { isCodAvailable?: boolean }) {
   const perks = [
-    { icon: <TruckIcon size={18} />, title: 'Express Delivery', desc: 'Arrives in 2-3 days' },
-    { icon: <RefreshCcwIcon size={18} />, title: 'Easy Returns', desc: '7-day window' },
+    { icon: <TruckIcon size={18} />, title: '2–7 Working Days', desc: 'After 24–48h dispatch' },
+    {
+      icon: <RefreshCcwIcon size={18} />,
+      title: 'Damaged Return Only',
+      desc: '7-day window • T&C apply',
+    },
     isCodAvailable
-      ? { icon: <CreditCardIcon size={18} />, title: 'COD Available', desc: '₹200 advance deposit' }
-      : { icon: <CreditCardIcon size={18} />, title: 'Prepaid Only', desc: 'UPI & Cards only' },
+      ? {
+          icon: <CreditCardIcon size={18} />,
+          title: 'COD Eligible',
+          desc: '₹200 non-refundable fee',
+        }
+      : {
+          icon: <CreditCardIcon size={18} />,
+          title: 'Prepaid Only',
+          desc: 'Free shipping • UPI/Cards',
+        },
     {
       icon: <ShieldCheckIcon size={18} />,
       title: 'Quality Checked',
