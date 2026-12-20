@@ -35,10 +35,10 @@ export function ShippingPage() {
 
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {[
-              { label: 'Dispatch', time: '24-48 Hours' },
-              { label: 'Metro', time: '2-4 Days' },
-              { label: 'Non-Metro', time: '5-7 Days' },
-              { label: 'Remote', time: '7-10 Days' },
+              { label: 'Dispatch', time: '24–48 Hours' },
+              { label: 'After Dispatch', time: '2–7 Working Days' },
+              { label: 'Prepaid Shipping', time: 'FREE' },
+              { label: 'COD Fee (Eligible)', time: '₹200 Non-Refundable' },
             ].map((step, i) => (
               <div key={i} className="text-center md:text-left">
                 <p className="text-brand mb-1 text-[10px] font-black tracking-widest uppercase">
@@ -116,14 +116,14 @@ export function ShippingPage() {
           <p className="mb-8 text-[11px] leading-relaxed font-black italic">
             MANDATORY: YOU MUST RECORD A CONTINUOUS, UNCUT 360° UNBOXING VIDEO STARTING FROM THE
             SEALED PACKAGE. WITHOUT THIS VIDEO, NO CLAIM FOR DAMAGE OR MISSING ITEMS WILL BE
-            PROCESSED. REPORT WITHIN 24H.
+            PROCESSED. REPORT WITHIN 7 DAYS.
           </p>
           <div className="flex gap-4">
             <div className="rounded-xl bg-black px-6 py-3 text-[9px] font-black tracking-[0.2em] text-white">
               VIDEO REQUIRED
             </div>
             <div className="rounded-xl border border-black/20 bg-black/10 px-6 py-3 text-[9px] font-black tracking-[0.2em]">
-              24H WINDOW
+              7-DAY WINDOW
             </div>
           </div>
         </div>

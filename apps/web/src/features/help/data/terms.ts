@@ -63,26 +63,26 @@ export const termsData: TermItem[] = [
   {
     id: '06',
     title: 'COD Shipping Charge',
-    desc: 'Extra Non-Refundable Fee',
+    desc: 'Non-Refundable ₹200 Fee',
     icon: ShieldCheckIcon,
     content:
-      'COD-eligible orders require an extra ₹200 non-refundable COD shipping & handling fee paid online via Razorpay. Because COD shipping costs more than standard prepaid delivery, this fee covers courier expenses on cancellations/RTOs and is NOT included in or deducted from the product price—the full product amount is payable on delivery.',
+      'Prepaid orders include free shipping. COD-eligible orders require a ₹200 non-refundable COD shipping fee paid online via Razorpay (NOT deducted from the product price; full product amount is due on delivery). We collect this to prevent fake orders—refused or cancelled COD parcels cost ₹200+ per customer (₹2,00,000+ across 1,000 cancellations).',
   },
   {
     id: '07',
     title: 'Shipping & Logistics',
-    desc: 'Transit Estimates',
+    desc: '24–48h Dispatch • 2–7 Working Days',
     icon: TruckIcon,
     content:
-      'Estimated delivery across India is 3–7 business days. Delays due to weather or courier disruptions are beyond our control. Address accuracy is the customer’s responsibility.',
+      'Orders are dispatched within 24–48 hours. Delivery takes 2–7 working days after dispatch depending on your location and local courier serviceability. Weather or courier disruptions are beyond our control. Address accuracy is the customer’s responsibility.',
   },
   {
     id: '08',
     title: 'Returns & Exchanges',
-    desc: '7-Day Claim Window',
+    desc: 'Damaged / Wrong Items • T&C Apply',
     icon: RefreshCcwIcon,
     content:
-      'Report damaged or wrong items within 7 days of delivery via WhatsApp (+91 75589 69093) with an uncut 360° unboxing video. Wrong/damaged item from our side: we cover shipping. Customer-side issues are not returnable; select-product exchanges require customer-paid two-way shipping.',
+      'Returns apply only to damaged, defective, or wrong items (not applicable to all products; T&C apply). Report within 7 days of delivery via WhatsApp (+91 75589 69093) with an uncut 360° unboxing video. Our-side errors: we cover replacement shipping. Customer-side issues (wrong product, color, or size selected): customer bears return/exchange shipping where eligible.',
   },
   {
     id: '09',

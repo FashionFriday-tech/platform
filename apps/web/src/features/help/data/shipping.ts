@@ -20,12 +20,12 @@ export interface ShippingSection {
 export const shippingData: ShippingSection[] = [
   {
     id: 'processing',
-    title: 'Order Processing',
+    title: 'Order Dispatch',
     icon: ClockIcon,
-    description: 'The time it takes to prepare your order for dispatch.',
+    description: 'The time it takes to inspect and dispatch your order.',
     details: [
-      '1–2 business days standard handling and quality check',
-      'Prepaid orders receive priority dispatch',
+      'Dispatch time: 24–48 hours after order confirmation',
+      'Prepaid orders receive priority dispatch with free shipping',
       'Orders are fulfilled Monday to Saturday',
     ],
   },
@@ -33,11 +33,11 @@ export const shippingData: ShippingSection[] = [
     id: 'timelines',
     title: 'Delivery Timelines',
     icon: TruckIcon,
-    description: 'Estimated pan-India transit times via courier partners.',
+    description: 'Estimated pan-India transit times after dispatch.',
     details: [
-      'Estimated total delivery: 3–7 business days across India',
-      'Metros typically arrive faster (2–4 business days after dispatch)',
-      'Remote pin codes may take up to 7–10 business days',
+      'Delivery time: 2–7 working days after dispatch (24–48 hours)',
+      'Actual arrival depends on your delivery location and local courier area serviceability',
+      'Remote pin codes may take toward the upper end of the 2–7 working day window',
     ],
   },
   {
@@ -47,8 +47,8 @@ export const shippingData: ShippingSection[] = [
     description: 'How your payment option applies to shipping.',
     details: [
       'Prepaid orders: Free pan-India shipping',
-      'COD orders: ₹200 extra non-refundable COD shipping fee paid upfront via Razorpay (not included in product price); full product amount due on delivery',
-      'COD courier costs are higher than standard delivery; upfront collection prevents shipping loss on cancellations/RTOs (eligible items only)',
+      'COD orders (eligible items only): ₹200 non-refundable COD shipping fee paid upfront via Razorpay (not deducted from product price); full product amount due on delivery',
+      'Why ₹200 upfront: collected to prevent fake orders—a cancelled/refused COD parcel costs us ₹200+ per customer in courier losses (₹2,00,000+ across 1,000 cancellations)',
     ],
   },
   {
