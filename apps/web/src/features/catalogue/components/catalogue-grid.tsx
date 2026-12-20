@@ -4,7 +4,6 @@ import React from 'react';
 import Link from 'next/link';
 
 import { type Product } from '@ff/schemas';
-import { motion } from 'motion/react';
 
 import { CatalogueProductCard } from '@/components/ui/cards/catlogue-product-card';
 import Request from '@/components/ui/sections/Request';
@@ -79,26 +78,13 @@ export const CatalogueGrid = ({
 
             return (
               <React.Fragment key={product.id}>
-                <motion.div
-                  id={`product-${product.id}`}
-                  data-product-id={product.id}
-                  layout
-                  initial={false}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
+                <div id={`product-${product.id}`} data-product-id={product.id}>
                   <CatalogueProductCard product={product} onProductClick={onProductClick} />
-                </motion.div>
+                </div>
 
                 {/* PROMO BANNER: 2 product cards wide */}
                 {isPromoPosition && (
-                  <motion.div
-                    layout
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="bg-background-muted relative col-span-2 -mx-4 aspect-[8/5] w-[calc(100%+2rem)] overflow-hidden rounded-none sm:h-full md:mx-0 md:w-full"
-                  >
+                  <div className="bg-background-muted relative col-span-2 -mx-4 aspect-[8/5] w-[calc(100%+2rem)] overflow-hidden rounded-none sm:h-full md:mx-0 md:w-full">
                     {currentCampaign?.linkUrl && currentCampaign.linkUrl !== '#' ? (
                       <Link
                         href={currentCampaign.linkUrl}
@@ -121,7 +107,7 @@ export const CatalogueGrid = ({
                         title={currentCampaign?.title ?? 'Special Promotion'}
                       />
                     )}
-                  </motion.div>
+                  </div>
                 )}
               </React.Fragment>
             );
