@@ -1,18 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Montserrat } from 'next/font/google';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { ArrowLeftIcon } from '@ff/ui';
-
-// Premium Sneaker & Streetwear Geometric Font (Nike / Supreme / Skater Aesthetic)
-const streetwearFont = Montserrat({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  display: 'swap',
-});
 
 export default function NotFound() {
   const pathname = usePathname();
@@ -34,7 +26,7 @@ export default function NotFound() {
       >
         <span
           suppressHydrationWarning
-          className={`${streetwearFont.className} bg-gradient-to-b from-zinc-400 via-zinc-300 to-zinc-200 bg-clip-text text-[60vw] leading-none font-semibold tracking-tight text-transparent sm:text-[50vw] md:text-[42vw] lg:text-[480px] dark:from-zinc-600 dark:via-zinc-700 dark:to-zinc-800`}
+          className="bg-gradient-to-b from-zinc-400 via-zinc-300 to-zinc-200 bg-clip-text font-sans text-[60vw] leading-none font-semibold tracking-tight text-transparent sm:text-[50vw] md:text-[42vw] lg:text-[480px] dark:from-zinc-600 dark:via-zinc-700 dark:to-zinc-800"
         >
           404
         </span>
