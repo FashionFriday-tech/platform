@@ -140,36 +140,10 @@ export default function Hero({
       ref={containerRef}
       className="relative flex h-[calc(100dvh-82px-env(safe-area-inset-top,0px))] max-h-[calc(100dvh-82px-env(safe-area-inset-top,0px))] w-full flex-col items-center justify-between px-0 pb-12 lg:mt-20 lg:block lg:h-auto lg:max-h-none lg:min-h-0 lg:px-0 lg:pt-6 lg:pb-0"
     >
+      <h1 className="sr-only">Curated Sneakers, Streetwear &amp; Watches</h1>
       {/* 1. Mobile Search Input: Only shown on small devices */}
-      <div className="flex w-full shrink-0 items-center justify-center px-4 py-2 sm:py-3 lg:hidden">
+      <div className="flex w-full shrink-0 items-center justify-center px-4 py-3 sm:py-4 lg:hidden">
         <SearchBox interactive onSubmit={handleSearchSubmit} />
-      </div>
-
-      {/* Above-the-fold Headline, Value Proposition & Primary CTA */}
-      <div className="mx-auto flex w-full max-w-7xl shrink-0 flex-col items-center justify-between gap-2.5 px-4 pb-2 text-center lg:flex-row lg:items-end lg:px-8 lg:pb-5 lg:text-left">
-        <div className="space-y-1">
-          <h1 className="text-foreground text-lg leading-tight font-black tracking-tight uppercase italic sm:text-xl lg:text-3xl">
-            Curated Sneakers, Streetwear &amp; Watches
-          </h1>
-          <p className="text-foreground-muted text-[11px] font-medium sm:text-xs lg:text-sm">
-            Quality-checked drops with free prepaid shipping &amp; 2–7 working day delivery across
-            India.
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-2.5">
-          <Link
-            href="/products"
-            className="bg-foreground text-background inline-flex -skew-x-[12deg] items-center justify-center px-5 py-2 text-[11px] font-black tracking-[0.18em] uppercase transition-opacity hover:opacity-90 active:scale-95 lg:px-6 lg:py-2.5 lg:text-xs"
-          >
-            <span className="inline-block skew-x-[12deg]">Shop Drops</span>
-          </Link>
-          <Link
-            href="/new-arrivals"
-            className="border-border text-foreground hover:bg-foreground/5 inline-flex -skew-x-[12deg] items-center justify-center border px-4 py-2 text-[11px] font-black tracking-[0.15em] uppercase transition-colors active:scale-95 lg:px-5 lg:py-2.5 lg:text-xs"
-          >
-            <span className="inline-block skew-x-[12deg]">New Arrivals</span>
-          </Link>
-        </div>
       </div>
 
       {/* Mobile/Tablet View (Single Card or Circular Carousel with Strict 3:5 Aspect Ratio) */}
