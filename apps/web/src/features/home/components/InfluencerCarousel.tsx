@@ -222,9 +222,26 @@ export default function TrendingCoverflowPage({ initialCampaigns }: { initialCam
                 animate={variant}
                 initial={variant}
                 transition={{ type: 'spring', stiffness: 75, damping: 20, mass: 1.2 }}
-                onClick={() => {
-                  handleCardClick(virtualIndex);
-                }}
+                onClick={
+                  !isActive
+                    ? () => {
+                        handleCardClick(virtualIndex);
+                      }
+                    : undefined
+                }
+                role={!isActive ? 'button' : undefined}
+                tabIndex={!isActive ? 0 : undefined}
+                aria-label={!isActive ? `Focus ${product.title}` : undefined}
+                onKeyDown={
+                  !isActive
+                    ? (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleCardClick(virtualIndex);
+                        }
+                      }
+                    : undefined
+                }
                 className="group absolute aspect-3/5 w-[220px] cursor-pointer overflow-hidden rounded-none bg-zinc-900 shadow-2xl md:w-[280px]"
                 style={{ transformStyle: 'preserve-3d' }}
               >
@@ -238,18 +255,22 @@ export default function TrendingCoverflowPage({ initialCampaigns }: { initialCam
                     priority={isActive}
                   />
 
-                  {/* Play Button (Centered on ALL cards) */}
-                  <div className="absolute inset-0 z-20 flex items-center justify-center">
-                    <div
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handlePartnerClick(product.link);
-                      }}
-                      className={`flex h-16 w-16 scale-110 items-center justify-center rounded-full border-2 border-white text-white opacity-100 shadow-lg backdrop-blur-xs transition-all duration-500 ease-out group-hover:bg-white group-hover:text-black hover:scale-125`}
-                    >
-                      <PlayIcon className="ml-1 h-6 w-6 fill-current" />
+                  {/* Play Button */}
+                  {isActive && (
+                    <div className="absolute inset-0 z-20 flex items-center justify-center">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handlePartnerClick(product.link);
+                        }}
+                        aria-label={`Watch ${product.title} video`}
+                        className="flex h-16 w-16 scale-110 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-transparent text-white opacity-100 shadow-lg backdrop-blur-xs transition-all duration-500 ease-out group-hover:bg-white group-hover:text-black hover:scale-125"
+                      >
+                        <PlayIcon className="ml-1 h-6 w-6 fill-current" />
+                      </button>
                     </div>
-                  </div>
+                  )}
                 </div>
               </motion.div>
             );
