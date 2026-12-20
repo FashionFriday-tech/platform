@@ -62,7 +62,7 @@ export default function ProductPageMaster({
   const sizeSelectorRef = useRef<HTMLDivElement>(null);
   const [showWatchingPopup, setShowWatchingPopup] = useState(false);
   const mainCtaRef = useRef<HTMLElement>(null);
-  const [showStickyCTA, setShowStickyCTA] = useState(true);
+  const [showStickyCTA, setShowStickyCTA] = useState(false);
   const [isNotified, setIsNotified] = useState(false);
 
   useEffect(() => {
@@ -77,8 +77,8 @@ export default function ProductPageMaster({
       // Main page buy button is in the view screen when its top is above the bottom of the viewport
       // and its bottom is below the top mobile sticky header (~56px)
       const isBuyButtonInView = rect.top < viewportHeight && rect.bottom > 56;
-      // Show sticky CTA button whenever the main page buy button is NOT in the view screen
-      setShowStickyCTA(!isBuyButtonInView);
+      // Only show sticky CTA after the user scrolls down so first-view product images stay unobstructed
+      setShowStickyCTA(window.scrollY > 180 && !isBuyButtonInView);
     };
 
     checkVisibility();
