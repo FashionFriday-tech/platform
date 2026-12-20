@@ -101,6 +101,11 @@ export class OrdersController {
     return this.ordersService.cancelPendingOrder(id, userId);
   }
 
+  @Post('track')
+  async trackGuestOrder(@Body() body: { orderNumber?: string; phone?: string }) {
+    return this.ordersService.trackGuestOrder(body?.orderNumber || '', body?.phone || '');
+  }
+
   @Post('webhook')
   async handleWebhook(
     @Headers('x-razorpay-signature') signature: string,
