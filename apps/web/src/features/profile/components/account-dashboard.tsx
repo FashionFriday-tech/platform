@@ -107,9 +107,11 @@ export function AccountDashboard() {
                   <div className="rounded-none border border-zinc-800/80 bg-zinc-900/70 p-3.5 text-center backdrop-blur-sm transition-all hover:border-zinc-700">
                     <ShieldCheckIcon className="mx-auto mb-1.5 h-5 w-5 text-emerald-400" />
                     <p className="text-[10px] font-black tracking-wider text-white uppercase">
-                      Authentic
+                      Quality Checked
                     </p>
-                    <p className="text-[9px] font-medium text-zinc-500">100% Verified Hype</p>
+                    <p className="text-[9px] font-medium text-zinc-500">
+                      Inspected Before Dispatch
+                    </p>
                   </div>
                 </div>
 
