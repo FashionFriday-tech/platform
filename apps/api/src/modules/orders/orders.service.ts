@@ -556,23 +556,28 @@ export class OrdersService {
 
     let newPaymentStatus = order.paymentStatus;
 
-    // Online payment flow: Must be in AUTHORIZED state
-    if (order.paymentMethod === PaymentMethod.RAZORPAY) {
+    // Online / COD-advance payment flow: capture any order that has an AUTHORIZED Razorpay payment
+    const hasRazorpayPayment =
+      order.paymentMethod === PaymentMethod.RAZORPAY || Boolean(order.razorpayPaymentId);
+
+    if (hasRazorpayPayment) {
       if (
         order.paymentStatus !== PaymentStatus.AUTHORIZED &&
         order.paymentStatus !== PaymentStatus.CAPTURED
       ) {
-        throw new BadRequestException(
-          `Cannot capture payment in current state: ${order.paymentStatus}. Must be in AUTHORIZED state.`,
-        );
+        if (order.paymentMethod === PaymentMethod.RAZORPAY) {
+          throw new BadRequestException(
+            `Cannot capture payment in current state: ${order.paymentStatus}. Must be in AUTHORIZED state.`,
+          );
+        }
       }
 
       if (order.paymentStatus === PaymentStatus.AUTHORIZED && order.razorpayPaymentId) {
-        // ATOMIC ROW LOCK: Atomically claim transition from STOCK_CHECK to avoid race conditions
+        // ATOMIC ROW LOCK: Atomically claim transition to avoid race conditions
         const lockClaim = await this.prisma.db.order.updateMany({
           where: {
             id: order.id,
-            status: OrderStatus.STOCK_CHECK,
+            status: { in: [OrderStatus.STOCK_CHECK, OrderStatus.PENDING] },
             paymentStatus: PaymentStatus.AUTHORIZED,
           },
           data: {
@@ -597,7 +602,18 @@ export class OrdersService {
           );
         }
 
-        const amountInPaisa = Math.round(Number(order.finalAmount) * 100);
+        const captureAmountInRupees =
+          order.paymentMethod === PaymentMethod.COD
+            ? Number(order.advanceAmount || 0)
+            : Number(order.advanceAmount || order.finalAmount);
+
+        if (captureAmountInRupees <= 0) {
+          throw new BadRequestException(
+            `Cannot capture invalid amount (₹${String(captureAmountInRupees)}) for order ${order.id}.`,
+          );
+        }
+
+        const amountInPaisa = Math.round(captureAmountInRupees * 100);
 
         try {
           await this.razorpayService.capturePayment(order.razorpayPaymentId, amountInPaisa, 'INR');
@@ -1724,8 +1740,19 @@ export class OrdersService {
           ? dto.finalAmount
           : Math.max(0, totalAmount - discountAmount + shippingFees);
 
-      // 4. Handle auto-voiding / refund status synchronization if cancelling order
+      // 4. Handle auto-voiding on cancel & auto-capture on confirm/fulfill
       let resolvedPaymentStatus = dto.paymentStatus;
+      const shouldCaptureOnStatusChange =
+        dto.status &&
+        (
+          [
+            OrderStatus.STOCK_CONFIRMED,
+            OrderStatus.PROCESSING,
+            OrderStatus.SHIPPED,
+            OrderStatus.DELIVERED,
+          ] as OrderStatus[]
+        ).includes(dto.status);
+
       if (dto.status === OrderStatus.CANCELLED && existing.status !== OrderStatus.CANCELLED) {
         if (!resolvedPaymentStatus) {
           if (existing.paymentStatus === PaymentStatus.AUTHORIZED) {
@@ -1746,6 +1773,57 @@ export class OrdersService {
             resolvedPaymentStatus = PaymentStatus.VOIDED;
           } else if (existing.paymentStatus === PaymentStatus.CAPTURED) {
             resolvedPaymentStatus = PaymentStatus.REFUND_PENDING;
+          }
+        }
+      } else if (
+        shouldCaptureOnStatusChange &&
+        !resolvedPaymentStatus &&
+        existing.paymentStatus === PaymentStatus.AUTHORIZED &&
+        existing.razorpayPaymentId
+      ) {
+        const effectiveMethod = dto.paymentMethod ?? existing.paymentMethod;
+        const captureAmountInRupees =
+          effectiveMethod === PaymentMethod.COD
+            ? Number(existing.advanceAmount || 0)
+            : Number(existing.advanceAmount || finalAmount);
+
+        if (captureAmountInRupees > 0) {
+          const amountInPaisa = Math.round(captureAmountInRupees * 100);
+          try {
+            await this.razorpayService.capturePayment(
+              existing.razorpayPaymentId,
+              amountInPaisa,
+              'INR',
+            );
+            resolvedPaymentStatus = PaymentStatus.CAPTURED;
+            this.logger.log(
+              `[OrdersService] Auto-captured ₹${String(captureAmountInRupees)} (${existing.razorpayPaymentId}) upon status transition to ${String(dto.status)}`,
+            );
+          } catch (captureErr: any) {
+            this.logger.warn(
+              `[OrdersService] Auto-capture API error for ${existing.razorpayPaymentId}: ${captureErr?.message}. Reconciling with Razorpay...`,
+            );
+            try {
+              const gatewayPayment = await this.razorpayService.fetchPayment(
+                existing.razorpayPaymentId,
+              );
+              if (gatewayPayment?.status === 'captured') {
+                resolvedPaymentStatus = PaymentStatus.CAPTURED;
+                this.logger.log(
+                  `[OrdersService] Auto-capture reconciled as CAPTURED for ${existing.razorpayPaymentId}`,
+                );
+              } else {
+                resolvedPaymentStatus = PaymentStatus.CAPTURE_PENDING;
+                this.logger.warn(
+                  `[OrdersService] Auto-capture marked CAPTURE_PENDING for ${existing.razorpayPaymentId} (gateway status: ${gatewayPayment?.status})`,
+                );
+              }
+            } catch (reconcileErr: any) {
+              resolvedPaymentStatus = PaymentStatus.CAPTURE_PENDING;
+              this.logger.error(
+                `[OrdersService] Auto-capture reconciliation failed for ${existing.razorpayPaymentId}: ${reconcileErr?.message}. Marked CAPTURE_PENDING.`,
+              );
+            }
           }
         }
       }
