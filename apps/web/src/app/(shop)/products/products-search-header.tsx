@@ -60,23 +60,12 @@ export function ProductsSearchHeader({
     <div className="bg-background border-border/30 relative z-20 w-full border-b px-4 py-2.5 sm:px-6 sm:py-3 lg:mt-20 lg:px-12">
       <div className="w-full lg:pl-80">
         <div className="flex flex-col gap-2.5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
+          {initialQuery && (
             <h1 className="text-foreground text-base font-black tracking-tight uppercase italic sm:text-xl">
-              {initialQuery ? (
-                <>
-                  Search results for{' '}
-                  <span className="text-brand">&ldquo;{initialQuery}&rdquo;</span>
-                </>
-              ) : (
-                'All Products'
-              )}
+              Search results for{' '}
+              <span className="text-brand">&ldquo;{initialQuery}&rdquo;</span>
             </h1>
-            {typeof total === 'number' && !isFallback && (
-              <span className="text-foreground-muted text-[11px] font-bold tracking-wider uppercase">
-                {total} {total === 1 ? 'result' : 'results'}
-              </span>
-            )}
-          </div>
+          )}
           <div className="max-w-2xl">
             <SearchBox
               interactive

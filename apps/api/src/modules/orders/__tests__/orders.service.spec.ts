@@ -201,7 +201,7 @@ describe('OrdersService - Comprehensive Final Payment & Security Tests', () => {
       expect(prismaMock.db.order.updateMany).toHaveBeenCalledWith({
         where: {
           id: 'ORD-CAPTURE-1',
-          status: OrderStatus.STOCK_CHECK,
+          status: { in: [OrderStatus.STOCK_CHECK, OrderStatus.PENDING] },
           paymentStatus: PaymentStatus.AUTHORIZED,
         },
         data: {

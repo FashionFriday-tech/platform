@@ -19,20 +19,22 @@ export function OrdersPage() {
             My Orders
           </h1>
 
-          <div className="no-scrollbar flex items-center gap-3 overflow-x-auto px-1 pt-1 pb-2.5">
-            {(['shipping', 'delivered', 'canceled'] as const).map((tab) => (
-              <TabButton
-                key={tab}
-                isActive={activeTab === tab}
-                label={
-                  tab === 'shipping' ? 'Shipping' : tab === 'delivered' ? 'Delivered' : 'Cancelled'
-                }
-                count={getCount(tab as FrontendOrderStatus)}
-                onClick={() => {
-                  setActiveTab(tab);
-                }}
-              />
-            ))}
+          <div className="w-full px-1.5">
+            <div className="border-border bg-background flex w-full -skew-x-[12deg] items-stretch overflow-hidden border">
+              {(['shipping', 'delivered', 'canceled'] as const).map((tab) => (
+                <TabButton
+                  key={tab}
+                  isActive={activeTab === tab}
+                  label={
+                    tab === 'shipping' ? 'Shipping' : tab === 'delivered' ? 'Delivered' : 'Cancelled'
+                  }
+                  count={getCount(tab as FrontendOrderStatus)}
+                  onClick={() => {
+                    setActiveTab(tab);
+                  }}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </header>
