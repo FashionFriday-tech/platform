@@ -28,7 +28,7 @@ export function CartStep() {
                     {[1, 2].map((i) => (
                       <div
                         key={i}
-                        className="bg-background-elevated/40 border-border h-48 animate-pulse rounded-3xl border"
+                        className="bg-background-elevated/40 border-border h-48 animate-pulse border"
                       />
                     ))}
                   </div>
@@ -36,7 +36,7 @@ export function CartStep() {
                   cartItems.map((item) => <CartItemsCard key={item.id} item={item} />)
                 ) : (
                   <div className="py-24 text-center">
-                    <div className="bg-background-muted text-foreground-subtle mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full">
+                    <div className="bg-background-muted text-foreground-subtle mx-auto mb-6 flex h-20 w-20 items-center justify-center">
                       <ShoppingBagIcon size={32} />
                     </div>
                     <h2 className="mb-2 text-2xl font-black tracking-tighter uppercase">

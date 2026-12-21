@@ -50,18 +50,18 @@ export function OrderSummary() {
   };
 
   if (!isMounted) {
-    return <div className="bg-foreground/5 h-96 animate-pulse rounded-[2.5rem]" />;
+    return <div className="bg-foreground/5 h-96 animate-pulse" />;
   }
 
   const renderSummaryCard = (isModal = false) => (
     <div
-      className={`bg-background text-foreground border-border rounded-[2.5rem] border p-6 shadow-xl md:p-8 lg:p-8`}
+      className={`bg-background text-foreground border-border border p-6 shadow-xl md:p-8 lg:p-8`}
     >
       <div className="mb-6 flex items-center justify-between">
         <h2 className="text-foreground text-2xl font-medium tracking-tight">Summary</h2>
         <div className="flex items-center gap-3">
-          <span className="border-border text-foreground -skew-x-[8deg] rounded-lg border px-3 py-1 text-[10px] font-black tracking-widest uppercase">
-            <span className="block skew-x-[8deg]">
+          <span className="border-border text-foreground -skew-x-[12deg] border px-3 py-1 text-[10px] font-black tracking-widest uppercase">
+            <span className="block skew-x-[12deg]">
               {itemCount} {itemCount === 1 ? 'Item' : 'Items'}
             </span>
           </span>
@@ -150,9 +150,9 @@ export function OrderSummary() {
         </div>
       </div>
 
-      {/* Promo Code Input - Smooth Curved Style */}
-      <div className="border-border relative mt-8 mb-8 -skew-x-[8deg] overflow-hidden rounded-xl border bg-transparent shadow-xs">
-        <div className="text-foreground-subtle pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 skew-x-[8deg]">
+      {/* Promo Code Input - Sharp Crossed Style */}
+      <div className="border-border relative mt-8 mb-8 -skew-x-[12deg] overflow-hidden border bg-transparent shadow-xs">
+        <div className="text-foreground-subtle pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 skew-x-[12deg]">
           <TagIcon size={16} />
         </div>
         <input
@@ -167,16 +167,16 @@ export function OrderSummary() {
             }
           }}
           placeholder="ENTER PROMO CODE"
-          className="text-foreground placeholder:text-foreground-subtle/50 w-full skew-x-[8deg] bg-transparent py-3.5 pr-24 pl-12 text-xs font-black tracking-widest uppercase focus:outline-none"
+          className="text-foreground placeholder:text-foreground-subtle/50 w-full skew-x-[12deg] bg-transparent py-3.5 pr-24 pl-12 text-xs font-black tracking-widest uppercase focus:outline-none"
         />
         <button
           type="button"
           onClick={() => {
             handleApplyPromo();
           }}
-          className="bg-foreground text-background absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded-lg px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95"
+          className="bg-foreground text-background absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95"
         >
-          <span className="block skew-x-[8deg]">Apply</span>
+          <span className="block skew-x-[12deg]">Apply</span>
         </button>
       </div>
 
@@ -279,7 +279,7 @@ export function OrderSummary() {
                 className="pointer-events-auto w-full overflow-hidden"
               >
                 <div className="w-full">
-                  <div className="bg-background text-foreground border-border max-h-[70vh] w-full overflow-y-auto rounded-t-2xl rounded-b-none border-t border-b p-6 shadow-xl">
+                  <div className="bg-background text-foreground border-border max-h-[70vh] w-full overflow-y-auto border-t border-b p-6 shadow-xl">
                     <div className="mx-auto max-w-lg space-y-5">
                       {/* Header */}
                       <div className="flex items-center justify-between">
@@ -287,8 +287,8 @@ export function OrderSummary() {
                           Summary
                         </h2>
                         <div className="flex items-center gap-3">
-                          <span className="border-border text-foreground -skew-x-[8deg] rounded-lg border px-3 py-1 text-[10px] font-black tracking-widest uppercase">
-                            <span className="block skew-x-[8deg]">
+                          <span className="border-border text-foreground -skew-x-[12deg] border px-3 py-1 text-[10px] font-black tracking-widest uppercase">
+                            <span className="block skew-x-[12deg]">
                               {itemCount} {itemCount === 1 ? 'Item' : 'Items'}
                             </span>
                           </span>
@@ -377,9 +377,9 @@ export function OrderSummary() {
                         </div>
                       </div>
 
-                      {/* Promo Code Input - Smooth Curved Style */}
-                      <div className="border-border relative mt-6 mb-6 -skew-x-[8deg] overflow-hidden rounded-xl border bg-transparent shadow-xs">
-                        <div className="text-foreground-subtle pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 skew-x-[8deg]">
+                      {/* Promo Code Input - Sharp Crossed Style */}
+                      <div className="border-border relative mt-6 mb-6 -skew-x-[12deg] overflow-hidden border bg-transparent shadow-xs">
+                        <div className="text-foreground-subtle pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 skew-x-[12deg]">
                           <TagIcon size={16} />
                         </div>
                         <input
@@ -394,16 +394,16 @@ export function OrderSummary() {
                             }
                           }}
                           placeholder="ENTER PROMO CODE"
-                          className="text-foreground placeholder:text-foreground-subtle/50 w-full skew-x-[8deg] bg-transparent py-3.5 pr-24 pl-12 text-xs font-black tracking-widest uppercase focus:outline-none"
+                          className="text-foreground placeholder:text-foreground-subtle/50 w-full skew-x-[12deg] bg-transparent py-3.5 pr-24 pl-12 text-xs font-black tracking-widest uppercase focus:outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => {
                             handleApplyPromo();
                           }}
-                          className="bg-foreground text-background absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded-lg px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95"
+                          className="bg-foreground text-background absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95"
                         >
-                          <span className="block skew-x-[8deg]">Apply</span>
+                          <span className="block skew-x-[12deg]">Apply</span>
                         </button>
                       </div>
 
