@@ -199,7 +199,7 @@ export function AddressFormDrawer({
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 20 }}
-            className="bg-background border-border fixed right-0 bottom-0 left-0 z-[120] mx-auto flex max-h-[92vh] max-w-3xl flex-col rounded-t-[3rem] border-t shadow-2xl"
+            className="bg-background border-border fixed right-0 bottom-0 left-0 z-[120] mx-auto flex max-h-[92vh] max-w-3xl flex-col rounded-none border-t shadow-2xl"
           >
             {activeMode === 'list' && hasSavedAddresses ? (
               <>
@@ -207,9 +207,11 @@ export function AddressFormDrawer({
                   <button
                     onClick={onClose}
                     aria-label="Close"
-                    className="bg-background-muted hover:bg-background-muted/80 absolute top-8 right-8 rounded-full p-3 transition-colors md:top-10 md:right-12"
+                    className="bg-background-muted hover:bg-background-muted/80 border-border absolute top-8 right-8 -skew-x-[12deg] cursor-pointer rounded-none border p-3 transition-colors md:top-10 md:right-12"
                   >
-                    <CloseIcon size={20} />
+                    <span className="block skew-x-[12deg]">
+                      <CloseIcon size={20} />
+                    </span>
                   </button>
 
                   <h2 className="text-center text-2xl font-black tracking-tighter uppercase">
@@ -229,9 +231,9 @@ export function AddressFormDrawer({
                       resetForm();
                       setMode('add');
                     }}
-                    className="border-foreground/30 hover:border-foreground bg-foreground/[0.02] hover:bg-foreground/[0.05] text-foreground flex w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border-2 border-dashed py-4 text-xs font-black tracking-widest uppercase transition-all active:scale-[0.99]"
+                    className="border-foreground/30 hover:border-foreground bg-foreground/[0.02] hover:bg-foreground/[0.05] text-foreground flex w-full cursor-pointer items-center justify-center gap-3 rounded-none border-2 border-dashed py-4 text-xs font-black tracking-widest uppercase transition-all active:scale-[0.99]"
                   >
-                    <div className="bg-foreground text-background flex h-7 w-7 items-center justify-center rounded-lg shadow-sm">
+                    <div className="bg-foreground text-background flex h-7 w-7 items-center justify-center rounded-none shadow-sm">
                       <PlusIcon size={16} />
                     </div>
                     <span>Add New Address</span>
@@ -247,7 +249,7 @@ export function AddressFormDrawer({
                           onClick={() => {
                             onSelectAddress?.(addr);
                           }}
-                          className={`flex cursor-pointer flex-col gap-3 rounded-2xl border p-5 transition-all duration-200 ${
+                          className={`flex cursor-pointer flex-col gap-3 rounded-none border p-5 transition-all duration-200 ${
                             isSelected
                               ? 'border-foreground bg-foreground/[0.03] ring-foreground/20 shadow-md ring-1'
                               : 'border-border bg-background hover:border-foreground/40 hover:bg-foreground/[0.01]'
@@ -256,7 +258,7 @@ export function AddressFormDrawer({
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex flex-wrap items-center gap-2">
                               <div
-                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-none border transition-colors ${
                                   isSelected
                                     ? 'border-foreground bg-foreground text-background'
                                     : 'border-border bg-background'
@@ -267,11 +269,11 @@ export function AddressFormDrawer({
                               <span className="text-sm font-black tracking-tight uppercase">
                                 {addr.name}
                               </span>
-                              <span className="bg-foreground/5 text-foreground-muted border-border rounded-full border px-2 py-0.5 text-[9px] font-black uppercase">
+                              <span className="bg-foreground/5 text-foreground-muted border-border rounded-none border px-2 py-0.5 text-[9px] font-black uppercase">
                                 {addr.type}
                               </span>
                               {addr.isDefault && (
-                                <span className="bg-brand/10 text-brand rounded-full px-2 py-0.5 text-[9px] font-black uppercase">
+                                <span className="bg-brand/10 text-brand rounded-none px-2 py-0.5 text-[9px] font-black uppercase">
                                   Default
                                 </span>
                               )}
@@ -288,9 +290,9 @@ export function AddressFormDrawer({
                                   e.stopPropagation();
                                   onSelectAddress?.(addr);
                                 }}
-                                className="border-border text-foreground hover:border-foreground hover:bg-foreground hover:text-background shrink-0 rounded-lg border px-3 py-1 text-[10px] font-black tracking-widest uppercase transition-all"
+                                className="border-border text-foreground hover:border-foreground hover:bg-foreground hover:text-background shrink-0 -skew-x-[12deg] cursor-pointer rounded-none border px-3 py-1 text-[10px] font-black tracking-widest uppercase transition-all"
                               >
-                                Deliver Here
+                                <span className="block skew-x-[12deg]">Deliver Here</span>
                               </button>
                             )}
                           </div>
@@ -332,9 +334,11 @@ export function AddressFormDrawer({
                   <button
                     onClick={onClose}
                     aria-label="Close"
-                    className="bg-background-muted hover:bg-background-muted/80 absolute top-8 right-8 rounded-full p-3 transition-colors md:top-10 md:right-12"
+                    className="bg-background-muted hover:bg-background-muted/80 border-border absolute top-8 right-8 -skew-x-[12deg] cursor-pointer rounded-none border p-3 transition-colors md:top-10 md:right-12"
                   >
-                    <CloseIcon size={20} />
+                    <span className="block skew-x-[12deg]">
+                      <CloseIcon size={20} />
+                    </span>
                   </button>
 
                   <h2 className="text-center text-2xl font-black tracking-tighter uppercase">
@@ -464,10 +468,12 @@ export function AddressFormDrawer({
                         onSave(formData);
                       }
                     }}
-                    className="bg-foreground text-background border-foreground flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border py-4 text-xs font-black tracking-[0.2em] uppercase shadow-2xl transition-transform active:scale-95"
+                    className="bg-foreground text-background border-foreground flex w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 rounded-none border py-4 text-xs font-black tracking-[0.2em] uppercase shadow-2xl transition-transform active:scale-95"
                   >
-                    <ShieldCheckIcon size={14} className="shrink-0 text-emerald-500" />
-                    <span>Save Shipping Address</span>
+                    <span className="flex skew-x-[12deg] items-center gap-2">
+                      <ShieldCheckIcon size={14} className="shrink-0 text-emerald-500" />
+                      <span>Save Shipping Address</span>
+                    </span>
                   </button>
                 </div>
               </>
@@ -536,7 +542,7 @@ function InputBox({
           tabIndex={readOnly ? -1 : undefined}
           onChange={(e) => onChange?.(e.target.value)}
           placeholder={placeholder}
-          className={`border-border/80 bg-foreground/[0.03] text-foreground focus:border-foreground placeholder:text-foreground-muted/60 h-12 w-full rounded-xl border text-sm font-semibold transition-all outline-none ${
+          className={`border-border/80 bg-foreground/[0.03] text-foreground focus:border-foreground placeholder:text-foreground-muted/60 h-12 w-full rounded-none border text-sm font-semibold transition-all outline-none ${
             prefix ? 'pr-4 pl-14' : 'px-4'
           } ${readOnly ? 'focus:border-border cursor-default opacity-80 select-none' : ''}`}
         />
