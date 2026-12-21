@@ -35,18 +35,45 @@ export function TrackingModal({
   universalTrackUrl,
 }: TrackingModalProps) {
   const [copied, setCopied] = useState(false);
-  const [activeSource, setActiveSource] = useState<'official' | 'universal'>('official');
-  const [isIframeLoading, setIsIframeLoading] = useState(true);
   const trackingNumber = order.trackingNumber || '';
   const courier = order.courierPartner || 'Courier';
-  const activeUrl = activeSource === 'official' ? officialTrackUrl : universalTrackUrl;
+
+  // Lock background page scroll (works on desktop Lenis, iPad/iOS Safari, and Android)
+  useEffect(() => {
+    if (!isOpen || typeof window === 'undefined') {
+      return;
+    }
+
+    const scrollY = window.scrollY;
+    const lenis = (window as unknown as { lenis?: { stop?: () => void; start?: () => void } })
+      .lenis;
+    lenis?.stop?.();
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevBodyPosition = document.body.style.position;
+    const prevBodyTop = document.body.style.top;
+    const prevBodyWidth = document.body.style.width;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = '100%';
+
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.body.style.position = prevBodyPosition;
+      document.body.style.top = prevBodyTop;
+      document.body.style.width = prevBodyWidth;
+      window.scrollTo(0, scrollY);
+      lenis?.start?.();
+    };
+  }, [isOpen]);
 
   // Automatically copy tracking ID to clipboard on modal open
   useEffect(() => {
-    if (isOpen) {
-      setActiveSource('official');
-      setIsIframeLoading(true);
-    }
     if (isOpen && trackingNumber) {
       void navigator.clipboard
         .writeText(trackingNumber)
@@ -64,10 +91,6 @@ export function TrackingModal({
     }
   }, [isOpen, trackingNumber]);
 
-  useEffect(() => {
-    setIsIframeLoading(true);
-  }, [activeSource]);
-
   const handleCopy = () => {
     if (!trackingNumber) {
       return;
@@ -83,15 +106,20 @@ export function TrackingModal({
     });
   };
 
-  const handleOpenExternal = () => {
+  const handleOpenOfficial = () => {
     handleCopy();
-    window.open(activeUrl, '_blank', 'noopener,noreferrer');
+    window.open(officialTrackUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleOpenUniversal = () => {
+    handleCopy();
+    window.open(universalTrackUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
+        <div className="fixed inset-0 z-50 flex touch-none items-center justify-center overscroll-contain p-4">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -107,161 +135,132 @@ export function TrackingModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="bg-background border-border relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border p-4 shadow-2xl sm:p-6"
+            className="bg-background border-border relative z-10 max-h-[90vh] w-full max-w-lg touch-auto overflow-y-auto overscroll-contain border p-6 shadow-2xl sm:p-8"
           >
             {/* Header */}
-            <div className="mb-4 flex items-start justify-between gap-3">
+            <div className="mb-6 flex items-start justify-between">
               <div className="flex items-center gap-3">
-                <div className="bg-brand/10 text-brand flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl">
-                  <TruckIcon size={20} />
+                <div className="bg-brand/10 text-brand flex h-11 w-11 items-center justify-center">
+                  <TruckIcon size={22} />
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-foreground text-base font-black tracking-tight sm:text-lg">
+                <div>
+                  <h3 className="text-foreground text-lg font-black tracking-tight uppercase">
                     Track Your Shipment
                   </h3>
                   <p className="text-foreground-subtle text-xs font-semibold">
-                    Order #{order.orderNumber || order.id} • {courier}
+                    Order #{order.orderNumber || order.id}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="hover:bg-background-muted text-foreground-subtle hover:text-foreground shrink-0 rounded-full p-2 transition-colors"
+                className="border-border hover:bg-background-muted text-foreground-subtle hover:text-foreground flex h-9 w-9 -skew-x-[12deg] cursor-pointer items-center justify-center border transition-colors"
                 aria-label="Close modal"
               >
-                <CloseIcon size={20} />
+                <span className="skew-x-[12deg]">
+                  <CloseIcon size={18} />
+                </span>
               </button>
             </div>
 
-            {/* Tracking ID & Controls */}
-            <div className="bg-background-muted/80 border-border mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border p-3">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <div className="bg-background border-border relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border">
-                  <Image
-                    src={
-                      item.image ||
-                      'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-letter-logo.webp'
-                    }
-                    alt={item.name || ''}
-                    fill
-                    className="object-cover"
-                    sizes="40px"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-foreground truncate font-mono text-sm font-bold tracking-wider">
-                      {trackingNumber || 'Pending Assignment'}
-                    </span>
-                    {copied && (
-                      <span className="text-[10px] font-bold text-emerald-500">Copied</span>
-                    )}
-                  </div>
-                  <div className="text-foreground-subtle flex items-center gap-1 text-[11px]">
-                    <MapPinIcon size={11} />
-                    <span className="truncate">
-                      {item.name} • {order.shippingAddress?.city || 'India'}
-                    </span>
-                  </div>
-                </div>
+            {/* Tracking ID & Auto-Copy Box */}
+            <div className="bg-background-muted/80 border-border mb-5 border p-4">
+              <div className="mb-1.5 flex items-center justify-between">
+                <span className="text-brand text-[11px] font-black tracking-widest uppercase">
+                  {courier}
+                </span>
+                {copied && (
+                  <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-500">
+                    <CheckIcon size={14} /> Auto-Copied!
+                  </span>
+                )}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-foreground font-mono text-base font-bold tracking-wider sm:text-lg">
+                  {trackingNumber || 'Pending Assignment'}
+                </span>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="bg-background hover:bg-background-muted border-border flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors active:scale-95"
+                  className="bg-background hover:bg-background-muted border-border flex -skew-x-[12deg] cursor-pointer items-center gap-1.5 border px-3 py-1.5 text-xs font-bold transition-colors active:scale-95"
                 >
-                  {copied ? (
-                    <>
-                      <CheckIcon size={14} className="text-emerald-500" />
-                      <span className="text-emerald-500">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <CopyIcon size={14} className="text-foreground-muted" />
-                      <span>Copy ID</span>
-                    </>
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleOpenExternal}
-                  className="bg-brand text-brand-foreground flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-opacity hover:opacity-90 active:scale-95"
-                >
-                  <span>Open in New Tab</span>
-                  <ExternalLinkIcon size={13} />
+                  <span className="flex skew-x-[12deg] items-center gap-1.5">
+                    {copied ? (
+                      <>
+                        <CheckIcon size={14} className="text-emerald-500" />
+                        <span className="text-emerald-500">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <CopyIcon size={14} className="text-foreground-muted" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </span>
                 </button>
               </div>
             </div>
 
-            {/* Source Switcher */}
-            <div className="mb-3 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveSource('official');
-                }}
-                className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
-                  activeSource === 'official'
-                    ? 'border-foreground bg-foreground text-background'
-                    : 'border-border bg-background text-foreground-muted hover:text-foreground'
-                }`}
-              >
-                {courier} Portal
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveSource('universal');
-                }}
-                className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
-                  activeSource === 'universal'
-                    ? 'border-foreground bg-foreground text-background'
-                    : 'border-border bg-background text-foreground-muted hover:text-foreground'
-                }`}
-              >
-                AfterShip Tracking
-                <ChevronRightIcon size={12} className="ml-0.5 inline" />
-              </button>
+            {/* Helpful Notice */}
+            <div className="bg-brand/5 border-brand/20 text-foreground-muted mb-5 border p-3 text-xs leading-relaxed">
+              <p>
+                <strong>Tracking ID copied!</strong> Courier portals block embedded popups for
+                security, so tap below to view live tracking on the carrier site.
+              </p>
             </div>
 
-            {/* Embedded Tracking Iframe */}
-            <div className="border-border bg-background-muted/40 relative h-[55vh] min-h-[340px] w-full overflow-hidden rounded-2xl border">
-              {isIframeLoading && (
-                <div className="bg-background/80 absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 p-4 text-center">
-                  <div className="border-border border-t-foreground h-6 w-6 animate-spin rounded-full border-2" />
-                  <p className="text-foreground-muted text-xs font-medium">
-                    Loading {activeSource === 'official' ? courier : 'AfterShip'} tracking page...
-                  </p>
+            {/* Product Summary */}
+            <div className="border-border/60 mb-6 flex items-center gap-3 border p-3">
+              <div className="bg-background-muted relative h-16 w-14 shrink-0 overflow-hidden">
+                <Image
+                  src={
+                    item.image ||
+                    'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-letter-logo.webp'
+                  }
+                  alt={item.name || ''}
+                  fill
+                  className="object-cover"
+                  sizes="64px"
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-foreground truncate text-xs font-bold">{item.name}</p>
+                <p className="text-foreground-subtle text-[11px]">
+                  Size {item.size} • Qty {item.quantity}
+                </p>
+                <div className="text-foreground-subtle mt-1 flex items-center gap-1 text-[11px]">
+                  <MapPinIcon size={12} />
+                  <span>Destination: {order.shippingAddress?.city || 'India'}</span>
                 </div>
-              )}
-              <iframe
-                key={activeUrl}
-                src={activeUrl}
-                title={`Track Order ${trackingNumber} on ${activeSource === 'official' ? courier : 'AfterShip'}`}
-                onLoad={() => {
-                  setIsIframeLoading(false);
-                }}
-                className="h-full w-full border-0 bg-white"
-                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              </div>
             </div>
 
-            {/* Fallback notice */}
-            <p className="text-foreground-subtle mt-2.5 text-center text-[11px]">
-              If the courier blocks embedded viewing or shows a blank box, click{' '}
+            {/* Actions */}
+            <div className="space-y-3">
               <button
                 type="button"
-                onClick={handleOpenExternal}
-                className="text-foreground cursor-pointer font-bold underline underline-offset-2"
+                onClick={handleOpenOfficial}
+                className="bg-foreground text-background flex w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 py-3 text-xs font-black tracking-widest uppercase shadow-lg transition-opacity hover:opacity-90 active:scale-[0.98]"
               >
-                Open in New Tab
-              </button>{' '}
-              (your tracking ID is already copied).
-            </p>
+                <span className="flex skew-x-[12deg] items-center gap-2">
+                  <span>Open {courier} Tracking Portal</span>
+                  <ExternalLinkIcon size={15} />
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleOpenUniversal}
+                className="bg-background-muted hover:bg-background-muted/80 border-border text-foreground flex w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 border py-2.5 text-xs font-bold transition-all active:scale-[0.98]"
+              >
+                <span className="flex skew-x-[12deg] items-center gap-1.5">
+                  <span>Direct Pre-filled Tracking (AfterShip)</span>
+                  <ChevronRightIcon size={14} />
+                </span>
+              </button>
+            </div>
           </motion.div>
         </div>
       )}

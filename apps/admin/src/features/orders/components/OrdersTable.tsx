@@ -11,7 +11,6 @@ import { type Order } from '../types';
 import { getTrackingUrl } from '../utils/courier';
 import { OrderStatusBadge } from './OrderStatusBadge';
 import { RefundTimelineModal } from './RefundTimelineModal';
-import { TrackingIframeModal } from './TrackingIframeModal';
 
 interface OrdersTableProps {
   orders: Order[];
@@ -92,12 +91,6 @@ function SortHeader({
 export function OrdersTable({ orders, sortField, sortDirection, onSort }: OrdersTableProps) {
   const router = useRouter();
   const [selectedRefundOrder, setSelectedRefundOrder] = React.useState<Order | null>(null);
-  const [trackingModalData, setTrackingModalData] = React.useState<{
-    url: string;
-    trackingId?: string;
-    courier?: string;
-    orderNumber?: string;
-  } | null>(null);
 
   if (orders.length === 0) {
     return (
@@ -238,20 +231,16 @@ export function OrdersTable({ orders, sortField, sortDirection, onSort }: Orders
                     );
                     const hasValidUrl = url !== '#';
                     return (
-                      <button
-                        type="button"
-                        disabled={!hasValidUrl}
+                      <a
+                        href={url}
                         onClick={(e) => {
                           e.stopPropagation();
-                          if (hasValidUrl) {
-                            setTrackingModalData({
-                              url,
-                              trackingId: order.tracking?.trackingId,
-                              courier: order.tracking?.courierService,
-                              orderNumber: order.orderNumber,
-                            });
+                          if (!hasValidUrl) {
+                            e.preventDefault();
                           }
                         }}
+                        target={hasValidUrl ? '_blank' : undefined}
+                        rel={hasValidUrl ? 'noreferrer' : undefined}
                         title={
                           hasValidUrl
                             ? `Track ${order.tracking?.trackingId}`
@@ -259,7 +248,7 @@ export function OrdersTable({ orders, sortField, sortDirection, onSort }: Orders
                         }
                         className={`inline-flex w-24 items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm transition-all ${
                           hasValidUrl
-                            ? 'cursor-pointer bg-blue-600 text-white hover:bg-blue-500 active:scale-95'
+                            ? 'bg-blue-600 text-white hover:bg-blue-500 active:scale-95'
                             : 'cursor-not-allowed bg-black/10 text-black/40 dark:bg-white/10 dark:text-white/40'
                         }`}
                       >
@@ -277,7 +266,7 @@ export function OrdersTable({ orders, sortField, sortDirection, onSort }: Orders
                           />
                         </svg>
                         Track
-                      </button>
+                      </a>
                     );
                   }
 
@@ -320,19 +309,6 @@ export function OrdersTable({ orders, sortField, sortDirection, onSort }: Orders
           order={selectedRefundOrder}
           isOpen={Boolean(selectedRefundOrder)}
           onClose={() => setSelectedRefundOrder(null)}
-        />
-      )}
-
-      {trackingModalData && (
-        <TrackingIframeModal
-          isOpen={Boolean(trackingModalData)}
-          onClose={() => {
-            setTrackingModalData(null);
-          }}
-          trackingUrl={trackingModalData.url}
-          trackingId={trackingModalData.trackingId}
-          courier={trackingModalData.courier}
-          orderNumber={trackingModalData.orderNumber}
         />
       )}
     </div>
