@@ -18,72 +18,27 @@ import { toast } from 'sonner';
 import { type Order, type OrderItem } from '../types';
 import { RefundTimelineModal } from './refund-timeline-modal';
 import { StatusBadge } from './status-badge';
-import { TrackingModal } from './tracking-modal';
 
 interface OrderCardProps {
   order: Order;
   item: OrderItem;
 }
 
-function getOfficialCourierUrl(courier: string, trackingId: string): string {
-  const cleanId = encodeURIComponent(trackingId.trim());
-  const cleanCourier = (courier || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-
-  if (cleanCourier.includes('delhivery')) {
-    return 'https://www.delhivery.com/tracking';
+function getParcelsAppTrackingUrl(trackingId: string): string {
+  const cleanId = trackingId.trim();
+  if (!cleanId) {
+    return '#';
   }
-  if (cleanCourier.includes('bluedart')) {
-    return `https://www.bluedart.com/tracking?handler=tnt&action=custTrack&numbers=${cleanId}`;
-  }
-  if (cleanCourier.includes('dtdc')) {
-    return `https://www.dtdc.com/track-your-shipment/m`;
-  }
-  if (cleanCourier.includes('xpressbees') || cleanCourier.includes('xpress')) {
-    return `https://www.xpressbees.com/shipment/tracking?awb=${cleanId}`;
-  }
-  if (cleanCourier.includes('shadowfax')) {
-    return `https://tracker.shadowfax.in/#/track?awb=${cleanId}`;
-  }
-  if (cleanCourier.includes('ekart')) {
-    return `https://ekartlogistics.com/shipmenttrack/${cleanId}`;
-  }
-  if (cleanCourier.includes('ecomexpress') || cleanCourier.includes('ecom')) {
-    return `https://ecomexpress.in/tracking/?awb=${cleanId}`;
-  }
-  if (
-    cleanCourier.includes('indiapost') ||
-    cleanCourier.includes('speedpost') ||
-    cleanCourier.includes('post')
-  ) {
-    return `https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx`;
-  }
-  if (cleanCourier.includes('shiprocket')) {
-    return `https://shiprocket.co/tracking/${cleanId}`;
-  }
-  if (cleanCourier.includes('tpc') || cleanCourier.includes('professional')) {
-    return `https://www.tpcindia.com/track.aspx`;
-  }
-  if (cleanCourier.includes('amazon') || cleanCourier.includes('ats')) {
-    return `https://track.amazon.in/tracking/${cleanId}`;
-  }
-
-  return `https://www.google.com/search?q=${encodeURIComponent((courier || 'Courier') + ' tracking')}`;
-}
-
-function getUniversalTrackingUrl(trackingId: string): string {
-  const cleanId = encodeURIComponent(trackingId.trim());
-  return `https://www.aftership.com/track/${cleanId}`;
+  return `https://parcelsapp.com/en/tracking/${encodeURIComponent(cleanId)}`;
 }
 
 export function OrderCard({ order, item }: OrderCardProps) {
-  const [isTrackingModalOpen, setIsTrackingModalOpen] = React.useState(false);
   const [isRefundModalOpen, setIsRefundModalOpen] = React.useState(false);
 
   const hasTracking = Boolean(order.trackingNumber);
   const officialTrackUrl = hasTracking
-    ? getOfficialCourierUrl(order.courierPartner || '', order.trackingNumber || '')
+    ? getParcelsAppTrackingUrl(order.trackingNumber || '')
     : '';
-  const universalTrackUrl = hasTracking ? getUniversalTrackingUrl(order.trackingNumber || '') : '';
 
   const normalizedStatus = (order.status || '').toUpperCase();
   const normalizedPaymentStatus = (order.paymentStatus || '').toUpperCase();
@@ -98,8 +53,16 @@ export function OrderCard({ order, item }: OrderCardProps) {
   const isPending = normalizedStatus === 'PENDING' || !normalizedStatus;
 
   const handleOpenTracking = () => {
-    if (hasTracking) {
-      setIsTrackingModalOpen(true);
+    if (hasTracking && officialTrackUrl) {
+      if (order.trackingNumber) {
+        void navigator.clipboard.writeText(order.trackingNumber).catch(() => {
+          // Ignore clipboard permission errors
+        });
+        toast.success('Tracking ID Copied', {
+          description: `AWB ${order.trackingNumber} copied. Opening ${order.courierPartner || 'tracking'} portal...`,
+        });
+      }
+      window.open(officialTrackUrl, '_blank', 'noopener,noreferrer');
     } else {
       toast.info('Shipment In Transit', {
         description: order.courierPartner
@@ -170,8 +133,8 @@ export function OrderCard({ order, item }: OrderCardProps) {
         label: 'Delivered',
         icon: <CheckCircleIcon size={14} />,
         onClick: () => {
-          if (hasTracking) {
-            setIsTrackingModalOpen(true);
+          if (hasTracking && officialTrackUrl) {
+            handleOpenTracking();
           } else {
             toast.success('Package Delivered', {
               description:
@@ -457,20 +420,6 @@ export function OrderCard({ order, item }: OrderCardProps) {
         </div>
         {renderActionButton()}
       </div>
-
-      {/* Tracking Modal */}
-      {hasTracking && (
-        <TrackingModal
-          isOpen={isTrackingModalOpen}
-          onClose={() => {
-            setIsTrackingModalOpen(false);
-          }}
-          order={order}
-          item={item}
-          officialTrackUrl={officialTrackUrl}
-          universalTrackUrl={universalTrackUrl}
-        />
-      )}
 
       {/* Refund Timeline Modal */}
       {isRefunded && (
