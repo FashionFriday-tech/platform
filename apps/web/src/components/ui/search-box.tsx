@@ -100,11 +100,11 @@ export function SearchBox({
       >
         <div className="flex w-full skew-x-[12deg] items-center gap-3 sm:skew-x-[14deg]">
           <SearchIcon className="h-4.5 w-4.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
-          <div className="relative flex h-5 w-full items-center overflow-hidden">
+          <div className="relative flex h-6 w-full items-center overflow-hidden">
             <span
               key={placeholderIndex}
               aria-hidden="true"
-              className="animate-ff-placeholder text-foreground-muted absolute truncate text-xs font-medium uppercase select-none sm:text-sm"
+              className="animate-ff-placeholder text-foreground-muted absolute inset-x-0 truncate text-xs leading-6 font-medium uppercase select-none sm:text-sm"
             >
               {placeholders[placeholderIndex]}
             </span>
@@ -138,14 +138,14 @@ export function SearchBox({
           <SearchIcon className="h-4.5 w-4.5" />
         </button>
 
-        <div className="relative flex h-5 w-full items-center overflow-hidden">
+        <div className="relative flex h-6 w-full items-center overflow-hidden">
           {/* Animated rotating placeholder when input is empty and unfocused */}
           {!query && !isFocused && (
             <div className="pointer-events-none absolute inset-0 flex items-center">
               <span
                 key={placeholderIndex}
                 aria-hidden="true"
-                className="animate-ff-placeholder text-foreground-muted absolute truncate text-xs font-medium uppercase select-none sm:text-sm"
+                className="animate-ff-placeholder text-foreground-muted absolute inset-x-0 truncate text-xs leading-6 font-medium uppercase select-none sm:text-sm"
               >
                 {placeholders[placeholderIndex]}
               </span>
