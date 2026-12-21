@@ -3,6 +3,7 @@ model Brand {
   name       String
   slug       String   @unique
   logo       String
+  bgImage    String?
   color      String
   categories String[]
   createdAt  DateTime @default(now())

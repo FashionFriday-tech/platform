@@ -101,6 +101,20 @@ export class UploadService {
             .toBuffer();
           fileExtension = 'webp';
           contentType = 'image/webp';
+        } else if (folder === 'brands/backgrounds' || folder === 'brand-backgrounds') {
+          // Brand card background images: 3:4 portrait/card cover optimized as compact WebP
+          processedBuffer = await sharp(file.buffer)
+            .resize({
+              width: 900,
+              height: 1200,
+              fit: 'cover',
+              position: 'center',
+              withoutEnlargement: true,
+            })
+            .webp({ quality: 82, effort: 5 })
+            .toBuffer();
+          fileExtension = 'webp';
+          contentType = 'image/webp';
         } else if (folder?.startsWith('campaigns')) {
           let width = 900;
           let height = 1200;

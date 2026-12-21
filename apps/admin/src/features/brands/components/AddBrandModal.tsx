@@ -27,10 +27,25 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
   const [color, setColor] = useState('#000000');
   const [logoUrl, setLogoUrl] = useState('');
   const [fileToUpload, setFileToUpload] = useState<File | null>(null);
+  const [bgImageUrl, setBgImageUrl] = useState('');
+  const [bgFileToUpload, setBgFileToUpload] = useState<File | null>(null);
+  const [bgPreviewUrl, setBgPreviewUrl] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [categories, setCategories] = useState<BrandCategory[]>([]);
   const [isActive, setIsActive] = useState(true);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
+
+  React.useEffect(() => {
+    if (!bgFileToUpload) {
+      setBgPreviewUrl(null);
+      return;
+    }
+    const objectUrl = URL.createObjectURL(bgFileToUpload);
+    setBgPreviewUrl(objectUrl);
+    return () => {
+      URL.revokeObjectURL(objectUrl);
+    };
+  }, [bgFileToUpload]);
 
   React.useEffect(() => {
     if (!fileToUpload) return;
@@ -57,11 +72,22 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
       ? logoUrl
       : null;
 
+  const safeBgImageUrl =
+    bgPreviewUrl ||
+    (typeof bgImageUrl === 'string' &&
+    (bgImageUrl.startsWith('https://') ||
+      bgImageUrl.startsWith('http://') ||
+      (bgImageUrl.startsWith('/') && !bgImageUrl.startsWith('//')))
+      ? bgImageUrl
+      : null);
+
   React.useEffect(() => {
     if (initialData && isOpen) {
       setName(initialData.name);
       setColor(initialData.color);
       setLogoUrl(initialData.logo);
+      setBgImageUrl(initialData.bgImage || '');
+      setBgFileToUpload(null);
 
       const categoryMap: Record<string, string> = {
         sneakers: 'footwear',
@@ -81,6 +107,8 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
       setColor('#000000');
       setLogoUrl('');
       setFileToUpload(null);
+      setBgImageUrl('');
+      setBgFileToUpload(null);
       setCategories([]);
       setIsActive(true);
     }
@@ -99,6 +127,7 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
 
     try {
       let finalLogoUrl = logoUrl.trim() ?? '/images/brand-logos/zara.png';
+      let finalBgImageUrl: string | null = bgImageUrl.trim() || null;
 
       if (fileToUpload) {
         const formData = new FormData();
@@ -142,6 +171,48 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
         }
       }
 
+      if (bgFileToUpload) {
+        const bgFormData = new FormData();
+        bgFormData.append('file', bgFileToUpload);
+        bgFormData.append('slug', `${name.trim()}-bg`);
+        bgFormData.append('folder', 'brands/backgrounds');
+
+        const bgRes = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:3002'}/admin/upload`,
+          {
+            method: 'POST',
+            body: bgFormData,
+          },
+        );
+
+        if (!bgRes.ok) {
+          throw new Error('Background image upload failed');
+        }
+        const bgData = await bgRes.json();
+        finalBgImageUrl = bgData.url;
+      }
+
+      // Cleanup old Cloudflare background image if replaced or removed
+      if (
+        initialData?.bgImage &&
+        initialData.bgImage !== finalBgImageUrl &&
+        initialData.bgImage.startsWith('http') &&
+        !initialData.bgImage.includes('localhost')
+      ) {
+        try {
+          await fetch(
+            `${process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:3002'}/admin/upload/batch`,
+            {
+              method: 'DELETE',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ urls: [initialData.bgImage] }),
+            },
+          );
+        } catch (err) {
+          console.error('Failed to cleanup old brand background image:', err);
+        }
+      }
+
       const slug = name
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
@@ -154,6 +225,7 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
           slug,
           color,
           logo: finalLogoUrl,
+          bgImage: finalBgImageUrl,
           categories: categories.length > 0 ? categories : ['clothing'],
           isActive,
         },
@@ -166,6 +238,8 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
       setColor('#000000');
       setLogoUrl('');
       setFileToUpload(null);
+      setBgImageUrl('');
+      setBgFileToUpload(null);
       setCategories([]);
       onClose();
     } catch (error) {
@@ -372,6 +446,103 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
                     )}
                   </label>
                 </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-1.5 flex items-center justify-between">
+                <label className="text-xs font-medium text-black/70 sm:text-sm dark:text-white/70">
+                  Card Background Image (Optional)
+                </label>
+                <span className="text-[11px] font-medium text-black/40 dark:text-white/40">
+                  3:4 optimized WebP
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_140px]">
+                <div className="flex flex-col justify-between gap-2.5">
+                  <input
+                    type="text"
+                    value={bgFileToUpload ? '' : bgImageUrl}
+                    onChange={(e) => {
+                      setBgFileToUpload(null);
+                      setBgImageUrl(e.target.value);
+                    }}
+                    placeholder="Paste background image URL..."
+                    className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs text-black placeholder-black/30 transition-all outline-none focus:border-black/20 focus:bg-white focus:ring-4 focus:ring-black/5 sm:px-4 sm:py-2.5 sm:text-sm dark:border-white/10 dark:bg-[#1a1a1a] dark:text-white dark:placeholder-white/30 dark:focus:border-white/20 dark:focus:bg-[#222] dark:focus:ring-white/5"
+                  />
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        if (e.target.files?.[0]) {
+                          setBgFileToUpload(e.target.files[0]);
+                          setBgImageUrl('');
+                        }
+                      }}
+                      className="hidden"
+                      id="brand-bg-upload"
+                    />
+                    <label
+                      htmlFor="brand-bg-upload"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-black/10 bg-black/5 px-3 py-2 text-xs font-semibold text-black transition-colors hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+                    >
+                      <ImageIcon className="h-3.5 w-3.5" />
+                      <span>{safeBgImageUrl ? 'Change Background' : 'Upload Background'}</span>
+                    </label>
+                    {safeBgImageUrl && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBgFileToUpload(null);
+                          setBgImageUrl('');
+                        }}
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500/10 dark:text-red-400"
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                  <p className="text-[10px] text-black/45 dark:text-white/45">
+                    Stored in Cloudflare R2 (<code className="font-mono">brands/backgrounds/</code>)
+                    and rendered behind the brand logo.
+                  </p>
+                </div>
+
+                <label
+                  htmlFor="brand-bg-upload"
+                  style={isBlackColor(color) ? undefined : { backgroundColor: color || undefined }}
+                  className={`relative flex aspect-[3/4] w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-black/20 dark:border-white/20 ${
+                    isBlackColor(color) ? 'bg-black dark:bg-zinc-900' : ''
+                  }`}
+                >
+                  {safeBgImageUrl ? (
+                    <>
+                      <img
+                        src={safeBgImageUrl}
+                        alt="Background preview"
+                        className="h-full w-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-black/35" />
+                      {safeLogoUrl && !fileToUpload && (
+                        <div className="pointer-events-none relative z-10 flex h-12 w-24 items-center justify-center">
+                          <Image
+                            src={safeLogoUrl}
+                            alt="Logo overlay"
+                            fill
+                            unoptimized
+                            className="object-contain brightness-0 drop-shadow-sm invert"
+                          />
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <div className="flex flex-col items-center gap-1 px-2 text-center text-white/50">
+                      <ImageIcon className="h-5 w-5 opacity-60" />
+                      <span className="text-[10px] font-medium">No Bg Image</span>
+                    </div>
+                  )}
+                </label>
               </div>
             </div>
 

@@ -58,6 +58,7 @@ export default function BrandDetailsFeature({ slug }: BrandDetailsFeatureProps) 
   const [isLoadingProducts, setIsLoadingProducts] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [hasLogoError, setHasLogoError] = useState(false);
+  const [hasBgError, setHasBgError] = useState(false);
 
   const loadBrandAndProducts = useCallback(async () => {
     try {
@@ -81,6 +82,7 @@ export default function BrandDetailsFeature({ slug }: BrandDetailsFeatureProps) 
 
       setBrand(matched);
       setHasLogoError(false);
+      setHasBgError(false);
 
       setIsLoadingProducts(true);
       const { data } = await fetchProductsPaginated({
@@ -214,6 +216,7 @@ export default function BrandDetailsFeature({ slug }: BrandDetailsFeatureProps) 
 
   const isActive = brand.isActive !== false;
   const isBlack = isBlackColor(brand.color);
+  const hasBgImage = Boolean(brand.bgImage && !hasBgError);
   const itemCount = brand.productCount ?? products.length;
 
   return (
@@ -275,8 +278,23 @@ export default function BrandDetailsFeature({ slug }: BrandDetailsFeatureProps) 
           }`}
           style={isBlack ? undefined : { backgroundColor: brand.color }}
         >
+          {hasBgImage && brand.bgImage && (
+            <>
+              <Image
+                src={brand.bgImage}
+                alt={`${brand.name} background`}
+                fill
+                sizes="128px"
+                onError={() => {
+                  setHasBgError(true);
+                }}
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-black/35" />
+            </>
+          )}
           {brand.logo && !hasLogoError ? (
-            <div className="relative h-full w-full">
+            <div className="relative z-10 h-full w-full">
               <Image
                 src={brand.logo}
                 alt={brand.name}
@@ -286,14 +304,18 @@ export default function BrandDetailsFeature({ slug }: BrandDetailsFeatureProps) 
                   setHasLogoError(true);
                 }}
                 className={`object-contain drop-shadow-sm ${
-                  isBlack ? 'brightness-0 invert dark:invert-0' : 'brightness-0 invert'
+                  hasBgImage
+                    ? 'brightness-0 invert'
+                    : isBlack
+                      ? 'brightness-0 invert dark:invert-0'
+                      : 'brightness-0 invert'
                 }`}
               />
             </div>
           ) : (
             <span
-              className={`text-center text-sm font-black tracking-wider uppercase ${
-                isBlack ? 'text-white dark:text-black' : 'text-white'
+              className={`relative z-10 text-center text-sm font-black tracking-wider uppercase ${
+                hasBgImage ? 'text-white' : isBlack ? 'text-white dark:text-black' : 'text-white'
               }`}
             >
               {brand.name}
