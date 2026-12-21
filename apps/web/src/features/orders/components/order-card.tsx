@@ -109,154 +109,179 @@ export function OrderCard({ order, item }: OrderCardProps) {
     }
   };
 
+  const renderCrossedAction = ({
+    label,
+    icon,
+    onClick,
+    containerClass,
+    frameClass,
+    accentClass,
+  }: {
+    label: string;
+    icon: React.ReactNode;
+    onClick: () => void;
+    containerClass: string;
+    frameClass: string;
+    accentClass: string;
+  }) => (
+    <div className="group relative inline-flex shrink-0">
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 ${frameClass}`}
+      />
+      <button
+        type="button"
+        onClick={onClick}
+        className={`relative z-10 inline-flex -skew-x-[12deg] cursor-pointer items-stretch overflow-hidden border shadow-md transition-all active:scale-95 ${containerClass}`}
+      >
+        <span className="flex skew-x-[12deg] items-center gap-1.5 px-4 py-2 text-xs font-black tracking-widest whitespace-nowrap uppercase">
+          {icon}
+          <span>{label}</span>
+        </span>
+        <span
+          className={`flex shrink-0 items-center justify-center self-stretch px-2.5 transition-colors ${accentClass}`}
+        >
+          <span className="skew-x-[12deg]">
+            <ChevronRightIcon size={14} />
+          </span>
+        </span>
+      </button>
+    </div>
+  );
+
   const renderActionButton = () => {
     // 1. Shipped -> Show "Track" button
     if (isShipped) {
-      return (
-        <button
-          type="button"
-          onClick={handleOpenTracking}
-          className="bg-brand text-brand-foreground shadow-brand/20 flex cursor-pointer items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold shadow-md transition-all hover:opacity-90 active:scale-95"
-        >
-          <TruckIcon size={16} />
-          <span>Track</span>
-          <ChevronRightIcon size={16} />
-        </button>
-      );
+      return renderCrossedAction({
+        label: 'Track',
+        icon: <TruckIcon size={14} />,
+        onClick: handleOpenTracking,
+        containerClass:
+          'border-zinc-800 bg-black text-white hover:border-zinc-600 dark:border-zinc-300 dark:bg-white dark:text-black',
+        frameClass: 'border-black/80 dark:border-white/80',
+        accentClass:
+          'bg-white text-black group-hover:bg-zinc-200 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800',
+      });
     }
 
     // 2. Delivered -> Show "Delivered" button
     if (isDelivered) {
-      return (
-        <button
-          type="button"
-          onClick={() => {
-            if (hasTracking) {
-              setIsTrackingModalOpen(true);
-            } else {
-              toast.success('Package Delivered', {
-                description:
-                  'Your order has been delivered successfully to your destination address.',
-              });
-            }
-          }}
-          className="flex cursor-pointer items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-5 py-2 text-xs font-bold text-emerald-600 transition-all hover:bg-emerald-500/20 active:scale-95 dark:text-emerald-400"
-        >
-          <CheckCircleIcon size={15} />
-          <span>Delivered</span>
-          {hasTracking && <ChevronRightIcon size={14} className="opacity-60" />}
-        </button>
-      );
+      return renderCrossedAction({
+        label: 'Delivered',
+        icon: <CheckCircleIcon size={14} />,
+        onClick: () => {
+          if (hasTracking) {
+            setIsTrackingModalOpen(true);
+          } else {
+            toast.success('Package Delivered', {
+              description:
+                'Your order has been delivered successfully to your destination address.',
+            });
+          }
+        },
+        containerClass:
+          'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 hover:border-emerald-500 dark:text-emerald-400',
+        frameClass: 'border-emerald-500/50',
+        accentClass: 'bg-emerald-500 text-white group-hover:bg-emerald-600',
+      });
     }
 
     // 3. Processing -> Show "Processing" button
     if (isProcessing) {
-      return (
-        <button
-          type="button"
-          onClick={() => {
-            toast.info('Order Processing', {
-              description: 'Your package is being prepared and packed at the warehouse.',
-            });
-          }}
-          className="flex items-center gap-1.5 rounded-full border border-purple-500/25 bg-purple-500/10 px-5 py-2 text-xs font-bold text-purple-600 transition-all hover:bg-purple-500/20 active:scale-95 dark:text-purple-400"
-        >
-          <ClockIcon size={14} />
-          <span>Processing</span>
-          <ChevronRightIcon size={14} className="opacity-60" />
-        </button>
-      );
+      return renderCrossedAction({
+        label: 'Processing',
+        icon: <ClockIcon size={14} />,
+        onClick: () => {
+          toast.info('Order Processing', {
+            description: 'Your package is being prepared and packed at the warehouse.',
+          });
+        },
+        containerClass:
+          'border-purple-500/40 bg-purple-500/10 text-purple-600 hover:border-purple-500 dark:text-purple-400',
+        frameClass: 'border-purple-500/50',
+        accentClass: 'bg-purple-500 text-white group-hover:bg-purple-600',
+      });
     }
 
     // 4. Confirmed -> Show "Confirmed" button
     if (isConfirmed) {
-      return (
-        <button
-          type="button"
-          onClick={() => {
-            toast.info('Order Confirmed', {
-              description:
-                'Your order has been confirmed with the seller and will be dispatched soon.',
-            });
-          }}
-          className="flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-5 py-2 text-xs font-bold text-emerald-600 transition-all hover:bg-emerald-500/20 active:scale-95 dark:text-emerald-400"
-        >
-          <CheckCircleIcon size={14} />
-          <span>Confirmed</span>
-          <ChevronRightIcon size={14} className="opacity-60" />
-        </button>
-      );
+      return renderCrossedAction({
+        label: 'Confirmed',
+        icon: <CheckCircleIcon size={14} />,
+        onClick: () => {
+          toast.info('Order Confirmed', {
+            description:
+              'Your order has been confirmed with the seller and will be dispatched soon.',
+          });
+        },
+        containerClass:
+          'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 hover:border-emerald-500 dark:text-emerald-400',
+        frameClass: 'border-emerald-500/50',
+        accentClass: 'bg-emerald-500 text-white group-hover:bg-emerald-600',
+      });
     }
 
     // 5. Order Placed (Pending) -> Show "Order Placed" button
     if (isPending) {
-      return (
-        <button
-          type="button"
-          onClick={() => {
-            toast.info('Order Placed', {
-              description: 'Your order has been received and is being verified.',
-            });
-          }}
-          className="flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/10 px-5 py-2 text-xs font-bold text-amber-600 transition-all hover:bg-amber-500/20 active:scale-95 dark:text-amber-400"
-        >
-          <PackageIcon size={14} />
-          <span>Order Placed</span>
-          <ChevronRightIcon size={14} className="opacity-60" />
-        </button>
-      );
+      return renderCrossedAction({
+        label: 'Order Placed',
+        icon: <PackageIcon size={14} />,
+        onClick: () => {
+          toast.info('Order Placed', {
+            description: 'Your order has been received and is being verified.',
+          });
+        },
+        containerClass:
+          'border-amber-500/40 bg-amber-500/10 text-amber-600 hover:border-amber-500 dark:text-amber-400',
+        frameClass: 'border-amber-500/50',
+        accentClass: 'bg-amber-500 text-white group-hover:bg-amber-600',
+      });
     }
 
-    // 5. Refunded / Refund in progress -> Show "Refund Timeline" button
+    // 6. Refunded / Refund in progress -> Show "Refund Timeline" button
     if (isRefunded) {
-      return (
-        <button
-          type="button"
-          onClick={() => {
-            setIsRefundModalOpen(true);
-          }}
-          className="flex cursor-pointer items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-5 py-2 text-xs font-bold text-emerald-600 transition-all hover:bg-emerald-500/20 active:scale-95 dark:text-emerald-400"
-        >
-          <RefreshCcwIcon size={13} />
-          <span>Refund Timeline</span>
-          <ChevronRightIcon size={14} className="opacity-60" />
-        </button>
-      );
+      return renderCrossedAction({
+        label: 'Refund Timeline',
+        icon: <RefreshCcwIcon size={13} />,
+        onClick: () => {
+          setIsRefundModalOpen(true);
+        },
+        containerClass:
+          'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 hover:border-emerald-500 dark:text-emerald-400',
+        frameClass: 'border-emerald-500/50',
+        accentClass: 'bg-emerald-500 text-white group-hover:bg-emerald-600',
+      });
     }
 
-    // 6. Cancelled
+    // 7. Cancelled
     if (isCancelled) {
-      return (
-        <button
-          type="button"
-          onClick={() => {
-            toast.error('Order Cancelled', {
-              description: 'This order was cancelled.',
-            });
-          }}
-          className="bg-destructive/10 text-destructive border-destructive/25 hover:bg-destructive/20 flex items-center gap-1.5 rounded-full border px-5 py-2 text-xs font-bold transition-all active:scale-95"
-        >
-          <CloseIcon size={14} />
-          <span>Cancelled</span>
-        </button>
-      );
+      return renderCrossedAction({
+        label: 'Cancelled',
+        icon: <CloseIcon size={14} />,
+        onClick: () => {
+          toast.error('Order Cancelled', {
+            description: 'This order was cancelled.',
+          });
+        },
+        containerClass: 'border-destructive/40 bg-destructive/10 text-destructive',
+        frameClass: 'border-destructive/50',
+        accentClass: 'bg-destructive text-white',
+      });
     }
 
     // Fallback: Returned / Refunded / Other
-    return (
-      <button
-        type="button"
-        onClick={() => {
-          toast.info('Order Status', {
-            description: `Current order status: ${order.status}`,
-          });
-        }}
-        className="bg-background-muted text-foreground-muted hover:bg-background-muted/80 flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold transition-all"
-      >
-        <span>{order.status || 'Order Placed'}</span>
-        <ChevronRightIcon size={14} />
-      </button>
-    );
+    return renderCrossedAction({
+      label: order.status || 'Order Placed',
+      icon: <PackageIcon size={14} />,
+      onClick: () => {
+        toast.info('Order Status', {
+          description: `Current order status: ${order.status}`,
+        });
+      },
+      containerClass: 'border-border bg-background-muted text-foreground-muted',
+      frameClass: 'border-border',
+      accentClass: 'bg-foreground text-background',
+    });
   };
 
   return (

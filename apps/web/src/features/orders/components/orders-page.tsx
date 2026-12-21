@@ -19,7 +19,7 @@ export function OrdersPage() {
             My Orders
           </h1>
 
-          <div className="bg-background-muted no-scrollbar flex items-center gap-1 overflow-x-auto rounded-3xl p-1.5 shadow-inner">
+          <div className="no-scrollbar flex items-center gap-3 overflow-x-auto px-1 pt-1 pb-2.5">
             {(['shipping', 'delivered', 'canceled'] as const).map((tab) => (
               <TabButton
                 key={tab}
