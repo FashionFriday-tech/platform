@@ -20,9 +20,11 @@ function isBlackColor(color?: string): boolean {
 
 export function BrandCard({ brand, onClick }: BrandCardProps) {
   const [hasImageError, setHasImageError] = React.useState(false);
+  const [hasBgError, setHasBgError] = React.useState(false);
   const [hasFallbackText, setHasFallbackText] = React.useState(false);
   const isActive = brand.isActive !== false;
   const isBlack = isBlackColor(brand.color);
+  const hasBgImage = Boolean(brand.bgImage && !hasBgError);
 
   return (
     <motion.div
@@ -34,11 +36,28 @@ export function BrandCard({ brand, onClick }: BrandCardProps) {
       }`}
     >
       <div
-        className={`relative flex aspect-square w-full items-center justify-center transition-colors ${
+        className={`relative flex aspect-square w-full items-center justify-center overflow-hidden transition-colors ${
           isBlack ? 'bg-black dark:bg-white' : ''
         }`}
         style={isBlack ? undefined : { backgroundColor: brand.color }}
       >
+        {/* Optional Background Image behind Logo (falls back to brand bg color) */}
+        {hasBgImage && brand.bgImage && (
+          <>
+            <Image
+              src={brand.bgImage}
+              alt={`${brand.name} background`}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              onError={() => {
+                setHasBgError(true);
+              }}
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-black/35" />
+          </>
+        )}
+
         {/* Glow effect on hover */}
         <div className="absolute inset-0 z-10 bg-white opacity-0 mix-blend-overlay transition-opacity group-hover:opacity-20" />
 
@@ -56,7 +75,11 @@ export function BrandCard({ brand, onClick }: BrandCardProps) {
                     setHasImageError(true);
                   }}
                   className={`object-contain p-2 drop-shadow-sm transition-transform duration-300 group-hover:scale-105 ${
-                    isBlack ? 'brightness-0 invert dark:invert-0' : 'brightness-0 invert'
+                    hasBgImage
+                      ? 'brightness-0 invert'
+                      : isBlack
+                        ? 'brightness-0 invert dark:invert-0'
+                        : 'brightness-0 invert'
                   }`}
                 />
               ) : (
@@ -67,7 +90,11 @@ export function BrandCard({ brand, onClick }: BrandCardProps) {
                     setHasFallbackText(true);
                   }}
                   className={`h-full w-full object-contain p-2 drop-shadow-sm transition-transform duration-300 group-hover:scale-105 ${
-                    isBlack ? 'brightness-0 invert dark:invert-0' : 'brightness-0 invert'
+                    hasBgImage
+                      ? 'brightness-0 invert'
+                      : isBlack
+                        ? 'brightness-0 invert dark:invert-0'
+                        : 'brightness-0 invert'
                   }`}
                 />
               )}
@@ -75,7 +102,7 @@ export function BrandCard({ brand, onClick }: BrandCardProps) {
           ) : (
             <span
               className={`text-center text-base font-black tracking-wider break-words uppercase drop-shadow-sm sm:text-lg ${
-                isBlack ? 'text-white dark:text-black' : 'text-white'
+                hasBgImage ? 'text-white' : isBlack ? 'text-white dark:text-black' : 'text-white'
               }`}
             >
               {brand.name}
