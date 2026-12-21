@@ -16,7 +16,7 @@ const stages = [
 
 export function CheckoutProgress({ currentStage }: CheckoutStagesProps) {
   return (
-    <nav className="bg-background fixed top-14 right-0 left-0 z-40 w-full transform-gpu py-2.5 transition-colors will-change-transform sm:py-3 lg:top-20">
+    <nav className="bg-background fixed top-14 right-0 left-0 z-40 w-full transform-gpu py-2 transition-colors will-change-transform">
       <div className="relative mx-auto max-w-4xl px-6">
         {/* 1. The Background Connector Line (Centered) */}
         <div className="bg-border absolute top-2.5 right-12 left-12 h-0.5 overflow-hidden rounded-full">
@@ -35,7 +35,7 @@ export function CheckoutProgress({ currentStage }: CheckoutStagesProps) {
             const isActive = currentStage === stage.id;
 
             return (
-              <div key={stage.id} className="flex flex-col items-center gap-3">
+              <div key={stage.id} className="flex flex-col items-center gap-1.5">
                 <div className="bg-background relative flex h-5 w-5 items-center justify-center transition-transform duration-500">
                   {/* Liquid Pulse Effect */}
                   {isActive && (

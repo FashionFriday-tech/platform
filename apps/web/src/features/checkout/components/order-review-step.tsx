@@ -49,7 +49,7 @@ export function OrderReviewStep() {
   } = useCheckoutReview();
 
   return (
-    <div className="bg-background text-foreground min-h-screen pt-[108px] pb-20 transition-colors duration-300 sm:pt-[116px] lg:pt-[170px] lg:pb-8">
+    <div className="bg-background text-foreground pt-[68px] pb-24 transition-colors duration-300 lg:pt-[128px] lg:pb-6">
       <CheckoutProgress currentStage={2} />
 
       <main className="mx-auto max-w-7xl px-4 pt-0 md:px-8">
@@ -182,7 +182,7 @@ export function OrderReviewStep() {
             <CheckoutWhatsAppHelp step="review" items={cartItems} totalAmount={pricing.total} />
           </div>
 
-          <aside className="sticky top-48 hidden w-96 shrink-0 space-y-4 self-start lg:block">
+          <aside className="sticky top-32 hidden w-96 shrink-0 space-y-4 self-start lg:block">
             <div className="bg-foreground text-background p-8 shadow-2xl">
               <h3 className="mb-8 text-center text-[10px] font-black tracking-[0.3em] uppercase opacity-50">
                 Checkout Summary

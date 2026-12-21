@@ -14,6 +14,7 @@ export interface Brand {
   poster?: string;
   categories: BrandCategory[];
   isActive?: boolean;
+  productCount?: number;
 }
 
 export const MAJOR_COLORS = [

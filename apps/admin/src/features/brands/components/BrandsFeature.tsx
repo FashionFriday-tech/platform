@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 import { type BrandCategory } from '@ff/schemas';
 import { PlusIcon, SearchIcon } from '@ff/ui';
@@ -14,6 +15,7 @@ import { BrandDetailsModal } from './BrandDetailsModal';
 import { BrandStats } from './BrandStats';
 
 export default function BrandsFeature() {
+  const router = useRouter();
   const {
     brands,
     isLoading,
@@ -322,7 +324,7 @@ export default function BrandsFeature() {
                     <BrandCard
                       brand={brand}
                       onClick={() => {
-                        setSelectedBrand(brand);
+                        router.push(`/brands/${encodeURIComponent(brand.slug)}`);
                       }}
                     />
                   </motion.div>

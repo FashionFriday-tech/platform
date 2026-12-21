@@ -396,7 +396,7 @@ export function PaymentStep() {
   };
 
   return (
-    <div className="bg-background text-foreground min-h-screen px-4 pt-[108px] pb-36 transition-colors duration-300 sm:pt-[116px] md:px-6 lg:pt-[170px] lg:pb-32">
+    <div className="bg-background text-foreground px-4 pt-[68px] pb-28 transition-colors duration-300 md:px-6 lg:pt-[128px] lg:pb-24">
       <CheckoutProgress currentStage={3} />
 
       <main className="mx-auto max-w-4xl pt-0 sm:pt-1">

@@ -84,14 +84,19 @@ export function BrandCard({ brand, onClick }: BrandCardProps) {
         </div>
       </div>
 
-      {/* Card Footer with Brand Name & Active/Inactive Status */}
-      <div className="flex items-center justify-between border-t border-black/5 bg-white/60 px-4 py-3 backdrop-blur-xs dark:border-white/5 dark:bg-white/[0.02]">
-        <span
-          className="truncate text-xs font-bold text-black sm:text-sm dark:text-white"
-          title={brand.name}
-        >
-          {brand.name}
-        </span>
+      {/* Card Footer with Brand Name, Item Count & Active/Inactive Status */}
+      <div className="flex items-center justify-between gap-2 border-t border-black/5 bg-white/60 px-4 py-3 backdrop-blur-xs dark:border-white/5 dark:bg-white/[0.02]">
+        <div className="min-w-0">
+          <span
+            className="block truncate text-xs font-bold text-black sm:text-sm dark:text-white"
+            title={brand.name}
+          >
+            {brand.name}
+          </span>
+          <span className="block text-[10px] font-medium text-zinc-500 sm:text-[11px] dark:text-zinc-400">
+            {brand.productCount ?? 0} {(brand.productCount ?? 0) === 1 ? 'item' : 'items'}
+          </span>
+        </div>
         <span
           className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase sm:text-[11px] ${
             isActive
