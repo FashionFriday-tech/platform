@@ -62,7 +62,7 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
 
   if (layoutMode === 'grid') {
     return (
-      <article className="bg-background-muted/20 group relative flex flex-col overflow-hidden rounded-none">
+      <article className="bg-background-muted/20 border-border hover:border-foreground/40 group relative flex flex-col overflow-hidden rounded-none border transition-colors">
         {/* 1:1 Image Frame */}
         <div className="bg-background-muted relative aspect-square w-full overflow-hidden rounded-none">
           <Link href={`/product/${product.slug}`} className="relative block h-full w-full">
@@ -177,7 +177,7 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
 
   // --- LIST MODE ---
   return (
-    <article className="bg-background-muted/20 group relative flex w-full items-stretch gap-4 rounded-none p-3.5">
+    <article className="bg-background-muted/20 border-border hover:border-foreground/40 group relative flex w-full items-stretch gap-4 rounded-none border p-3.5 transition-colors">
       {/* Left: Sharp 1:1 Image Container */}
       <div className="bg-background-muted relative aspect-square w-28 shrink-0 overflow-hidden rounded-none sm:w-32">
         <Link href={`/product/${product.slug}`} className="relative block h-full w-full">
