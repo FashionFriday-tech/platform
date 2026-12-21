@@ -77,8 +77,13 @@ export default function ProductPageMaster({
       // Main page buy button is in the view screen when its top is above the bottom of the viewport
       // and its bottom is below the top mobile sticky header (~56px)
       const isBuyButtonInView = rect.top < viewportHeight && rect.bottom > 56;
-      // Only show sticky CTA after the user scrolls down so first-view product images stay unobstructed
-      setShowStickyCTA(window.scrollY > 180 && !isBuyButtonInView);
+      const reviewSection = document.getElementById('review-section');
+      const isPastReviewSection = reviewSection
+        ? reviewSection.getBoundingClientRect().bottom <= viewportHeight
+        : false;
+      // Only show sticky CTA after the user scrolls down so first-view product images stay unobstructed,
+      // and hide it once the user reaches the end of the product review section
+      setShowStickyCTA(window.scrollY > 180 && !isBuyButtonInView && !isPastReviewSection);
     };
 
     checkVisibility();

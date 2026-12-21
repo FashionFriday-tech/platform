@@ -201,19 +201,21 @@ export function OTPModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 15 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="border-border bg-background relative z-10 w-full max-w-md rounded-3xl border p-6 text-center shadow-2xl sm:p-8"
+            className="border-border bg-background relative z-10 w-full max-w-md border p-6 text-center shadow-2xl sm:p-8"
           >
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="text-foreground-muted hover:text-foreground border-border hover:border-foreground absolute top-5 right-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-all"
+              className="text-foreground-muted hover:text-foreground border-border hover:border-foreground absolute top-5 right-5 flex h-8 w-8 -skew-x-[12deg] cursor-pointer items-center justify-center border transition-all"
               aria-label="Close"
             >
-              <CloseIcon size={14} />
+              <span className="skew-x-[12deg]">
+                <CloseIcon size={14} />
+              </span>
             </button>
 
             {/* Icon Header */}
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center bg-emerald-500/10 text-emerald-500">
               <ShieldCheckIcon size={28} />
             </div>
 
@@ -245,7 +247,7 @@ export function OTPModal({
                     handleKeyDown(index, e);
                   }}
                   onPaste={handlePaste}
-                  className={`border-border bg-foreground/[0.03] text-foreground focus:border-foreground h-12 w-11 rounded-xl border text-center text-lg font-black transition-all outline-none sm:h-14 sm:w-12 sm:text-xl ${
+                  className={`border-border bg-foreground/[0.03] text-foreground focus:border-foreground h-12 w-11 border text-center text-lg font-black transition-all outline-none sm:h-14 sm:w-12 sm:text-xl ${
                     digit ? 'border-foreground bg-foreground/[0.08]' : ''
                   }`}
                   autoComplete="one-time-code"
@@ -262,16 +264,18 @@ export function OTPModal({
             <button
               onClick={() => void submitOtp()}
               disabled={isVerifying || otp.includes('')}
-              className="bg-foreground text-background flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-4 text-xs font-black tracking-[0.2em] uppercase shadow-xl transition-all active:scale-98 disabled:cursor-not-allowed disabled:opacity-50"
+              className="bg-foreground text-background flex w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 py-4 text-xs font-black tracking-[0.2em] uppercase shadow-xl transition-all active:scale-98 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {isVerifying ? (
-                <>
-                  <LoaderIcon size={16} className="animate-spin" />
-                  <span>Verifying...</span>
-                </>
-              ) : (
-                <span>Verify & Save Address</span>
-              )}
+              <span className="flex skew-x-[12deg] items-center gap-2">
+                {isVerifying ? (
+                  <>
+                    <LoaderIcon size={16} className="animate-spin" />
+                    <span>Verifying...</span>
+                  </>
+                ) : (
+                  <span>Verify & Save Address</span>
+                )}
+              </span>
             </button>
 
             {/* Resend & Edit Footer */}

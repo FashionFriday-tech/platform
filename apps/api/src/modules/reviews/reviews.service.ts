@@ -49,8 +49,7 @@ export class ReviewsService {
 
   /**
    * Group-Aware Reviews Retrieval.
-   * If the product belongs to a modelGroup, aggregates all reviews across all colorways in that group.
-   * Also ensures high-quality realistic reviews are available when catalog items are newly created.
+   * If the product belongs to a modelGroup, aggregates all active database reviews across all colorways in that group.
    */
   async getReviewsByProduct(productIdOrSlugOrGroup: string) {
     let siblingProducts: {
@@ -200,20 +199,13 @@ export class ReviewsService {
       };
     });
 
-    // 4. Augment with realistic reviews if database currently has fewer than 4 reviews
-    if (formattedReviews.length < 4 && siblingProducts.length > 0) {
-      const needed = 4 - formattedReviews.length;
-      const realisticSeedReviews = this.generateRealisticReviews(siblingProducts, needed);
-      formattedReviews.push(...realisticSeedReviews);
-    }
-
     const totalReviews = formattedReviews.length;
     const averageRating =
       totalReviews > 0
         ? Number(
             (formattedReviews.reduce((acc, cur) => acc + cur.rating, 0) / totalReviews).toFixed(1),
           )
-        : 5.0;
+        : 0;
 
     return {
       modelGroup: targetModelGroup,
@@ -371,94 +363,5 @@ export class ReviewsService {
     }
 
     return 'Original';
-  }
-
-  private generateRealisticReviews(
-    siblingProducts: {
-      id: string;
-      name: string;
-      slug: string;
-      mainImage: string;
-      colors: string[];
-    }[],
-    count: number,
-  ) {
-    const templates = [
-      {
-        name: 'Rahul M.',
-        initials: 'RM',
-        comment:
-          'Aggressive silhouette and the cushioning is top notch. Wore these all day on a walking tour with zero heel slip. Definitely true to size.',
-        rating: 5,
-        membership: 'platinum' as const,
-      },
-      {
-        name: 'Karan S.',
-        initials: 'KS',
-        comment:
-          'The finish and materials feel premium in hand. Texture matches the high-res studio photos perfectly. Arrived in mint double-boxed packaging.',
-        rating: 5,
-        membership: 'gold' as const,
-      },
-      {
-        name: 'Aman P.',
-        initials: 'AP',
-        comment:
-          'Total grail piece. Colorway pops cleanly with loose denim or neutral joggers. High quality stitching throughout the collar and toe box.',
-        rating: 4,
-        membership: 'gold' as const,
-      },
-      {
-        name: 'Vikram D.',
-        initials: 'VD',
-        comment:
-          'Super comfortable straight out of the box with zero break-in time needed. The sole grip is fantastic and the fit is spot on.',
-        rating: 5,
-        membership: 'platinum' as const,
-      },
-      {
-        name: 'Siddharth K.',
-        initials: 'SK',
-        comment:
-          'Fabric and structure hold up amazingly. Easy to clean and doesn’t crease easily. Definitely recommend picking up this colorway.',
-        rating: 5,
-        membership: 'platinum' as const,
-      },
-      {
-        name: 'Aditi V.',
-        initials: 'AV',
-        comment:
-          'Fit is perfect and lightweight. Colors are vibrant and look even better in daylight. Super happy with this drop.',
-        rating: 4,
-        membership: 'silver' as const,
-      },
-    ];
-
-    const generated = [];
-    for (let i = 0; i < count; i++) {
-      const template = templates[i % templates.length];
-      const assignedProduct = siblingProducts[i % siblingProducts.length];
-      const colorLabel = this.resolveColorwayLabel(assignedProduct.name, assignedProduct.colors);
-
-      generated.push({
-        id: `seed-review-${assignedProduct.id}-${i}`,
-        userName: template.name,
-        name: template.name,
-        initials: template.initials,
-        comment: template.comment,
-        productImage: assignedProduct.mainImage,
-        image: assignedProduct.mainImage,
-        rating: template.rating,
-        membership: template.membership,
-        colorway: colorLabel,
-        colorHex: assignedProduct.colors?.[0] || '#000000',
-        productName: assignedProduct.name,
-        productId: assignedProduct.id,
-        createdAt: new Date(Date.now() - (i + 1) * 86400000 * 3).toISOString(),
-        verified: true,
-      });
-    }
-
-    return generated;
   }
 }

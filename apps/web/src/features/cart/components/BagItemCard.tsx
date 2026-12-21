@@ -77,7 +77,7 @@ export function CartItemsCard({ item }: BagItemCardProps) {
   return (
     <div className="border-border group relative flex w-full flex-row gap-6 border-b py-6 transition-all last:border-0 md:gap-10 md:py-8">
       {/* 1. Optimized Image */}
-      <div className="bg-background-muted relative aspect-square w-40 shrink-0 overflow-hidden rounded-3xl md:w-60">
+      <div className="bg-background-muted relative aspect-square w-40 shrink-0 overflow-hidden md:w-60">
         <Link href={slug ? `/product/${slug}` : '#'}>
           <Image
             src={mainImage}
@@ -171,7 +171,7 @@ export function CartItemsCard({ item }: BagItemCardProps) {
               </button>
 
               {/* Quantity Toggle - Crossed Style */}
-              <div className="border-border bg-background-muted/30 flex h-10 -skew-x-[12deg] items-center overflow-hidden rounded-xl border px-1">
+              <div className="border-border bg-background-muted/30 flex h-10 -skew-x-[12deg] items-center overflow-hidden border px-1">
                 <button
                   type="button"
                   onClick={handleDecrement}

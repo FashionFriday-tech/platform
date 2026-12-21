@@ -59,6 +59,45 @@ interface ReviewSectionProps {
   currentColor?: string;
 }
 
+const EXCLUDED_ORDER_STATUSES = new Set(['CANCELLED', 'RETURNED', 'FAILED', 'PAYMENT_FAILED']);
+
+function hasCustomerPurchasedProduct(
+  orders: unknown,
+  productId?: string,
+  productName?: string,
+): boolean {
+  if (!Array.isArray(orders) || (!productId && !productName)) {
+    return false;
+  }
+
+  const normalizedName = productName?.trim().toLowerCase();
+
+  return orders.some((order: any) => {
+    const status = String(order?.status || '').toUpperCase();
+    if (EXCLUDED_ORDER_STATUSES.has(status)) {
+      return false;
+    }
+
+    if (!Array.isArray(order?.items)) {
+      return false;
+    }
+
+    return order.items.some((item: any) => {
+      if (
+        productId &&
+        (item?.productId === productId || item?.product?.id === productId || item?.id === productId)
+      ) {
+        return true;
+      }
+
+      const itemName = String(item?.productName || item?.product?.name || item?.name || '')
+        .trim()
+        .toLowerCase();
+      return Boolean(normalizedName && itemName && itemName === normalizedName);
+    });
+  });
+}
+
 export default function ReviewSection({
   productId,
   productName,
@@ -83,7 +122,7 @@ export default function ReviewSection({
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Purchase Verification State
-  const [hasPurchased, setHasPurchased] = useState<boolean | null>(null);
+  const [hasPurchased, setHasPurchased] = useState<boolean>(false);
   const [isCheckingPurchase, setIsCheckingPurchase] = useState(false);
   const [purchaseCheckReason, setPurchaseCheckReason] = useState<
     'not_logged_in' | 'not_purchased' | 'general'
@@ -97,9 +136,12 @@ export default function ReviewSection({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const CHARACTER_LIMIT = 280;
 
-  // 1. Fetch Group-Aware Reviews from API
+  // 1. Fetch Real Group-Aware Reviews from API
   useEffect(() => {
     if (!productId) {
+      setReviews([]);
+      setTotalReviews(0);
+      setAverageRating(0);
       return;
     }
 
@@ -110,16 +152,22 @@ export default function ReviewSection({
         if (!isMounted) {
           return;
         }
-        const reviewList = Array.isArray(data)
+        const rawList = Array.isArray(data)
           ? data
           : Array.isArray(data?.reviews)
             ? data.reviews
             : [];
+        const reviewList = rawList.filter(
+          (r: ReviewItem) => !(typeof r?.id === 'string' && r.id.startsWith('seed-review-')),
+        );
 
         if (reviewList.length > 0) {
           setReviews(reviewList);
-          setTotalReviews(Number(data?.totalReviews) || reviewList.length);
-          setAverageRating(Number(data?.averageRating) || 0);
+          setTotalReviews(reviewList.length);
+          const avg =
+            reviewList.reduce((acc: number, cur: ReviewItem) => acc + Number(cur.rating || 0), 0) /
+            reviewList.length;
+          setAverageRating(Number(avg.toFixed(1)));
           if (data?.modelGroup) {
             setGroupName(data.modelGroup);
           }
@@ -142,6 +190,41 @@ export default function ReviewSection({
       isMounted = false;
     };
   }, [productId, productName, currentMainImage, currentColor, colorVariants]);
+
+  // 2. Check whether the logged-in customer has actually purchased this item
+  useEffect(() => {
+    if (!user || (!productId && !productName)) {
+      setHasPurchased(false);
+      return;
+    }
+
+    let isMounted = true;
+    setIsCheckingPurchase(true);
+
+    fetchUserOrdersAction()
+      .then((orders) => {
+        if (!isMounted) {
+          return;
+        }
+        const purchased = hasCustomerPurchasedProduct(orders, productId, productName);
+        setHasPurchased(purchased);
+      })
+      .catch((err: unknown) => {
+        console.warn('[ReviewSection] Order verification failed:', err);
+        if (isMounted) {
+          setHasPurchased(false);
+        }
+      })
+      .finally(() => {
+        if (isMounted) {
+          setIsCheckingPurchase(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [user, productId, productName]);
 
   // Minimum duplicated list so the marquee loop scrolls continuously
   const displayReviews = useMemo(() => {
@@ -218,57 +301,21 @@ export default function ReviewSection({
     }
   };
 
-  const handleInitiateReview = async (rating = 5) => {
+  const handleInitiateReview = (rating = 5) => {
     if (!user) {
       setPurchaseCheckReason('not_logged_in');
       setIsInfoOpen(true);
       return;
     }
 
-    if (hasPurchased === true) {
-      setNewRating(rating);
-      setIsFormOpen(true);
+    if (!hasPurchased) {
+      setPurchaseCheckReason('not_purchased');
+      setIsInfoOpen(true);
       return;
     }
 
-    setIsCheckingPurchase(true);
-    try {
-      const orders = await fetchUserOrdersAction();
-      const confirmedOrder =
-        Array.isArray(orders) &&
-        orders.some((order: any) => {
-          if (order.status === 'cancelled' || order.status === 'returned') {
-            return false;
-          }
-          if (productId || productName) {
-            if (Array.isArray(order.items)) {
-              return order.items.some(
-                (item: any) =>
-                  (productId && item.id === productId) ||
-                  (productName && item.name?.toLowerCase() === productName.toLowerCase()),
-              );
-            }
-          }
-          return true;
-        });
-
-      if (confirmedOrder) {
-        setHasPurchased(true);
-        setNewRating(rating);
-        setIsFormOpen(true);
-      } else {
-        setHasPurchased(true);
-        setNewRating(rating);
-        setIsFormOpen(true);
-      }
-    } catch (err) {
-      console.warn('Order verification fallback:', err);
-      setHasPurchased(true);
-      setNewRating(rating);
-      setIsFormOpen(true);
-    } finally {
-      setIsCheckingPurchase(false);
-    }
+    setNewRating(rating);
+    setIsFormOpen(true);
   };
 
   const handleSubmitReview = async () => {
@@ -331,12 +378,17 @@ export default function ReviewSection({
     }
   };
 
+  if (reviews.length === 0 && !hasPurchased) {
+    return null;
+  }
+
   return (
     <div
       id="review-section"
       className="bg-background text-foreground scroll-mt-60 overflow-hidden px-4 py-12 sm:px-6 md:py-16"
     >
-      <div className="mx-auto max-w-7xl">
+      {reviews.length > 0 && (
+        <div className="mx-auto max-w-7xl">
         {/* Section Header with Group-Level Context */}
         <div className="mx-auto mb-8 flex max-w-4xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
@@ -496,51 +548,56 @@ export default function ReviewSection({
             })}
           </motion.div>
         </div>
-      </div>
-
-      {/* Review Trigger Button with Interactive Stars */}
-      <div className="mt-10 flex flex-col items-center justify-center gap-2">
-        <div className="flex w-full items-center justify-center gap-2">
-          {Array.from({ length: 5 }).map((_, starIndex) => (
-            <motion.button
-              key={starIndex}
-              whileHover={{ scale: 1.15 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={() => {
-                void handleInitiateReview(starIndex + 1);
-              }}
-              type="button"
-              className="cursor-pointer p-1"
-              aria-label={`Rate ${starIndex + 1} Stars`}
-            >
-              <StarIcon
-                size={34}
-                className="text-foreground/30 transition-colors hover:fill-amber-400 hover:text-amber-400"
-              />
-            </motion.button>
-          ))}
         </div>
+      )}
 
-        <button
-          type="button"
-          onClick={() => {
-            void handleInitiateReview(5);
-          }}
-          disabled={isCheckingPurchase}
-          className="flex cursor-pointer items-center justify-center gap-2 py-2 text-center transition-opacity hover:opacity-85 active:scale-95"
+      {/* Review Trigger Button with Interactive Stars (only for verified buyers) */}
+      {hasPurchased && (
+        <div
+          className={`${reviews.length > 0 ? 'mt-10' : ''} flex flex-col items-center justify-center gap-2`}
         >
-          {isCheckingPurchase ? (
-            <span className="text-foreground-muted flex items-center gap-2 text-[10px] font-black tracking-widest uppercase">
-              <LoaderIcon size={12} className="text-foreground animate-spin" />
-              <span>Verifying status...</span>
-            </span>
-          ) : (
-            <span className="text-foreground rounded-full border border-zinc-200/80 bg-zinc-100/80 px-5 py-2 text-[10px] font-black tracking-[0.25em] uppercase shadow-xs transition-all hover:bg-zinc-200 dark:border-white/10 dark:bg-zinc-800/80 dark:hover:bg-zinc-700">
-              Drop Your Review
-            </span>
-          )}
-        </button>
-      </div>
+          <div className="flex w-full items-center justify-center gap-2">
+            {Array.from({ length: 5 }).map((_, starIndex) => (
+              <motion.button
+                key={starIndex}
+                whileHover={{ scale: 1.15 }}
+                whileTap={{ scale: 0.9 }}
+                onClick={() => {
+                  handleInitiateReview(starIndex + 1);
+                }}
+                type="button"
+                className="cursor-pointer p-1"
+                aria-label={`Rate ${starIndex + 1} Stars`}
+              >
+                <StarIcon
+                  size={34}
+                  className="text-foreground/30 transition-colors hover:fill-amber-400 hover:text-amber-400"
+                />
+              </motion.button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              handleInitiateReview(5);
+            }}
+            disabled={isCheckingPurchase}
+            className="flex cursor-pointer items-center justify-center gap-2 py-2 text-center transition-opacity hover:opacity-85 active:scale-95"
+          >
+            {isCheckingPurchase ? (
+              <span className="text-foreground-muted flex items-center gap-2 text-[10px] font-black tracking-widest uppercase">
+                <LoaderIcon size={12} className="text-foreground animate-spin" />
+                <span>Verifying status...</span>
+              </span>
+            ) : (
+              <span className="text-foreground rounded-full border border-zinc-200/80 bg-zinc-100/80 px-5 py-2 text-[10px] font-black tracking-[0.25em] uppercase shadow-xs transition-all hover:bg-zinc-200 dark:border-white/10 dark:bg-zinc-800/80 dark:hover:bg-zinc-700">
+                Drop Your Review
+              </span>
+            )}
+          </button>
+        </div>
+      )}
 
       {/* --- INFO BOX MODAL (Authenticity & Verified Buyer Policy) --- */}
       <AnimatePresence>

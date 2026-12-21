@@ -110,7 +110,7 @@ export function WhatsAppReviewsModal({ isOpen, onClose }: WhatsAppReviewsModalPr
             onClick={(e) => {
               e.stopPropagation();
             }}
-            className="border-border bg-background relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border shadow-2xl"
+            className="border-border bg-background relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden border shadow-2xl"
           >
             {/* Header */}
             <div className="border-border bg-background/95 flex items-center justify-between gap-3 border-b px-5 py-4 backdrop-blur-md sm:px-6">
@@ -134,9 +134,11 @@ export function WhatsAppReviewsModal({ isOpen, onClose }: WhatsAppReviewsModalPr
                 type="button"
                 onClick={onClose}
                 aria-label="Close customer reviews"
-                className="border-border bg-background-muted text-foreground hover:bg-foreground hover:text-background flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors"
+                className="border-border bg-background-muted text-foreground hover:bg-foreground hover:text-background flex h-9 w-9 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center border transition-colors"
               >
-                <CloseIcon size={16} />
+                <span className="skew-x-[12deg]">
+                  <CloseIcon size={16} />
+                </span>
               </button>
             </div>
 
@@ -150,10 +152,12 @@ export function WhatsAppReviewsModal({ isOpen, onClose }: WhatsAppReviewsModalPr
                       onClick={() => {
                         setActiveIndex(null);
                       }}
-                      className="border-border bg-background-muted text-foreground hover:bg-foreground hover:text-background flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors"
+                      className="border-border bg-background-muted text-foreground hover:bg-foreground hover:text-background flex -skew-x-[12deg] cursor-pointer items-center gap-1.5 border px-3.5 py-1.5 text-xs font-bold transition-colors"
                     >
-                      <ChevronLeftIcon size={14} />
-                      Back to All Reviews
+                      <span className="flex skew-x-[12deg] items-center gap-1.5">
+                        <ChevronLeftIcon size={14} />
+                        Back to All Reviews
+                      </span>
                     </button>
                     <span className="text-foreground-muted text-xs font-bold">
                       {activeIndex + 1} / {reviews.length}
@@ -167,15 +171,17 @@ export function WhatsAppReviewsModal({ isOpen, onClose }: WhatsAppReviewsModalPr
                       onClick={() => {
                         setActiveIndex((activeIndex - 1 + reviews.length) % reviews.length);
                       }}
-                      className="border-border bg-background/90 text-foreground hover:bg-foreground hover:text-background absolute left-2 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border shadow-md transition-colors"
+                      className="border-border bg-background/90 text-foreground hover:bg-foreground hover:text-background absolute left-2 z-10 flex h-9 w-9 -skew-x-[12deg] cursor-pointer items-center justify-center border shadow-md transition-colors"
                     >
-                      <ChevronLeftIcon size={18} />
+                      <span className="skew-x-[12deg]">
+                        <ChevronLeftIcon size={18} />
+                      </span>
                     </button>
 
                     <img
                       src={reviews[activeIndex].imageUrl}
                       alt={`Customer WhatsApp review ${activeIndex + 1}`}
-                      className="border-border max-h-[62vh] w-auto rounded-2xl border object-contain shadow-lg"
+                      className="border-border max-h-[62vh] w-auto border object-contain shadow-lg"
                     />
 
                     <button
@@ -184,9 +190,11 @@ export function WhatsAppReviewsModal({ isOpen, onClose }: WhatsAppReviewsModalPr
                       onClick={() => {
                         setActiveIndex((activeIndex + 1) % reviews.length);
                       }}
-                      className="border-border bg-background/90 text-foreground hover:bg-foreground hover:text-background absolute right-2 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border shadow-md transition-colors"
+                      className="border-border bg-background/90 text-foreground hover:bg-foreground hover:text-background absolute right-2 z-10 flex h-9 w-9 -skew-x-[12deg] cursor-pointer items-center justify-center border shadow-md transition-colors"
                     >
-                      <ChevronRightIcon size={18} />
+                      <span className="skew-x-[12deg]">
+                        <ChevronRightIcon size={18} />
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -195,7 +203,7 @@ export function WhatsAppReviewsModal({ isOpen, onClose }: WhatsAppReviewsModalPr
                   {Array.from({ length: 8 }).map((_, i) => (
                     <div
                       key={i}
-                      className="bg-background-muted aspect-[9/19] animate-pulse rounded-xl"
+                      className="bg-background-muted aspect-[9/19] animate-pulse"
                     />
                   ))}
                 </div>
@@ -208,7 +216,7 @@ export function WhatsAppReviewsModal({ isOpen, onClose }: WhatsAppReviewsModalPr
                       onClick={() => {
                         setActiveIndex(idx);
                       }}
-                      className="group border-border bg-background-muted relative aspect-[9/19] w-full cursor-pointer overflow-hidden rounded-xl border text-left transition-all hover:border-emerald-500/60 hover:shadow-lg"
+                      className="group border-border bg-background-muted relative aspect-[9/19] w-full cursor-pointer overflow-hidden border text-left transition-all hover:border-emerald-500/60 hover:shadow-lg"
                     >
                       <img
                         src={review.imageUrl}
@@ -217,7 +225,7 @@ export function WhatsAppReviewsModal({ isOpen, onClose }: WhatsAppReviewsModalPr
                         className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-black/75 via-black/20 to-transparent p-2.5 opacity-0 transition-opacity group-hover:opacity-100">
-                        <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-black uppercase">
+                        <span className="bg-white/95 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-black uppercase">
                           View Chat
                         </span>
                       </div>
@@ -235,9 +243,9 @@ export function WhatsAppReviewsModal({ isOpen, onClose }: WhatsAppReviewsModalPr
               <button
                 type="button"
                 onClick={onClose}
-                className="bg-foreground text-background cursor-pointer rounded-xl px-5 py-2 text-xs font-black tracking-wider uppercase transition-opacity hover:opacity-90 active:scale-95"
+                className="bg-foreground text-background -skew-x-[12deg] cursor-pointer px-5 py-2 text-xs font-black tracking-wider uppercase transition-opacity hover:opacity-90 active:scale-95"
               >
-                Close &amp; Continue
+                <span className="block skew-x-[12deg]">Close &amp; Continue</span>
               </button>
             </div>
           </motion.div>

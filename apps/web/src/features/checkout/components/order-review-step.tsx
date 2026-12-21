@@ -67,10 +67,10 @@ export function OrderReviewStep() {
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="border-foreground bg-background shadow-foreground/5 flex items-start justify-between rounded-4xl border-2 p-8 shadow-xl"
+                    className="border-foreground bg-background shadow-foreground/5 flex items-start justify-between border-2 p-8 shadow-xl"
                   >
                     <div className="flex gap-6">
-                      <div className="bg-foreground text-background flex h-12 w-12 shrink-0 items-center justify-center rounded-xl">
+                      <div className="bg-foreground text-background flex h-12 w-12 shrink-0 items-center justify-center">
                         <MapPinIcon size={20} />
                       </div>
                       <div>
@@ -95,9 +95,9 @@ export function OrderReviewStep() {
 
                     <button
                       onClick={handleOpenAddressSelection}
-                      className="border-border text-foreground hover:border-foreground cursor-pointer rounded-lg border px-4 py-1.5 text-[10px] font-black tracking-widest uppercase transition-all active:scale-95"
+                      className="border-border text-foreground hover:border-foreground -skew-x-[12deg] cursor-pointer border px-4 py-1.5 text-[10px] font-black tracking-widest uppercase transition-all active:scale-95"
                     >
-                      Change
+                      <span className="block skew-x-[12deg]">Change</span>
                     </button>
                   </motion.div>
                 ) : (
@@ -105,9 +105,9 @@ export function OrderReviewStep() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     onClick={handleOpenAddressSelection}
-                    className="border-border hover:border-foreground/50 flex w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border-2 border-dashed py-8 transition-colors active:scale-98"
+                    className="border-border hover:border-foreground/50 flex w-full cursor-pointer items-center justify-center gap-3 border-2 border-dashed py-8 transition-colors active:scale-98"
                   >
-                    <div className="bg-foreground/5 border-border flex h-8 w-8 items-center justify-center rounded-lg border">
+                    <div className="bg-foreground/5 border-border flex h-8 w-8 items-center justify-center border">
                       <PlusIcon size={16} />
                     </div>
                     <span className="text-xs font-black tracking-widest uppercase">
@@ -128,7 +128,7 @@ export function OrderReviewStep() {
                     {[1, 2].map((i) => (
                       <div
                         key={i}
-                        className="bg-background-elevated/40 border-border h-24 animate-pulse rounded-3xl border"
+                        className="bg-background-elevated/40 border-border h-24 animate-pulse border"
                       />
                     ))}
                   </div>
@@ -144,9 +144,9 @@ export function OrderReviewStep() {
                     return (
                       <div
                         key={item.id}
-                        className="border-border bg-background-muted/5 flex items-center gap-6 rounded-3xl border p-5"
+                        className="border-border bg-background-muted/5 flex items-center gap-6 border p-5"
                       >
-                        <div className="bg-background-muted border-border relative h-22 w-20 overflow-hidden rounded-xl border">
+                        <div className="bg-background-muted border-border relative h-22 w-20 overflow-hidden border">
                           <Image
                             src={mainImage}
                             alt={name}
@@ -183,7 +183,7 @@ export function OrderReviewStep() {
           </div>
 
           <aside className="sticky top-48 hidden w-96 shrink-0 space-y-4 self-start lg:block">
-            <div className="bg-foreground text-background rounded-[2.5rem] p-8 shadow-2xl">
+            <div className="bg-foreground text-background p-8 shadow-2xl">
               <h3 className="mb-8 text-center text-[10px] font-black tracking-[0.3em] uppercase opacity-50">
                 Checkout Summary
               </h3>
@@ -212,14 +212,22 @@ export function OrderReviewStep() {
                 </div>
               </div>
 
-              <button
-                onClick={handleContinue}
-                className="bg-background text-foreground flex w-full items-center justify-center gap-3 rounded-full py-5 text-sm font-black tracking-widest uppercase shadow-xl transition-all active:scale-95"
-              >
-                {!address && <PlusIcon size={18} />}
-                {address ? (isLoggedIn ? 'Pay Now' : 'Verify & Continue') : 'Add Address'}
-                <ChevronRightIcon size={18} />
-              </button>
+              <div className="group relative w-full">
+                <span
+                  aria-hidden="true"
+                  className="border-background/80 pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5"
+                />
+                <button
+                  onClick={handleContinue}
+                  className="bg-background text-foreground relative z-10 flex w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-3 py-5 text-sm font-black tracking-widest uppercase shadow-xl transition-all active:scale-95"
+                >
+                  <span className="flex skew-x-[12deg] items-center gap-2">
+                    {!address && <PlusIcon size={18} />}
+                    {address ? (isLoggedIn ? 'Pay Now' : 'Verify & Continue') : 'Add Address'}
+                    <ChevronRightIcon size={18} />
+                  </span>
+                </button>
+              </div>
             </div>
             <p className="text-foreground-subtle text-center text-[9px] font-bold tracking-widest uppercase opacity-60">
               100% Secure Payment • Powered by Razorpay
@@ -282,7 +290,7 @@ export function OrderReviewStep() {
               className="pointer-events-auto w-full overflow-hidden"
             >
               <div className="w-full">
-                <div className="bg-background text-foreground border-border max-h-[70vh] w-full overflow-y-auto rounded-t-2xl rounded-b-none border-t border-b p-6 shadow-xl">
+                <div className="bg-background text-foreground border-border max-h-[70vh] w-full overflow-y-auto border-t border-b p-6 shadow-xl">
                   <div className="mx-auto max-w-lg space-y-4">
                     <div className="flex items-center justify-between">
                       <h2 className="text-foreground text-xl font-bold tracking-tight">Summary</h2>
@@ -360,20 +368,26 @@ export function OrderReviewStep() {
             </div>
 
             {/* Action Button: Reduced height (h-[46px]), fixed matching width (w-[200px] sm:w-[220px]), theme-dependent, with plus icon for add address */}
-            <button
-              onClick={handleContinue}
-              className="border-foreground bg-foreground text-background flex h-[46px] w-[200px] -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border transition-transform outline-none active:scale-95 sm:w-[220px]"
-            >
-              <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-widest whitespace-nowrap uppercase">
-                {address ? (
-                  <ShieldCheckIcon size={15} className="text-emerald-500 dark:text-emerald-400" />
-                ) : (
-                  <PlusIcon size={15} />
-                )}
-                {address ? (isLoggedIn ? 'Pay Now' : 'Verify & Pay') : 'Add Address'}
-                <ArrowRightIcon size={15} />
-              </span>
-            </button>
+            <div className="group relative w-[200px] sm:w-[220px]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+              />
+              <button
+                onClick={handleContinue}
+                className="border-foreground bg-foreground text-background relative z-10 flex h-[46px] w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border transition-transform outline-none active:scale-95"
+              >
+                <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-widest whitespace-nowrap uppercase">
+                  {address ? (
+                    <ShieldCheckIcon size={15} className="text-emerald-500 dark:text-emerald-400" />
+                  ) : (
+                    <PlusIcon size={15} />
+                  )}
+                  {address ? (isLoggedIn ? 'Pay Now' : 'Verify & Pay') : 'Add Address'}
+                  <ArrowRightIcon size={15} />
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
