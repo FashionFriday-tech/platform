@@ -68,7 +68,7 @@ export function SuccessStep() {
   if (!displayOrderRef) {
     return (
       <div className="bg-background text-foreground flex min-h-screen items-center justify-center px-4 pt-20 pb-20">
-        <div className="border-border bg-background-muted/20 w-full max-w-md rounded-3xl border p-8 text-center shadow-xl">
+        <div className="border-border bg-background-muted/20 w-full max-w-md border p-8 text-center shadow-xl">
           <h1 className="text-foreground text-xl font-black tracking-tight uppercase">
             Order Details Not Found
           </h1>
@@ -79,15 +79,15 @@ export function SuccessStep() {
           <div className="mt-6 flex flex-col gap-3">
             <Link
               href="/account/orders"
-              className="bg-foreground text-background flex h-11 items-center justify-center text-xs font-black tracking-widest uppercase transition-opacity hover:opacity-90"
+              className="bg-foreground text-background flex h-11 -skew-x-[12deg] items-center justify-center text-xs font-black tracking-widest uppercase transition-opacity hover:opacity-90"
             >
-              View My Orders
+              <span className="skew-x-[12deg]">View My Orders</span>
             </Link>
             <Link
               href="/products"
-              className="border-border text-foreground hover:bg-foreground/5 flex h-11 items-center justify-center border text-xs font-black tracking-widest uppercase transition-colors"
+              className="border-border text-foreground hover:bg-foreground/5 flex h-11 -skew-x-[12deg] items-center justify-center border text-xs font-black tracking-widest uppercase transition-colors"
             >
-              Continue Shopping
+              <span className="skew-x-[12deg]">Continue Shopping</span>
             </Link>
           </div>
         </div>
@@ -114,7 +114,7 @@ export function SuccessStep() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="border-border bg-background-muted/20 overflow-hidden rounded-3xl border p-6 shadow-xl sm:p-10"
+          className="border-border bg-background-muted/20 overflow-hidden border p-6 shadow-xl sm:p-10"
         >
           {/* Success Header */}
           <div className="flex flex-col items-center text-center">
@@ -122,12 +122,12 @@ export function SuccessStep() {
               initial={{ scale: 0.6, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 220, damping: 16, delay: 0.1 }}
-              className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500 text-white shadow-lg shadow-emerald-500/25"
+              className="mb-5 flex h-16 w-16 items-center justify-center bg-emerald-500 text-white shadow-lg shadow-emerald-500/25"
             >
               <CheckCircleIcon size={34} />
             </motion.div>
 
-            <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-black tracking-[0.2em] text-emerald-600 uppercase dark:text-emerald-400">
+            <span className="mb-2 inline-flex items-center gap-1.5 bg-emerald-500/10 px-3 py-1 text-[10px] font-black tracking-[0.2em] text-emerald-600 uppercase dark:text-emerald-400">
               <VerifiedIcon size={13} />
               Payment Verified
             </span>
@@ -142,7 +142,7 @@ export function SuccessStep() {
             </p>
 
             {displayOrderRef && (
-              <div className="border-border bg-background mt-5 inline-flex items-center gap-2.5 rounded-xl border px-4 py-2">
+              <div className="border-border bg-background mt-5 inline-flex items-center gap-2.5 border px-4 py-2">
                 <span className="text-foreground-muted text-[10px] font-bold tracking-widest uppercase">
                   Order ID
                 </span>
@@ -167,7 +167,7 @@ export function SuccessStep() {
 
           {/* Payment Summary */}
           {(paid > 0 || total > 0) && (
-            <div className="border-border bg-background mt-7 rounded-2xl border p-5">
+            <div className="border-border bg-background mt-7 border p-5">
               <p className="text-foreground-muted mb-3 text-[10px] font-black tracking-[0.2em] uppercase">
                 Payment Summary
               </p>
@@ -215,21 +215,21 @@ export function SuccessStep() {
 
           {/* What Happens Next */}
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="border-border bg-background rounded-2xl border p-4">
+            <div className="border-border bg-background border p-4">
               <ShieldCheckIcon size={18} className="mb-2 text-emerald-500" />
               <p className="text-foreground text-xs font-bold">1. Quality Check</p>
               <p className="text-foreground-muted mt-1 text-[11px] leading-snug">
                 Stock and quality are verified before packing.
               </p>
             </div>
-            <div className="border-border bg-background rounded-2xl border p-4">
+            <div className="border-border bg-background border p-4">
               <PackageIcon size={18} className="mb-2 text-emerald-500" />
               <p className="text-foreground text-xs font-bold">2. WhatsApp Updates</p>
               <p className="text-foreground-muted mt-1 text-[11px] leading-snug">
                 You&apos;ll get dispatch and tracking updates on WhatsApp.
               </p>
             </div>
-            <div className="border-border bg-background rounded-2xl border p-4">
+            <div className="border-border bg-background border p-4">
               <TruckIcon size={18} className="mb-2 text-emerald-500" />
               <p className="text-foreground text-xs font-bold">3. Tracked Delivery</p>
               <p className="text-foreground-muted mt-1 text-[11px] leading-snug">

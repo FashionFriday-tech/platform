@@ -61,14 +61,14 @@ export function CheckoutWhatsAppHelp({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group flex items-center justify-between gap-4 rounded-2xl border p-4 transition-all duration-200 ${
+      className={`group flex items-center justify-between gap-4 border p-4 transition-all duration-200 ${
         isError
           ? 'border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/15'
           : 'border-border bg-background-muted/40 hover:border-emerald-500/40 hover:bg-emerald-500/5'
       } ${className}`}
     >
       <div className="flex items-center gap-3.5">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-sm">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#25D366] text-white shadow-sm">
           <WhatsAppIcon size={18} />
         </div>
         <div className="text-left">
@@ -83,9 +83,11 @@ export function CheckoutWhatsAppHelp({
         </div>
       </div>
 
-      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#25D366]/15 px-3 py-1.5 text-[11px] font-bold text-emerald-700 transition-colors group-hover:bg-[#25D366] group-hover:text-white dark:text-emerald-400">
-        {isError ? 'Get Help' : copy.cta}
-        <ArrowUpRightIcon size={13} />
+      <span className="inline-flex shrink-0 -skew-x-[12deg] items-center gap-1 bg-[#25D366]/15 px-3 py-1.5 text-[11px] font-bold text-emerald-700 transition-colors group-hover:bg-[#25D366] group-hover:text-white dark:text-emerald-400">
+        <span className="flex skew-x-[12deg] items-center gap-1">
+          {isError ? 'Get Help' : copy.cta}
+          <ArrowUpRightIcon size={13} />
+        </span>
       </span>
     </a>
   );
