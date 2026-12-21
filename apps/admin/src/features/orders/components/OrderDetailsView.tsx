@@ -21,7 +21,6 @@ import { COURIER_SERVICES, getTrackingUrl } from '../utils/courier';
 import { EditOrderModal, type EditOrderTab } from './EditOrderModal';
 import { OrderStatusBadge } from './OrderStatusBadge';
 import { RefundTimelineModal } from './RefundTimelineModal';
-import { TrackingIframeModal } from './TrackingIframeModal';
 
 interface StepConfig {
   key: string;
@@ -126,7 +125,6 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
   const [currentOrder, setCurrentOrder] = useState<Order>(order);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isRefundModalOpen, setIsRefundModalOpen] = useState(false);
-  const [isTrackingModalOpen, setIsTrackingModalOpen] = useState(false);
   const [editModalTab, setEditModalTab] = useState<EditOrderTab>('items');
 
   useEffect(() => {
@@ -895,15 +893,14 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                   💬 Send Tracking to Customer
                 </button>
                 {trackingUrl && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsTrackingModalOpen(true);
-                    }}
-                    className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95 sm:flex-initial sm:px-4"
+                  <a
+                    href={sanitizeHref(trackingUrl)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95 sm:flex-initial sm:px-4"
                   >
                     🚚 Track Parcel
-                  </button>
+                  </a>
                 )}
                 <button
                   disabled={isUpdatingStatus}
@@ -1129,15 +1126,11 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                           {(() => {
                             if (normalizedStatus === 'shipped') {
                               return (
-                                <button
-                                  type="button"
-                                  disabled={!trackingUrl}
-                                  onClick={() => {
-                                    if (trackingUrl) {
-                                      setIsTrackingModalOpen(true);
-                                    }
-                                  }}
-                                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95 disabled:opacity-50"
+                                <a
+                                  href={sanitizeHref(trackingUrl)}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95"
                                 >
                                   <svg
                                     className="h-4 w-4"
@@ -1153,7 +1146,7 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                                     />
                                   </svg>
                                   Track Package
-                                </button>
+                                </a>
                               );
                             }
                             const labels: Record<string, string> = {
@@ -1801,16 +1794,15 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                         {trackingId || 'Not Assigned'}
                       </span>
                     </div>
-                    {trackingId && trackingUrl && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsTrackingModalOpen(true);
-                        }}
-                        className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-zinc-100 px-4 py-3 text-xs font-bold text-zinc-900 transition-all hover:bg-zinc-200 active:scale-95 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
+                    {trackingId && (
+                      <a
+                        href={sanitizeHref(trackingUrl)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-100 px-4 py-3 text-xs font-bold text-zinc-900 transition-all hover:bg-zinc-200 active:scale-95 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
                       >
                         Track Package Live
-                      </button>
+                      </a>
                     )}
                   </>
                 ) : (
@@ -2160,20 +2152,6 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
         isOpen={isRefundModalOpen}
         onClose={() => setIsRefundModalOpen(false)}
       />
-
-      {/* Live Tracking Iframe Modal */}
-      {trackingUrl && (
-        <TrackingIframeModal
-          isOpen={isTrackingModalOpen}
-          onClose={() => {
-            setIsTrackingModalOpen(false);
-          }}
-          trackingUrl={trackingUrl}
-          trackingId={trackingId}
-          courier={courierService}
-          orderNumber={currentOrder.orderNumber}
-        />
-      )}
     </div>
   );
 }
