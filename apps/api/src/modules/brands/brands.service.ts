@@ -37,6 +37,7 @@ export class BrandsService {
       name: dto.name,
       slug: dto.slug,
       logo: dto.logo ?? '',
+      bgImage: dto.bgImage ?? null,
       color: dto.color,
       categories: dto.categories,
       isActive: dto.isActive ?? true,

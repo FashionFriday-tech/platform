@@ -11,6 +11,7 @@ export interface Brand {
   slug: string;
   color: string;
   logo: string;
+  bgImage?: string | null;
   poster?: string;
   categories: BrandCategory[];
   isActive?: boolean;
