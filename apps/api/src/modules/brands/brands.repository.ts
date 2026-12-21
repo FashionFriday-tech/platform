@@ -8,8 +8,51 @@ export class BrandsRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async findAll() {
-    return this.prisma.db.brand.findMany({
-      orderBy: { name: 'asc' },
+    const [brands, products] = await Promise.all([
+      this.prisma.db.brand.findMany({
+        orderBy: { name: 'asc' },
+      }),
+      this.prisma.db.product.findMany({
+        select: { brand: true },
+      }),
+    ]);
+
+    const normalize = (value: string) =>
+      value
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '');
+
+    const countMap = new Map<string, number>();
+    for (const product of products) {
+      if (!Array.isArray(product.brand)) {
+        continue;
+      }
+      const uniqueKeys = new Set<string>();
+      for (const rawBrand of product.brand) {
+        if (!rawBrand) {
+          continue;
+        }
+        const key = normalize(rawBrand);
+        if (key) {
+          uniqueKeys.add(key);
+        }
+      }
+      for (const key of uniqueKeys) {
+        countMap.set(key, (countMap.get(key) ?? 0) + 1);
+      }
+    }
+
+    return brands.map((brand) => {
+      const nameKey = normalize(brand.name);
+      const slugKey = normalize(brand.slug);
+      const count =
+        countMap.get(nameKey) ?? (slugKey !== nameKey ? countMap.get(slugKey) : undefined) ?? 0;
+
+      return {
+        ...brand,
+        productCount: count,
+      };
     });
   }
 
