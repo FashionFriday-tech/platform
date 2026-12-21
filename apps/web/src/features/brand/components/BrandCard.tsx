@@ -24,8 +24,10 @@ function isBlackColor(color?: string): boolean {
 
 export const BrandCard = ({ brand, className, skewed = false }: BrandCardProps) => {
   const [hasError, setHasError] = React.useState(false);
+  const [hasBgError, setHasBgError] = React.useState(false);
   const [hasFallbackText, setHasFallbackText] = React.useState(false);
   const isBlack = isBlackColor(brand.color);
+  const hasBgImage = Boolean(brand.bgImage && !hasBgError);
 
   return (
     <Link href={`/brands/${brand.slug}`} className="group block h-full w-full">
@@ -44,9 +46,26 @@ export const BrandCard = ({ brand, className, skewed = false }: BrandCardProps) 
               }
         }
       >
+        {/* Optional Background Image behind Logo (falls back to brand bg color) */}
+        {hasBgImage && brand.bgImage && (
+          <>
+            <Image
+              src={brand.bgImage}
+              alt={`${brand.name} background`}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
+              onError={() => {
+                setHasBgError(true);
+              }}
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-black/35" />
+          </>
+        )}
+
         <div
           className={cn(
-            'relative flex h-full w-full items-center justify-center p-3 sm:p-4',
+            'relative z-10 flex h-full w-full items-center justify-center p-3 sm:p-4',
             skewed && 'skew-x-[6deg]',
           )}
         >
@@ -63,9 +82,11 @@ export const BrandCard = ({ brand, className, skewed = false }: BrandCardProps) 
                 }}
                 className={cn(
                   'object-contain p-1.5 duration-500 group-hover:scale-105',
-                  isBlack
-                    ? 'brightness-0 invert dark:invert-0'
-                    : 'brightness-0 drop-shadow-sm invert',
+                  hasBgImage
+                    ? 'brightness-0 drop-shadow-sm invert'
+                    : isBlack
+                      ? 'brightness-0 invert dark:invert-0'
+                      : 'brightness-0 drop-shadow-sm invert',
                 )}
               />
             </div>
@@ -73,7 +94,11 @@ export const BrandCard = ({ brand, className, skewed = false }: BrandCardProps) 
             <span
               className={cn(
                 'px-2 text-center text-xs font-black tracking-widest uppercase sm:text-sm md:text-base',
-                isBlack ? 'text-white dark:text-black' : 'text-white drop-shadow-sm',
+                hasBgImage
+                  ? 'text-white drop-shadow-sm'
+                  : isBlack
+                    ? 'text-white dark:text-black'
+                    : 'text-white drop-shadow-sm',
               )}
             >
               {brand.name}
