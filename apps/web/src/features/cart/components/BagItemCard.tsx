@@ -89,6 +89,25 @@ export function CartItemsCard({ item }: BagItemCardProps) {
             sizes="(max-width: 768px) 160px, 240px"
           />
         </Link>
+
+        {isConfirming && (
+          <div className="bg-background/85 absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 p-3 backdrop-blur-sm">
+            <button
+              type="button"
+              onClick={handleRemove}
+              className="w-full max-w-[140px] -skew-x-[12deg] cursor-pointer bg-red-600 px-3 py-2 text-[10px] font-black tracking-widest text-white uppercase shadow-md transition-opacity hover:opacity-90 active:scale-95 sm:text-[11px]"
+            >
+              <span className="block skew-x-[12deg]">Remove</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleMoveToWishlist}
+              className="bg-foreground text-background w-full max-w-[140px] -skew-x-[12deg] cursor-pointer px-3 py-2 text-[10px] font-black tracking-widest uppercase shadow-md transition-opacity hover:opacity-90 active:scale-95 sm:text-[11px]"
+            >
+              <span className="block skew-x-[12deg]">+ Wishlist</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* 2. Content Area */}
@@ -128,80 +147,56 @@ export function CartItemsCard({ item }: BagItemCardProps) {
 
         {/* Bottom Actions */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          {isConfirming ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={handleRemove}
-                className="-skew-x-[12deg] cursor-pointer bg-red-600 px-3.5 py-2 text-[11px] font-black text-white uppercase transition-opacity hover:opacity-90 active:scale-95"
-              >
-                <span className="block skew-x-[12deg]">Remove</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleMoveToWishlist}
-                className="bg-foreground text-background -skew-x-[12deg] cursor-pointer px-3.5 py-2 text-[11px] font-black uppercase transition-opacity hover:opacity-90 active:scale-95"
-              >
-                <span className="block skew-x-[12deg]">Save to Wishlist</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsConfirming(false);
-                }}
-                className="text-foreground-muted hover:text-foreground cursor-pointer px-2 py-2 text-[11px] font-black uppercase transition-colors"
-              >
-                Cancel
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-4">
-              {/* Remove Trigger - Crossed Style */}
-              <button
-                type="button"
-                onClick={() => {
-                  setIsConfirming(true);
-                }}
-                className="border-border text-foreground-subtle hover:text-destructive hover:border-destructive group/del flex h-10 w-10 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border transition-all duration-300 active:scale-90"
-                aria-label="Remove item"
-              >
-                <span className="skew-x-[12deg]">
-                  <CloseIcon size={16} className="transition-transform group-hover/del:scale-110" />
-                </span>
-              </button>
+          <div className="flex items-center gap-4">
+            {/* Remove / Cancel Trigger - Crossed Style */}
+            <button
+              type="button"
+              onClick={() => {
+                setIsConfirming((prev) => !prev);
+              }}
+              className={`group/del flex h-10 w-10 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border transition-all duration-300 active:scale-90 ${
+                isConfirming
+                  ? 'border-foreground bg-foreground text-background'
+                  : 'border-border text-foreground-subtle hover:text-destructive hover:border-destructive'
+              }`}
+              aria-label={isConfirming ? 'Cancel remove' : 'Remove item'}
+            >
+              <span className="skew-x-[12deg]">
+                <CloseIcon size={16} className="transition-transform group-hover/del:scale-110" />
+              </span>
+            </button>
 
-              {/* Quantity Toggle - Crossed Style */}
-              <div className="border-border bg-background-muted/30 flex h-10 -skew-x-[12deg] items-center overflow-hidden border px-1">
-                <button
-                  type="button"
-                  onClick={handleDecrement}
-                  disabled={!inStock || item.quantity <= 1}
-                  className="text-foreground-muted hover:text-foreground cursor-pointer p-2 transition-all active:scale-90 disabled:opacity-20"
-                  aria-label="Decrease quantity"
-                >
-                  <span className="block skew-x-[12deg]">
-                    <MinusIcon size={12} />
-                  </span>
-                </button>
-                <span className="min-w-12 px-2 text-center text-xs font-black tabular-nums">
-                  <span className="block skew-x-[12deg]">{item.quantity}</span>
+            {/* Quantity Toggle - Crossed Style */}
+            <div className="border-border bg-background-muted/30 flex h-10 -skew-x-[12deg] items-center overflow-hidden border px-1">
+              <button
+                type="button"
+                onClick={handleDecrement}
+                disabled={!inStock || item.quantity <= 1}
+                className="text-foreground-muted hover:text-foreground cursor-pointer p-2 transition-all active:scale-90 disabled:opacity-20"
+                aria-label="Decrease quantity"
+              >
+                <span className="block skew-x-[12deg]">
+                  <MinusIcon size={12} />
                 </span>
-                <button
-                  type="button"
-                  onClick={handleIncrement}
-                  disabled={
-                    !inStock || Boolean(product?.totalStock && item.quantity >= product.totalStock)
-                  }
-                  className="text-foreground-muted hover:text-foreground cursor-pointer p-2 transition-all active:scale-90 disabled:opacity-20"
-                  aria-label="Increase quantity"
-                >
-                  <span className="block skew-x-[12deg]">
-                    <PlusIcon size={12} />
-                  </span>
-                </button>
-              </div>
+              </button>
+              <span className="min-w-12 px-2 text-center text-xs font-black tabular-nums">
+                <span className="block skew-x-[12deg]">{item.quantity}</span>
+              </span>
+              <button
+                type="button"
+                onClick={handleIncrement}
+                disabled={
+                  !inStock || Boolean(product?.totalStock && item.quantity >= product.totalStock)
+                }
+                className="text-foreground-muted hover:text-foreground cursor-pointer p-2 transition-all active:scale-90 disabled:opacity-20"
+                aria-label="Increase quantity"
+              >
+                <span className="block skew-x-[12deg]">
+                  <PlusIcon size={12} />
+                </span>
+              </button>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>
