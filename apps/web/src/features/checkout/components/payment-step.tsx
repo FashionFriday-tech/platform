@@ -2,7 +2,6 @@
 
 import React from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import {
@@ -14,8 +13,6 @@ import {
   CreditCardIcon,
   InfoIcon,
   LockIcon,
-  MapPinIcon,
-  PackageIcon,
   RefreshCcwIcon,
   ShieldCheckIcon,
   StarIcon,
@@ -410,104 +407,21 @@ export function PaymentStep() {
               Payment Selection
             </h2>
             <button
+              type="button"
               onClick={() => {
                 setShowInfo(true);
               }}
-              className="hover:text-foreground-subtle flex items-center gap-2 text-[10px] font-black tracking-widest uppercase transition-colors"
+              className="border-border hover:border-foreground hover:text-foreground-subtle flex -skew-x-[12deg] cursor-pointer items-center gap-2 border px-3 py-1.5 text-[10px] font-black tracking-widest uppercase transition-colors"
             >
-              Payment Policy <InfoIcon size={14} />
+              <span className="flex skew-x-[12deg] items-center gap-1.5">
+                Payment Policy <InfoIcon size={14} />
+              </span>
             </button>
           </div>
 
-          {/* Compact Order & Delivery Context */}
-          {(cartItems.length > 0 || shippingAddress) && (
-            <div className="border-border bg-background-muted/30 grid grid-cols-1 gap-3 rounded-2xl border p-4 sm:grid-cols-2">
-              {cartItems.length > 0 && (
-                <div className="flex items-center gap-3">
-                  <div className="bg-background-muted text-foreground flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
-                    <PackageIcon size={17} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-foreground-muted text-[10px] font-bold tracking-wider uppercase">
-                      Order Summary ({cartItems.length} {cartItems.length === 1 ? 'item' : 'items'})
-                    </p>
-                    <p className="text-foreground truncate text-xs font-bold">
-                      {cartItems[0]?.product?.name || 'Selected Item'}
-                      {cartItems.length > 1 ? ` +${cartItems.length - 1} more` : ''} • ₹
-                      {baseTotal.toLocaleString('en-IN')}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {shippingAddress && (
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="bg-background-muted text-foreground flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
-                      <MapPinIcon size={17} />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-foreground-muted text-[10px] font-bold tracking-wider uppercase">
-                        Delivering To
-                      </p>
-                      <p className="text-foreground truncate text-xs font-bold">
-                        {shippingAddress.recipientName || 'Customer'}
-                        {shippingAddress.city ? `, ${shippingAddress.city}` : ''}
-                        {shippingAddress.pincode ? ` - ${shippingAddress.pincode}` : ''}
-                      </p>
-                    </div>
-                  </div>
-                  <Link
-                    href={isBuyNowMode ? '/checkout/review?mode=buy_now' : '/checkout/review'}
-                    className="text-foreground-muted hover:text-foreground shrink-0 text-[11px] font-bold underline underline-offset-2"
-                  >
-                    Edit
-                  </Link>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Highlighted Customer Reviews Trust Banner (opens popup without leaving payment page) */}
-          <button
-            type="button"
-            onClick={() => {
-              setShowReviewsModal(true);
-            }}
-            className="group relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-2xl border-2 border-emerald-500/60 bg-gradient-to-r from-emerald-500/15 via-emerald-500/5 to-amber-500/10 p-3.5 text-left shadow-sm transition-all hover:border-emerald-500 hover:shadow-md active:scale-[0.99] sm:p-4"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-sm">
-                <VerifiedIcon size={20} />
-                <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
-                  <span className="relative inline-flex h-3 w-3 rounded-full bg-amber-400" />
-                </span>
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-foreground text-xs font-black tracking-wide uppercase sm:text-sm">
-                    1,000+ Verified Customer Reviews
-                  </span>
-                  <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black text-amber-600 dark:text-amber-400">
-                    4.9 <StarIcon size={10} className="fill-amber-500 text-amber-500" />
-                  </span>
-                </div>
-                <p className="text-foreground-muted mt-0.5 text-[11px] font-medium">
-                  Tap to view real WhatsApp delivery screenshots &amp; customer chats
-                </p>
-              </div>
-            </div>
-
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald-600 px-3 py-2 text-[10px] font-black tracking-wider text-white uppercase shadow-xs transition-colors group-hover:bg-emerald-500 sm:px-3.5 sm:text-xs">
-              View Proof
-              <ChevronRightIcon size={14} />
-            </span>
-          </button>
-
           {/* Payment Error / Dismiss Recovery Banner */}
           {paymentError && (
-            <div className="space-y-3 rounded-2xl border border-red-500/30 bg-red-500/5 p-4">
+            <div className="space-y-3 border border-red-500/30 bg-red-500/5 p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
                   <AlertCircleIcon size={18} className="mt-0.5 shrink-0 text-red-500" />
@@ -524,9 +438,9 @@ export function PaymentStep() {
                   type="button"
                   disabled={isPlacing}
                   onClick={handlePlaceOrder}
-                  className="bg-foreground text-background shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-opacity hover:opacity-90 disabled:opacity-50"
+                  className="bg-foreground text-background shrink-0 -skew-x-[12deg] cursor-pointer px-4 py-1.5 text-[11px] font-bold uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
                 >
-                  Retry
+                  <span className="block skew-x-[12deg]">Retry</span>
                 </button>
               </div>
               <CheckoutWhatsAppHelp
@@ -547,7 +461,7 @@ export function PaymentStep() {
               onClick={() => {
                 setPaymentMethod('prepay');
               }}
-              className={`group flex items-center justify-between rounded-3xl border p-6 transition-all duration-300 ${
+              className={`group flex items-center justify-between border p-6 transition-all duration-300 ${
                 paymentMethod === 'prepay'
                   ? 'border-foreground bg-foreground text-background shadow-xl'
                   : 'border-border bg-background hover:bg-background-muted'
@@ -555,7 +469,7 @@ export function PaymentStep() {
             >
               <div className="flex items-center gap-4 text-left">
                 <div
-                  className={`rounded-xl p-3 ${
+                  className={`p-3 ${
                     paymentMethod === 'prepay'
                       ? 'bg-background text-foreground'
                       : 'bg-background-muted'
@@ -588,7 +502,7 @@ export function PaymentStep() {
                 }
                 setPaymentMethod('cod');
               }}
-              className={`group flex items-center justify-between rounded-3xl border p-6 transition-all duration-300 ${
+              className={`group flex items-center justify-between border p-6 transition-all duration-300 ${
                 !isCodEligible
                   ? 'border-border/60 bg-background-muted/40 cursor-not-allowed border-dashed opacity-60'
                   : paymentMethod === 'cod'
@@ -598,7 +512,7 @@ export function PaymentStep() {
             >
               <div className="flex items-center gap-4 text-left">
                 <div
-                  className={`rounded-xl p-3 ${
+                  className={`p-3 ${
                     paymentMethod === 'cod' && isCodEligible
                       ? 'bg-background text-foreground'
                       : 'bg-background-muted'
@@ -612,7 +526,7 @@ export function PaymentStep() {
                       Cash on Delivery
                     </h3>
                     {!isCodEligible && (
-                      <span className="rounded-md bg-amber-500/10 px-2 py-0.5 text-[9px] font-black text-amber-600 uppercase dark:bg-amber-500/20 dark:text-amber-400">
+                      <span className="bg-amber-500/10 px-2 py-0.5 text-[9px] font-black text-amber-600 uppercase dark:bg-amber-500/20 dark:text-amber-400">
                         Prepaid Only
                       </span>
                     )}
@@ -627,9 +541,48 @@ export function PaymentStep() {
             </button>
           </div>
 
+          {/* Highlighted Customer Reviews Trust Banner (opens popup without leaving payment page) */}
+          <button
+            type="button"
+            onClick={() => {
+              setShowReviewsModal(true);
+            }}
+            className="group relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden border-2 border-emerald-500/60 bg-gradient-to-r from-emerald-500/15 via-emerald-500/5 to-amber-500/10 p-3.5 text-left shadow-sm transition-all hover:border-emerald-500 hover:shadow-md active:scale-[0.99] sm:p-4"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center bg-emerald-500 text-white shadow-sm">
+                <VerifiedIcon size={20} />
+                <span className="absolute -top-1 -right-1 flex h-3 w-3">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
+                  <span className="relative inline-flex h-3 w-3 rounded-full bg-amber-400" />
+                </span>
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-foreground text-xs font-black tracking-wide uppercase sm:text-sm">
+                    1,000+ Verified Customer Reviews
+                  </span>
+                  <span className="inline-flex items-center gap-0.5 bg-amber-500/15 px-2 py-0.5 text-[10px] font-black text-amber-600 dark:text-amber-400">
+                    4.9 <StarIcon size={10} className="fill-amber-500 text-amber-500" />
+                  </span>
+                </div>
+                <p className="text-foreground-muted mt-0.5 text-[11px] font-medium">
+                  Tap to view real WhatsApp delivery screenshots &amp; customer chats
+                </p>
+              </div>
+            </div>
+
+            <span className="inline-flex shrink-0 -skew-x-[12deg] items-center gap-1 bg-emerald-600 px-3 py-2 text-[10px] font-black tracking-wider text-white uppercase shadow-xs transition-colors group-hover:bg-emerald-500 sm:px-3.5 sm:text-xs">
+              <span className="flex skew-x-[12deg] items-center gap-1">
+                View Proof
+                <ChevronRightIcon size={14} />
+              </span>
+            </span>
+          </button>
+
           {/* Non-COD items notification banner */}
           {!isCodEligible && (
-            <div className="flex items-center gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4 text-xs font-medium text-amber-800 dark:text-amber-300">
+            <div className="flex items-center gap-3 border border-amber-500/20 bg-amber-500/5 p-4 text-xs font-medium text-amber-800 dark:text-amber-300">
               <span className="flex h-2 w-2 shrink-0 rounded-full bg-amber-500" />
               <p className="text-[11px] leading-relaxed">
                 <strong className="font-bold">Notice:</strong> Cash on Delivery is disabled because
@@ -647,9 +600,9 @@ export function PaymentStep() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="relative flex items-center gap-5 rounded-3xl border border-orange-500/20 bg-orange-500/5 p-6"
+                className="relative flex items-center gap-5 border border-orange-500/20 bg-orange-500/5 p-6"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-orange-500 text-white">
                   <ShieldCheckIcon size={20} />
                 </div>
                 <div className="space-y-1">
@@ -670,8 +623,8 @@ export function PaymentStep() {
                     on delivery (Prepaid ships FREE).
                   </p>
                 </div>
-                <span className="text-background absolute -top-4 left-5 rounded-t-4xl bg-orange-500 px-8 text-xs font-semibold tracking-wider uppercase">
-                  Info
+                <span className="text-background absolute -top-3 left-5 -skew-x-[12deg] bg-orange-500 px-6 text-xs font-semibold tracking-wider uppercase">
+                  <span className="block skew-x-[12deg]">Info</span>
                 </span>
               </motion.div>
             ) : (
@@ -680,9 +633,9 @@ export function PaymentStep() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="relative flex items-center gap-5 rounded-3xl border border-emerald-500/20 bg-emerald-500/5 p-6"
+                className="relative flex items-center gap-5 border border-emerald-500/20 bg-emerald-500/5 p-6"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-emerald-500 text-white">
                   <ZapIcon size={20} />
                 </div>
                 <div className="space-y-1">
@@ -697,15 +650,15 @@ export function PaymentStep() {
                     and priority dispatch on all UPI & online orders.
                   </p>
                 </div>
-                <span className="text-background absolute -top-4 left-5 rounded-t-4xl bg-emerald-600 px-8 text-xs font-semibold tracking-wider uppercase">
-                  Info
+                <span className="text-background absolute -top-3 left-5 -skew-x-[12deg] bg-emerald-600 px-6 text-xs font-semibold tracking-wider uppercase">
+                  <span className="block skew-x-[12deg]">Info</span>
                 </span>
               </motion.div>
             )}
           </AnimatePresence>
 
           {/* Secured by Razorpay & Trust Badges */}
-          <div className="border-border bg-background-muted/20 rounded-3xl border p-5">
+          <div className="border-border bg-background-muted/20 border p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <LockIcon size={15} className="text-emerald-600 dark:text-emerald-400" />
@@ -713,13 +666,13 @@ export function PaymentStep() {
                   100% Secure Checkout • Powered by Razorpay
                 </span>
               </div>
-              <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+              <span className="bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
                 256-Bit SSL Encrypted
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="border-border/60 bg-background flex items-start gap-3 rounded-2xl border p-3.5">
+              <div className="border-border/60 bg-background flex items-start gap-3 border p-3.5">
                 <VerifiedIcon
                   size={18}
                   className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
@@ -732,7 +685,7 @@ export function PaymentStep() {
                 </div>
               </div>
 
-              <div className="border-border/60 bg-background flex items-start gap-3 rounded-2xl border p-3.5">
+              <div className="border-border/60 bg-background flex items-start gap-3 border p-3.5">
                 <RefreshCcwIcon
                   size={17}
                   className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
@@ -751,7 +704,7 @@ export function PaymentStep() {
                 onClick={() => {
                   setShowReviewsModal(true);
                 }}
-                className="flex cursor-pointer items-start gap-3 rounded-2xl border border-emerald-500/50 bg-emerald-500/5 p-3.5 text-left transition-colors hover:border-emerald-500 hover:bg-emerald-500/10"
+                className="flex cursor-pointer items-start gap-3 border border-emerald-500/50 bg-emerald-500/5 p-3.5 text-left transition-colors hover:border-emerald-500 hover:bg-emerald-500/10"
               >
                 <CheckCircleIcon
                   size={18}
@@ -781,7 +734,7 @@ export function PaymentStep() {
 
       {/* STICKY FOOTER */}
       <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col items-center">
-        <div className="border-border/40 bg-background/95 w-full overflow-hidden rounded-t-[3rem] border-t pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_20px_rgba(0,0,0,0.2)] backdrop-blur-2xl">
+        <div className="border-border/40 bg-background/95 w-full overflow-hidden border-t pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_20px_rgba(0,0,0,0.2)] backdrop-blur-2xl">
           <div className="mx-auto max-w-lg px-6">
             <AnimatePresence>
               {isExpanded && (
@@ -836,21 +789,27 @@ export function PaymentStep() {
                   ₹{payableAmount}
                 </p>
               </div>
-              <button
-                type="button"
-                disabled={isPlacing}
-                onClick={handlePlaceOrder}
-                className="flex h-12 flex-1 -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border border-zinc-800 bg-black px-6 text-white shadow-lg transition-transform outline-none active:scale-95 disabled:opacity-50 dark:border-zinc-300 dark:bg-white dark:text-black"
-              >
-                <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-[0.2em] whitespace-nowrap uppercase">
-                  {isPlacing
-                    ? 'Processing...'
-                    : paymentMethod === 'cod'
-                      ? 'Place Order'
-                      : 'Pay Now'}
-                  {!isPlacing && <ChevronRightIcon size={16} />}
-                </span>
-              </button>
+              <div className="group relative flex-1">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                />
+                <button
+                  type="button"
+                  disabled={isPlacing}
+                  onClick={handlePlaceOrder}
+                  className="relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border border-zinc-800 bg-black px-6 text-white shadow-lg transition-transform outline-none active:scale-95 disabled:opacity-50 dark:border-zinc-300 dark:bg-white dark:text-black"
+                >
+                  <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-[0.2em] whitespace-nowrap uppercase">
+                    {isPlacing
+                      ? 'Processing...'
+                      : paymentMethod === 'cod'
+                        ? 'Place Order'
+                        : 'Pay Now'}
+                    {!isPlacing && <ChevronRightIcon size={16} />}
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -872,19 +831,23 @@ export function PaymentStep() {
             <motion.div
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              className="bg-background border-border fixed top-1/2 left-1/2 z-[70] w-full max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-[2.5rem] border p-8 shadow-2xl"
+              className="bg-background border-border fixed top-1/2 left-1/2 z-[70] w-full max-w-sm -translate-x-1/2 -translate-y-1/2 border p-8 shadow-2xl"
             >
               <div className="mb-6 flex items-center justify-between">
                 <h3 className="text-xl font-black tracking-tighter uppercase italic">
                   Payments Info
                 </h3>
                 <button
+                  type="button"
                   onClick={() => {
                     setShowInfo(false);
                   }}
-                  className="bg-background-muted rounded-full p-2"
+                  className="bg-background-muted border-border flex h-8 w-8 -skew-x-[12deg] cursor-pointer items-center justify-center border p-2 transition-colors hover:opacity-80"
+                  aria-label="Close payment info"
                 >
-                  <CloseIcon size={16} />
+                  <span className="skew-x-[12deg]">
+                    <CloseIcon size={16} />
+                  </span>
                 </button>
               </div>
               <div className="text-foreground-muted space-y-6 text-[9px] leading-loose font-bold tracking-widest uppercase">
