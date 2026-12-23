@@ -115,6 +115,12 @@ export function EditOrderModal({
   const [searchResults, setSearchResults] = useState<any[]>([]);
   const [isSearchingProduct, setIsSearchingProduct] = useState(false);
 
+  // Swap / Change Product State for existing order items
+  const [swapItemIndex, setSwapItemIndex] = useState<number | null>(null);
+  const [swapSearchQuery, setSwapSearchQuery] = useState('');
+  const [swapResults, setSwapResults] = useState<any[]>([]);
+  const [isSearchingSwap, setIsSearchingSwap] = useState(false);
+
   // Form States - Pricing
   const [discountAmount, setDiscountAmount] = useState<number>(0);
   const [shippingFees, setShippingFees] = useState<number>(0);
@@ -227,7 +233,7 @@ export function EditOrderModal({
         const res: any = await api.get(
           `/admin/products?search=${encodeURIComponent(productSearchQuery.trim())}&limit=6`,
         );
-        const list = res?.products || res?.items || (Array.isArray(res) ? res : []);
+        const list = res?.data || res?.products || res?.items || (Array.isArray(res) ? res : []);
         setSearchResults(list);
       } catch (e) {
         console.warn('Product search failed', e);
@@ -238,6 +244,45 @@ export function EditOrderModal({
 
     return () => clearTimeout(timer);
   }, [productSearchQuery]);
+
+  // Search catalog products for swapping an existing order item
+  useEffect(() => {
+    if (swapItemIndex === null || !swapSearchQuery.trim()) {
+      setSwapResults([]);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      try {
+        setIsSearchingSwap(true);
+        const res: any = await api.get(
+          `/admin/products?search=${encodeURIComponent(swapSearchQuery.trim())}&limit=6`,
+        );
+        const list = res?.data || res?.products || res?.items || (Array.isArray(res) ? res : []);
+        setSwapResults(list);
+      } catch (e) {
+        console.warn('Swap product search failed', e);
+      } finally {
+        setIsSearchingSwap(false);
+      }
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [swapSearchQuery, swapItemIndex]);
+
+  const handleSwapProduct = (index: number, prod: any) => {
+    handleUpdateItem(index, {
+      productId: prod.id,
+      name: prod.name || 'Product',
+      image: prod.mainImage || prod.promoImage || prod.liveImages?.[0] || '',
+      size: prod.sizes?.[0] || items[index]?.size || 'Free Size',
+      color: prod.colors?.[0] || items[index]?.color || 'Standard',
+      price: Number(prod.sellingPrice ?? prod.price ?? 0),
+      sellerId: prod.sellerId || items[index]?.sellerId || null,
+    });
+    setSwapItemIndex(null);
+    setSwapSearchQuery('');
+    setSwapResults([]);
+  };
 
   const handleAddProduct = (prod: any) => {
     const newItem: EditableItem = {
@@ -672,28 +717,117 @@ export function EditOrderModal({
                         </div>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveItem(idx)}
-                        disabled={items.length <= 1}
-                        title="Remove item from order"
-                        className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-30 dark:hover:bg-red-950/40 dark:hover:text-red-400"
-                      >
-                        <svg
-                          className="h-4 w-4"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (swapItemIndex === idx) {
+                              setSwapItemIndex(null);
+                              setSwapSearchQuery('');
+                              setSwapResults([]);
+                            } else {
+                              setSwapItemIndex(idx);
+                              setSwapSearchQuery('');
+                              setSwapResults([]);
+                            }
+                          }}
+                          className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition-colors ${
+                            swapItemIndex === idx
+                              ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black'
+                              : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700'
+                          }`}
                         >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                          />
-                        </svg>
-                      </button>
+                          {swapItemIndex === idx ? 'Cancel' : 'Change Product'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveItem(idx)}
+                          disabled={items.length <= 1}
+                          title="Remove item from order"
+                          className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-30 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                        >
+                          <svg
+                            className="h-4 w-4"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                            />
+                          </svg>
+                        </button>
+                      </div>
                     </div>
+
+                    {/* Inline Change / Swap Product Search */}
+                    {swapItemIndex === idx && (
+                      <div className="relative rounded-xl border border-blue-200 bg-blue-50/50 p-3 dark:border-blue-900/50 dark:bg-blue-950/20">
+                        <label className="mb-1.5 block text-[10px] font-bold tracking-wider text-blue-700 uppercase dark:text-blue-400">
+                          Replace with another catalog product
+                        </label>
+                        <div className="relative">
+                          <input
+                            type="text"
+                            autoFocus
+                            value={swapSearchQuery}
+                            onChange={(e) => {
+                              setSwapSearchQuery(e.target.value);
+                            }}
+                            placeholder="🔍 Search replacement product by name..."
+                            className="w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-black placeholder-zinc-400 outline-none focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
+                          />
+                          {isSearchingSwap && (
+                            <div className="absolute top-2 right-3">
+                              <LoaderIcon className="h-4 w-4 animate-spin text-zinc-400" />
+                            </div>
+                          )}
+                        </div>
+                        {swapResults.length > 0 && (
+                          <div className="mt-2 max-h-52 overflow-y-auto rounded-xl border border-zinc-200 bg-white p-1.5 shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+                            {swapResults.map((prod) => (
+                              <div
+                                key={prod.id}
+                                onClick={() => {
+                                  handleSwapProduct(idx, prod);
+                                }}
+                                className="flex cursor-pointer items-center justify-between gap-3 rounded-lg p-2 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                              >
+                                <div className="flex min-w-0 items-center gap-2.5">
+                                  <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800">
+                                    {prod.mainImage ? (
+                                      <Image
+                                        src={prod.mainImage}
+                                        alt={prod.name}
+                                        width={36}
+                                        height={36}
+                                        className="h-full w-full object-cover"
+                                      />
+                                    ) : (
+                                      <ShoppingBagIcon className="h-full w-full p-2 text-zinc-400" />
+                                    )}
+                                  </div>
+                                  <div className="min-w-0">
+                                    <p className="truncate text-xs font-bold text-black dark:text-white">
+                                      {prod.name}
+                                    </p>
+                                    <p className="text-[11px] text-zinc-400">
+                                      ₹{prod.sellingPrice ?? prod.price ?? 0}
+                                    </p>
+                                  </div>
+                                </div>
+                                <span className="shrink-0 rounded-lg bg-blue-600 px-2.5 py-1 text-[10px] font-bold text-white">
+                                  Select
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
 
                     {/* Editable Item Fields Grid */}
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
