@@ -64,8 +64,12 @@ export function useReferral() {
   }, [loadReferrals]);
 
   const referralCode = data?.referralCode ?? '';
-  const origin =
-    typeof window !== 'undefined' ? window.location.origin : 'https://fashionfriday.in';
+  const [origin, setOrigin] = useState('https://fashionfriday.in');
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
+
   const referralLink = referralCode ? `${origin}/invite/${referralCode}` : '';
 
   const metrics: ReferralMetric[] = useMemo(() => {
