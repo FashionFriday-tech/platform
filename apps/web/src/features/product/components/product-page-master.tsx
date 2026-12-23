@@ -133,11 +133,11 @@ export default function ProductPageMaster({
         price: product.price?.sellingPrice ?? 0,
         quantity: 1,
       });
+      // Track product click/view once per visit
+      void fetcher(`/products/${productId}/track-click`, { method: 'POST' }).catch(() => {
+        /* ignore */
+      });
     }
-    // Track product click/view for logged-in user
-    void fetcher(`/products/${productId}/track-click`, { method: 'POST' }).catch(() => {
-      /* ignore */
-    });
 
     // Check restock notification status if item is sold out
     if (isSoldOut) {
