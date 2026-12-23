@@ -7,7 +7,7 @@ import { getGlobalSlot, getPageSlot } from '../utils/time';
 const SLOT_MS = 5000;
 
 export function useLiveProductMetric(staticNumber: number): number {
-  const [slotTime, setSlotTime] = useState(() => Math.floor(Date.now() / SLOT_MS) * SLOT_MS);
+  const [slotTime, setSlotTime] = useState<number | null>(null);
 
   useEffect(() => {
     const syncToSlot = () => {
@@ -16,24 +16,23 @@ export function useLiveProductMetric(staticNumber: number): number {
       setSlotTime(aligned);
     };
 
-    // Sync immediately
+    // Sync immediately on client mount (avoids SSR/client hydration mismatch #418)
     syncToSlot();
 
     // Calculate delay to next exact slot
     const delay = SLOT_MS - (Date.now() % SLOT_MS);
+    let interval: ReturnType<typeof setInterval> | null = null;
 
     const timeout = setTimeout(() => {
       syncToSlot();
-
-      const interval = setInterval(syncToSlot, SLOT_MS);
-
-      return () => {
-        clearInterval(interval);
-      };
+      interval = setInterval(syncToSlot, SLOT_MS);
     }, delay);
 
     return () => {
       clearTimeout(timeout);
+      if (interval) {
+        clearInterval(interval);
+      }
     };
   }, []);
 
@@ -41,6 +40,11 @@ export function useLiveProductMetric(staticNumber: number): number {
     const rawBase = staticNumber;
     if (!rawBase || isNaN(rawBase) || rawBase <= 0) {
       return 0;
+    }
+
+    // Deterministic value during SSR & initial hydration pass
+    if (slotTime === null) {
+      return Math.max(1, Math.round(rawBase <= 5 ? rawBase * 60 : rawBase));
     }
 
     const globalSlot = getGlobalSlot(slotTime);

@@ -83,8 +83,54 @@ const InfiniteColumn = ({
   );
 };
 
+const REVIEWS_CACHE_KEY = 'ff_whatsapp_reviews_cache_v1';
+const REVIEWS_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
+
 let cachedWhatsappReviews: string[] | null = null;
 let inFlightWhatsappReviews: Promise<string[]> | null = null;
+
+function readStoredWhatsappReviews(): string[] | null {
+  if (cachedWhatsappReviews && cachedWhatsappReviews.length > 0) {
+    return cachedWhatsappReviews;
+  }
+  if (typeof window === 'undefined') {
+    return null;
+  }
+  try {
+    const raw = sessionStorage.getItem(REVIEWS_CACHE_KEY);
+    if (!raw) {
+      return null;
+    }
+    const parsed = JSON.parse(raw) as { urls?: string[]; savedAt?: number };
+    if (
+      Array.isArray(parsed.urls) &&
+      parsed.urls.length > 0 &&
+      typeof parsed.savedAt === 'number' &&
+      Date.now() - parsed.savedAt < REVIEWS_CACHE_TTL_MS
+    ) {
+      cachedWhatsappReviews = parsed.urls;
+      return parsed.urls;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
+
+function writeStoredWhatsappReviews(urls: string[]) {
+  if (urls.length === 0) {
+    return;
+  }
+  cachedWhatsappReviews = urls;
+  if (typeof window === 'undefined') {
+    return;
+  }
+  try {
+    sessionStorage.setItem(REVIEWS_CACHE_KEY, JSON.stringify({ urls, savedAt: Date.now() }));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 // --- Main Section ---
 export default function SplitFeatureSection({ initialReviews }: { initialReviews?: any[] }) {
@@ -94,7 +140,7 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
       : null;
 
   if (initialUrls && initialUrls.length > 0) {
-    cachedWhatsappReviews = initialUrls;
+    writeStoredWhatsappReviews(initialUrls);
   }
 
   const [reviews, setReviews] = useState<string[]>(initialUrls ?? cachedWhatsappReviews ?? []);
@@ -125,12 +171,13 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
     setIsHydrated(true);
     if (initialReviews && initialReviews.length > 0) {
       const urls = initialReviews.slice(0, 20).map((r) => r.imageUrl);
-      cachedWhatsappReviews = urls;
+      writeStoredWhatsappReviews(urls);
       setReviews(urls);
       return;
     }
-    if (cachedWhatsappReviews && cachedWhatsappReviews.length > 0) {
-      setReviews(cachedWhatsappReviews);
+    const stored = readStoredWhatsappReviews();
+    if (stored && stored.length > 0) {
+      setReviews(stored);
       return;
     }
     let active = true;
@@ -143,7 +190,9 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
                 Array.isArray(data) && data.length > 0
                   ? data.slice(0, 20).map((r) => r.imageUrl)
                   : FALLBACK_REVIEWS.slice(0, 20);
-              cachedWhatsappReviews = urls;
+              if (Array.isArray(data) && data.length > 0) {
+                writeStoredWhatsappReviews(urls);
+              }
               return urls;
             })
             .catch((err: unknown) => {
