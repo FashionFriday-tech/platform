@@ -5,10 +5,19 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDownIcon, SlidersIcon } from '@ff/ui';
 import { AnimatePresence, motion } from 'motion/react';
 
+import { SearchBox } from '@/components/ui/search-box';
 import type { Brand, BrandCategory } from '@/features/brand';
 import { useBrands } from '@/features/brand';
 
 import { BrandCard } from './BrandCard';
+
+const BRAND_SEARCH_PLACEHOLDERS = [
+  'SEARCH NIKE',
+  'SEARCH ADIDAS',
+  'SEARCH ROLEX',
+  'SEARCH CROCS',
+  'SEARCH BY BRAND NAME',
+];
 
 const ALL_CATEGORIES: (BrandCategory | 'All')[] = [
   'All',
@@ -28,24 +37,43 @@ interface BrandsPageProps {
 export function BrandsPage({ initialBrands }: BrandsPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<BrandCategory | 'All'>('All');
   const [sortOption, setSortOption] = useState<'a-z' | 'z-a'>('a-z');
+  const [searchQuery, setSearchQuery] = useState('');
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   const { brands: brandsData, isLoading } = useBrands(initialBrands);
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
   const displayedBrands = brandsData
     .filter((b: Brand) => b.isActive !== false)
     .filter((b: Brand) => selectedCategory === 'All' || b.categories.includes(selectedCategory))
+    .filter(
+      (b: Brand) =>
+        !normalizedQuery ||
+        b.name.toLowerCase().includes(normalizedQuery) ||
+        b.slug.toLowerCase().includes(normalizedQuery),
+    )
     .sort((a: Brand, b: Brand) =>
       sortOption === 'a-z' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name),
     );
 
   return (
     <main className="bg-background text-foreground min-h-screen px-4 pt-10 pb-24 md:px-10 md:pt-26">
-      <header className="mb-10">
+      <header className="mb-8">
         <h1 className="text-center text-6xl leading-[0.8] font-black tracking-tighter uppercase italic md:text-8xl">
           Collection <br /> <span className="text-muted-foreground font-outline-2">of Brands</span>
         </h1>
       </header>
+
+      {/* Brand Search Input */}
+      <div className="mx-auto mb-6 max-w-xl px-1">
+        <SearchBox
+          interactive
+          value={searchQuery}
+          onChange={setSearchQuery}
+          onSubmit={setSearchQuery}
+          placeholders={BRAND_SEARCH_PLACEHOLDERS}
+        />
+      </div>
 
       {/* Sticky Bar */}
       <div className="border-border bg-background sticky top-14 z-30 mb-8 flex w-full items-center justify-between border-y px-1 py-3">
@@ -90,6 +118,17 @@ export function BrandsPage({ initialBrands }: BrandsPageProps) {
       {isLoading ? (
         <div className="flex h-64 w-full items-center justify-center">
           <div className="border-foreground h-8 w-8 animate-spin rounded-full border-2 border-t-transparent" />
+        </div>
+      ) : displayedBrands.length === 0 ? (
+        <div className="border-border flex flex-col items-center justify-center border border-dashed py-20 text-center">
+          <p className="text-foreground text-sm font-black tracking-widest uppercase">
+            No brands found
+          </p>
+          <p className="text-muted-foreground mt-1 text-xs">
+            {normalizedQuery
+              ? `No brands matched "${searchQuery.trim()}".`
+              : 'Try selecting a different category.'}
+          </p>
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 lg:grid-cols-5">
