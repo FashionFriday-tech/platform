@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 
 import { useReferral } from '../hooks/use-referral';
 import { ReferralActivity } from './referral-activity';
@@ -12,6 +13,7 @@ export function ReferralsPage() {
     copied,
     isLoading,
     error,
+    isUnauthorized,
     reload,
     sortCriteria,
     setSortCriteria,
@@ -43,14 +45,23 @@ export function ReferralsPage() {
         <main className="mx-auto max-w-4xl space-y-4 md:pt-20">
           <div className="border-border rounded-3xl border p-8 text-center">
             <p className="text-sm font-bold opacity-70">{error}</p>
-            <button
-              onClick={() => {
-                void reload();
-              }}
-              className="bg-foreground text-background mt-4 rounded-xl px-5 py-2 text-xs font-black tracking-widest uppercase"
-            >
-              Retry
-            </button>
+            {isUnauthorized ? (
+              <Link
+                href="/login?next=/account/referrals"
+                className="bg-foreground text-background mt-4 inline-block rounded-xl px-5 py-2 text-xs font-black tracking-widest uppercase"
+              >
+                Sign In
+              </Link>
+            ) : (
+              <button
+                onClick={() => {
+                  void reload();
+                }}
+                className="bg-foreground text-background mt-4 rounded-xl px-5 py-2 text-xs font-black tracking-widest uppercase"
+              >
+                Retry
+              </button>
+            )}
           </div>
         </main>
       </div>
