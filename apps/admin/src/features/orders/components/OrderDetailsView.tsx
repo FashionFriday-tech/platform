@@ -470,6 +470,25 @@ export function OrderDetailsView({ order, onOrderUpdated }: OrderDetailsViewProp
     return `Hello ${currentOrder.customer?.name || 'Customer'}! 👋\n\nHere is an update on your Fashion Friday order *#${currentOrder.orderNumber}*:\n\n📌 *Current Status:* ${statusLabel}\n\n🛍️ *Items:*\n${itemsText}${trackingSection}\n\nThank you for shopping with Fashion Friday! ✨`;
   };
 
+  const handleRequestReviewWhatsApp = () => {
+    const rawDigits = (primaryPhone || '').replace(/\D/g, '');
+    if (!rawDigits) {
+      return;
+    }
+    const waPhone = rawDigits.length === 10 ? `91${rawDigits}` : rawDigits;
+    const itemLinks = currentOrder.items
+      .map((i) => {
+        const slugOrId = i.productSlug || i.product?.slug || i.productId;
+        const link = slugOrId
+          ? `https://www.fashionfriday.in/product/${encodeURIComponent(slugOrId)}#review-section`
+          : 'https://www.fashionfriday.in/account/orders';
+        return `• *${i.productName}*\n  ${link}`;
+      })
+      .join('\n\n');
+    const message = `Hello ${currentOrder.customer?.name || 'Customer'}! 🎉\n\nYour Fashion Friday order *#${currentOrder.orderNumber}* has been delivered! We hope you love it.\n\nCould you take 30 seconds to leave a quick star rating & review? Your feedback means a lot to us:\n\n${itemLinks}\n\nThank you for shopping with us! ⭐`;
+    window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`, '_blank');
+  };
+
   const handleContactClick = (mode: 'call' | 'whatsapp') => {
     if (mode === 'whatsapp') {
       setSelectedChatPhone(primaryPhone);
@@ -910,6 +929,17 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                   🎉 Mark Delivered
                 </button>
               </>
+            )}
+
+            {normalizedStatus === 'delivered' && (
+              <button
+                type="button"
+                onClick={handleRequestReviewWhatsApp}
+                title="Send WhatsApp message asking customer to review delivered product(s)"
+                className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-black shadow-sm transition-all hover:bg-amber-400 active:scale-95 sm:flex-initial sm:px-4"
+              >
+                ⭐ Request Review
+              </button>
             )}
 
             {['cancelled', 'refunding', 'refunded'].includes(normalizedStatus) && (
@@ -1468,20 +1498,30 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
           <div className="sticky top-6 flex flex-col gap-6">
             {/* Customer & Address Card */}
             <div className="overflow-hidden rounded-3xl bg-white p-6 shadow-sm dark:bg-[#141414]">
-              <div className="mb-4 flex items-center justify-between">
+              <div className="mb-4 flex items-center justify-between gap-2">
                 <h2 className="text-base font-bold text-black dark:text-white">Shipping Details</h2>
-                {canEdit && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditModalTab('customer');
-                      setIsEditModalOpen(true);
-                    }}
-                    className="text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
-                  >
-                    Edit Details
-                  </button>
-                )}
+                <div className="flex items-center gap-3">
+                  {currentOrder.customer?.id && (
+                    <Link
+                      href={`/customers/${encodeURIComponent(currentOrder.customer.id)}`}
+                      className="text-xs font-bold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
+                    >
+                      View Profile
+                    </Link>
+                  )}
+                  {canEdit && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditModalTab('customer');
+                        setIsEditModalOpen(true);
+                      }}
+                      className="text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                    >
+                      Edit Details
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div className="flex flex-col gap-3 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
