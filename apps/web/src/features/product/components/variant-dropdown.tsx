@@ -267,7 +267,7 @@ export default function VariantDropdown({ variants = [], currentSlug }: VariantD
               transition={{ duration: 0.25, ease: 'easeInOut' }}
               className="overflow-hidden"
             >
-              <div className="no-scrollbar flex gap-3 overflow-x-auto pt-3.5 pb-1">
+              <div className="no-scrollbar flex gap-3 overflow-x-auto px-2 pt-3.5 pb-2">
                 {safeVariants.map((v) => {
                   const isCurrent = v.slug === currentSlug;
                   const label = extractColorLabel(v);
@@ -278,7 +278,7 @@ export default function VariantDropdown({ variants = [], currentSlug }: VariantD
                       key={v.id || v.slug}
                       href={`/product/${v.slug}`}
                       prefetch
-                      className="group flex w-14 shrink-0 flex-col items-center gap-1.5 focus:outline-hidden"
+                      className="group flex shrink-0 flex-col items-center gap-1.5 focus:outline-hidden"
                       title={`${label} (${v.name})${isSoldOut ? ' - Sold Out' : ''}`}
                     >
                       <div
