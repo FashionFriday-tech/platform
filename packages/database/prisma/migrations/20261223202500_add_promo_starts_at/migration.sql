@@ -1,0 +1,2 @@
+ALTER TABLE "promo_codes"
+  ADD COLUMN IF NOT EXISTS "startsAt" TIMESTAMP(3);

@@ -29,6 +29,7 @@ export const CreateCustomerOrderSchema = z.object({
   quantity: z.number().int().min(1),
   paymentMethod: z.enum(['COD', 'RAZORPAY', 'STRIPE', 'WALLET', 'MANUAL']),
   paymentStatus: z.enum(['PENDING', 'SUCCESS', 'FAILED']),
+  promoCode: z.string().optional().nullable(),
   manualPaymentNote: z.string().optional(),
   addressId: z.string().optional(),
   shippingAddress: ShippingAddressInputSchema.optional(),

@@ -166,6 +166,7 @@ export function PaymentStep() {
         paymentMethod: isCod ? ('COD' as const) : ('RAZORPAY' as const),
         addressId: shippingAddress.id,
         shippingAddress: shippingPayload,
+        promoCode: useCartStore.getState().promoCode || undefined,
         items:
           isBuyNowMode && buyNowItem
             ? [

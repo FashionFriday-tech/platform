@@ -29,6 +29,7 @@ const createOrderSchema = z.object({
   addressId: z.string().optional(),
   shippingAddress: orderShippingAddressSchema.optional(),
   items: z.array(orderItemInputSchema).optional(),
+  promoCode: z.string().optional().nullable(),
 });
 
 export class CreateOrderDto extends createZodDto(createOrderSchema) {}

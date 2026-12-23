@@ -10,7 +10,6 @@ import { HeartFilledIcon, HeartIcon, StarBadgeIcon, StarsIcon } from '@ff/ui';
 import { useBrands } from '@/features/brand';
 import { getCatalogueKey, markNavigatingToProduct } from '@/features/catalogue';
 import { useWishlist } from '@/features/wishlist';
-import { fetcher } from '@/lib/api-client';
 
 interface StoreProductCardProps {
   product: Product;
@@ -60,9 +59,6 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
 
   const handleCardClick = () => {
     if (productId) {
-      void fetcher(`/products/${productId}/track-click`, { method: 'POST' }).catch(() => {
-        /* ignore */
-      });
       // Synchronously record catalogue click for scroll restoration
       markNavigatingToProduct(
         getCatalogueKey(),
