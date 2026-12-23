@@ -18,6 +18,8 @@ import {
   SearchIcon,
   ShoppingBagIcon,
   ShoppingCartIcon,
+  StarIcon,
+  TrashIcon,
   UserIcon,
   WhatsAppIcon,
 } from '@ff/ui';
@@ -190,6 +192,24 @@ interface CustomerSearchLog {
   createdAt: string;
 }
 
+interface CustomerReview {
+  id: string;
+  productId: string;
+  userId?: string | null;
+  userName: string;
+  rating: number;
+  comment: string;
+  productImage?: string | null;
+  isActive: boolean;
+  createdAt: string;
+  product?: {
+    id: string;
+    name: string;
+    slug: string;
+    mainImage: string;
+  } | null;
+}
+
 interface CustomerDetails {
   id: string;
   name: string;
@@ -205,11 +225,13 @@ interface CustomerDetails {
   cartCount?: number;
   addressCount?: number;
   searchesCount?: number;
+  reviewsCount?: number;
   _count?: {
     wishlist: number;
     cart: number;
     addresses: number;
     searches?: number;
+    reviews?: number;
   };
 }
 
@@ -220,13 +242,22 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
 
   // Tab states
   const [activeTab, setActiveTab] = useState<
-    'orders' | 'favorites' | 'cart' | 'addresses' | 'payments' | 'searches'
+    'orders' | 'favorites' | 'cart' | 'addresses' | 'payments' | 'searches' | 'reviews'
   >('orders');
   const [isFetchingTab, setIsFetchingTab] = useState(false);
   const [cartItems, setCartItems] = useState<CartItem[] | null>(null);
   const [wishlistItems, setWishlistItems] = useState<WishlistItem[] | null>(null);
   const [addresses, setAddresses] = useState<Address[] | null>(null);
   const [customerSearches, setCustomerSearches] = useState<CustomerSearchLog[] | null>(null);
+  const [customerReviews, setCustomerReviews] = useState<CustomerReview[] | null>(null);
+
+  // Add Customer Review modal states
+  const [isAddReviewOpen, setIsAddReviewOpen] = useState(false);
+  const [reviewProductId, setReviewProductId] = useState('');
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState('');
+  const [reviewImageUrl, setReviewImageUrl] = useState('');
+  const [isSubmittingReview, setIsSubmittingReview] = useState(false);
 
   // Edit Profile form states
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -353,7 +384,7 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
   };
 
   const fetchTabContent = async (
-    tab: 'orders' | 'favorites' | 'cart' | 'addresses' | 'payments' | 'searches',
+    tab: 'orders' | 'favorites' | 'cart' | 'addresses' | 'payments' | 'searches' | 'reviews',
   ) => {
     setActiveTab(tab);
     if (tab === 'cart' && cartItems === null) {
@@ -396,6 +427,98 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
       } finally {
         setIsFetchingTab(false);
       }
+    } else if (tab === 'reviews' && customerReviews === null) {
+      setIsFetchingTab(true);
+      try {
+        const data = await fetcher<CustomerReview[]>(`/admin/customers/${customerId}/reviews`);
+        setCustomerReviews(Array.isArray(data) ? data : []);
+      } catch {
+        toast.error('Failed to load customer reviews');
+      } finally {
+        setIsFetchingTab(false);
+      }
+    }
+  };
+
+  const orderedProducts = React.useMemo(() => {
+    const map = new Map<string, { id: string; name: string; image: string }>();
+    for (const order of customer?.orders ?? []) {
+      for (const item of order.items ?? []) {
+        if (item.productId && !map.has(item.productId)) {
+          map.set(item.productId, {
+            id: item.productId,
+            name: item.name,
+            image: item.image,
+          });
+        }
+      }
+    }
+    return Array.from(map.values());
+  }, [customer?.orders]);
+
+  const handleSubmitCustomerReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reviewProductId) {
+      toast.error('Please select a product to review');
+      return;
+    }
+    if (!reviewComment.trim()) {
+      toast.error('Please enter a review comment');
+      return;
+    }
+
+    setIsSubmittingReview(true);
+    try {
+      const created = await fetcher<CustomerReview>(`/admin/customers/${customerId}/reviews`, {
+        method: 'POST',
+        body: JSON.stringify({
+          productId: reviewProductId,
+          rating: reviewRating,
+          comment: reviewComment.trim(),
+          ...(reviewImageUrl.trim() ? { productImage: reviewImageUrl.trim() } : {}),
+          isActive: true,
+        }),
+      });
+      setCustomerReviews((prev) => [created, ...(prev ?? [])]);
+      setCustomer((prev) =>
+        prev
+          ? {
+              ...prev,
+              reviewsCount: (prev.reviewsCount ?? prev._count?.reviews ?? 0) + 1,
+            }
+          : prev,
+      );
+      setReviewProductId('');
+      setReviewRating(5);
+      setReviewComment('');
+      setReviewImageUrl('');
+      setIsAddReviewOpen(false);
+      toast.success('Review added under customer!');
+    } catch (err: any) {
+      toast.error(err?.message || 'Failed to add review');
+    } finally {
+      setIsSubmittingReview(false);
+    }
+  };
+
+  const handleDeleteCustomerReview = async (reviewId: string) => {
+    if (!window.confirm('Delete this review permanently?')) {
+      return;
+    }
+    try {
+      await fetcher(`/admin/reviews/${reviewId}`, { method: 'DELETE' });
+      setCustomerReviews((prev) => (prev ? prev.filter((r) => r.id !== reviewId) : prev));
+      setCustomer((prev) =>
+        prev
+          ? {
+              ...prev,
+              reviewsCount: Math.max(0, (prev.reviewsCount ?? prev._count?.reviews ?? 1) - 1),
+            }
+          : prev,
+      );
+      toast.success('Review deleted');
+    } catch {
+      toast.error('Failed to delete review');
     }
   };
 
@@ -1029,6 +1152,22 @@ export function CustomerDetailsFeature({ customerId }: CustomerDetailsFeaturePro
                 {typeof (customer.searchesCount ?? customer._count?.searches) === 'number' && (
                   <span className="ml-0.5 rounded-full bg-black/10 px-1.5 py-0.5 text-[10px] font-bold text-black/70 dark:bg-white/15 dark:text-white/80">
                     {customer.searchesCount ?? customer._count?.searches}
+                  </span>
+                )}
+              </button>
+              <button
+                onClick={() => fetchTabContent('reviews')}
+                className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all sm:gap-2 sm:px-4 sm:py-2 sm:text-sm ${
+                  activeTab === 'reviews'
+                    ? 'bg-white text-black shadow-sm dark:bg-[#222] dark:text-white'
+                    : 'text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white'
+                }`}
+              >
+                <StarIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                Reviews
+                {typeof (customer.reviewsCount ?? customer._count?.reviews) === 'number' && (
+                  <span className="ml-0.5 rounded-full bg-black/10 px-1.5 py-0.5 text-[10px] font-bold text-black/70 dark:bg-white/15 dark:text-white/80">
+                    {customer.reviewsCount ?? customer._count?.reviews}
                   </span>
                 )}
               </button>
@@ -1986,8 +2125,250 @@ ${address.altPhoneNumber ? `Alt Number : ${address.altPhoneNumber}` : ''}`.trim(
               )}
             </div>
           )}
+
+          {activeTab === 'reviews' && (
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-base font-bold text-black dark:text-white">
+                    Customer Reviews ({customerReviews?.length ?? 0})
+                  </h3>
+                  <p className="text-xs text-black/50 dark:text-white/50">
+                    Manage reviews posted by or on behalf of {customer.name}.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!reviewProductId && orderedProducts.length > 0) {
+                      setReviewProductId(orderedProducts[0].id);
+                    }
+                    setIsAddReviewOpen(true);
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-black px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:opacity-90 active:scale-95 dark:bg-white dark:text-black"
+                >
+                  <PlusIcon className="h-3.5 w-3.5" />
+                  Add Review
+                </button>
+              </div>
+
+              {customerReviews && customerReviews.length > 0 ? (
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {customerReviews.map((rev) => (
+                    <div
+                      key={rev.id}
+                      className="flex flex-col gap-3 rounded-3xl border border-black/5 bg-white p-5 shadow-xs dark:border-white/5 dark:bg-[#111111]"
+                    >
+                      <div className="flex items-start gap-3">
+                        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900">
+                          <Image
+                            src={rev.productImage || rev.product?.mainImage || '/images/placeholder.png'}
+                            alt={rev.product?.name || 'Product'}
+                            fill
+                            sizes="56px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-bold text-black dark:text-white">
+                            {rev.product?.name || 'Product'}
+                          </p>
+                          <div className="mt-1 flex items-center gap-1">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <StarIcon
+                                key={i}
+                                className={`h-3.5 w-3.5 ${
+                                  i < rev.rating
+                                    ? 'fill-amber-400 text-amber-400'
+                                    : 'text-zinc-300 dark:text-zinc-700'
+                                }`}
+                              />
+                            ))}
+                            <span className="ml-1.5 text-[11px] font-bold text-black/50 dark:text-white/50">
+                              {new Date(rev.createdAt).toLocaleDateString()}
+                            </span>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCustomerReview(rev.id)}
+                          aria-label="Delete review"
+                          className="cursor-pointer rounded-xl p-2 text-red-500 transition-colors hover:bg-red-500/10"
+                        >
+                          <TrashIcon className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <p className="text-xs leading-relaxed text-black/75 dark:text-white/75">
+                        &ldquo;{rev.comment}&rdquo;
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-col items-center justify-center rounded-[32px] border border-dashed border-black/10 p-12 text-center dark:border-white/10">
+                  <StarIcon className="mb-4 h-8 w-8 text-black/20 dark:text-white/20" />
+                  <p className="font-semibold text-black/70 dark:text-white/70">No reviews yet</p>
+                  <p className="mt-1 max-w-md text-xs text-black/40 dark:text-white/40">
+                    Click &ldquo;Add Review&rdquo; to post a verified review under this customer.
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
+
+      {/* Add Customer Review Modal */}
+      <AnimatePresence>
+        {isAddReviewOpen && (
+          <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => {
+                setIsAddReviewOpen(false);
+              }}
+              className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            />
+            <motion.form
+              onSubmit={handleSubmitCustomerReview}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              className="relative z-10 w-full max-w-md space-y-4 rounded-3xl border border-black/10 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#141414]"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-bold text-black dark:text-white">
+                  Add Review for {customer.name}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsAddReviewOpen(false);
+                  }}
+                  className="cursor-pointer rounded-full p-1.5 text-black/50 hover:bg-black/5 dark:text-white/50 dark:hover:bg-white/10"
+                >
+                  <CloseIcon className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-black/70 dark:text-white/70">
+                  Product
+                </label>
+                {orderedProducts.length > 0 ? (
+                  <select
+                    value={reviewProductId}
+                    onChange={(e) => {
+                      setReviewProductId(e.target.value);
+                    }}
+                    required
+                    className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2.5 text-xs font-medium text-black outline-none dark:border-white/10 dark:bg-[#1d1d1d] dark:text-white"
+                  >
+                    <option value="">Select a purchased product...</option>
+                    {orderedProducts.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    type="text"
+                    value={reviewProductId}
+                    onChange={(e) => {
+                      setReviewProductId(e.target.value);
+                    }}
+                    placeholder="Enter Product ID"
+                    required
+                    className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2.5 text-xs font-medium text-black outline-none dark:border-white/10 dark:bg-[#1d1d1d] dark:text-white"
+                  />
+                )}
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-black/70 dark:text-white/70">
+                  Rating
+                </label>
+                <div className="flex items-center gap-1.5">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      onClick={() => {
+                        setReviewRating(star);
+                      }}
+                      className="cursor-pointer p-1"
+                    >
+                      <StarIcon
+                        className={`h-6 w-6 transition-colors ${
+                          star <= reviewRating
+                            ? 'fill-amber-400 text-amber-400'
+                            : 'text-zinc-300 dark:text-zinc-700'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                  <span className="ml-2 text-xs font-bold text-black/60 dark:text-white/60">
+                    {reviewRating} / 5
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-black/70 dark:text-white/70">
+                  Review Comment
+                </label>
+                <textarea
+                  value={reviewComment}
+                  onChange={(e) => {
+                    setReviewComment(e.target.value);
+                  }}
+                  rows={3}
+                  required
+                  placeholder="Share product quality, fit, and delivery feedback..."
+                  className="w-full resize-none rounded-xl border border-black/10 bg-[#f8f9fa] p-3 text-xs text-black outline-none dark:border-white/10 dark:bg-[#1d1d1d] dark:text-white"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-black/70 dark:text-white/70">
+                  Review Image URL (Optional)
+                </label>
+                <input
+                  type="url"
+                  value={reviewImageUrl}
+                  onChange={(e) => {
+                    setReviewImageUrl(e.target.value);
+                  }}
+                  placeholder="https://..."
+                  className="w-full rounded-xl border border-black/10 bg-[#f8f9fa] px-3 py-2 text-xs text-black outline-none dark:border-white/10 dark:bg-[#1d1d1d] dark:text-white"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsAddReviewOpen(false);
+                  }}
+                  className="cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold text-black/60 hover:bg-black/5 dark:text-white/60 dark:hover:bg-white/10"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSubmittingReview}
+                  className="cursor-pointer rounded-xl bg-black px-5 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50 dark:bg-white dark:text-black"
+                >
+                  {isSubmittingReview ? 'Saving...' : 'Publish Review'}
+                </button>
+              </div>
+            </motion.form>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Premium Create Order Modal */}
       <CreateCustomerOrderModal

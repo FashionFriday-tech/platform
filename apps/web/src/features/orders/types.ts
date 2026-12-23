@@ -9,6 +9,9 @@ export type OrderStatus =
 
 export interface OrderItem {
   id: string;
+  productId?: string;
+  productSlug?: string | null;
+  slug?: string | null;
   name: string;
   price: number;
   size: string;
