@@ -29,17 +29,31 @@ export default function TrendingSection({
   const getMappedBanners = (data: CampaignBanner[]) => {
     const trendingBanners = data.filter((b) => b.placement === 'trending-products' && b.isActive);
     return trendingBanners.map((b, idx) => {
+      const slug = b.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       const rawLink = (b.linkUrl || '').trim();
-      const href = rawLink.startsWith('/')
-        ? rawLink
-        : rawLink
-          ? `/products?q=${encodeURIComponent(rawLink)}`
-          : `/products?q=${encodeURIComponent(b.title)}`;
+      let href = `/product/${slug}`;
+
+      if (rawLink) {
+        if (rawLink.startsWith('/')) {
+          href = rawLink;
+        } else if (/^https?:\/\//i.test(rawLink)) {
+          try {
+            const parsed = new URL(rawLink);
+            href = parsed.hostname.endsWith('fashionfriday.in')
+              ? `${parsed.pathname}${parsed.search}${parsed.hash}`
+              : rawLink;
+          } catch {
+            href = `/${rawLink.replace(/^\/+/, '')}`;
+          }
+        } else {
+          href = `/${rawLink.replace(/^\/+/, '')}`;
+        }
+      }
 
       return {
         id: idx + 1,
         title: b.title,
-        slug: b.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        slug,
         href,
         image: b.mediaUrl,
       };
