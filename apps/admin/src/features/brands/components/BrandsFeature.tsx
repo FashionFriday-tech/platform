@@ -326,6 +326,9 @@ export default function BrandsFeature() {
                       onClick={() => {
                         router.push(`/brands/${encodeURIComponent(brand.slug)}`);
                       }}
+                      onToggleStatus={() => {
+                        void handleToggleBrandStatus(brand);
+                      }}
                     />
                   </motion.div>
                 ))}

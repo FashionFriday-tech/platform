@@ -18,7 +18,7 @@ function isBlackColor(color?: string): boolean {
   return c === '#000000' || c === '#000' || c === 'black';
 }
 
-export function BrandCard({ brand, onClick }: BrandCardProps) {
+export function BrandCard({ brand, onClick, onToggleStatus }: BrandCardProps) {
   const [hasImageError, setHasImageError] = React.useState(false);
   const [hasBgError, setHasBgError] = React.useState(false);
   const [hasFallbackText, setHasFallbackText] = React.useState(false);
@@ -119,18 +119,27 @@ export function BrandCard({ brand, onClick }: BrandCardProps) {
             {brand.productCount ?? 0} {(brand.productCount ?? 0) === 1 ? 'item' : 'items'}
           </span>
         </div>
-        <span
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase sm:text-[11px] ${isActive
-            ? 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400'
-            : 'bg-zinc-500/10 text-zinc-500 dark:bg-zinc-500/15 dark:text-zinc-400'
-            }`}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleStatus?.(e);
+          }}
+          title={isActive ? 'Click to set inactive' : 'Click to set active'}
+          aria-label={isActive ? `Deactivate ${brand.name}` : `Activate ${brand.name}`}
+          className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase transition-all active:scale-95 sm:text-[11px] ${
+            isActive
+              ? 'bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 dark:bg-emerald-500/15 dark:text-emerald-400 dark:hover:bg-emerald-500/25'
+              : 'bg-zinc-500/10 text-zinc-500 hover:bg-zinc-500/20 dark:bg-zinc-500/15 dark:text-zinc-400 dark:hover:bg-zinc-500/25'
+          }`}
         >
           <span
-            className={`h-1.5 w-1.5 rounded-full ${isActive ? 'bg-emerald-500 shadow-[0_0_6px_#10b981]' : 'bg-zinc-400 dark:bg-zinc-500'
-              }`}
+            className={`h-1.5 w-1.5 rounded-full ${
+              isActive ? 'bg-emerald-500 shadow-[0_0_6px_#10b981]' : 'bg-zinc-400 dark:bg-zinc-500'
+            }`}
           />
           {isActive ? 'Active' : 'Inactive'}
-        </span>
+        </button>
       </div>
     </motion.div>
   );
