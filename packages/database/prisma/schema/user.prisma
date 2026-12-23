@@ -15,6 +15,7 @@ model User {
   cartItems               CartItem[]
   devices                 Device[]
   orders                  Order[]
+  promoRedemptions        PromoRedemption[]
   productClickLogs        ProductClickLog[]
   productNotifications    ProductNotification[]
   productRequests         ProductRequest[]
