@@ -1,11 +1,25 @@
 import { Prisma } from '@ff/database';
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 
 import { PrismaService } from '../../database/prisma.service';
 
 @Injectable()
-export class BrandsRepository {
+export class BrandsRepository implements OnModuleInit {
+  private readonly logger = new Logger(BrandsRepository.name);
+
   constructor(private readonly prisma: PrismaService) {}
+
+  async onModuleInit() {
+    try {
+      await this.prisma.db.$executeRawUnsafe(
+        'ALTER TABLE "brands" ADD COLUMN IF NOT EXISTS "bgImage" TEXT;',
+      );
+    } catch (err) {
+      this.logger.warn(
+        `Could not ensure brands.bgImage column on startup: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
 
   async findAll() {
     const [brands, products] = await Promise.all([
