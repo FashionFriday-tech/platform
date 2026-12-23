@@ -24,6 +24,7 @@ import { OrdersModule } from './modules/orders/orders.module';
 import { PaymentsModule } from './modules/payments/payments.module';
 import { ProductRequestsModule } from './modules/product-requests/product-requests.module';
 import { ProductsModule } from './modules/products/products.module';
+import { PromosModule } from './modules/promos/promos.module';
 import { QualitiesModule } from './modules/qualities/qualities.module';
 import { ReferralsModule } from './modules/referrals/referrals.module';
 import { ReviewsModule } from './modules/reviews/reviews.module';
@@ -58,6 +59,7 @@ import { WishlistModule } from './modules/wishlist/wishlist.module';
     WhatsAppModule,
     ProductRequestsModule,
     ProductsModule,
+    PromosModule,
     QualitiesModule,
     FeedbackModule,
     ContactModule,
