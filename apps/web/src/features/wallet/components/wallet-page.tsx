@@ -114,7 +114,7 @@ export function WalletPage() {
                       Total Balance
                     </p>
                     <h2 className="text-4xl font-bold tracking-tighter text-white drop-shadow-[0_6px_30px_rgba(16,185,129,0.45)] md:text-4xl">
-                      ₹{totals.total.toLocaleString()}
+                      ₹{totals.total.toLocaleString('en-IN')}
                     </h2>
                   </div>
 

@@ -259,8 +259,8 @@ export function OrderCard({ order, item }: OrderCardProps) {
           </p>
           <div className="text-foreground-muted flex items-center gap-2">
             <CalendarIcon size={14} />
-            <span className="text-xs font-bold">
-              {new Date(order.createdAt).toLocaleDateString()}
+            <span className="text-xs font-bold" suppressHydrationWarning>
+              {new Date(order.createdAt).toLocaleDateString('en-IN')}
             </span>
           </div>
         </div>

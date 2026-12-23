@@ -52,7 +52,7 @@ export async function fetchMyWalletAction(explicitToken?: string): Promise<Fetch
         'Content-Type': 'application/json',
         ...authHeaders,
       },
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(4000),
     });
 
     if (response.status === 401) {
@@ -67,7 +67,7 @@ export async function fetchMyWalletAction(explicitToken?: string): Promise<Fetch
               'Content-Type': 'application/json',
               Authorization: `Bearer ${refreshToken}`,
             },
-            signal: AbortSignal.timeout(8000),
+            signal: AbortSignal.timeout(2500),
           });
 
           if (refreshRes.ok) {
@@ -84,7 +84,7 @@ export async function fetchMyWalletAction(explicitToken?: string): Promise<Fetch
                 'Content-Type': 'application/json',
                 ...authHeaders,
               },
-              signal: AbortSignal.timeout(10000),
+              signal: AbortSignal.timeout(2500),
             });
           }
         } catch (refreshErr) {

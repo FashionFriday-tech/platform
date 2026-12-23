@@ -64,7 +64,7 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}): Promi
   let response = await fetch(`${API_URL}${endpoint}`, {
     ...options,
     headers: buildHeaders(authHeaders),
-    signal: options.signal ?? AbortSignal.timeout(8000),
+    signal: options.signal ?? AbortSignal.timeout(4000),
   });
 
   if (response.status === 401) {
@@ -83,7 +83,7 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}): Promi
         return fetch(`${API_URL}${endpoint}`, {
           ...options,
           headers: buildHeaders(authHeaders),
-          signal: AbortSignal.timeout(5000),
+          signal: AbortSignal.timeout(2500),
         });
       }
       return response;
@@ -97,7 +97,7 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}): Promi
           'Content-Type': 'application/json',
           Authorization: `Bearer ${refreshToken}`,
         },
-        signal: AbortSignal.timeout(4000),
+        signal: AbortSignal.timeout(2500),
       });
 
       if (refreshRes.ok) {
@@ -126,7 +126,7 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}): Promi
       response = await fetch(`${API_URL}${endpoint}`, {
         ...options,
         headers: buildHeaders(authHeaders),
-        signal: AbortSignal.timeout(5000),
+        signal: AbortSignal.timeout(2500),
       });
     }
   }
