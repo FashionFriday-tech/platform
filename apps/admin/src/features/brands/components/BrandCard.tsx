@@ -29,16 +29,14 @@ export function BrandCard({ brand, onClick }: BrandCardProps) {
   return (
     <motion.div
       onClick={onClick}
-      className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all hover:shadow-lg dark:bg-[#111111] ${
-        isActive
-          ? 'border-black/5 dark:border-white/5'
-          : 'border-dashed border-zinc-400/30 opacity-75 grayscale-[20%] dark:border-zinc-700'
-      }`}
+      className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all hover:shadow-lg dark:bg-[#111111] ${isActive
+        ? 'border-black/5 dark:border-white/5'
+        : 'border-dashed border-zinc-400/30 opacity-75 grayscale-[20%] dark:border-zinc-700'
+        }`}
     >
       <div
-        className={`relative flex aspect-square w-full items-center justify-center overflow-hidden transition-colors ${
-          isBlack ? 'bg-black dark:bg-white' : ''
-        }`}
+        className={`relative flex aspect-square w-full items-center justify-center overflow-hidden transition-colors ${isBlack ? 'bg-black dark:bg-white' : ''
+          }`}
         style={isBlack ? undefined : { backgroundColor: brand.color }}
       >
         {/* Optional Background Image behind Logo (falls back to brand bg color) */}
@@ -74,13 +72,12 @@ export function BrandCard({ brand, onClick }: BrandCardProps) {
                   onError={() => {
                     setHasImageError(true);
                   }}
-                  className={`object-contain p-2 drop-shadow-sm transition-transform duration-300 group-hover:scale-105 ${
-                    hasBgImage
-                      ? 'brightness-0 invert'
-                      : isBlack
-                        ? 'brightness-0 invert dark:invert-0'
-                        : 'brightness-0 invert'
-                  }`}
+                  className={`object-contain p-2 drop-shadow-sm transition-transform duration-300 group-hover:scale-105 ${hasBgImage
+                    ? 'brightness-0 invert'
+                    : isBlack
+                      ? 'brightness-0 invert dark:invert-0'
+                      : 'brightness-0 invert'
+                    }`}
                 />
               ) : (
                 <img
@@ -89,21 +86,19 @@ export function BrandCard({ brand, onClick }: BrandCardProps) {
                   onError={() => {
                     setHasFallbackText(true);
                   }}
-                  className={`h-full w-full object-contain p-2 drop-shadow-sm transition-transform duration-300 group-hover:scale-105 ${
-                    hasBgImage
-                      ? 'brightness-0 invert'
-                      : isBlack
-                        ? 'brightness-0 invert dark:invert-0'
-                        : 'brightness-0 invert'
-                  }`}
+                  className={`h-full w-full object-contain p-2 drop-shadow-sm transition-transform duration-300 group-hover:scale-105 ${hasBgImage
+                    ? 'brightness-0 invert'
+                    : isBlack
+                      ? 'brightness-0 invert dark:invert-0'
+                      : 'brightness-0 invert'
+                    }`}
                 />
               )}
             </div>
           ) : (
             <span
-              className={`text-center text-base font-black tracking-wider break-words uppercase drop-shadow-sm sm:text-lg ${
-                hasBgImage ? 'text-white' : isBlack ? 'text-white dark:text-black' : 'text-white'
-              }`}
+              className={`text-center text-base font-black tracking-wider break-words uppercase drop-shadow-sm sm:text-lg ${hasBgImage ? 'text-white' : isBlack ? 'text-white dark:text-black' : 'text-white'
+                }`}
             >
               {brand.name}
             </span>
@@ -125,16 +120,14 @@ export function BrandCard({ brand, onClick }: BrandCardProps) {
           </span>
         </div>
         <span
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase sm:text-[11px] ${
-            isActive
-              ? 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400'
-              : 'bg-zinc-500/10 text-zinc-500 dark:bg-zinc-500/15 dark:text-zinc-400'
-          }`}
+          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase sm:text-[11px] ${isActive
+            ? 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400'
+            : 'bg-zinc-500/10 text-zinc-500 dark:bg-zinc-500/15 dark:text-zinc-400'
+            }`}
         >
           <span
-            className={`h-1.5 w-1.5 rounded-full ${
-              isActive ? 'bg-emerald-500 shadow-[0_0_6px_#10b981]' : 'bg-zinc-400 dark:bg-zinc-500'
-            }`}
+            className={`h-1.5 w-1.5 rounded-full ${isActive ? 'bg-emerald-500 shadow-[0_0_6px_#10b981]' : 'bg-zinc-400 dark:bg-zinc-500'
+              }`}
           />
           {isActive ? 'Active' : 'Inactive'}
         </span>

@@ -67,11 +67,11 @@ export default function BrandDetailsFeature({ slug }: BrandDetailsFeatureProps) 
       const targetKey = normalizeKey(decodedSlug);
       const matched = Array.isArray(allBrands)
         ? allBrands.find(
-            (b) =>
-              b.slug.toLowerCase() === decodedSlug.toLowerCase() ||
-              normalizeKey(b.slug) === targetKey ||
-              normalizeKey(b.name) === targetKey,
-          )
+          (b) =>
+            b.slug.toLowerCase() === decodedSlug.toLowerCase() ||
+            normalizeKey(b.slug) === targetKey ||
+            normalizeKey(b.name) === targetKey,
+        )
         : undefined;
 
       if (!matched) {
@@ -235,11 +235,10 @@ export default function BrandDetailsFeature({ slug }: BrandDetailsFeatureProps) 
           <button
             type="button"
             onClick={handleToggleStatus}
-            className={`cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors ${
-              isActive
-                ? 'border-amber-500/30 bg-amber-500/10 text-amber-600 hover:bg-amber-500/20 dark:text-amber-400'
-                : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 dark:text-emerald-400'
-            }`}
+            className={`cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors ${isActive
+              ? 'border-amber-500/30 bg-amber-500/10 text-amber-600 hover:bg-amber-500/20 dark:text-amber-400'
+              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 dark:text-emerald-400'
+              }`}
           >
             {isActive ? 'Set Inactive' : 'Set Active'}
           </button>
@@ -273,9 +272,8 @@ export default function BrandDetailsFeature({ slug }: BrandDetailsFeatureProps) 
         className="flex flex-col gap-5 rounded-2xl border border-black/5 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:p-6 dark:border-white/5 dark:bg-[#111111]"
       >
         <div
-          className={`relative flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl p-4 sm:h-32 sm:w-32 ${
-            isBlack ? 'bg-black dark:bg-white' : ''
-          }`}
+          className={`relative flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl p-4 sm:h-32 sm:w-32 ${isBlack ? 'bg-black dark:bg-white' : ''
+            }`}
           style={isBlack ? undefined : { backgroundColor: brand.color }}
         >
           {hasBgImage && brand.bgImage && (
@@ -303,20 +301,18 @@ export default function BrandDetailsFeature({ slug }: BrandDetailsFeatureProps) 
                 onError={() => {
                   setHasLogoError(true);
                 }}
-                className={`object-contain drop-shadow-sm ${
-                  hasBgImage
-                    ? 'brightness-0 invert'
-                    : isBlack
-                      ? 'brightness-0 invert dark:invert-0'
-                      : 'brightness-0 invert'
-                }`}
+                className={`object-contain drop-shadow-sm ${hasBgImage
+                  ? 'brightness-0 invert'
+                  : isBlack
+                    ? 'brightness-0 invert dark:invert-0'
+                    : 'brightness-0 invert'
+                  }`}
               />
             </div>
           ) : (
             <span
-              className={`relative z-10 text-center text-sm font-black tracking-wider uppercase ${
-                hasBgImage ? 'text-white' : isBlack ? 'text-white dark:text-black' : 'text-white'
-              }`}
+              className={`relative z-10 text-center text-sm font-black tracking-wider uppercase ${hasBgImage ? 'text-white' : isBlack ? 'text-white dark:text-black' : 'text-white'
+                }`}
             >
               {brand.name}
             </span>
@@ -329,16 +325,14 @@ export default function BrandDetailsFeature({ slug }: BrandDetailsFeatureProps) 
               {brand.name}
             </h1>
             <span
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wider uppercase ${
-                isActive
-                  ? 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400'
-                  : 'bg-zinc-500/10 text-zinc-500 dark:bg-zinc-500/15 dark:text-zinc-400'
-              }`}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wider uppercase ${isActive
+                ? 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400'
+                : 'bg-zinc-500/10 text-zinc-500 dark:bg-zinc-500/15 dark:text-zinc-400'
+                }`}
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  isActive ? 'bg-emerald-500' : 'bg-zinc-400 dark:bg-zinc-500'
-                }`}
+                className={`h-1.5 w-1.5 rounded-full ${isActive ? 'bg-emerald-500' : 'bg-zinc-400 dark:bg-zinc-500'
+                  }`}
               />
               {isActive ? 'Active' : 'Inactive'}
             </span>
