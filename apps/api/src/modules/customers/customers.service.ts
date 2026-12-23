@@ -6,13 +6,17 @@ import {
   PaymentStatus,
   UserRole,
 } from '@ff/database';
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, Optional } from '@nestjs/common';
 
 import { PrismaService } from '../../database/prisma.service';
+import { PromosService, type ValidatedPromoResult } from '../promos/promos.service';
 
 @Injectable()
 export class CustomersService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly promosService?: PromosService,
+  ) {}
 
   async getAllCustomers() {
     const users = await this.prisma.db.user.findMany({
@@ -311,6 +315,7 @@ export class CustomersService {
       quantity: number;
       paymentMethod: 'COD' | 'RAZORPAY' | 'STRIPE' | 'WALLET' | 'MANUAL';
       paymentStatus: 'PENDING' | 'SUCCESS' | 'FAILED';
+      promoCode?: string | null;
       manualPaymentNote?: string;
       addressId?: string;
       shippingAddress?: {
@@ -344,6 +349,18 @@ export class CustomersService {
     const orderNumber = generateBrandId('ORD');
     const lineTotal = details.price * details.quantity;
     const isManualPayment = details.paymentMethod === 'MANUAL';
+
+    // Validate promo code server-side for admin-created order (single code only)
+    let validatedPromo: ValidatedPromoResult | null = null;
+    if (details.promoCode && details.promoCode.trim().length > 0 && this.promosService) {
+      validatedPromo = await this.promosService.validatePromo(
+        details.promoCode,
+        lineTotal,
+        customerId,
+      );
+    }
+    const promoDiscount = validatedPromo ? validatedPromo.discountAmount : 0;
+    const finalTotal = Math.max(1, lineTotal - promoDiscount);
 
     const shippingAddress = await this.resolveOrderShippingAddress(customerId, user, {
       addressId: details.addressId,
@@ -410,7 +427,10 @@ export class CustomersService {
                 PaymentStatus.PENDING),
           paymentMethod: prismaPaymentMethod,
           totalAmount: lineTotal,
-          finalAmount: lineTotal,
+          discountAmount: promoDiscount,
+          promoCode: validatedPromo ? validatedPromo.code : null,
+          promoDiscount,
+          finalAmount: finalTotal,
           shippingAddress,
           items: {
             create: {
@@ -428,6 +448,18 @@ export class CustomersService {
           items: true,
         },
       });
+
+      if (validatedPromo) {
+        await tx.promoRedemption.create({
+          data: {
+            promoCodeId: validatedPromo.promoId,
+            userId: customerId,
+            orderId: order.id,
+            discountAmount: validatedPromo.discountAmount,
+            orderTotal: finalTotal,
+          },
+        });
+      }
 
       return {
         id: order.id,

@@ -13,6 +13,7 @@ import {
 import { PrismaService } from '../../database/prisma.service';
 import { MetricsCacheService } from '../metrics-cache/metrics-cache.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { PromosService, type ValidatedPromoResult } from '../promos/promos.service';
 import { ReferralsService } from '../referrals/referrals.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
@@ -29,6 +30,7 @@ export class OrdersService {
     private readonly razorpayService: RazorpayService,
     @Optional() private readonly metricsCache?: MetricsCacheService,
     @Optional() private readonly referralsService?: ReferralsService,
+    @Optional() private readonly promosService?: PromosService,
   ) {}
 
   async createOrder(userId: string, dto: CreateOrderDto) {
@@ -131,9 +133,16 @@ export class OrdersService {
         );
       }
     }
-    const discountAmount = 0;
+    // Server-side promo code validation (only one code allowed per order)
+    let validatedPromo: ValidatedPromoResult | null = null;
+    if (dto.promoCode && dto.promoCode.trim().length > 0 && this.promosService) {
+      validatedPromo = await this.promosService.validatePromo(dto.promoCode, totalAmount, userId);
+    }
+
+    const promoDiscount = validatedPromo ? validatedPromo.discountAmount : 0;
+    const discountAmount = promoDiscount;
     const shippingFees = isCod ? 200 : 0; // Free delivery for online UPI / prepay
-    const finalAmount = totalAmount - discountAmount + shippingFees;
+    const finalAmount = Math.max(1, totalAmount - discountAmount + shippingFees);
 
     this.logger.log(
       `[OrdersService] Totals calculated: subtotal=₹${totalAmount}, shipping=₹${shippingFees}, discount=₹${discountAmount}, finalAmount=₹${finalAmount}`,
@@ -308,6 +317,8 @@ export class OrdersService {
         razorpayOrderId: rzpOrder.id,
         totalAmount,
         discountAmount,
+        promoCode: validatedPromo ? validatedPromo.code : null,
+        promoDiscount,
         shippingFees,
         finalAmount,
         advanceAmount,
@@ -323,6 +334,22 @@ export class OrdersService {
           items: true,
         },
       });
+
+      if (validatedPromo && this.promosService) {
+        try {
+          await this.promosService.recordRedemption({
+            promoCodeId: validatedPromo.promoId,
+            userId,
+            orderId: order.id,
+            discountAmount: validatedPromo.discountAmount,
+            orderTotal: finalAmount,
+          });
+        } catch (redemptionErr: any) {
+          this.logger.error(
+            `[OrdersService] Failed to record promo redemption for ${order.id}: ${redemptionErr.message}`,
+          );
+        }
+      }
 
       this.logger.log(
         `[OrdersService] Step 5: DB Order created with Razorpay Order ID: ${rzpOrder.id}. Cart items retained until payment verification.`,
