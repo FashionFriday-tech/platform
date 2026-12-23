@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 
 import { fetchProducts } from '@/features/products/services/api';
 import { type Product } from '@/features/products/types';
+import { type PromoCodeItem } from '@/features/promos/types';
 import { usePincodeLookup } from '@/hooks/usePincodeLookup';
 import { fetcher } from '@/lib/api-client';
 import { formatColorLabel } from '@/lib/format-color';
@@ -136,7 +137,34 @@ export function CreateCustomerOrderModal({
   >('MANUAL');
   const [paymentStatus, setPaymentStatus] = useState<'PENDING' | 'SUCCESS' | 'FAILED'>('SUCCESS');
   const [manualPaymentNote, setManualPaymentNote] = useState('WhatsApp UPI');
+  const [availablePromos, setAvailablePromos] = useState<PromoCodeItem[]>([]);
+  const [selectedPromoCode, setSelectedPromoCode] = useState<string>('');
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+    setSelectedPromoCode('');
+    void fetcher<PromoCodeItem[]>('/admin/promos')
+      .then((list) => {
+        if (!Array.isArray(list)) {
+          return;
+        }
+        const now = Date.now();
+        const eligible = list.filter((p) => {
+          if (!p.isActive) return false;
+          if (p.startsAt && new Date(p.startsAt).getTime() > now) return false;
+          if (p.expiresAt && new Date(p.expiresAt).getTime() < now) return false;
+          if (p.usageLimit && p.stats.totalUses >= p.usageLimit) return false;
+          return true;
+        });
+        setAvailablePromos(eligible);
+      })
+      .catch(() => {
+        setAvailablePromos([]);
+      });
+  }, [isOpen]);
 
   const loadInitialProducts = async () => {
     setIsSearching(true);
@@ -344,6 +372,7 @@ export function CreateCustomerOrderModal({
           quantity,
           paymentMethod,
           paymentStatus,
+          ...(selectedPromoCode ? { promoCode: selectedPromoCode } : {}),
           ...(paymentMethod === 'MANUAL' && manualPaymentNote.trim()
             ? { manualPaymentNote: manualPaymentNote.trim() }
             : {}),
@@ -409,6 +438,24 @@ export function CreateCustomerOrderModal({
 
   const unitPrice = selectedProduct?.sellingPrice ?? 0;
   const totalPrice = unitPrice * quantity;
+  const selectedPromo = availablePromos.find((p) => p.code === selectedPromoCode) || null;
+  const isPromoMinMet = selectedPromo ? totalPrice >= (selectedPromo.minOrderAmount || 0) : false;
+  const calculatedPromoDiscount = (() => {
+    if (!selectedPromo || !isPromoMinMet || totalPrice <= 0) {
+      return 0;
+    }
+    let raw = 0;
+    if (selectedPromo.discountType === 'PERCENTAGE') {
+      raw = Math.round((totalPrice * selectedPromo.discountValue) / 100);
+      if (selectedPromo.maxDiscount && selectedPromo.maxDiscount > 0) {
+        raw = Math.min(raw, Math.round(selectedPromo.maxDiscount));
+      }
+    } else {
+      raw = Math.round(selectedPromo.discountValue);
+    }
+    return Math.min(raw, Math.max(0, Math.floor(totalPrice) - 1));
+  })();
+  const finalPriceDue = Math.max(1, totalPrice - calculatedPromoDiscount);
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5">
@@ -1438,12 +1485,77 @@ export function CreateCustomerOrderModal({
                 </div>
               )}
 
+              {/* Promo Code Selection */}
+              <div className="rounded-2xl border border-black/10 bg-[#f8f9fa] p-4 dark:border-white/10 dark:bg-[#1a1a1a]">
+                <div className="mb-2 flex items-center justify-between">
+                  <label className="text-xs font-bold text-black/80 dark:text-white/80">
+                    Apply Promo Code (Optional)
+                  </label>
+                  {selectedPromoCode && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedPromoCode('');
+                      }}
+                      className="text-[11px] font-semibold text-red-500 hover:underline"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+                {availablePromos.length === 0 ? (
+                  <p className="text-[11px] text-black/45 dark:text-white/45">
+                    No active promo codes available.
+                  </p>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {availablePromos.map((promo) => {
+                      const isSelected = selectedPromoCode === promo.code;
+                      const minMet = totalPrice >= (promo.minOrderAmount || 0);
+                      return (
+                        <button
+                          key={promo.id}
+                          type="button"
+                          disabled={!minMet}
+                          onClick={() => {
+                            setSelectedPromoCode(isSelected ? '' : promo.code);
+                          }}
+                          className={`rounded-xl border px-3 py-2 text-left text-[11px] transition-all disabled:cursor-not-allowed disabled:opacity-45 ${
+                            isSelected
+                              ? 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                              : 'border-black/10 bg-white text-black hover:border-black/30 dark:border-white/10 dark:bg-[#111] dark:text-white dark:hover:border-white/30'
+                          }`}
+                        >
+                          <div className="font-mono font-black tracking-wider uppercase">
+                            {promo.code}
+                          </div>
+                          <div className="text-[10px] opacity-75">
+                            {promo.discountType === 'PERCENTAGE'
+                              ? `${promo.discountValue}% OFF`
+                              : `₹${promo.discountValue.toLocaleString('en-IN')} OFF`}
+                            {promo.minOrderAmount > 0
+                              ? ` · Min ₹${promo.minOrderAmount.toLocaleString('en-IN')}`
+                              : ''}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
               {/* Total Summary & Submission */}
               <div className="flex items-center justify-between rounded-2xl border border-black/10 bg-[#f8f9fa] p-5 dark:border-white/10 dark:bg-[#1a1a1a]">
                 <div>
                   <span className="text-xs text-black/50 dark:text-white/50">Total Amount Due</span>
+                  {calculatedPromoDiscount > 0 && (
+                    <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                      Subtotal ₹{totalPrice.toLocaleString('en-IN')} − Promo ({selectedPromoCode}) ₹
+                      {calculatedPromoDiscount.toLocaleString('en-IN')}
+                    </div>
+                  )}
                   <div className="text-2xl font-black text-black dark:text-white">
-                    ₹{totalPrice.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                    ₹{finalPriceDue.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </div>
                 </div>
 
