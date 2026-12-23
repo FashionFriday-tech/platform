@@ -463,12 +463,15 @@ export default function ProductPageMaster({
 
             <div className="border-border flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <span className="text-xl font-bold text-green-500">
-                  ₹{product.price.sellingPrice.toLocaleString()}
+                <span className="text-xl font-bold text-green-500" suppressHydrationWarning>
+                  ₹{product.price.sellingPrice.toLocaleString('en-IN')}
                 </span>
                 {product.price.ogPrice > product.price.sellingPrice && (
-                  <span className="text-foreground-muted text-lg line-through">
-                    ₹{product.price.ogPrice.toLocaleString()}
+                  <span
+                    className="text-foreground-muted text-lg line-through"
+                    suppressHydrationWarning
+                  >
+                    ₹{product.price.ogPrice.toLocaleString('en-IN')}
                   </span>
                 )}
                 {isSoldOut && (
