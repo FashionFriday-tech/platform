@@ -396,8 +396,56 @@ export function Header() {
           <Link
             href="/"
             aria-label="Fashion Friday Home"
-            className="flex h-11 min-w-11 items-center justify-center"
+            className="relative flex h-11 min-w-11 items-center justify-center"
           >
+            {/* Santa Cap worn on the top of FF logo with gentle wind sway */}
+            <style>{`
+              @keyframes santaCapSway {
+                0%, 100% { transform: rotate(-4deg) skewX(0deg); }
+                50% { transform: rotate(5deg) skewX(3deg); }
+              }
+              .santa-cap-top-sway {
+                transform-origin: 26px 32px;
+                animation: santaCapSway 3.6s ease-in-out infinite;
+              }
+            `}</style>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 64 44"
+              className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-6.5 w-10 -translate-x-[41%] drop-shadow-sm"
+            >
+              {/* Animated top cone + pom-pom swaying in the wind */}
+              <g className="santa-cap-top-sway">
+                {/* Red hat cone */}
+                <path
+                  d="M12 31 C16 12, 34 4, 52 15 C46 18, 42 22, 41 31 Z"
+                  fill="#dc2626"
+                />
+                {/* Hat highlight */}
+                <path
+                  d="M18 27 C22 14, 34 9, 44 14"
+                  fill="none"
+                  stroke="#ef4444"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  opacity="0.7"
+                />
+                {/* White pom-pom */}
+                <circle cx="54" cy="17" r="6" fill="#ffffff" stroke="#e5e7eb" strokeWidth="1" />
+              </g>
+              {/* Centered white fur brim resting across the top edge of the FF logo */}
+              <rect x="6" y="29" width="40" height="9.5" rx="4.75" fill="#ffffff" />
+              <rect
+                x="6"
+                y="29"
+                width="40"
+                height="9.5"
+                rx="4.75"
+                fill="none"
+                stroke="#e5e7eb"
+                strokeWidth="1"
+              />
+            </svg>
             <Image
               src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
               width={44}
