@@ -5,6 +5,8 @@ import { type Brand, type BrandCategory } from '@ff/schemas';
 import { ImageIcon } from '@ff/ui';
 import { AnimatePresence, motion } from 'motion/react';
 
+import { ImageCropModal } from '@/components/ui/ImageCropModal';
+
 interface AddBrandModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -30,6 +32,7 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
   const [bgImageUrl, setBgImageUrl] = useState('');
   const [bgFileToUpload, setBgFileToUpload] = useState<File | null>(null);
   const [bgPreviewUrl, setBgPreviewUrl] = useState<string | null>(null);
+  const [cropBgTarget, setCropBgTarget] = useState<File | string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [categories, setCategories] = useState<BrandCategory[]>([]);
   const [isActive, setIsActive] = useState(true);
@@ -88,6 +91,7 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
       setLogoUrl(initialData.logo);
       setBgImageUrl(initialData.bgImage || '');
       setBgFileToUpload(null);
+      setCropBgTarget(null);
 
       const categoryMap: Record<string, string> = {
         sneakers: 'footwear',
@@ -109,6 +113,7 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
       setFileToUpload(null);
       setBgImageUrl('');
       setBgFileToUpload(null);
+      setCropBgTarget(null);
       setCategories([]);
       setIsActive(true);
     }
@@ -240,6 +245,7 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
       setFileToUpload(null);
       setBgImageUrl('');
       setBgFileToUpload(null);
+      setCropBgTarget(null);
       setCategories([]);
       onClose();
     } catch (error) {
@@ -475,10 +481,11 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
                       type="file"
                       accept="image/*"
                       onChange={(e) => {
-                        if (e.target.files?.[0]) {
-                          setBgFileToUpload(e.target.files[0]);
-                          setBgImageUrl('');
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          setCropBgTarget(file);
                         }
+                        e.target.value = '';
                       }}
                       className="hidden"
                       id="brand-bg-upload"
@@ -494,8 +501,20 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
                       <button
                         type="button"
                         onClick={() => {
+                          setCropBgTarget(bgFileToUpload ?? safeBgImageUrl);
+                        }}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-black/10 bg-black/5 px-3 py-2 text-xs font-semibold text-black transition-colors hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+                      >
+                        Crop
+                      </button>
+                    )}
+                    {safeBgImageUrl && (
+                      <button
+                        type="button"
+                        onClick={() => {
                           setBgFileToUpload(null);
                           setBgImageUrl('');
+                          setCropBgTarget(null);
                         }}
                         className="cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500/10 dark:text-red-400"
                       >
@@ -511,33 +530,31 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
 
                 <label
                   htmlFor="brand-bg-upload"
-                  style={isBlackColor(color) ? undefined : { backgroundColor: color || undefined }}
-                  className={`relative flex aspect-[3/4] w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-black/20 dark:border-white/20 ${
-                    isBlackColor(color) ? 'bg-black dark:bg-zinc-900' : ''
-                  }`}
+                  className="relative flex h-[186px] w-[140px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-black/20 dark:border-white/20"
                 >
                   {safeBgImageUrl ? (
                     <>
                       <img
                         src={safeBgImageUrl}
                         alt="Background preview"
-                        className="h-full w-full object-cover"
+                        className="absolute inset-0 h-full w-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-black/35" />
                       {safeLogoUrl && !fileToUpload && (
-                        <div className="pointer-events-none relative z-10 flex h-12 w-24 items-center justify-center">
-                          <Image
-                            src={safeLogoUrl}
-                            alt="Logo overlay"
-                            fill
-                            unoptimized
-                            className="object-contain brightness-0 drop-shadow-sm invert"
-                          />
+                        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-4">
+                          <div className="relative h-14 w-full">
+                            <Image
+                              src={safeLogoUrl}
+                              alt="Logo overlay"
+                              fill
+                              unoptimized
+                              className="object-contain brightness-0 drop-shadow-sm invert"
+                            />
+                          </div>
                         </div>
                       )}
                     </>
                   ) : (
-                    <div className="flex flex-col items-center gap-1 px-2 text-center text-white/50">
+                    <div className="flex flex-col items-center gap-1 px-2 text-center text-black/40 dark:text-white/50">
                       <ImageIcon className="h-5 w-5 opacity-60" />
                       <span className="text-[10px] font-medium">No Bg Image</span>
                     </div>
@@ -628,6 +645,25 @@ export function AddBrandModal({ isOpen, onClose, onSave, initialData }: AddBrand
           </div>
         </motion.div>
       </div>
+      {cropBgTarget && (
+        <ImageCropModal
+          file={cropBgTarget}
+          aspectRatio={3 / 4}
+          aspectRatioLabel="3:4 Card"
+          title="Crop Background Image"
+          onCancel={() => {
+            setCropBgTarget(null);
+          }}
+          onCropComplete={(blob) => {
+            const croppedFile = new File([blob], `${name.trim() || 'brand'}-bg.png`, {
+              type: 'image/png',
+            });
+            setBgFileToUpload(croppedFile);
+            setBgImageUrl('');
+            setCropBgTarget(null);
+          }}
+        />
+      )}
     </AnimatePresence>
   );
 }
