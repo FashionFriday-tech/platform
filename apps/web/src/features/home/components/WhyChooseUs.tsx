@@ -83,14 +83,24 @@ const InfiniteColumn = ({
   );
 };
 
+let cachedWhatsappReviews: string[] | null = null;
+let inFlightWhatsappReviews: Promise<string[]> | null = null;
+
 // --- Main Section ---
 export default function SplitFeatureSection({ initialReviews }: { initialReviews?: any[] }) {
-  const [reviews, setReviews] = useState<string[]>(
+  const initialUrls =
     initialReviews && initialReviews.length > 0
       ? initialReviews.slice(0, 20).map((r) => r.imageUrl)
-      : [],
+      : null;
+
+  if (initialUrls && initialUrls.length > 0) {
+    cachedWhatsappReviews = initialUrls;
+  }
+
+  const [reviews, setReviews] = useState<string[]>(initialUrls ?? cachedWhatsappReviews ?? []);
+  const [isMounted, setIsMounted] = useState(
+    Boolean(initialUrls?.length || cachedWhatsappReviews?.length),
   );
-  const [isMounted, setIsMounted] = useState(!!initialReviews && initialReviews.length > 0);
   const [isHydrated, setIsHydrated] = useState(false);
   const [isInView, setIsInView] = useState(true);
   const [activeReviewIndex, setActiveReviewIndex] = useState<number | null>(null);
@@ -114,23 +124,50 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
     setIsMounted(true);
     setIsHydrated(true);
     if (initialReviews && initialReviews.length > 0) {
-      setReviews(initialReviews.slice(0, 20).map((r) => r.imageUrl));
+      const urls = initialReviews.slice(0, 20).map((r) => r.imageUrl);
+      cachedWhatsappReviews = urls;
+      setReviews(urls);
       return;
     }
+    if (cachedWhatsappReviews && cachedWhatsappReviews.length > 0) {
+      setReviews(cachedWhatsappReviews);
+      return;
+    }
+    let active = true;
     const loadReviews = async () => {
       try {
-        const data = await fetcher<any[]>('/whatsapp-reviews?limit=20');
-        if (Array.isArray(data) && data.length > 0) {
-          setReviews(data.slice(0, 20).map((r) => r.imageUrl));
-          return;
+        if (!inFlightWhatsappReviews) {
+          inFlightWhatsappReviews = fetcher<any[]>('/whatsapp-reviews?limit=20')
+            .then((data) => {
+              const urls =
+                Array.isArray(data) && data.length > 0
+                  ? data.slice(0, 20).map((r) => r.imageUrl)
+                  : FALLBACK_REVIEWS.slice(0, 20);
+              cachedWhatsappReviews = urls;
+              return urls;
+            })
+            .catch((err: unknown) => {
+              console.error('Failed to load dynamic reviews:', err);
+              return FALLBACK_REVIEWS.slice(0, 20);
+            })
+            .finally(() => {
+              inFlightWhatsappReviews = null;
+            });
         }
-        setReviews(FALLBACK_REVIEWS.slice(0, 20));
-      } catch (err: unknown) {
-        console.error('Failed to load dynamic reviews:', err);
-        setReviews(FALLBACK_REVIEWS.slice(0, 20));
+        const urls = await inFlightWhatsappReviews;
+        if (active) {
+          setReviews(urls);
+        }
+      } catch {
+        if (active) {
+          setReviews(FALLBACK_REVIEWS.slice(0, 20));
+        }
       }
     };
     void loadReviews();
+    return () => {
+      active = false;
+    };
   }, [initialReviews]);
 
   const handleSelectImage = useCallback(
