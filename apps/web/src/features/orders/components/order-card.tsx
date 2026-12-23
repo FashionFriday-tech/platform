@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import {
   CalendarIcon,
@@ -11,6 +12,7 @@ import {
   MapPinIcon,
   PackageIcon,
   RefreshCcwIcon,
+  StarIcon,
   TruckIcon,
 } from '@ff/ui';
 import { toast } from 'sonner';
@@ -411,6 +413,30 @@ export function OrderCard({ order, item }: OrderCardProps) {
           </div>
         </div>
       </div>
+
+      {/* Post-Delivery Review Request */}
+      {isDelivered && (item.productSlug || item.slug || item.productId) && (
+        <div className="mb-5 flex items-center justify-between gap-3 border border-amber-500/30 bg-amber-500/5 p-3.5">
+          <div className="min-w-0">
+            <p className="flex items-center gap-1.5 text-xs font-black tracking-wide text-amber-600 uppercase dark:text-amber-400">
+              <StarIcon size={13} className="fill-amber-500 text-amber-500" />
+              Share Your Review
+            </p>
+            <p className="text-foreground-muted mt-0.5 text-[11px]">
+              Love your order? Rate this product and help other shoppers.
+            </p>
+          </div>
+          <Link
+            href={`/product/${encodeURIComponent(item.productSlug || item.slug || item.productId || '')}#review-section`}
+            className="bg-foreground text-background inline-flex shrink-0 -skew-x-[12deg] items-center gap-1 px-3.5 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95"
+          >
+            <span className="flex skew-x-[12deg] items-center gap-1">
+              Review
+              <ChevronRightIcon size={12} />
+            </span>
+          </Link>
+        </div>
+      )}
 
       {/* Footer */}
       <div className="border-border mt-auto flex items-center justify-between border-t pt-5">

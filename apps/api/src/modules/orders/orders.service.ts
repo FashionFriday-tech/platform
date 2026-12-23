@@ -1464,7 +1464,7 @@ export class OrdersService {
   }
 
   async findUserOrders(userId: string) {
-    return this.prisma.db.order.findMany({
+    const orders = await this.prisma.db.order.findMany({
       where: {
         userId,
         NOT: {
@@ -1474,6 +1474,26 @@ export class OrdersService {
       orderBy: { createdAt: 'desc' },
       include: { items: true },
     });
+
+    const productIds = Array.from(
+      new Set(orders.flatMap((o) => o.items.map((i) => i.productId).filter(Boolean))),
+    );
+    const products =
+      productIds.length > 0
+        ? await this.prisma.db.product.findMany({
+            where: { id: { in: productIds } },
+            select: { id: true, slug: true },
+          })
+        : [];
+    const slugMap = new Map(products.map((p) => [p.id, p.slug]));
+
+    return orders.map((order) => ({
+      ...order,
+      items: order.items.map((item) => ({
+        ...item,
+        productSlug: slugMap.get(item.productId) || null,
+      })),
+    }));
   }
 
   async trackGuestOrder(orderNumber: string, phone: string) {
