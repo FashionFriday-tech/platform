@@ -195,8 +195,10 @@ export function OrderReviewStep() {
                 </div>
                 {pricing.discount > 0 && (
                   <div className="flex justify-between text-xs font-bold tracking-widest text-emerald-400 uppercase">
-                    <span>Discount</span>
-                    <span>-₹{pricing.discount.toLocaleString()}</span>
+                    <span>
+                      {pricing.promoCode ? `Discount (${pricing.promoCode})` : 'Discount'}
+                    </span>
+                    <span>-₹{pricing.discount.toLocaleString('en-IN')}</span>
                   </div>
                 )}
                 <div className="bg-background/10 my-4 h-px w-full" />

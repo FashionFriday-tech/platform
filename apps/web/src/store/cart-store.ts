@@ -55,6 +55,8 @@ export function consolidateCartItems(items: CartItem[]): CartItem[] {
 interface CartState {
   items: CartItem[];
   buyNowItem: CartItem | null;
+  promoCode: string | null;
+  promoDiscount: number;
   loading: boolean;
   isInitialized: boolean;
 
@@ -69,6 +71,8 @@ interface CartState {
   ) => Promise<void>;
   clearCart: (isAuthenticated?: boolean) => Promise<void>;
   setBuyNowItem: (item: CartItem | null) => void;
+  setPromo: (code: string | null, discount: number) => void;
+  clearPromo: () => void;
   syncWithServer: (isAuthenticated?: boolean) => Promise<void>;
 }
 
@@ -77,8 +81,18 @@ export const useCartStore = create<CartState>()(
     (set, get) => ({
       items: [],
       buyNowItem: null,
+      promoCode: null,
+      promoDiscount: 0,
       loading: false,
       isInitialized: false,
+
+      setPromo: (code: string | null, discount: number) => {
+        set({ promoCode: code ? code.trim().toUpperCase() : null, promoDiscount: Math.max(0, discount) });
+      },
+
+      clearPromo: () => {
+        set({ promoCode: null, promoDiscount: 0 });
+      },
 
       setBuyNowItem: (item: CartItem | null) => {
         set({ buyNowItem: item });
@@ -337,7 +351,11 @@ export const useCartStore = create<CartState>()(
     }),
     {
       name: 'ff_cart_storage',
-      partialize: (state) => ({ items: consolidateCartItems(state.items) }),
+      partialize: (state) => ({
+        items: consolidateCartItems(state.items),
+        promoCode: state.promoCode,
+        promoDiscount: state.promoDiscount,
+      }),
       onRehydrateStorage: () => (state) => {
         if (state && Array.isArray(state.items)) {
           state.items = consolidateCartItems(state.items);

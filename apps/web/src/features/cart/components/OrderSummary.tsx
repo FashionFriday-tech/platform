@@ -7,44 +7,64 @@ import { ArrowRightIcon, ChevronUpIcon, CloseIcon, ShieldCheckIcon, TagIcon } fr
 import { AnimatePresence, motion } from 'motion/react';
 import { toast } from 'sonner';
 
+import { fetcher } from '@/lib/api-client';
+import { useCartStore } from '@/store/cart-store';
+
 import { useCart } from '../hooks/use-cart';
 
 export function OrderSummary() {
   const { totals, itemCount, hasItems, isMounted } = useCart();
-  const [promoCode, setPromoCode] = useState('');
-  const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
-  const [promoDiscount, setPromoDiscount] = useState(0);
+  const appliedPromo = useCartStore((state) => state.promoCode);
+  const promoDiscount = useCartStore((state) => state.promoDiscount);
+  const setPromo = useCartStore((state) => state.setPromo);
+  const clearPromo = useCartStore((state) => state.clearPromo);
+  const [promoCode, setPromoCode] = useState(appliedPromo || '');
+  const [isApplyingPromo, setIsApplyingPromo] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
   const subtotal = totals.subtotal;
   const standardDiscount = totals.discount;
   const shipping = totals.shipping;
 
-  const total = Math.max(0, subtotal - promoDiscount + shipping);
+  const effectivePromoDiscount = appliedPromo
+    ? Math.min(promoDiscount, Math.max(0, subtotal - 1))
+    : 0;
+  const total = Math.max(0, subtotal - effectivePromoDiscount + shipping);
 
-  const handleApplyPromo = () => {
+  const handleApplyPromo = async () => {
     const code = promoCode.trim().toUpperCase();
     if (!code) {
       return;
     }
 
-    if (code === 'WELCOME10') {
-      const discountAmount = Math.round(subtotal * 0.1);
-      setPromoDiscount(discountAmount);
-      setAppliedPromo('WELCOME10');
-      toast.success('Promo code WELCOME10 applied (10% OFF)!');
-    } else if (code === 'FF500' && subtotal >= 2000) {
-      setPromoDiscount(500);
-      setAppliedPromo('FF500');
-      toast.success('Promo code FF500 applied (₹500 OFF)!');
-    } else {
-      toast.error('Invalid or expired promo code');
+    setIsApplyingPromo(true);
+    try {
+      const res = await fetcher<{
+        valid: boolean;
+        code: string;
+        discountAmount: number;
+      }>('/promos/validate', {
+        method: 'POST',
+        body: JSON.stringify({ code, subtotal }),
+      });
+
+      if (res?.valid) {
+        setPromo(res.code, res.discountAmount);
+        setPromoCode(res.code);
+        toast.success(
+          `Promo code ${res.code} applied (₹${res.discountAmount.toLocaleString('en-IN')} OFF)!`,
+        );
+      }
+    } catch (err) {
+      clearPromo();
+      toast.error(err instanceof Error ? err.message : 'Invalid or expired promo code');
+    } finally {
+      setIsApplyingPromo(false);
     }
   };
 
   const handleRemovePromo = () => {
-    setAppliedPromo(null);
-    setPromoDiscount(0);
+    clearPromo();
     setPromoCode('');
     toast.info('Promo code removed');
   };
@@ -163,20 +183,22 @@ export function OrderSummary() {
           }}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
-              handleApplyPromo();
+              void handleApplyPromo();
             }
           }}
           placeholder="ENTER PROMO CODE"
-          className="text-foreground placeholder:text-foreground-subtle/50 w-full skew-x-[12deg] bg-transparent py-3.5 pr-24 pl-12 text-xs font-black tracking-widest uppercase focus:outline-none"
+          disabled={isApplyingPromo}
+          className="text-foreground placeholder:text-foreground-subtle/50 w-full skew-x-[12deg] bg-transparent py-3.5 pr-24 pl-12 text-xs font-black tracking-widest uppercase focus:outline-none disabled:opacity-50"
         />
         <button
           type="button"
           onClick={() => {
-            handleApplyPromo();
+            void handleApplyPromo();
           }}
-          className="bg-foreground text-background absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95"
+          disabled={!promoCode.trim() || isApplyingPromo}
+          className="bg-foreground text-background absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95 disabled:opacity-50"
         >
-          <span className="block skew-x-[12deg]">Apply</span>
+          <span className="block skew-x-[12deg]">{isApplyingPromo ? '...' : 'Apply'}</span>
         </button>
       </div>
 

@@ -176,6 +176,9 @@ export function useCheckoutReview() {
     toast.success(`Delivering to ${selected.recipientName}`);
   }, []);
 
+  const promoCode = useCartStore((state) => state.promoCode);
+  const promoDiscount = useCartStore((state) => state.promoDiscount);
+
   const pricing = useMemo(() => {
     if (isBuyNowMode && buyNowItem) {
       const price = buyNowItem.product?.sellingPrice ?? 0;
@@ -183,21 +186,31 @@ export function useCheckoutReview() {
       const qty = buyNowItem.quantity || 1;
       const subtotal = price * qty;
       const originalSubtotal = ogPrice * qty;
-      const discount = Math.max(0, originalSubtotal - subtotal);
+      const appliedPromoDiscount = promoCode
+        ? Math.min(promoDiscount, Math.max(0, subtotal - 1))
+        : 0;
+      const discount = Math.max(0, originalSubtotal - subtotal) + appliedPromoDiscount;
       return {
         subtotal,
         discount,
-        total: subtotal,
+        promoCode,
+        promoDiscount: appliedPromoDiscount,
+        total: Math.max(1, subtotal - appliedPromoDiscount),
         itemCount: 1,
       };
     }
+    const appliedPromoDiscount = promoCode
+      ? Math.min(promoDiscount, Math.max(0, totals.subtotal - 1))
+      : 0;
     return {
       subtotal: totals.subtotal,
-      discount: totals.discount,
-      total: totals.total,
+      discount: totals.discount + appliedPromoDiscount,
+      promoCode,
+      promoDiscount: appliedPromoDiscount,
+      total: Math.max(1, totals.total - appliedPromoDiscount),
       itemCount: totals.itemCount,
     };
-  }, [isBuyNowMode, buyNowItem, totals]);
+  }, [isBuyNowMode, buyNowItem, totals, promoCode, promoDiscount]);
 
   /**
    * Save address from drawer:

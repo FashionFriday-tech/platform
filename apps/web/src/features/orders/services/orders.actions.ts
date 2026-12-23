@@ -112,6 +112,7 @@ async function fetchWithAuth(
 export interface CreateOrderPayload {
   paymentMethod: 'COD' | 'STRIPE' | 'RAZORPAY';
   addressId?: string;
+  promoCode?: string | null;
   token?: string;
   shippingAddress?: {
     id?: string;
