@@ -171,6 +171,7 @@ export class AdminProductsService {
 
     try {
       const result = await this.productsRepository.create(data);
+      await this.autoActivateBrands(result.brand);
       this.triggerProductAndCategoryRevalidation(result);
       return result;
     } catch (error) {
@@ -818,6 +819,7 @@ export class AdminProductsService {
     }
 
     const result = await this.productsRepository.update(id, data);
+    await this.autoActivateBrands(result.brand);
     try {
       this.triggerProductAndCategoryRevalidation(result);
       if (existingProduct?.slug && existingProduct.slug !== result.slug) {
@@ -860,6 +862,45 @@ export class AdminProductsService {
     this.triggerProductAndCategoryRevalidation(result);
 
     return result;
+  }
+
+  private async autoActivateBrands(brandNames?: string[]) {
+    if (!Array.isArray(brandNames) || brandNames.length === 0) {
+      return;
+    }
+    const cleanNames = brandNames.map((b) => String(b || '').trim()).filter(Boolean);
+    if (cleanNames.length === 0) {
+      return;
+    }
+
+    try {
+      const orConditions = cleanNames.flatMap((name) => {
+        const slug = name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)+/g, '');
+        return [
+          { name: { equals: name, mode: 'insensitive' as const } },
+          ...(slug ? [{ slug: { equals: slug, mode: 'insensitive' as const } }] : []),
+        ];
+      });
+
+      const updated = await this.prisma.db.brand.updateMany({
+        where: {
+          isActive: false,
+          OR: orConditions,
+        },
+        data: {
+          isActive: true,
+        },
+      });
+
+      if (updated.count > 0) {
+        void triggerRevalidation('brands', '/brands');
+      }
+    } catch (err) {
+      console.warn('[AdminProductsService] Failed to auto-activate brand(s):', err);
+    }
   }
 
   private triggerProductAndCategoryRevalidation(product: any) {
