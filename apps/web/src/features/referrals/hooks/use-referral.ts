@@ -5,6 +5,7 @@ import { ClockIcon, UsersIcon, WalletIcon } from '@ff/ui';
 
 import { fetcher } from '@/lib/api-client';
 
+import { fetchMyReferralsAction } from '../services/referrals.actions';
 import {
   type MyReferralsApiResponse,
   type ReferralMetric,
@@ -18,13 +19,39 @@ export function useReferral() {
   const [data, setData] = useState<MyReferralsApiResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isUnauthorized, setIsUnauthorized] = useState(false);
 
   const loadReferrals = useCallback(async () => {
     setIsLoading(true);
     setError(null);
+    setIsUnauthorized(false);
     try {
-      const res = await fetcher<MyReferralsApiResponse>('/referrals/me');
-      setData(res);
+      // Try server action first so HttpOnly auth cookies on the web origin are used
+      const actionRes = await fetchMyReferralsAction();
+      if (actionRes.success) {
+        setData(actionRes.data);
+        return;
+      }
+
+      // Fallback to client fetch (supports localStorage Bearer token or cross-origin cookie)
+      try {
+        const clientRes = await fetcher<MyReferralsApiResponse>('/referrals/me', {
+          cache: 'no-store',
+        });
+        setData(clientRes);
+        return;
+      } catch (clientErr) {
+        const status = actionRes.status;
+        if (status === 401) {
+          setIsUnauthorized(true);
+          setError('Please sign in to view your referrals.');
+        } else {
+          setError(
+            actionRes.error ||
+              (clientErr instanceof Error ? clientErr.message : 'Failed to load referrals'),
+          );
+        }
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load referrals');
     } finally {
@@ -135,6 +162,7 @@ export function useReferral() {
     copied,
     isLoading,
     error,
+    isUnauthorized,
     reload: loadReferrals,
     sortCriteria,
     setSortCriteria,

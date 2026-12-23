@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 
 import {
   ArrowDownLeftIcon,
@@ -18,7 +19,69 @@ import { useWallet } from '../hooks/use-wallet';
 import { SubWalletCard } from './sub-wallet-card';
 
 export function WalletPage() {
-  const { filter, setFilter, totals, sortedLedger } = useWallet();
+  const {
+    filter,
+    setFilter,
+    totals,
+    sortedLedger,
+    lastSyncedLabel,
+    isLoading,
+    error,
+    isUnauthorized,
+    reload,
+  } = useWallet();
+
+  if (isLoading) {
+    return (
+      <div className="bg-background text-foreground min-h-screen px-4 py-10 md:px-8">
+        <main className="mx-auto max-w-5xl space-y-8 md:pt-20">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
+            <div className="bg-foreground/5 aspect-5/4 animate-pulse rounded-4xl" />
+            <div className="space-y-6">
+              <div className="bg-foreground/5 h-24 animate-pulse rounded-3xl" />
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-foreground/5 h-20 animate-pulse rounded-4xl" />
+                <div className="bg-foreground/5 h-20 animate-pulse rounded-4xl" />
+              </div>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <div className="bg-foreground/5 h-72 animate-pulse rounded-[3.5rem]" />
+            <div className="bg-foreground/5 h-72 animate-pulse rounded-[3.5rem]" />
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="bg-background text-foreground min-h-screen px-4 py-10 md:px-8">
+        <main className="mx-auto max-w-4xl md:pt-20">
+          <div className="border-border rounded-3xl border p-8 text-center">
+            <p className="text-sm font-bold opacity-70">{error}</p>
+            {isUnauthorized ? (
+              <Link
+                href="/login?next=/account/wallet"
+                className="bg-foreground text-background mt-4 inline-block rounded-xl px-5 py-2 text-xs font-black tracking-widest uppercase"
+              >
+                Sign In
+              </Link>
+            ) : (
+              <button
+                onClick={() => {
+                  void reload();
+                }}
+                className="bg-foreground text-background mt-4 rounded-xl px-5 py-2 text-xs font-black tracking-widest uppercase"
+              >
+                Retry
+              </button>
+            )}
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-background text-foreground min-h-screen transition-colors duration-500">
@@ -104,7 +167,7 @@ export function WalletPage() {
                     Last Sync
                   </p>
                   <p className="text-foreground text-xs font-black tracking-tight uppercase italic">
-                    Live
+                    {lastSyncedLabel}
                   </p>
                 </div>
               </div>
@@ -117,7 +180,7 @@ export function WalletPage() {
         <div className="grid grid-cols-1 gap-16 md:grid-cols-2">
           <SubWalletCard
             label="Refund Wallet"
-            value={`₹${totals.refundBalance}`}
+            value={`₹${totals.refundBalance.toLocaleString('en-IN')}`}
             icon={<RefreshCcwIcon size={20} />}
             description="Verified returns. Fully usable for your next order."
             action="Details"
@@ -125,7 +188,7 @@ export function WalletPage() {
           />
           <SubWalletCard
             label="Reward Wallet"
-            value={`₹${totals.rewardWallet}`}
+            value={`₹${totals.rewardWallet.toLocaleString('en-IN')}`}
             icon={<TicketPercentIcon size={20} />}
             description="Referrals & Giftcards. Auto-applies 5% on orders."
             action="Details"
@@ -162,60 +225,68 @@ export function WalletPage() {
           </div>
 
           <div className="bg-background border-border divide-border/30 divide-y overflow-hidden rounded-[3rem] border shadow-sm">
-            <AnimatePresence mode="popLayout">
-              {sortedLedger.map((tx) => (
-                <motion.div
-                  layout
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  key={tx.id}
-                  className="hover:bg-foreground/5 group flex cursor-pointer items-center justify-between p-4 transition-all md:px-12"
-                >
-                  <div className="flex items-center gap-4">
-                    <div
-                      className={cn(
-                        'flex h-14 w-14 shrink-0 items-center justify-center rounded-3xl transition-transform group-hover:scale-110',
-                        tx.amount > 0
-                          ? 'bg-emerald-500/10 text-emerald-500'
-                          : 'bg-red-400/10 text-red-400',
-                      )}
-                    >
-                      {tx.amount > 0 ? (
-                        <ArrowDownLeftIcon size={22} />
-                      ) : (
-                        <ArrowUpRightIcon size={22} />
-                      )}
-                    </div>
-                    <div>
-                      <h4 className="text-base font-black tracking-tight uppercase italic">
-                        {tx.description}
-                      </h4>
-                      <div className="mt-2 flex items-center gap-4">
-                        <span className="text-[9px] font-bold tracking-widest uppercase opacity-30">
-                          {tx.date}
-                        </span>
-                        <span className="bg-foreground/5 rounded-md px-2 py-0.5 text-[7px] font-black tracking-widest uppercase opacity-50">
-                          Ref: {tx.id}
-                        </span>
+            {sortedLedger.length === 0 ? (
+              <div className="p-12 text-center">
+                <p className="text-xs font-black tracking-widest uppercase opacity-40">
+                  No wallet transactions yet
+                </p>
+              </div>
+            ) : (
+              <AnimatePresence mode="popLayout">
+                {sortedLedger.map((tx) => (
+                  <motion.div
+                    layout
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    key={tx.id}
+                    className="hover:bg-foreground/5 group flex cursor-pointer items-center justify-between p-4 transition-all md:px-12"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div
+                        className={cn(
+                          'flex h-14 w-14 shrink-0 items-center justify-center rounded-3xl transition-transform group-hover:scale-110',
+                          tx.amount > 0
+                            ? 'bg-emerald-500/10 text-emerald-500'
+                            : 'bg-red-400/10 text-red-400',
+                        )}
+                      >
+                        {tx.amount > 0 ? (
+                          <ArrowDownLeftIcon size={22} />
+                        ) : (
+                          <ArrowUpRightIcon size={22} />
+                        )}
+                      </div>
+                      <div>
+                        <h4 className="text-base font-black tracking-tight uppercase italic">
+                          {tx.description}
+                        </h4>
+                        <div className="mt-2 flex items-center gap-4">
+                          <span className="text-[9px] font-bold tracking-widest uppercase opacity-30">
+                            {tx.date}
+                          </span>
+                          <span className="bg-foreground/5 rounded-md px-2 py-0.5 text-[7px] font-black tracking-widest uppercase opacity-50">
+                            Ref: {(tx.referenceId || tx.id).slice(0, 12)}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div className="text-right">
-                    <p
-                      className={cn(
-                        'text-lg font-black tracking-tighter whitespace-nowrap italic',
-                        tx.amount > 0 ? 'text-emerald-500' : 'text-red-400',
-                      )}
-                    >
-                      ₹{Math.abs(tx.amount).toLocaleString()}
-                    </p>
-                    <p className="mt-1 text-[8px] font-black tracking-widest uppercase italic opacity-20">
-                      {tx.type}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
+                    <div className="text-right">
+                      <p
+                        className={cn(
+                          'text-lg font-black tracking-tighter whitespace-nowrap italic',
+                          tx.amount > 0 ? 'text-emerald-500' : 'text-red-400',
+                        )}
+                      >
+                        {tx.amount > 0 ? '+' : '-'}₹{Math.abs(tx.amount).toLocaleString('en-IN')}
+                      </p>
+                      <p className="mt-1 text-[8px] font-black tracking-widest uppercase italic opacity-20">
+                        {tx.type}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            )}
           </div>
         </div>
       </section>

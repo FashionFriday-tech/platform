@@ -1,61 +1,81 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import type { Transaction, TransactionType } from '../types';
+import { fetcher } from '@/lib/api-client';
+
+import { fetchMyWalletAction } from '../services/wallet.actions';
+import type { MyWalletApiResponse, Transaction, TransactionType, WalletTotals } from '../types';
+
+const EMPTY_TOTALS: WalletTotals = {
+  total: 0,
+  rewardWallet: 0,
+  refundBalance: 0,
+};
 
 export function useWallet() {
   const [filter, setFilter] = useState<'all' | TransactionType>('all');
+  const [data, setData] = useState<MyWalletApiResponse | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [isUnauthorized, setIsUnauthorized] = useState(false);
 
-  const totals = useMemo(
-    () => ({
-      total: 3199,
-      rewardWallet: 700,
-      refundBalance: 2499,
-    }),
-    [],
-  );
+  const loadWallet = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
+    setIsUnauthorized(false);
+    try {
+      // Try server action first so HttpOnly auth cookies on the web origin are used
+      const actionRes = await fetchMyWalletAction();
+      if (actionRes.success) {
+        setData(actionRes.data);
+        return;
+      }
 
-  const transactions: Transaction[] = useMemo(
-    () => [
-      {
-        id: 'TX101',
-        type: 'reward',
-        amount: 100,
-        date: '26 Jan 2026',
-        status: 'completed',
-        description: 'Referral Reward: fredy S.',
-        timestamp: 1737885600000,
-      },
-      {
-        id: 'TX102',
-        type: 'refund',
-        amount: 2499,
-        date: '24 Jan 2026',
-        status: 'completed',
-        description: 'Refund: Order #FF9021',
-        timestamp: 1737712800000,
-      },
-      {
-        id: 'TX103',
-        type: 'reward',
-        amount: 500,
-        date: '23 Jan 2026',
-        status: 'completed',
-        description: 'Gift Card: BDAY500',
-        timestamp: 1737626400000,
-      },
-      {
-        id: 'TX104',
-        type: 'purchase',
-        amount: -1200,
-        date: '22 Jan 2026',
-        status: 'completed',
-        description: 'Payment for Shoes',
-        timestamp: 1737540000000,
-      },
-    ],
-    [],
-  );
+      // Fallback to client fetch (supports localStorage Bearer token or cross-origin cookie)
+      try {
+        const clientRes = await fetcher<MyWalletApiResponse>('/wallet/me', {
+          cache: 'no-store',
+        });
+        setData(clientRes);
+        return;
+      } catch (clientErr) {
+        if (actionRes.status === 401) {
+          setIsUnauthorized(true);
+          setError('Please sign in to view your wallet.');
+        } else {
+          setError(
+            actionRes.error ||
+              (clientErr instanceof Error ? clientErr.message : 'Failed to load wallet'),
+          );
+        }
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load wallet');
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadWallet();
+  }, [loadWallet]);
+
+  const totals: WalletTotals = useMemo(() => data?.totals ?? EMPTY_TOTALS, [data]);
+  const transactions: Transaction[] = useMemo(() => data?.transactions ?? [], [data]);
+
+  const lastSyncedLabel = useMemo(() => {
+    if (!data?.updatedAt) {
+      return 'Live';
+    }
+    const d = new Date(data.updatedAt);
+    if (Number.isNaN(d.getTime())) {
+      return 'Live';
+    }
+    return d.toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+    });
+  }, [data?.updatedAt]);
 
   const sortedLedger = useMemo(() => {
     return transactions
@@ -69,5 +89,10 @@ export function useWallet() {
     totals,
     transactions,
     sortedLedger,
+    lastSyncedLabel,
+    isLoading,
+    error,
+    isUnauthorized,
+    reload: loadWallet,
   };
 }
