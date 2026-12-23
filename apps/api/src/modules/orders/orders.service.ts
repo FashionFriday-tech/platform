@@ -1181,6 +1181,7 @@ export class OrdersService {
               ...(paymentId ? { razorpayPaymentId: paymentId } : {}),
             },
           });
+          this.metricsCache?.invalidateOrders();
 
           try {
             await this.referralsService?.createPendingRewardForOrder(
@@ -1220,11 +1221,13 @@ export class OrdersService {
           const updated = await this.prisma.db.order.update({
             where: { id: order.id },
             data: {
+              ...(order.status === OrderStatus.PENDING ? { status: OrderStatus.STOCK_CHECK } : {}),
               paymentStatus: PaymentStatus.CAPTURED,
               ...(paymentId ? { razorpayPaymentId: paymentId } : {}),
             },
             include: { items: true },
           });
+          this.metricsCache?.invalidateOrders();
 
           const orderedProductIds = order.items?.map((i) => i.productId) || [];
           if (orderedProductIds.length > 0) {
