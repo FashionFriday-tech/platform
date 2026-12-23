@@ -42,8 +42,8 @@ export const BrandCard = ({ brand, className, skewed = false }: BrandCardProps) 
           isBlack
             ? undefined
             : {
-                backgroundColor: brand.color,
-              }
+              backgroundColor: brand.color,
+            }
         }
       >
         {/* Optional Background Image behind Logo (falls back to brand bg color) */}
