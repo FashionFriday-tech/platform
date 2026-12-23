@@ -61,6 +61,26 @@ export class CustomersController {
     return this.service.getCustomerSearches(id);
   }
 
+  @Get(':id/reviews')
+  async getCustomerReviews(@Param('id') id: string) {
+    return this.service.getCustomerReviews(id);
+  }
+
+  @Post(':id/reviews')
+  async createCustomerReview(
+    @Param('id') id: string,
+    @Body()
+    dto: {
+      productId: string;
+      rating: number;
+      comment: string;
+      productImage?: string;
+      isActive?: boolean;
+    },
+  ) {
+    return this.service.createCustomerReview(id, dto);
+  }
+
   @Post(':id/addresses')
   async createCustomerAddress(@Param('id') id: string, @Body() dto: any) {
     return this.service.createCustomerAddress(id, dto);

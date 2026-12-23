@@ -79,6 +79,7 @@ export class CustomersService {
             cartItems: true,
             addresses: true,
             searchLogs: true,
+            reviews: true,
           },
         },
       },
@@ -135,6 +136,7 @@ export class CustomersService {
       cartCount: user._count.cartItems,
       addressCount: user._count.addresses,
       searchesCount: user._count.searchLogs,
+      reviewsCount: user._count.reviews,
       joinDate: user.createdAt.toISOString(),
       orders: orders.map((order) => ({
         id: order.id,
@@ -771,5 +773,106 @@ export class CustomersService {
 
       return order;
     });
+  }
+
+  async getCustomerReviews(customerId: string) {
+    const reviews = await this.prisma.db.review.findMany({
+      where: { userId: customerId },
+      include: {
+        product: {
+          select: {
+            id: true,
+            name: true,
+            slug: true,
+            mainImage: true,
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    return reviews.map((r) => ({
+      id: r.id,
+      productId: r.productId,
+      userId: r.userId,
+      userName: r.userName,
+      userAvatar: r.userAvatar,
+      rating: r.rating,
+      comment: r.comment,
+      productImage: r.productImage || r.product?.mainImage || '',
+      isActive: r.isActive,
+      createdAt: r.createdAt.toISOString(),
+      product: r.product,
+    }));
+  }
+
+  async createCustomerReview(
+    customerId: string,
+    dto: {
+      productId: string;
+      rating: number;
+      comment: string;
+      productImage?: string;
+      isActive?: boolean;
+    },
+  ) {
+    const user = await this.prisma.db.user.findUnique({
+      where: { id: customerId },
+      select: { id: true, name: true },
+    });
+    if (!user) {
+      throw new NotFoundException('Customer not found');
+    }
+
+    const product = await this.prisma.db.product.findUnique({
+      where: { id: dto.productId },
+      select: { id: true, name: true, slug: true, mainImage: true },
+    });
+    if (!product) {
+      throw new NotFoundException('Product not found');
+    }
+
+    const rating = Math.min(5, Math.max(1, Math.round(Number(dto.rating) || 5)));
+    const comment = (dto.comment || '').trim();
+    if (!comment) {
+      throw new BadRequestException('Review comment is required');
+    }
+
+    const created = await this.prisma.db.review.create({
+      data: {
+        productId: product.id,
+        userId: user.id,
+        userName: user.name || 'Verified Buyer',
+        userAvatar: null,
+        rating,
+        comment,
+        productImage: dto.productImage?.trim() || product.mainImage || null,
+        isActive: dto.isActive ?? true,
+      },
+      include: {
+        product: {
+          select: {
+            id: true,
+            name: true,
+            slug: true,
+            mainImage: true,
+          },
+        },
+      },
+    });
+
+    return {
+      id: created.id,
+      productId: created.productId,
+      userId: created.userId,
+      userName: created.userName,
+      userAvatar: created.userAvatar,
+      rating: created.rating,
+      comment: created.comment,
+      productImage: created.productImage || created.product?.mainImage || '',
+      isActive: created.isActive,
+      createdAt: created.createdAt.toISOString(),
+      product: created.product,
+    };
   }
 }
