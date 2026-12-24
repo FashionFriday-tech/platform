@@ -54,7 +54,7 @@ export async function getHomeCollections(): Promise<Collection[]> {
 export async function getHomeBrands(): Promise<Brand[]> {
   try {
     const data = await fetcher<Brand[]>('/brands', {
-      next: { tags: ['home-brands'], revalidate: 86400 },
+      next: { tags: ['home-brands'], revalidate: 60 },
     });
     return data || [];
   } catch (error) {
