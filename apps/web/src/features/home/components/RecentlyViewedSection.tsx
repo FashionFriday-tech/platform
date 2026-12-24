@@ -120,22 +120,12 @@ export default function RecentlyViewedSection() {
           background: linear-gradient(
             90deg,
             transparent 0%,
-            rgba(255, 255, 255, 0.08) 25%,
-            rgba(255, 255, 255, 0.45) 50%,
-            rgba(255, 255, 255, 0.08) 75%,
+            rgba(255, 255, 255, 0.05) 20%,
+            rgba(255, 255, 255, 0.35) 50%,
+            rgba(255, 255, 255, 0.05) 75%,
             transparent 100%
           );
-          animation: rv-card-shine 4s ease-in-out infinite;
-        }
-        .dark .rv-card-shine {
-          background: linear-gradient(
-            90deg,
-            transparent 0%,
-            rgba(0, 0, 0, 0.03) 25%,
-            rgba(0, 0, 0, 0.14) 50%,
-            rgba(0, 0, 0, 0.03) 75%,
-            transparent 100%
-          );
+          animation: rv-card-shine 4.5s ease-in-out infinite;
         }
       `}</style>
 
