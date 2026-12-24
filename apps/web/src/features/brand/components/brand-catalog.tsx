@@ -32,7 +32,7 @@ export async function BrandCatalog({ brandName }: BrandCatalogProps): Promise<JS
       <div className="w-full max-w-none px-4 pt-2 sm:pt-4 md:px-8 md:pt-24 xl:px-10 2xl:px-14">
         <div className="w-full lg:pl-80">
           <section className="relative flex h-[40vh] w-full items-center justify-center overflow-hidden rounded-[2.5rem] bg-black md:h-[50vh]">
-            <BrandHeroBg poster={brand.poster} name={brand.name} />
+            <BrandHeroBg poster={brand.bgImage || brand.poster} name={brand.name} />
 
             {/* Corner Markers */}
             <div className="absolute top-4 left-4 h-1.5 w-1.5 bg-white/80 md:top-6 md:left-6" />
@@ -61,14 +61,14 @@ export async function BrandCatalog({ brandName }: BrandCatalogProps): Promise<JS
               </div>
 
               {brand.logo ? (
-                <div className="relative flex h-14 w-32 items-center justify-center sm:h-20 sm:w-44 md:h-24 md:w-52">
+                <div className="relative flex h-20 w-40 items-center justify-center sm:h-24 sm:w-52 md:h-30 md:w-60">
                   <h1 className="sr-only">{brand.name}</h1>
                   <div className="relative h-full w-full">
                     <Image
                       src={brand.logo}
                       alt={brand.name}
                       fill
-                      sizes="(max-width: 640px) 128px, (max-width: 768px) 176px, 208px"
+                      sizes="(max-width: 640px) 160px, (max-width: 768px) 208px, 240px"
                       className="object-contain invert"
                     />
                   </div>
