@@ -41,7 +41,7 @@ export async function BrandCatalog({ brandName }: BrandCatalogProps): Promise<JS
             <div className="absolute right-4 bottom-4 h-1.5 w-1.5 bg-white/80 md:right-6 md:bottom-6" />
 
             {/* Centered Brand Lockup */}
-            <div className="relative z-10 flex w-full max-w-2xl flex-row items-center justify-center gap-2 px-4 pb-8 sm:gap-4 md:gap-5">
+            <div className="relative z-10 flex w-full max-w-2xl flex-row items-center justify-center gap-0.5 px-2 pb-8 sm:gap-1.5 md:gap-2">
               <div className="relative flex h-20 w-36 items-center justify-center sm:h-24 sm:w-48 md:h-28 md:w-56">
                 <div className="relative h-full w-full">
                   <Image
