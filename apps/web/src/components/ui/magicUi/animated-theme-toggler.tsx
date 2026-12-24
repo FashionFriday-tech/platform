@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes';
 
 import { MoonIcon, SunIcon } from '@ff/ui';
 
+import { updateStatusThemeColor } from '@/app/providers/theme-provider';
 import { cn } from '@/lib/utils';
 
 interface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<'button'> {
@@ -33,6 +34,7 @@ export const AnimatedThemeToggler = ({
 
   const toggleTheme = useCallback(async () => {
     const isDark = resolvedTheme === 'dark';
+    updateStatusThemeColor(!isDark);
 
     // Check if the browser supports View Transitions
 
