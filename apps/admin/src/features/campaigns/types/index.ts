@@ -25,8 +25,7 @@ export const MOCK_BANNERS: CampaignBanner[] = [
   {
     id: 'b1',
     title: 'Summer Collection',
-    mediaUrl:
-      'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&q=80&w=1200',
+    mediaUrl: 'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp',
     mediaType: 'image',
     linkUrl: '/collections/summer',
     placement: 'home-carousel',
@@ -36,8 +35,7 @@ export const MOCK_BANNERS: CampaignBanner[] = [
   {
     id: 'b3',
     title: 'Mid-page Promo',
-    mediaUrl:
-      'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&q=80&w=1200',
+    mediaUrl: 'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp',
     mediaType: 'image',
     linkUrl: '/products',
     placement: 'products-list',

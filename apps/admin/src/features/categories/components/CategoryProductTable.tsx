@@ -56,7 +56,7 @@ export function CategoryProductTable({ products, onRemoveProduct }: CategoryProd
                     src={
                       product.imageUrl ??
                       product.images?.[0] ??
-                      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=200'
+                      'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp'
                     }
                     alt={product.name}
                     fill
