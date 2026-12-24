@@ -164,8 +164,8 @@ export default function RecentlyViewedSection() {
                     className="rv-card-shine pointer-events-none absolute inset-y-0 -left-full z-20 w-full"
                   />
 
-                  {/* Framed 3:4 Product Image */}
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-zinc-900">
+                  {/* Framed Product Image */}
+                  <div className="relative aspect-square w-full overflow-hidden bg-zinc-900">
                     <img
                       src={item.image || '/images/placeholder.png'}
                       alt={item.name}
