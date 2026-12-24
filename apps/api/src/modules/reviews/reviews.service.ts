@@ -187,7 +187,7 @@ export class ReviewsService {
         image:
           r.productImage ||
           prod?.mainImage ||
-          'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800',
+          'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp',
         rating: r.rating,
         membership: r.rating >= 5 ? 'platinum' : r.rating === 4 ? 'gold' : 'silver',
         colorway: colorLabel,
