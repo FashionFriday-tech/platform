@@ -41,7 +41,7 @@ export async function BrandCatalog({ brandName }: BrandCatalogProps): Promise<JS
             <div className="absolute right-4 bottom-4 h-1.5 w-1.5 bg-white/80 md:right-6 md:bottom-6" />
 
             {/* Centered Brand Lockup */}
-            <div className="relative z-10 flex w-full max-w-2xl flex-row items-center justify-center gap-4 px-4 pb-8 sm:gap-8 md:gap-12">
+            <div className="relative z-10 flex w-full max-w-2xl flex-row items-center justify-center gap-2 px-4 pb-8 sm:gap-4 md:gap-5">
               <div className="relative flex h-20 w-36 items-center justify-center sm:h-24 sm:w-48 md:h-28 md:w-56">
                 <div className="relative h-full w-full">
                   <Image
@@ -54,10 +54,13 @@ export async function BrandCatalog({ brandName }: BrandCatalogProps): Promise<JS
                 </div>
               </div>
 
-              {/* Tall crossed/skewed X separator */}
-              <div className="relative flex h-14 w-10 shrink-0 -skew-x-[12deg] items-center justify-center sm:h-18 sm:w-12 md:h-24 md:w-14">
-                <div className="absolute h-14 w-[2px] rotate-[35deg] bg-white shadow-sm sm:h-18 md:h-24 md:w-[3px]" />
-                <div className="absolute h-14 w-[2px] -rotate-[35deg] bg-white shadow-sm sm:h-18 md:h-24 md:w-[3px]" />
+              {/* Bold staggered double-slash (//) streetwear separator */}
+              <div
+                aria-hidden="true"
+                className="flex h-16 shrink-0 items-center justify-center gap-2 sm:h-20 sm:gap-2.5 md:h-24 md:gap-3"
+              >
+                <span className="block h-11 w-[4px] translate-y-2 rotate-[16deg] bg-white shadow-sm sm:h-14 sm:w-[5px] md:h-16 md:w-[6px]" />
+                <span className="block h-11 w-[4px] -translate-y-2 rotate-[16deg] bg-white shadow-sm sm:h-14 sm:w-[5px] md:h-16 md:w-[6px]" />
               </div>
 
               {brand.logo ? (

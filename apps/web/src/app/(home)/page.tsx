@@ -119,6 +119,7 @@ export default async function HomePage() {
     slug: b.slug,
     logo: b.logo,
     poster: b.poster,
+    bgImage: b.bgImage,
     color: b.color,
     categories: [] as typeof b.categories,
     isActive: b.isActive,
