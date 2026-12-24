@@ -174,28 +174,11 @@ export default function RecentlyViewedSection() {
               <Link
                 key={item.id}
                 href={`/product/${item.slug}`}
-                className="group relative flex w-52 shrink-0 flex-col pt-3 sm:w-60"
+                className="group relative flex w-52 shrink-0 flex-col sm:w-60"
               >
-                {/* Top-Left Angled Brand Logo (transparent, no bg/border) */}
-                {(resolvedBrandLogo || resolvedBrandName) && (
-                  <div className="pointer-events-none absolute top-0 left-1 z-30 flex h-7 min-w-14 -skew-x-[16deg] items-center justify-center px-2 text-foreground">
-                    {resolvedBrandLogo ? (
-                      <img
-                        src={resolvedBrandLogo}
-                        alt={resolvedBrandName || 'Brand'}
-                        className="h-4.5 w-10 skew-x-[16deg] object-contain brightness-0 dark:invert"
-                      />
-                    ) : (
-                      <span className="skew-x-[16deg] text-[9px] font-black tracking-wider uppercase">
-                        {resolvedBrandName}
-                      </span>
-                    )}
-                  </div>
-                )}
-
                 {/* Alternating Red (#CC0000) & Blue (#0052FF) Outer Card Shell */}
                 <div
-                  className={`relative flex flex-col overflow-hidden p-2.5 pt-5 text-white shadow-md transition-transform duration-300 group-hover:scale-[0.985] ${
+                  className={`relative flex flex-col overflow-hidden text-white shadow-md transition-transform duration-300 group-hover:scale-[0.985] ${
                     isRed ? 'bg-[#CC0000]' : 'bg-[#0052FF]'
                   }`}
                   style={{
@@ -220,7 +203,7 @@ export default function RecentlyViewedSection() {
                   </div>
 
                   {/* Clean Bottom Text Section (no stars, no brand label, 1-line name, price + OG price) */}
-                  <div className="relative z-10 space-y-1 px-0.5 pt-2.5 pb-1">
+                  <div className="relative z-10 space-y-1 p-2.5">
                     <p className="truncate text-xs font-black tracking-tight uppercase sm:text-[13px]">
                       {item.name}
                     </p>
