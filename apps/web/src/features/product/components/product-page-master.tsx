@@ -149,6 +149,10 @@ export default function ProductPageMaster({
           product.media?.liveImages?.[0] ||
           '/images/placeholder.png',
         price: product.price?.sellingPrice ?? 0,
+        ogPrice: product.price?.ogPrice,
+        rating: product.rating?.averageRating,
+        brandName,
+        brandLogo: brandLogo ?? null,
       });
     }
 

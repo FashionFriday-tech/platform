@@ -4,6 +4,10 @@ export interface RecentlyViewedItem {
   name: string;
   image: string;
   price: number;
+  ogPrice?: number;
+  rating?: number;
+  brandName?: string;
+  brandLogo?: string | null;
 }
 
 const STORAGE_KEY = 'ff_recently_viewed_v1';
