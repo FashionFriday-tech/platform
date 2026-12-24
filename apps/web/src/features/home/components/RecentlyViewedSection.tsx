@@ -3,9 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
-import { useBrands } from '@/features/brand';
 import { useCart } from '@/features/cart';
-import { getBrandLogo } from '@/lib/brand-logo';
 import { getRecentlyViewedProducts, type RecentlyViewedItem } from '@/lib/recently-viewed';
 import { toast } from 'sonner';
 
@@ -58,7 +56,6 @@ const DEV_PREVIEW_ITEMS: RecentlyViewedItem[] = [
 
 export default function RecentlyViewedSection() {
   const [items, setItems] = useState<RecentlyViewedItem[]>([]);
-  const { brands } = useBrands();
   const { addItem } = useCart();
 
   const handleAddToCart = (e: React.MouseEvent, item: RecentlyViewedItem) => {
@@ -154,21 +151,6 @@ export default function RecentlyViewedSection() {
           {items.map((item, index) => {
             const isRed = index % 2 === 0;
             const hasOgPrice = typeof item.ogPrice === 'number' && item.ogPrice > item.price;
-
-            // Resolve brand logo even for older localStorage entries
-            const matchedBrand =
-              brands.find(
-                (b) =>
-                  item.brandName &&
-                  b.name.toLowerCase().trim() === item.brandName.toLowerCase().trim(),
-              ) ||
-              brands.find((b) => item.name.toLowerCase().includes(b.name.toLowerCase().trim()));
-            const resolvedBrandName = item.brandName || matchedBrand?.name || '';
-            const resolvedBrandLogo =
-              item.brandLogo ||
-              (resolvedBrandName ? getBrandLogo(resolvedBrandName, brands) : null) ||
-              matchedBrand?.logo ||
-              null;
 
             return (
               <Link
