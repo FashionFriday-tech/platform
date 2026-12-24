@@ -6,12 +6,8 @@ import { useRouter } from 'next/navigation';
 
 import {
   AlertCircleIcon,
-  CheckCircleIcon,
-  ChevronRightIcon,
   ChevronUpIcon,
   CloseIcon,
-  CreditCardIcon,
-  InfoIcon,
   LockIcon,
   RefreshCcwIcon,
   ShieldCheckIcon,
@@ -53,6 +49,9 @@ export function PaymentStep() {
     setShowInfo,
     shippingAddress,
     baseTotal,
+    rawTotal,
+    promoCode,
+    promoDiscount,
     payableAmount,
     balanceDue,
     totalAmount,
@@ -397,27 +396,25 @@ export function PaymentStep() {
   };
 
   return (
-    <div className="bg-background text-foreground px-4 pt-[68px] pb-28 transition-colors duration-300 md:px-6 lg:pt-[128px] lg:pb-24">
+    <div className="bg-background text-foreground px-4 pt-[68px] pb-32 transition-colors duration-300 md:px-6 lg:pt-[124px] lg:pb-28">
       <CheckoutProgress currentStage={3} />
 
-      <main className="mx-auto max-w-4xl pt-0 sm:pt-1">
-        <div className="space-y-6">
+      <main className="mx-auto max-w-3xl pt-1 sm:pt-2">
+        <div className="space-y-5">
           {/* Header Section */}
-          <div className="flex items-center justify-between px-2">
-            <h2 className="text-foreground-subtle text-[10px] font-black tracking-[0.25em] uppercase">
-              Payment Selection
-            </h2>
-            <button
-              type="button"
-              onClick={() => {
-                setShowInfo(true);
-              }}
-              className="border-border hover:border-foreground hover:text-foreground-subtle flex -skew-x-[12deg] cursor-pointer items-center gap-2 border px-3 py-1.5 text-[10px] font-black tracking-widest uppercase transition-colors"
-            >
-              <span className="flex skew-x-[12deg] items-center gap-1.5">
-                Payment Policy <InfoIcon size={14} />
-              </span>
-            </button>
+          <div className="flex items-end justify-between gap-3">
+            <div>
+              <h1 className="text-foreground text-lg font-black tracking-tight uppercase italic sm:text-xl">
+                Choose Payment Method
+              </h1>
+              <p className="text-foreground-muted mt-0.5 text-xs">
+                Encrypted checkout powered by Razorpay
+              </p>
+            </div>
+            <span className="border-border/80 bg-background-muted/40 text-foreground-muted inline-flex shrink-0 items-center gap-1.5 border px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase">
+              <LockIcon size={12} className="text-emerald-600 dark:text-emerald-400" />
+              SSL Secure
+            </span>
           </div>
 
           {/* Payment Error / Dismiss Recovery Banner */}
@@ -455,37 +452,72 @@ export function PaymentStep() {
             </div>
           )}
 
-          {/* Payment Options Grid */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {/* PRE-PAY CARD */}
+          {/* Clean Radio-Style Payment Options */}
+          <div className="space-y-3">
+            {/* PRE-PAY CARD (Recommended) */}
             <button
+              type="button"
               onClick={() => {
                 setPaymentMethod('prepay');
               }}
-              className={`group flex items-center justify-between border p-6 transition-all duration-300 ${
+              className={`group relative flex w-full cursor-pointer items-center justify-between gap-4 border p-4 text-left transition-all sm:p-5 ${
                 paymentMethod === 'prepay'
-                  ? 'border-foreground bg-foreground text-background shadow-xl'
-                  : 'border-border bg-background hover:bg-background-muted'
+                  ? 'border-foreground bg-foreground text-background shadow-lg'
+                  : 'border-border bg-background hover:border-foreground/40'
               }`}
             >
-              <div className="flex items-center gap-4 text-left">
-                <div
-                  className={`p-3 ${
+              <div className="flex min-w-0 items-start gap-3.5">
+                {/* Radio indicator */}
+                <span
+                  className={`mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
                     paymentMethod === 'prepay'
-                      ? 'bg-background text-foreground'
-                      : 'bg-background-muted'
+                      ? 'border-background bg-background'
+                      : 'border-foreground/40'
                   }`}
                 >
-                  <CreditCardIcon size={20} />
-                </div>
-                <div>
-                  <h3 className="text-sm font-black tracking-tight uppercase italic">
-                    UPI / Online Payment
-                  </h3>
-                  <p className="mt-0.5 text-[9px] font-bold tracking-widest uppercase opacity-60">
-                    GPay, PhonePe, Paytm, QR, Cards
+                  {paymentMethod === 'prepay' && (
+                    <span className="bg-foreground h-2 w-2 rounded-full" />
+                  )}
+                </span>
+
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-sm font-black tracking-tight uppercase">
+                      UPI / Online Payment
+                    </h3>
+                    <span
+                      className={`px-2 py-0.5 text-[9px] font-black tracking-wider uppercase ${
+                        paymentMethod === 'prepay'
+                          ? 'bg-emerald-400 text-black'
+                          : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+                      }`}
+                    >
+                      Save ₹200 · Free Shipping
+                    </span>
+                  </div>
+                  <p
+                    className={`mt-1 text-[11px] font-medium ${
+                      paymentMethod === 'prepay' ? 'opacity-80' : 'text-foreground-muted'
+                    }`}
+                  >
+                    GPay · PhonePe · Paytm · UPI QR · Cards · Netbanking
                   </p>
                 </div>
+              </div>
+
+              <div className="shrink-0 text-right">
+                <p className="text-base font-black tracking-tight sm:text-lg">
+                  ₹{baseTotal.toLocaleString('en-IN')}
+                </p>
+                <p
+                  className={`text-[10px] font-bold uppercase ${
+                    paymentMethod === 'prepay'
+                      ? 'text-emerald-300'
+                      : 'text-emerald-600 dark:text-emerald-400'
+                  }`}
+                >
+                  Priority Ship
+                </p>
               </div>
             </button>
 
@@ -503,220 +535,171 @@ export function PaymentStep() {
                 }
                 setPaymentMethod('cod');
               }}
-              className={`group flex items-center justify-between border p-6 transition-all duration-300 ${
+              className={`group relative flex w-full items-center justify-between gap-4 border p-4 text-left transition-all sm:p-5 ${
                 !isCodEligible
-                  ? 'border-border/60 bg-background-muted/40 cursor-not-allowed border-dashed opacity-60'
+                  ? 'border-border/60 bg-background-muted/40 cursor-not-allowed border-dashed opacity-55'
                   : paymentMethod === 'cod'
-                    ? 'border-foreground bg-foreground text-background shadow-xl'
-                    : 'border-border bg-background hover:bg-background-muted'
+                    ? 'border-foreground bg-foreground text-background cursor-pointer shadow-lg'
+                    : 'border-border bg-background hover:border-foreground/40 cursor-pointer'
               }`}
             >
-              <div className="flex items-center gap-4 text-left">
-                <div
-                  className={`p-3 ${
+              <div className="flex min-w-0 items-start gap-3.5">
+                {/* Radio indicator */}
+                <span
+                  className={`mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
                     paymentMethod === 'cod' && isCodEligible
-                      ? 'bg-background text-foreground'
-                      : 'bg-background-muted'
+                      ? 'border-background bg-background'
+                      : 'border-foreground/40'
                   }`}
                 >
-                  <TruckIcon size={20} />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-black tracking-tight uppercase italic">
+                  {paymentMethod === 'cod' && isCodEligible && (
+                    <span className="bg-foreground h-2 w-2 rounded-full" />
+                  )}
+                </span>
+
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-sm font-black tracking-tight uppercase">
                       Cash on Delivery
                     </h3>
                     {!isCodEligible && (
-                      <span className="bg-amber-500/10 px-2 py-0.5 text-[9px] font-black text-amber-600 uppercase dark:bg-amber-500/20 dark:text-amber-400">
+                      <span className="bg-amber-500/15 px-2 py-0.5 text-[9px] font-black text-amber-700 uppercase dark:text-amber-400">
                         Prepaid Only
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-[9px] font-bold tracking-widest uppercase opacity-60">
+                  <p
+                    className={`mt-1 text-[11px] font-medium ${
+                      paymentMethod === 'cod' && isCodEligible
+                        ? 'opacity-80'
+                        : 'text-foreground-muted'
+                    }`}
+                  >
                     {!isCodEligible
-                      ? 'Not eligible for items in your cart'
-                      : 'Pay ₹200 Non-Refundable COD Fee Online + Full Price on Delivery'}
+                      ? 'Not eligible for prepaid-only items in your bag'
+                      : `Pay ₹200 COD handling fee now · ₹${baseTotal.toLocaleString('en-IN')} on delivery`}
                   </p>
                 </div>
               </div>
+
+              {isCodEligible && (
+                <div className="shrink-0 text-right">
+                  <p className="text-base font-black tracking-tight sm:text-lg">₹200</p>
+                  <p className="text-[10px] font-semibold uppercase opacity-65">Due now</p>
+                </div>
+              )}
             </button>
           </div>
 
-          {/* Highlighted Customer Reviews Trust Banner (opens popup without leaving payment page) */}
-          <button
-            type="button"
-            onClick={() => {
-              setShowReviewsModal(true);
-            }}
-            className="group relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden border-2 border-emerald-500/60 bg-gradient-to-r from-emerald-500/15 via-emerald-500/5 to-amber-500/10 p-3.5 text-left shadow-sm transition-all hover:border-emerald-500 hover:shadow-md active:scale-[0.99] sm:p-4"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center bg-emerald-500 text-white shadow-sm">
-                <VerifiedIcon size={20} />
-                <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
-                  <span className="relative inline-flex h-3 w-3 rounded-full bg-amber-400" />
-                </span>
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-foreground text-xs font-black tracking-wide uppercase sm:text-sm">
-                    1,000+ Verified Customer Reviews
-                  </span>
-                  <span className="inline-flex items-center gap-0.5 bg-amber-500/15 px-2 py-0.5 text-[10px] font-black text-amber-600 dark:text-amber-400">
-                    4.9 <StarIcon size={10} className="fill-amber-500 text-amber-500" />
-                  </span>
-                </div>
-                <p className="text-foreground-muted mt-0.5 text-[11px] font-medium">
-                  Tap to view real WhatsApp delivery screenshots &amp; customer chats
-                </p>
-              </div>
-            </div>
-
-            <span className="inline-flex shrink-0 -skew-x-[12deg] items-center gap-1 bg-emerald-600 px-3 py-2 text-[10px] font-black tracking-wider text-white uppercase shadow-xs transition-colors group-hover:bg-emerald-500 sm:px-3.5 sm:text-xs">
-              <span className="flex skew-x-[12deg] items-center gap-1">
-                View Proof
-                <ChevronRightIcon size={14} />
-              </span>
-            </span>
-          </button>
-
-          {/* Non-COD items notification banner */}
-          {!isCodEligible && (
-            <div className="flex items-center gap-3 border border-amber-500/20 bg-amber-500/5 p-4 text-xs font-medium text-amber-800 dark:text-amber-300">
-              <span className="flex h-2 w-2 shrink-0 rounded-full bg-amber-500" />
-              <p className="text-[11px] leading-relaxed">
-                <strong className="font-bold">Notice:</strong> Cash on Delivery is disabled because
-                one or more products in your order are marked as <strong>Prepaid Only</strong>.
-                Please pay online via UPI, Cards, or Netbanking.
-              </p>
-            </div>
-          )}
-
-          {/* Contextual Banners */}
+          {/* Concise Contextual Summary Note */}
           <AnimatePresence mode="wait">
             {paymentMethod === 'cod' ? (
               <motion.div
-                key="cod"
-                initial={{ opacity: 0, y: 10 }}
+                key="cod-note"
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                className="relative flex items-center gap-5 border border-orange-500/20 bg-orange-500/5 p-6"
+                exit={{ opacity: 0, y: -6 }}
+                className="flex items-start gap-3 border border-amber-500/30 bg-amber-500/5 px-4 py-3"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-orange-500 text-white">
-                  <ShieldCheckIcon size={20} />
-                </div>
-                <div className="space-y-1">
-                  <p className="text-xs font-bold tracking-wide text-orange-600 uppercase">
-                    COD Policy: ₹{payableAmount} Extra COD Shipping Fee
-                  </p>
-                  <p className="text-xs leading-relaxed text-orange-900/80 dark:text-orange-200/80">
-                    Why ₹{payableAmount} upfront? COD courier &amp; handling costs are higher than
-                    standard delivery, and collecting it now covers shipping if an order is
-                    cancelled.{' '}
-                    <span className="font-bold text-orange-600 dark:text-orange-400">
-                      It is not included in the product price
-                    </span>
-                    —you pay the full product amount of{' '}
-                    <span className="font-bold text-orange-600 dark:text-orange-400">
-                      ₹{balanceDue}
-                    </span>{' '}
-                    on delivery (Prepaid ships FREE).
-                  </p>
-                </div>
-                <span className="text-background absolute -top-3 left-5 -skew-x-[12deg] bg-orange-500 px-6 text-xs font-semibold tracking-wider uppercase">
-                  <span className="block skew-x-[12deg]">Info</span>
-                </span>
+                <TruckIcon size={16} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                <p className="text-foreground-muted text-xs leading-relaxed">
+                  The <strong className="text-foreground">₹200</strong> fee covers COD courier
+                  handling (not deducted from product price). Pay{' '}
+                  <strong className="text-foreground">₹{balanceDue.toLocaleString('en-IN')}</strong>{' '}
+                  at delivery.{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPaymentMethod('prepay');
+                    }}
+                    className="cursor-pointer font-bold text-emerald-600 underline underline-offset-2 dark:text-emerald-400"
+                  >
+                    Switch to UPI &amp; save ₹200
+                  </button>
+                </p>
               </motion.div>
             ) : (
               <motion.div
-                key="prepay"
-                initial={{ opacity: 0, y: 10 }}
+                key="prepay-note"
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                className="relative flex items-center gap-5 border border-emerald-500/20 bg-emerald-500/5 p-6"
+                exit={{ opacity: 0, y: -6 }}
+                className="flex items-center gap-3 border border-emerald-500/25 bg-emerald-500/5 px-4 py-3"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-emerald-500 text-white">
-                  <ZapIcon size={20} />
-                </div>
-                <div className="space-y-1">
-                  <p className="text-[10px] font-black tracking-widest text-emerald-600 uppercase">
-                    Prepay Benefit
-                  </p>
-                  <p className="text-[10px] leading-relaxed font-bold tracking-widest text-emerald-800/60 uppercase">
-                    Enjoy{' '}
-                    <span className="text-xs font-black text-emerald-600 italic underline underline-offset-2">
-                      Free Shipping
-                    </span>{' '}
-                    and priority dispatch on all UPI & online orders.
-                  </p>
-                </div>
-                <span className="text-background absolute -top-3 left-5 -skew-x-[12deg] bg-emerald-600 px-6 text-xs font-semibold tracking-wider uppercase">
-                  <span className="block skew-x-[12deg]">Info</span>
-                </span>
+                <ZapIcon
+                  size={16}
+                  className="shrink-0 text-emerald-600 dark:text-emerald-400"
+                />
+                <p className="text-foreground-muted text-xs">
+                  <strong className="text-emerald-700 dark:text-emerald-400">
+                    Free Express Shipping
+                  </strong>{' '}
+                  &amp; priority dispatch unlocked. Auto-refund if a payment ever fails.
+                </p>
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Secured by Razorpay & Trust Badges */}
-          <div className="border-border bg-background-muted/20 border p-5">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <LockIcon size={15} className="text-emerald-600 dark:text-emerald-400" />
-                <span className="text-foreground text-xs font-bold">
-                  100% Secure Checkout • Powered by Razorpay
-                </span>
-              </div>
-              <span className="bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
-                256-Bit SSL Encrypted
-              </span>
-            </div>
-
+          {/* Compact Trust & Security Section */}
+          <div className="border-border bg-background-muted/20 border p-4 sm:p-5">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="border-border/60 bg-background flex items-start gap-3 border p-3.5">
-                <VerifiedIcon
-                  size={18}
-                  className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
-                />
-                <div>
-                  <p className="text-foreground text-xs font-bold">Quality Checked</p>
-                  <p className="text-foreground-muted mt-0.5 text-[11px] leading-snug">
-                    Quality checked before dispatch with instant order confirmation.
-                  </p>
-                </div>
-              </div>
-
-              <div className="border-border/60 bg-background flex items-start gap-3 border p-3.5">
-                <RefreshCcwIcon
+              <div className="flex items-start gap-2.5">
+                <ShieldCheckIcon
                   size={17}
                   className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
                 />
                 <div>
-                  <p className="text-foreground text-xs font-bold">Damaged / Wrong Item Returns</p>
-                  <p className="text-foreground-muted mt-0.5 text-[11px] leading-snug">
-                    Covered by us for our errors; customer-side issues bear return shipping (T&amp;C
-                    apply).
+                  <p className="text-foreground text-xs font-bold">Money Protected</p>
+                  <p className="text-foreground-muted text-[11px] leading-snug">
+                    100% auto-refund if payment fails.
                   </p>
                 </div>
               </div>
 
+              <div className="flex items-start gap-2.5">
+                <VerifiedIcon
+                  size={17}
+                  className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                />
+                <div>
+                  <p className="text-foreground text-xs font-bold">Quality Checked</p>
+                  <p className="text-foreground-muted text-[11px] leading-snug">
+                    Inspected before every dispatch.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-2.5">
+                <RefreshCcwIcon
+                  size={16}
+                  className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                />
+                <div>
+                  <p className="text-foreground text-xs font-bold">Easy Issue Resolution</p>
+                  <p className="text-foreground-muted text-[11px] leading-snug">
+                    Damaged or wrong items covered.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-border/60 mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 bg-amber-500/15 px-2 py-0.5 text-[10px] font-black text-amber-700 dark:text-amber-400">
+                  4.9 <StarIcon size={10} className="fill-amber-500 text-amber-500" />
+                </span>
+                <span className="text-foreground text-xs font-bold">
+                  1,000+ Verified Orders
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => {
                   setShowReviewsModal(true);
                 }}
-                className="flex cursor-pointer items-start gap-3 border border-emerald-500/50 bg-emerald-500/5 p-3.5 text-left transition-colors hover:border-emerald-500 hover:bg-emerald-500/10"
+                className="cursor-pointer text-xs font-bold text-emerald-600 underline underline-offset-4 transition-colors hover:text-emerald-500 dark:text-emerald-400"
               >
-                <CheckCircleIcon
-                  size={18}
-                  className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
-                />
-                <div>
-                  <p className="text-foreground text-xs font-bold">Verified Customer Reviews</p>
-                  <p className="mt-0.5 text-[11px] leading-snug font-semibold text-emerald-600 dark:text-emerald-400">
-                    View real WhatsApp feedback &amp; delivery screenshots →
-                  </p>
-                </div>
+                View Delivery Proofs →
               </button>
             </div>
           </div>
@@ -736,32 +719,40 @@ export function PaymentStep() {
       {/* STICKY FOOTER */}
       <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col items-center">
         <div className="border-border/40 bg-background/95 w-full overflow-hidden border-t pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_20px_rgba(0,0,0,0.2)] backdrop-blur-2xl">
-          <div className="mx-auto max-w-lg px-6">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <AnimatePresence>
               {isExpanded && (
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
-                  className="text-foreground-subtle space-y-3 p-4 text-[10px] font-bold tracking-widest uppercase"
+                  className="text-foreground-subtle space-y-2.5 px-1 py-3 text-[11px] font-bold tracking-wider uppercase"
                 >
                   <div className="flex justify-between">
-                    <span>Product Total</span>
-                    <span className="text-foreground font-black">₹{baseTotal}</span>
+                    <span>Order Subtotal</span>
+                    <span className="text-foreground font-black">
+                      ₹{rawTotal.toLocaleString('en-IN')}
+                    </span>
                   </div>
+                  {promoCode && promoDiscount > 0 && (
+                    <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
+                      <span>Promo ({promoCode})</span>
+                      <span>-₹{promoDiscount.toLocaleString('en-IN')}</span>
+                    </div>
+                  )}
                   {paymentMethod === 'cod' ? (
                     <>
-                      <div className="flex justify-between text-orange-500">
-                        <span>COD Shipping Fee (Pay Now)</span>
-                        <span>₹{payableAmount}</span>
+                      <div className="flex justify-between text-amber-600 dark:text-amber-400">
+                        <span>COD Handling Fee (Due Now)</span>
+                        <span>₹{payableAmount.toLocaleString('en-IN')}</span>
                       </div>
-                      <div className="flex justify-between text-zinc-400">
-                        <span>Product Amount Due on Delivery</span>
-                        <span>₹{balanceDue}</span>
+                      <div className="flex justify-between opacity-75">
+                        <span>Payable on Delivery</span>
+                        <span>₹{balanceDue.toLocaleString('en-IN')}</span>
                       </div>
                     </>
                   ) : (
-                    <div className="flex justify-between text-emerald-500">
+                    <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
                       <span>Shipping</span>
                       <span>FREE</span>
                     </div>
@@ -771,15 +762,16 @@ export function PaymentStep() {
               )}
             </AnimatePresence>
 
-            <div className="flex w-full items-center justify-between gap-3 pt-2">
-              <div
-                className="flex cursor-pointer flex-col px-2"
+            <div className="flex w-full items-center justify-between gap-3 pt-1.5">
+              <button
+                type="button"
+                className="flex cursor-pointer flex-col px-1 text-left"
                 onClick={() => {
                   setIsExpanded(!isExpanded);
                 }}
               >
-                <p className="text-foreground-muted mb-0.5 flex items-center gap-1.5 text-[8.5px] font-black tracking-widest text-nowrap uppercase">
-                  {paymentMethod === 'cod' ? 'COD Advance (Pay Online)' : 'Final Payable'}{' '}
+                <p className="text-foreground-muted mb-0.5 flex items-center gap-1.5 text-[9px] font-black tracking-widest text-nowrap uppercase">
+                  {paymentMethod === 'cod' ? 'COD Fee (Now)' : 'Payable Now'}
                   <span
                     className={`inline-block transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`}
                   >
@@ -787,10 +779,11 @@ export function PaymentStep() {
                   </span>
                 </p>
                 <p className="text-foreground text-2xl leading-tight font-black italic">
-                  ₹{payableAmount}
+                  ₹{payableAmount.toLocaleString('en-IN')}
                 </p>
-              </div>
-              <div className="group relative flex-1">
+              </button>
+
+              <div className="group relative max-w-xs flex-1">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
@@ -799,19 +792,22 @@ export function PaymentStep() {
                   type="button"
                   disabled={isPlacing}
                   onClick={handlePlaceOrder}
-                  className="relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border border-zinc-800 bg-black px-6 text-white shadow-lg transition-transform outline-none active:scale-95 disabled:opacity-50 dark:border-zinc-300 dark:bg-white dark:text-black"
+                  className="relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border border-zinc-800 bg-black px-5 text-white shadow-lg transition-transform outline-none active:scale-95 disabled:opacity-50 dark:border-zinc-300 dark:bg-white dark:text-black"
                 >
-                  <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-[0.2em] whitespace-nowrap uppercase">
+                  <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-[0.16em] whitespace-nowrap uppercase">
+                    {!isPlacing && <LockIcon size={13} />}
                     {isPlacing
-                      ? 'Processing...'
+                      ? 'Opening...'
                       : paymentMethod === 'cod'
-                        ? 'Place Order'
-                        : 'Pay Now'}
-                    {!isPlacing && <ChevronRightIcon size={16} />}
+                        ? 'Place COD Order'
+                        : `Pay ₹${payableAmount.toLocaleString('en-IN')}`}
                   </span>
                 </button>
               </div>
             </div>
+            <p className="text-foreground-muted mt-1.5 text-center text-[10px]">
+              100% secure payment via Razorpay · Instant order confirmation
+            </p>
           </div>
         </div>
       </div>
