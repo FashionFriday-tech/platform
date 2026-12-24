@@ -28,12 +28,15 @@ export default function CoverflowCarousel({ products }: { products: Product[] })
   const isInView = useInView(containerRef);
 
   const timerRef = React.useRef<NodeJS.Timeout | null>(null);
+  const swipeStartXRef = React.useRef<number | null>(null);
+  const swipeStartYRef = React.useRef<number | null>(null);
+  const didSwipeRef = React.useRef(false);
 
   const startTimer = () => {
     if (timerRef.current) {
       clearInterval(timerRef.current);
     }
-    if (!isInView) {
+    if (!isInView || products.length <= 1) {
       return;
     }
     timerRef.current = setInterval(() => {
@@ -43,6 +46,46 @@ export default function CoverflowCarousel({ products }: { products: Product[] })
 
   const resetTimer = () => {
     startTimer();
+  };
+
+  const goNext = () => {
+    if (products.length <= 1) return;
+    setActiveIndex((prev) => (prev + 1) % products.length);
+    resetTimer();
+  };
+
+  const goPrev = () => {
+    if (products.length <= 1) return;
+    setActiveIndex((prev) => (prev - 1 + products.length) % products.length);
+    resetTimer();
+  };
+
+  const handleSwipeStart = (clientX: number, clientY: number) => {
+    swipeStartXRef.current = clientX;
+    swipeStartYRef.current = clientY;
+    didSwipeRef.current = false;
+  };
+
+  const handleSwipeEnd = (clientX: number, clientY: number) => {
+    if (swipeStartXRef.current === null || swipeStartYRef.current === null) {
+      return;
+    }
+    const diffX = clientX - swipeStartXRef.current;
+    const diffY = clientY - swipeStartYRef.current;
+    swipeStartXRef.current = null;
+    swipeStartYRef.current = null;
+
+    if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+      didSwipeRef.current = true;
+      if (diffX < 0) {
+        goNext();
+      } else {
+        goPrev();
+      }
+      setTimeout(() => {
+        didSwipeRef.current = false;
+      }, 150);
+    }
   };
 
   React.useEffect(() => {
@@ -110,7 +153,31 @@ export default function CoverflowCarousel({ products }: { products: Product[] })
   return (
     <div ref={containerRef} className="relative flex w-full flex-col items-center justify-center">
       {/* 3D STAGE CONTAINER */}
-      <div className="relative flex h-112 w-full max-w-6xl items-center justify-center perspective-distant">
+      <div
+        onTouchStart={(e) => {
+          const touch = e.touches[0];
+          if (touch) {
+            handleSwipeStart(touch.clientX, touch.clientY);
+          }
+        }}
+        onTouchEnd={(e) => {
+          const touch = e.changedTouches[0];
+          if (touch) {
+            handleSwipeEnd(touch.clientX, touch.clientY);
+          }
+        }}
+        onPointerDown={(e) => {
+          if (e.pointerType === 'mouse') {
+            handleSwipeStart(e.clientX, e.clientY);
+          }
+        }}
+        onPointerUp={(e) => {
+          if (e.pointerType === 'mouse') {
+            handleSwipeEnd(e.clientX, e.clientY);
+          }
+        }}
+        className="relative flex h-112 w-full max-w-6xl touch-pan-y items-center justify-center select-none perspective-distant"
+      >
         <AnimatePresence mode="popLayout">
           {products.map((product, index) => {
             const variant = getVariant(index);
@@ -125,6 +192,9 @@ export default function CoverflowCarousel({ products }: { products: Product[] })
                 className="absolute aspect-3/4 w-70 overflow-hidden rounded-none shadow-xl md:w-[320px]"
                 style={{ transformStyle: 'preserve-3d' }}
                 onClick={() => {
+                  if (didSwipeRef.current) {
+                    return;
+                  }
                   if (!isActive) {
                     setActiveIndex(index);
                     resetTimer();
@@ -134,6 +204,12 @@ export default function CoverflowCarousel({ products }: { products: Product[] })
                 {isActive ? (
                   <Link
                     href={product.href || `/product/${product.slug}`}
+                    draggable={false}
+                    onClick={(e) => {
+                      if (didSwipeRef.current) {
+                        e.preventDefault();
+                      }
+                    }}
                     className="block h-full w-full cursor-pointer"
                   >
                     <CardContent product={product} />
