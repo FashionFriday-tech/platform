@@ -34,6 +34,8 @@ export function useCheckoutPayment() {
   const user = useAuthStore((state) => state.user);
   const isBuyNowMode = searchParams?.get('mode') === 'buy_now';
   const storeBuyNowItem = useCartStore((state) => state.buyNowItem);
+  const promoCode = useCartStore((state) => state.promoCode);
+  const promoDiscount = useCartStore((state) => state.promoDiscount);
 
   const buyNowItem = useMemo<CartItem | null>(() => {
     if (!isBuyNowMode) {
@@ -126,8 +128,12 @@ export function useCheckoutPayment() {
     void resolveAddress();
   }, [user, searchParams, shippingAddress]);
 
-  // Dynamic pricing based on active cart
-  const baseTotal = totals.total > 0 ? totals.total : totals.subtotal;
+  // Dynamic pricing based on active cart (including any applied promo code)
+  const rawTotal = totals.total > 0 ? totals.total : totals.subtotal;
+  const appliedPromoDiscount = promoCode
+    ? Math.min(promoDiscount, Math.max(0, rawTotal - 1))
+    : 0;
+  const baseTotal = Math.max(1, rawTotal - appliedPromoDiscount);
   const codAdvanceAmount = 200;
 
   // COD is only eligible if EVERY product in the cart has isCodAvailable === true
@@ -174,6 +180,9 @@ export function useCheckoutPayment() {
     setShippingAddress,
     isLoadingAddress,
     baseTotal,
+    rawTotal,
+    promoCode,
+    promoDiscount: appliedPromoDiscount,
     codServiceFee,
     codAdvanceAmount,
     codPayableNow,

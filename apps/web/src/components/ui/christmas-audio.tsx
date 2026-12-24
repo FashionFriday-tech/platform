@@ -10,10 +10,16 @@ const TARGET_VOLUME = 0.1;
 /**
  * Plays the background Christmas music in a seamless infinite loop,
  * tied directly to the Snow On/Off toggle.
+ *
+ * Uses a Web Audio GainNode so volume reduction actually works on iOS Safari,
+ * where HTMLMediaElement.volume is read-only and always locked to 1.0.
  */
 export function ChristmasAudio() {
   const enabled = useSnowStore((state) => state.enabled);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const ctxRef = useRef<AudioContext | null>(null);
+  const gainRef = useRef<GainNode | null>(null);
+  const sourceConnectedRef = useRef(false);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -22,12 +28,59 @@ export function ChristmasAudio() {
     }
 
     audio.loop = true;
-    audio.volume = TARGET_VOLUME;
+
+    const ensureGainNode = () => {
+      if (typeof window === 'undefined') {
+        return null;
+      }
+      if (!ctxRef.current) {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (!AudioCtx) {
+          return null;
+        }
+        ctxRef.current = new AudioCtx();
+      }
+
+      const ctx = ctxRef.current;
+      if (!sourceConnectedRef.current) {
+        try {
+          const source = ctx.createMediaElementSource(audio);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(TARGET_VOLUME, ctx.currentTime);
+          source.connect(gain);
+          gain.connect(ctx.destination);
+          gainRef.current = gain;
+          sourceConnectedRef.current = true;
+          // Keep element volume at 1.0 and let GainNode control volume on all platforms (including iOS)
+          audio.volume = 1;
+        } catch {
+          // Fallback if element was already connected
+          audio.volume = TARGET_VOLUME;
+        }
+      } else if (gainRef.current) {
+        gainRef.current.gain.setValueAtTime(TARGET_VOLUME, ctx.currentTime);
+      }
+
+      return ctx;
+    };
 
     const tryPlay = async (): Promise<boolean> => {
       try {
         audio.muted = false;
-        audio.volume = TARGET_VOLUME;
+        const ctx = ensureGainNode();
+        if (ctx) {
+          if (ctx.state === 'suspended') {
+            await ctx.resume();
+          }
+          if (gainRef.current) {
+            gainRef.current.gain.setValueAtTime(TARGET_VOLUME, ctx.currentTime);
+          }
+        } else {
+          audio.volume = TARGET_VOLUME;
+        }
+
         await audio.play();
         return true;
       } catch (err) {

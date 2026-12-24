@@ -12,6 +12,7 @@ export function updateStatusThemeColor(isDark: boolean) {
     return;
   }
   const color = isDark ? '#000000' : '#ffffff';
+  const statusBarStyle = isDark ? 'black-translucent' : 'default';
 
   // 1. Force root elements' inline background & colorScheme so iOS Safari samples the right color
   if (document.documentElement) {
@@ -23,25 +24,33 @@ export function updateStatusThemeColor(isDark: boolean) {
     document.body.style.colorScheme = isDark ? 'dark' : 'light';
   }
 
-  // 2. Update existing theme-color meta tags in place without calling .remove(),
-  // because React 19 / Next.js 16 owns those <head> HostHoistable nodes and calling
-  // .remove() causes removeChild(null) crashes on client-side navigation.
-  const themeMetas = document.querySelectorAll('meta[name="theme-color"]');
-  if (themeMetas.length > 0) {
-    themeMetas.forEach((el) => {
-      if (el.getAttribute('content') !== color) {
-        el.setAttribute('content', color);
-      }
-    });
-  } else {
-    const meta = document.createElement('meta');
-    meta.setAttribute('name', 'theme-color');
-    meta.setAttribute('content', color);
-    document.head.appendChild(meta);
-  }
+  // 2. Update any React/Next-managed theme-color meta tags IN PLACE (never call .remove() on them).
+  const existingMetas = document.querySelectorAll(
+    'meta[name="theme-color"]:not([data-ff-dynamic-theme-color])',
+  );
+  existingMetas.forEach((el) => {
+    if (el.getAttribute('content') !== color) {
+      el.setAttribute('content', color);
+    }
+    if (el.hasAttribute('media')) {
+      el.removeAttribute('media');
+    }
+  });
 
-  // 3. Update iOS apple-mobile-web-app-status-bar-style in place (no .remove())
-  const statusBarStyle = isDark ? 'black-translucent' : 'default';
+  // 3. Replace ONLY our own dedicated trailing <meta name="theme-color"> node.
+  //    Creating a fresh node at the end of <head> forces iOS Safari & Android Chrome
+  //    to repaint the mobile status bar INSTANTLY without touching React-owned nodes.
+  const prevDynamic = document.querySelector('meta[data-ff-dynamic-theme-color="true"]');
+  if (prevDynamic && prevDynamic.parentNode === document.head) {
+    prevDynamic.parentNode.removeChild(prevDynamic);
+  }
+  const dynamicMeta = document.createElement('meta');
+  dynamicMeta.setAttribute('name', 'theme-color');
+  dynamicMeta.setAttribute('content', color);
+  dynamicMeta.setAttribute('data-ff-dynamic-theme-color', 'true');
+  document.head.appendChild(dynamicMeta);
+
+  // 4. Update iOS apple-mobile-web-app-status-bar-style in place (no .remove() on React-owned tags)
   const appleMetas = document.querySelectorAll(
     'meta[name="apple-mobile-web-app-status-bar-style"]',
   );
@@ -57,6 +66,9 @@ export function updateStatusThemeColor(isDark: boolean) {
     appleMeta.setAttribute('content', statusBarStyle);
     document.head.appendChild(appleMeta);
   }
+
+  // 5. Force WebKit/Safari to re-sample the top bar background immediately
+  void document.documentElement.offsetHeight;
 }
 
 function ThemeColorWatcher() {
