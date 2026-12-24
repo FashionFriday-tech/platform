@@ -30,24 +30,26 @@ export default function RecentlyViewedSection() {
           Recently Viewed
         </h2>
 
-        <div className="scrollbar-hide -mx-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:gap-4 sm:px-0">
+        <div className="scrollbar-hide -mx-4 flex gap-3 overflow-x-auto px-4 py-1 pb-2 sm:mx-0 sm:gap-4 sm:px-1">
           {items.map((item) => (
             <Link
               key={item.id}
               href={`/product/${item.slug}`}
-              className="group border-border/50 bg-background flex w-36 shrink-0 flex-col overflow-hidden border transition-colors hover:border-foreground/40 sm:w-44"
+              className="group bg-background flex w-44 shrink-0 -skew-x-[6deg] flex-col overflow-hidden transition-transform duration-300 hover:scale-[0.98] sm:w-52"
             >
               <div className="bg-foreground/5 relative aspect-[3/4] w-full overflow-hidden">
                 <img
                   src={item.image || '/images/placeholder.png'}
                   alt={item.name}
                   loading="lazy"
-                  className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full scale-[1.22] skew-x-[6deg] object-cover object-center transition-transform duration-300 group-hover:scale-[1.26]"
                 />
               </div>
-              <div className="p-2.5">
-                <p className="text-foreground truncate text-xs font-semibold">{item.name}</p>
-                <p className="text-foreground/80 mt-0.5 text-xs font-bold">
+              <div className="skew-x-[6deg] px-2 pt-2.5 pb-1">
+                <p className="text-foreground truncate text-xs font-semibold sm:text-sm">
+                  {item.name}
+                </p>
+                <p className="text-foreground/80 mt-0.5 text-xs font-bold sm:text-sm">
                   ₹{item.price.toLocaleString('en-IN')}
                 </p>
               </div>
