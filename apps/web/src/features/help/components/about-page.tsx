@@ -16,13 +16,14 @@ export function AboutPage() {
     <div className="selection:bg-brand overflow-x-hidden bg-[#0a0a0a] font-sans text-white selection:text-black">
       {/* 1. HERO: THE CINEMATIC STATEMENT */}
       <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 scale-110 bg-cover bg-fixed bg-center bg-no-repeat transition-transform duration-3000 hover:scale-100"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=2000&auto=format&fit=crop')`,
-            filter: 'brightness(0.3) grayscale(0.5)',
-          }}
-        />
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-zinc-900 via-black to-zinc-900">
+          <img
+            src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
+            alt=""
+            aria-hidden="true"
+            className="h-44 w-44 object-contain opacity-10 invert"
+          />
+        </div>
 
         {/* Abstract linear Overlay */}
         <div className="absolute inset-0 bg-linear-to-b from-transparent via-black/40 to-[#0a0a0a]" />

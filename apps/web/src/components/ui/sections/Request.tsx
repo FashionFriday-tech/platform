@@ -102,14 +102,14 @@ export default function SourcingSection() {
   return (
     <div className="my-2 flex items-center justify-center sm:my-6">
       <div className="bg-background w-full max-w-6xl gap-8 overflow-hidden rounded-[2.5rem] lg:flex lg:items-stretch lg:justify-between">
-        <div className="group relative hidden min-h-[500px] flex-1 overflow-hidden rounded-[2rem] lg:block">
-          {/* Main Sourcing Image */}
+        <div className="group relative hidden min-h-[500px] flex-1 items-center justify-center overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-900 lg:flex">
+          <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-zinc-900 via-zinc-800 to-black" />
           <Image
-            src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=2012&auto=format&fit=crop"
-            alt="Personal Sourcing Service"
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover grayscale transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0"
+            src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
+            alt="Fashion Friday"
+            width={140}
+            height={140}
+            className="relative z-10 object-contain opacity-30 invert transition-transform duration-700 group-hover:scale-105"
           />
           {/* Deep Vignette Gradient */}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-90 transition-opacity duration-500" />

@@ -48,13 +48,14 @@ export default function HomeFeedbackSection() {
     <div className="my-24 flex items-center justify-center px-4 py-12 md:px-8 md:py-20">
       <div className="w-full max-w-6xl gap-8 lg:flex lg:items-stretch lg:justify-between">
         {/* Left Box - Image Card */}
-        <div className="group relative hidden min-h-[500px] flex-1 overflow-hidden rounded-[2.5rem] border border-white/10 shadow-2xl lg:block">
-          {/* Sourcing/Feedback Image */}
+        <div className="group relative hidden min-h-[500px] flex-1 items-center justify-center overflow-hidden rounded-[2.5rem] border border-white/10 bg-zinc-900 shadow-2xl lg:flex">
+          <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-zinc-900 via-zinc-800 to-black" />
           <Image
-            src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=2070&auto=format&fit=crop"
-            alt="Customer Feedback Service"
-            fill
-            className="object-cover grayscale transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0"
+            src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
+            alt="Fashion Friday"
+            width={140}
+            height={140}
+            className="relative z-10 object-contain opacity-30 invert transition-transform duration-700 group-hover:scale-105"
           />
           {/* Deep Vignette Gradient */}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-95 transition-opacity duration-500" />

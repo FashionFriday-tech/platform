@@ -22,24 +22,21 @@ export default function OfflinePage() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl shadow-lg">
-            <Image
-              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800"
-              alt="Fashion Model 1"
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl shadow-lg">
-            <Image
-              src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=800"
-              alt="Fashion Model 2"
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
+          {[1, 2].map((idx) => (
+            <div
+              key={idx}
+              className="relative flex aspect-[3/4] w-full animate-pulse items-center justify-center overflow-hidden rounded-3xl border border-black/10 bg-zinc-100 shadow-lg dark:border-white/10 dark:bg-zinc-900"
+            >
+              <Image
+                src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
+                alt="Fashion Friday"
+                width={96}
+                height={96}
+                className="object-contain opacity-30 dark:invert"
+                priority
+              />
+            </div>
+          ))}
         </div>
 
         <div className="pt-8">

@@ -49,8 +49,7 @@ export const initialMilestones: Milestone[] = [
     targetAmount: 5000,
     currentAmount: 5000,
     rewardAmount: 500,
-    imageUrl:
-      'https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=800&auto=format&fit=crop',
+    imageUrl: 'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp',
   },
   {
     id: 'mile-2',
@@ -58,7 +57,6 @@ export const initialMilestones: Milestone[] = [
     targetAmount: 10000,
     currentAmount: 3250,
     rewardAmount: 1500,
-    imageUrl:
-      'https://images.unsplash.com/photo-1628527304948-06157ee3c8a6?q=80&w=800&auto=format&fit=crop',
+    imageUrl: 'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp',
   },
 ];
