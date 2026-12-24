@@ -49,17 +49,19 @@ export const BrandCard = ({ brand, className, skewed = false }: BrandCardProps) 
         {/* Optional Background Image behind Logo (falls back to brand bg color) */}
         {hasBgImage && brand.bgImage && (
           <>
-            <Image
+            <img
               src={brand.bgImage}
               alt={`${brand.name} background`}
-              fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
+              loading="lazy"
               onError={() => {
                 setHasBgError(true);
               }}
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className={cn(
+                'absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105',
+                skewed && 'scale-[1.18] skew-x-[6deg] group-hover:scale-[1.22]',
+              )}
             />
-            <div className="absolute inset-0 bg-black/35" />
+            <div className="absolute inset-0 bg-black/30" />
           </>
         )}
 

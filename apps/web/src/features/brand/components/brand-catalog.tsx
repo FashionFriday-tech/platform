@@ -42,33 +42,33 @@ export async function BrandCatalog({ brandName }: BrandCatalogProps): Promise<JS
 
             {/* Centered Brand Lockup */}
             <div className="relative z-10 flex w-full max-w-2xl flex-row items-center justify-center gap-4 px-4 pb-8 sm:gap-8 md:gap-12">
-              <div className="relative flex h-14 w-32 items-center justify-center sm:h-20 sm:w-44 md:h-24 md:w-52">
+              <div className="relative flex h-20 w-36 items-center justify-center sm:h-24 sm:w-48 md:h-28 md:w-56">
                 <div className="relative h-full w-full">
                   <Image
                     src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
                     alt="Fashion Friday"
                     fill
-                    sizes="(max-width: 640px) 128px, (max-width: 768px) 176px, 208px"
+                    sizes="(max-width: 640px) 144px, (max-width: 768px) 192px, 224px"
                     className="object-contain invert"
                   />
                 </div>
               </div>
 
-              {/* Symmetrical centered X */}
-              <div className="relative flex h-8 w-8 shrink-0 items-center justify-center sm:h-10 sm:w-10 md:h-12 md:w-12">
-                <div className="absolute h-10 w-[2px] rotate-45 bg-white sm:h-14 md:h-18 md:w-[3px]" />
-                <div className="absolute h-10 w-[2px] -rotate-45 bg-white sm:h-14 md:h-18 md:w-[3px]" />
+              {/* Tall crossed/skewed X separator */}
+              <div className="relative flex h-14 w-10 shrink-0 -skew-x-[12deg] items-center justify-center sm:h-18 sm:w-12 md:h-24 md:w-14">
+                <div className="absolute h-14 w-[2px] rotate-[35deg] bg-white shadow-sm sm:h-18 md:h-24 md:w-[3px]" />
+                <div className="absolute h-14 w-[2px] -rotate-[35deg] bg-white shadow-sm sm:h-18 md:h-24 md:w-[3px]" />
               </div>
 
               {brand.logo ? (
-                <div className="relative flex h-20 w-40 items-center justify-center sm:h-24 sm:w-52 md:h-30 md:w-60">
+                <div className="relative flex h-20 w-36 items-center justify-center sm:h-24 sm:w-48 md:h-28 md:w-56">
                   <h1 className="sr-only">{brand.name}</h1>
                   <div className="relative h-full w-full">
                     <Image
                       src={brand.logo}
                       alt={brand.name}
                       fill
-                      sizes="(max-width: 640px) 160px, (max-width: 768px) 208px, 240px"
+                      sizes="(max-width: 640px) 144px, (max-width: 768px) 192px, 224px"
                       className="object-contain invert"
                     />
                   </div>
