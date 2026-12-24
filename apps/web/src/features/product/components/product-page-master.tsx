@@ -30,6 +30,7 @@ import { useWishlist } from '@/features/wishlist';
 import { trackViewItem } from '@/lib/analytics/ga4';
 import { fetcher } from '@/lib/api-client';
 import { getBrandLogo } from '@/lib/brand-logo';
+import { addRecentlyViewedProduct } from '@/lib/recently-viewed';
 import { useCartStore } from '@/store/cart-store';
 
 import { useLiveProductMetric } from '../hooks/use-live-product-metric';
@@ -136,6 +137,18 @@ export default function ProductPageMaster({
       // Track product click/view once per visit
       void fetcher(`/products/${productId}/track-click`, { method: 'POST' }).catch(() => {
         /* ignore */
+      });
+      // Save lightweight snapshot for Home page "Recently Viewed" strip
+      addRecentlyViewedProduct({
+        id: product.id,
+        slug: product.slug || product.id,
+        name: product.name,
+        image:
+          product.media?.mainImage ||
+          product.media?.promoImage ||
+          product.media?.liveImages?.[0] ||
+          '/images/placeholder.png',
+        price: product.price?.sellingPrice ?? 0,
       });
     }
 

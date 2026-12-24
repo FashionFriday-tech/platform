@@ -5,6 +5,9 @@ import Footer from '@/components/layout/Footer';
 import { CategoriesSection, DeferredHomeSections, Hero } from '@/features/home';
 
 const CollectionsSection = dynamic(() => import('@/features/home/components/collections-section'));
+const RecentlyViewedSection = dynamic(
+  () => import('@/features/home/components/RecentlyViewedSection'),
+);
 const TrendingSection = dynamic(() => import('@/features/home/components/TrendingSection'));
 const ShopByBrand = dynamic(() => import('@/features/home/components/ShopByBrands'));
 import {
@@ -165,6 +168,7 @@ export default async function HomePage() {
       </h1>
       <Hero initialCampaigns={heroCampaigns} initialBrands={heroBrands} />
       <CategoriesSection initialCampaigns={categoryCampaigns} />
+      <RecentlyViewedSection />
       <CollectionsSection initialCollections={slimCollections} />
       <TrendingSection initialCampaigns={trendingCampaigns} />
       <ShopByBrand initialBrands={shopByBrandItems} />
