@@ -138,8 +138,7 @@ export default function RecentlyViewedSection() {
         </h2>
 
         <div className="scrollbar-hide -mx-4 flex gap-3.5 overflow-x-auto px-4 py-2 sm:mx-0 sm:gap-4 sm:px-0">
-          {items.map((item, index) => {
-            const isRed = index % 2 === 0;
+          {items.map((item) => {
             const hasOgPrice = typeof item.ogPrice === 'number' && item.ogPrice > item.price;
 
             return (
@@ -148,11 +147,9 @@ export default function RecentlyViewedSection() {
                 href={`/product/${item.slug}`}
                 className="group relative flex w-52 shrink-0 flex-col sm:w-60"
               >
-                {/* Alternating Red (#CC0000) & Blue (#0052FF) Outer Card Shell */}
+                {/* Theme-adaptive Card Shell (black in light mode, white in dark mode) */}
                 <div
-                  className={`relative flex flex-col overflow-hidden text-white shadow-md transition-transform duration-300 group-hover:scale-[0.985] ${
-                    isRed ? 'bg-[#CC0000]' : 'bg-[#0052FF]'
-                  }`}
+                  className="relative flex flex-col overflow-hidden bg-black text-white shadow-md transition-transform duration-300 group-hover:scale-[0.985] dark:bg-white dark:text-black"
                   style={{
                     clipPath:
                       'polygon(0 18px, 34% 18px, 42% 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%)',
@@ -173,6 +170,9 @@ export default function RecentlyViewedSection() {
                       className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
+
+                  {/* Crisp visual gap separating image and text container */}
+                  <div aria-hidden="true" className="bg-background relative z-10 h-2 w-full shrink-0" />
 
                   {/* Clean Bottom Text Section (no stars, no brand label, 1-line name, price + OG price) */}
                   <div className="relative z-10 space-y-1 p-2.5">
@@ -197,7 +197,7 @@ export default function RecentlyViewedSection() {
                         onClick={(e) => {
                           handleAddToCart(e, item);
                         }}
-                        className="relative z-30 flex h-7 shrink-0 -skew-x-[14deg] cursor-pointer items-center justify-center bg-white px-2.5 text-[10px] font-black tracking-wider text-black uppercase shadow-xs transition-colors hover:bg-zinc-200 active:scale-95"
+                        className="relative z-30 flex h-7 shrink-0 -skew-x-[14deg] cursor-pointer items-center justify-center bg-white px-2.5 text-[10px] font-black tracking-wider text-black uppercase shadow-xs transition-colors hover:bg-zinc-200 active:scale-95 dark:bg-black dark:text-white dark:hover:bg-zinc-800"
                       >
                         <span className="skew-x-[14deg]">+ ADD</span>
                       </button>
