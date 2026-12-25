@@ -8,13 +8,11 @@ import {
   ChevronRightIcon,
   CloseIcon,
   GiftIcon,
-  HeartIcon,
   LoaderIcon,
   MapPinIcon,
   SaveIcon,
   ShieldCheckIcon,
   SparklesIcon,
-  StarIcon,
   UserIcon,
 } from '@ff/ui';
 import { AnimatePresence, motion } from 'motion/react';
@@ -29,7 +27,6 @@ import {
 } from '@/features/auth/services/auth.actions';
 import { useAuthStore } from '@/store/auth-store';
 
-import { ActivityItem } from './activity-item';
 import { ModernInput } from './modern-input';
 import { ProfileSection } from './profile-section';
 
@@ -286,17 +283,19 @@ export function ProfilePage() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           {/* LEFT SIDEBAR */}
           <aside className="space-y-6 md:col-span-4">
-            <div className="bg-background-elevated border-border relative overflow-hidden rounded-4xl border p-6 text-center shadow-sm">
+            <div className="bg-background-elevated border-border relative overflow-hidden rounded-none border p-6 text-center shadow-sm">
               <div className="from-background-muted absolute top-0 left-0 z-0 h-24 w-full bg-linear-to-b to-transparent" />
 
               <div className="relative z-10">
-                <div className="bg-brand/10 text-brand border-brand/20 relative mx-auto flex h-28 w-28 items-center justify-center rounded-full border-2 text-3xl font-black italic shadow-inner">
+                <div className="bg-foreground text-background relative mx-auto flex h-24 w-24 items-center justify-center rounded-none text-3xl font-black uppercase shadow-sm">
                   {getInitials(formData.name)}
                 </div>
 
-                <h2 className="mt-4 text-lg font-bold">{formData.name}</h2>
-                <p className="text-foreground-muted mb-4 text-xs font-bold tracking-widest uppercase">
-                  {formData.loyaltyPoints} Loyalty Points
+                <h2 className="mt-4 text-lg font-black tracking-tight uppercase">
+                  {formData.name || 'Member'}
+                </h2>
+                <p className="text-foreground-muted mb-4 font-mono text-xs">
+                  {formData.phone || formData.email}
                 </p>
 
                 <div className="bg-background-muted rounded-4xl p-4 text-left">
@@ -517,45 +516,6 @@ export function ProfilePage() {
                 )}
               </AnimatePresence>
             </form>
-
-            {/* Recent Activity Timeline under Profile Details */}
-            <div className="bg-background-elevated border-border rounded-4xl border p-6 shadow-sm md:p-8">
-              <header className="mb-6 flex items-center justify-between">
-                <div>
-                  <h3 className="text-foreground-subtle mb-1 text-[10px] font-bold tracking-[0.3em] uppercase">
-                    Timeline
-                  </h3>
-                  <p className="text-xl font-black tracking-tight uppercase">Recent Activity</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                  <span className="font-mono text-[10px] font-bold tracking-widest text-zinc-500 uppercase">
-                    Live Log
-                  </span>
-                </div>
-              </header>
-
-              <div className="flex flex-col">
-                <ActivityItem
-                  icon={<StarIcon size={16} className="text-brand" />}
-                  title="Earned 500 Loyalty Points"
-                  desc="Bonus points for completing your style profile."
-                  time="2 hours ago"
-                />
-                <ActivityItem
-                  icon={<HeartIcon size={16} />}
-                  title="Added to Favorites"
-                  desc="Oversized Wool Blazer added to your wishlist."
-                  time="Yesterday"
-                />
-                <ActivityItem
-                  icon={<ShieldCheckIcon size={16} />}
-                  title="Security Update"
-                  desc="Two-factor authentication successfully enabled."
-                  time="Jan 08, 2026"
-                />
-              </div>
-            </div>
           </div>
         </div>
       </main>

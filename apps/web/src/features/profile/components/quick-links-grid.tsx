@@ -43,7 +43,7 @@ export function QuickLinksGrid() {
   });
 
   return (
-    <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 sm:gap-6 lg:grid-cols-5">
+    <div className="mx-auto mt-6 grid max-w-7xl grid-cols-1 px-0 sm:grid-cols-2 sm:gap-5 sm:px-4 md:px-8 lg:grid-cols-5">
       {linksToDisplay.map((link) => {
         const isLogoutLink = 'action' in link && link.action === 'logout';
         const Icon = link.icon;
