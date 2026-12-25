@@ -162,7 +162,7 @@ export default function RecentlyViewedSection() {
                   />
 
                   {/* Framed Product Image */}
-                  <div className="relative aspect-square w-full overflow-hidden bg-zinc-900">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-zinc-900">
                     <img
                       src={item.image || '/images/placeholder.png'}
                       alt={item.name}
