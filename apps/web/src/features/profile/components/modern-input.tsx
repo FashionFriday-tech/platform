@@ -37,7 +37,7 @@ export const ModernInput = ({
     </div>
     <div className="px-1.5">
       <div
-        className={`group bg-background relative flex -skew-x-[12deg] items-center rounded-box border transition-all duration-200 focus-within:border-foreground focus-within:ring-1 focus-within:ring-foreground/30 ${
+        className={`group bg-background relative flex -skew-x-[12deg] items-center rounded-border border transition-all duration-200 focus-within:border-foreground focus-within:ring-1 focus-within:ring-foreground/30 ${
           isVerified ? 'border-emerald-500/50 opacity-85' : 'border-border hover:border-foreground/50'
         }`}
       >
@@ -59,7 +59,7 @@ export const ModernInput = ({
               void onAction();
             }}
             disabled={isLoading ?? !value}
-            className="bg-foreground text-background mr-1.5 flex h-8 min-w-20 shrink-0 items-center justify-center rounded-box px-4 text-[10px] font-black tracking-widest uppercase transition-all hover:opacity-90 disabled:opacity-30"
+            className="bg-foreground text-background mr-1.5 flex h-8 min-w-20 shrink-0 items-center justify-center rounded-border px-4 text-[10px] font-black tracking-widest uppercase transition-all hover:opacity-90 disabled:opacity-30"
           >
             <span className="flex skew-x-[12deg] items-center justify-center">
               {isLoading ? <LoaderIcon className="animate-spin" size={14} /> : actionLabel}

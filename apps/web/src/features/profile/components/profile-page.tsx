@@ -159,22 +159,22 @@ export function ProfilePage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             {/* LEFT SIDEBAR SKELETON */}
             <aside className="space-y-6 md:col-span-4">
-              <div className="border-border/40 bg-background-elevated/40 rounded-box border p-6 text-center shadow-xs">
-                <Skeleton className="mx-auto h-24 w-24 rounded-box" />
-                <Skeleton className="mx-auto mt-4 h-6 w-32 rounded-box" />
-                <Skeleton className="mx-auto mt-2 h-4 w-24 rounded-box" />
-                <Skeleton className="mt-6 h-14 w-full rounded-box" />
+              <div className="border-border/40 bg-background-elevated/40 rounded-border border p-6 text-center shadow-xs">
+                <Skeleton className="mx-auto h-24 w-24 rounded-border" />
+                <Skeleton className="mx-auto mt-4 h-6 w-32 rounded-border" />
+                <Skeleton className="mx-auto mt-2 h-4 w-24 rounded-border" />
+                <Skeleton className="mt-6 h-14 w-full rounded-border" />
               </div>
             </aside>
             {/* MAIN FORM SKELETON */}
             <div className="space-y-6 md:col-span-8">
-              <div className="border-border/40 bg-background-elevated/40 rounded-box border p-6 shadow-xs">
-                <Skeleton className="mb-6 h-6 w-48 rounded-box" />
+              <div className="border-border/40 bg-background-elevated/40 rounded-border border p-6 shadow-xs">
+                <Skeleton className="mb-6 h-6 w-48 rounded-border" />
                 <div className="space-y-4">
-                  <Skeleton className="h-12 w-full rounded-box" />
-                  <Skeleton className="h-12 w-full rounded-box" />
-                  <Skeleton className="h-12 w-full rounded-box" />
-                  <Skeleton className="h-12 w-full rounded-box" />
+                  <Skeleton className="h-12 w-full rounded-border" />
+                  <Skeleton className="h-12 w-full rounded-border" />
+                  <Skeleton className="h-12 w-full rounded-border" />
+                  <Skeleton className="h-12 w-full rounded-border" />
                 </div>
               </div>
             </div>
@@ -283,11 +283,11 @@ export function ProfilePage() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           {/* LEFT SIDEBAR */}
           <aside className="space-y-6 md:col-span-4">
-            <div className="bg-background-elevated border-border relative overflow-hidden rounded-box border p-6 text-center shadow-sm">
+            <div className="bg-background-elevated border-border relative overflow-hidden rounded-border border p-6 text-center shadow-sm">
               <div className="from-background-muted absolute top-0 left-0 z-0 h-24 w-full bg-linear-to-b to-transparent" />
 
               <div className="relative z-10">
-                <div className="bg-foreground text-background relative mx-auto flex h-24 w-24 items-center justify-center rounded-box text-3xl font-black uppercase shadow-sm">
+                <div className="bg-foreground text-background relative mx-auto flex h-24 w-24 items-center justify-center rounded-border text-3xl font-black uppercase shadow-sm">
                   {getInitials(formData.name)}
                 </div>
 
@@ -298,25 +298,25 @@ export function ProfilePage() {
                   {formData.phone || formData.email}
                 </p>
 
-                <div className="bg-background-muted border-border rounded-box border p-4 text-left">
+                <div className="bg-background-muted border-border rounded-border border p-4 text-left">
                   <div className="mb-2 flex items-end justify-between">
                     <span className="text-[10px] font-black tracking-widest uppercase">
                       Profile Strength
                     </span>
                     <span className="font-mono text-xs font-black">{completionPercent}%</span>
                   </div>
-                  <div className="bg-border h-1.5 w-full overflow-hidden rounded-box">
+                  <div className="bg-border h-1.5 w-full overflow-hidden rounded-border">
                     <div
-                      className="bg-foreground h-1.5 rounded-box transition-all duration-500"
+                      className="bg-foreground h-1.5 rounded-border transition-all duration-500"
                       style={{ width: `${completionPercent}%` }}
                     />
                   </div>
                 </div>
 
                 <Link href="/account/addresses" className="group mt-4 block px-1">
-                  <div className="border-border bg-background hover:border-foreground flex -skew-x-[12deg] items-center justify-between rounded-box border p-3 px-4 transition-all">
+                  <div className="border-border bg-background hover:border-foreground flex -skew-x-[12deg] items-center justify-between rounded-border border p-3 px-4 transition-all">
                     <div className="flex skew-x-[12deg] items-center gap-3">
-                      <div className="bg-background-muted group-hover:bg-foreground group-hover:text-background rounded-box border border-transparent p-2.5 transition-colors">
+                      <div className="bg-background-muted group-hover:bg-foreground group-hover:text-background rounded-border border border-transparent p-2.5 transition-colors">
                         <MapPinIcon size={18} />
                       </div>
                       <div className="text-left">
@@ -420,7 +420,7 @@ export function ProfilePage() {
                           onClick={() => {
                             setFormData({ ...formData, gender: g });
                           }}
-                          className={`-skew-x-[12deg] rounded-box border py-3 text-xs font-black tracking-widest uppercase transition-all ${
+                          className={`-skew-x-[12deg] rounded-border border py-3 text-xs font-black tracking-widest uppercase transition-all ${
                             formData.gender === g
                               ? 'bg-foreground text-background border-foreground'
                               : 'bg-background border-border text-foreground-muted hover:border-foreground'
@@ -449,7 +449,7 @@ export function ProfilePage() {
                                 : [...formData.stylePreference, style];
                               setFormData({ ...formData, stylePreference: newStyles });
                             }}
-                            className={`-skew-x-[12deg] rounded-box border px-5 py-2 text-[11px] font-black tracking-wider uppercase transition-all ${
+                            className={`-skew-x-[12deg] rounded-border border px-5 py-2 text-[11px] font-black tracking-wider uppercase transition-all ${
                               isSelected
                                 ? 'bg-foreground text-background border-foreground'
                                 : 'text-foreground-muted border-border hover:border-foreground'
@@ -492,18 +492,18 @@ export function ProfilePage() {
                     exit={{ y: 20, opacity: 0 }}
                     className="sticky bottom-16 z-20 flex w-full items-center justify-center pt-4 md:bottom-4"
                   >
-                    <div className="bg-background border-border flex gap-3 rounded-box border p-2 shadow-xl backdrop-blur-xl">
+                    <div className="bg-background border-border flex gap-3 rounded-border border p-2 shadow-xl backdrop-blur-xl">
                       <button
                         type="button"
                         onClick={handleDiscard}
-                        className="text-foreground border-border hover:border-foreground -skew-x-[12deg] rounded-box border px-6 py-3 text-xs font-black tracking-widest uppercase transition-colors"
+                        className="text-foreground border-border hover:border-foreground -skew-x-[12deg] rounded-border border px-6 py-3 text-xs font-black tracking-widest uppercase transition-colors"
                       >
                         <span className="inline-block skew-x-[12deg]">Discard</span>
                       </button>
                       <button
                         type="submit"
                         disabled={isSaving}
-                        className="bg-foreground text-background flex -skew-x-[12deg] items-center rounded-box px-8 py-3 text-xs font-black tracking-widest uppercase transition-all hover:opacity-90"
+                        className="bg-foreground text-background flex -skew-x-[12deg] items-center rounded-border px-8 py-3 text-xs font-black tracking-widest uppercase transition-all hover:opacity-90"
                       >
                         <span className="flex skew-x-[12deg] items-center gap-2">
                           {isSaving ? (
@@ -540,17 +540,17 @@ export function ProfilePage() {
               initial={{ y: 100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 100, opacity: 0 }}
-              className="bg-background border-border fixed bottom-0 left-0 z-[110] w-full max-w-xl rounded-box border-t p-8 shadow-2xl lg:top-1/2 lg:bottom-auto lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:border lg:p-10"
+              className="bg-background border-border fixed bottom-0 left-0 z-[110] w-full max-w-xl rounded-border border-t p-8 shadow-2xl lg:top-1/2 lg:bottom-auto lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:border lg:p-10"
             >
               <div className="mb-8 flex items-start justify-between">
-                <div className="bg-foreground/10 text-foreground rounded-box border border-current/20 p-4">
+                <div className="bg-foreground/10 text-foreground rounded-border border border-current/20 p-4">
                   <ShieldCheckIcon size={32} />
                 </div>
                 <button
                   onClick={() => {
                     setShowOtpModal(false);
                   }}
-                  className="hover:bg-background-muted border-border rounded-box border p-2 transition-colors"
+                  className="hover:bg-background-muted border-border rounded-border border p-2 transition-colors"
                 >
                   <CloseIcon size={24} />
                 </button>
@@ -569,7 +569,7 @@ export function ProfilePage() {
                   {otp.map((digit, index) => (
                     <div
                       key={index}
-                      className={`-skew-x-[12deg] rounded-box border-2 bg-transparent transition-all ${
+                      className={`-skew-x-[12deg] rounded-border border-2 bg-transparent transition-all ${
                         otpError
                           ? 'border-red-500'
                           : 'border-border focus-within:border-foreground'
@@ -610,7 +610,7 @@ export function ProfilePage() {
                   <button
                     onClick={submitOtpVerify}
                     disabled={isVerifyingOtp}
-                    className="bg-foreground text-background w-full -skew-x-[12deg] rounded-box py-4 text-xs font-black tracking-[0.2em] uppercase shadow-xl transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
+                    className="bg-foreground text-background w-full -skew-x-[12deg] rounded-border py-4 text-xs font-black tracking-[0.2em] uppercase shadow-xl transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
                   >
                     <span className="inline-block skew-x-[12deg]">
                       {isVerifyingOtp ? 'Verifying...' : 'Confirm OTP'}

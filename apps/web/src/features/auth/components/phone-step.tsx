@@ -14,7 +14,7 @@ export function PhoneStep({ phoneNumber, setPhoneNumber, errors, clearError }: P
     <div className="px-1">
       <div className="flex gap-2.5 sm:gap-3">
         {/* Country Code Crossed Box */}
-        <div className="group rounded-box relative -skew-x-[12deg] border border-zinc-800 bg-black px-4 py-3.5 transition-all duration-200 sm:-skew-x-[14deg] sm:px-5 sm:py-4">
+        <div className="group rounded-border relative -skew-x-[12deg] border border-zinc-800 bg-black px-4 py-3.5 transition-all duration-200 sm:-skew-x-[14deg] sm:px-5 sm:py-4">
           <div className="flex skew-x-[12deg] items-center gap-1.5 text-xs font-black tracking-wider text-zinc-300 uppercase sm:skew-x-[14deg] sm:text-sm">
             <span>+91</span>
           </div>
@@ -22,7 +22,7 @@ export function PhoneStep({ phoneNumber, setPhoneNumber, errors, clearError }: P
 
         {/* Phone Number Crossed Box Input */}
         <div
-          className={`group rounded-box relative flex-1 -skew-x-[12deg] border bg-black transition-all duration-200 sm:-skew-x-[14deg] ${
+          className={`group rounded-border relative flex-1 -skew-x-[12deg] border bg-black transition-all duration-200 sm:-skew-x-[14deg] ${
             hasError
               ? 'animate-shake border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)]'
               : 'border-zinc-800 focus-within:border-zinc-400 focus-within:ring-1 focus-within:ring-zinc-500 hover:border-zinc-700'
