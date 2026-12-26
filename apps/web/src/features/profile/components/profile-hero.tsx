@@ -1,9 +1,8 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 
-import { ArrowRightIcon, ShieldCheckIcon } from '@ff/ui';
+import { ShieldCheckIcon } from '@ff/ui';
 
 import { useAuthStore } from '@/store/auth-store';
 
@@ -70,23 +69,6 @@ export function ProfileHero() {
               {user.email && <span className="truncate">{user.email}</span>}
             </div>
           </div>
-        </div>
-
-        {/* Clean Edit Profile CTA */}
-        <div className="group relative inline-flex shrink-0 self-start sm:self-center">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
-          />
-          <Link
-            href="/account/profile"
-            className="bg-foreground text-background relative z-10 inline-flex -skew-x-[12deg] items-center justify-center border border-zinc-800 px-6 py-3 text-xs font-black tracking-[0.18em] uppercase transition-opacity hover:opacity-90 active:scale-95 dark:border-zinc-300"
-          >
-            <span className="flex skew-x-[12deg] items-center gap-2">
-              Edit Profile
-              <ArrowRightIcon size={14} />
-            </span>
-          </Link>
         </div>
       </div>
     </section>
