@@ -742,7 +742,7 @@ export default function ReviewSection({
               }}
               className="flex w-full max-w-4xl flex-col items-center gap-6 overflow-y-auto rounded-3xl bg-zinc-950 p-6 text-left text-white shadow-2xl sm:p-8 md:flex-row md:gap-10"
             >
-              <div className="aspect-square w-full max-w-xs shrink-0 overflow-hidden rounded-2xl bg-zinc-900 md:w-1/2 md:max-w-none md:rounded-3xl">
+              <div className="aspect-[3/4] w-full max-w-xs shrink-0 overflow-hidden rounded-2xl bg-zinc-900 md:w-1/2 md:max-w-none md:rounded-3xl">
                 <motion.img
                   key={selectedReview}
                   initial={{ opacity: 0, scale: 0.96 }}
