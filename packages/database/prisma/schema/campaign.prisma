@@ -6,6 +6,7 @@ model Campaign {
   linkUrl   String
   placement String
   isActive  Boolean  @default(true)
+  position  Int      @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
