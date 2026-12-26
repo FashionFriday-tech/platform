@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
 
 import { CampaignsService } from './campaigns.service';
 
@@ -18,6 +18,15 @@ export class CampaignsController {
     return this.campaignsService.getAllCampaigns();
   }
 
+  // Admin endpoint: Reorder campaigns
+  @Post('admin/campaigns/reorder')
+  async reorderCampaigns(@Body() body: { ids?: string[] }) {
+    if (!body?.ids || !Array.isArray(body.ids) || body.ids.length === 0) {
+      throw new BadRequestException('ids must be a non-empty array of campaign IDs');
+    }
+    return this.campaignsService.reorderCampaigns(body.ids);
+  }
+
   // Admin endpoint: Create campaign
   @Post('admin/campaigns')
   async createCampaign(
@@ -29,6 +38,7 @@ export class CampaignsController {
       linkUrl: string;
       placement: string;
       isActive?: boolean;
+      position?: number;
     },
   ) {
     return this.campaignsService.createCampaign(body);
@@ -46,6 +56,7 @@ export class CampaignsController {
       linkUrl?: string;
       placement?: string;
       isActive?: boolean;
+      position?: number;
     },
   ) {
     return this.campaignsService.updateCampaign(id, body);

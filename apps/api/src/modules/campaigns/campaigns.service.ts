@@ -1,11 +1,12 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
 
 import { PrismaService } from '../../database/prisma.service';
 import { triggerRevalidation } from '../revalidate-helper';
 import { UploadService } from '../upload/upload.service';
 
 @Injectable()
-export class CampaignsService {
+export class CampaignsService implements OnModuleInit {
+  private readonly logger = new Logger(CampaignsService.name);
   private static readonly CACHE_TTL_MS = 5 * 60 * 1000;
   private activeCampaignsCache: { data: any[]; expiresAt: number } | null = null;
   private allCampaignsCache: { data: any[]; expiresAt: number } | null = null;
@@ -15,13 +16,25 @@ export class CampaignsService {
     private readonly uploadService: UploadService,
   ) {}
 
+  async onModuleInit() {
+    try {
+      await this.prisma.db.$executeRawUnsafe(
+        'ALTER TABLE "Campaign" ADD COLUMN IF NOT EXISTS "position" INTEGER NOT NULL DEFAULT 0;',
+      );
+    } catch (err) {
+      this.logger.warn(
+        `Could not ensure Campaign.position column on startup: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+
   async getAllCampaigns() {
     const now = Date.now();
     if (this.allCampaignsCache && this.allCampaignsCache.expiresAt > now) {
       return this.allCampaignsCache.data;
     }
     const data = await this.prisma.db.campaign.findMany({
-      orderBy: { createdAt: 'desc' },
+      orderBy: [{ position: 'asc' }, { createdAt: 'desc' }],
     });
     this.allCampaignsCache = { data, expiresAt: now + CampaignsService.CACHE_TTL_MS };
     return data;
@@ -34,7 +47,7 @@ export class CampaignsService {
     }
     const data = await this.prisma.db.campaign.findMany({
       where: { isActive: true },
-      orderBy: { createdAt: 'desc' },
+      orderBy: [{ position: 'asc' }, { createdAt: 'desc' }],
     });
     this.activeCampaignsCache = { data, expiresAt: now + CampaignsService.CACHE_TTL_MS };
     return data;
@@ -47,7 +60,18 @@ export class CampaignsService {
     linkUrl: string;
     placement: string;
     isActive?: boolean;
+    position?: number;
   }) {
+    let position = data.position;
+    if (position === undefined) {
+      const last = await this.prisma.db.campaign.findFirst({
+        where: { placement: data.placement },
+        orderBy: { position: 'desc' },
+        select: { position: true },
+      });
+      position = last ? last.position + 1 : 0;
+    }
+
     const result = await this.prisma.db.campaign.create({
       data: {
         title: data.title,
@@ -56,6 +80,7 @@ export class CampaignsService {
         linkUrl: data.linkUrl,
         placement: data.placement,
         isActive: data.isActive ?? true,
+        position,
       },
     });
     this.triggerCampaignRevalidations();
@@ -71,6 +96,7 @@ export class CampaignsService {
       linkUrl?: string;
       placement?: string;
       isActive?: boolean;
+      position?: number;
     },
   ) {
     const existing = await this.prisma.db.campaign.findUnique({ where: { id } });
@@ -127,6 +153,20 @@ export class CampaignsService {
     });
     this.triggerCampaignRevalidations();
     return result;
+  }
+
+  async reorderCampaigns(ids: string[]) {
+    const uniqueIds = Array.from(new Set(ids));
+    await this.prisma.db.$transaction(
+      uniqueIds.map((id, index) =>
+        this.prisma.db.campaign.update({
+          where: { id },
+          data: { position: index },
+        }),
+      ),
+    );
+    this.triggerCampaignRevalidations();
+    return { success: true };
   }
 
   private triggerCampaignRevalidations() {
