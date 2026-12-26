@@ -159,22 +159,22 @@ export function ProfilePage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             {/* LEFT SIDEBAR SKELETON */}
             <aside className="space-y-6 md:col-span-4">
-              <div className="border-border/40 bg-background-elevated/40 rounded-4xl border p-6 text-center shadow-xs">
-                <Skeleton className="mx-auto h-28 w-28 rounded-full" />
-                <Skeleton className="mx-auto mt-4 h-6 w-32 rounded-md" />
-                <Skeleton className="mx-auto mt-2 h-4 w-24 rounded-md" />
-                <Skeleton className="mt-6 h-12 w-full rounded-3xl" />
+              <div className="border-border/40 bg-background-elevated/40 rounded-box border p-6 text-center shadow-xs">
+                <Skeleton className="mx-auto h-24 w-24 rounded-box" />
+                <Skeleton className="mx-auto mt-4 h-6 w-32 rounded-box" />
+                <Skeleton className="mx-auto mt-2 h-4 w-24 rounded-box" />
+                <Skeleton className="mt-6 h-14 w-full rounded-box" />
               </div>
             </aside>
             {/* MAIN FORM SKELETON */}
             <div className="space-y-6 md:col-span-8">
-              <div className="border-border/40 bg-background-elevated/40 rounded-4xl border p-6 shadow-xs">
-                <Skeleton className="mb-6 h-6 w-48 rounded-md" />
+              <div className="border-border/40 bg-background-elevated/40 rounded-box border p-6 shadow-xs">
+                <Skeleton className="mb-6 h-6 w-48 rounded-box" />
                 <div className="space-y-4">
-                  <Skeleton className="h-12 w-full rounded-2xl" />
-                  <Skeleton className="h-12 w-full rounded-2xl" />
-                  <Skeleton className="h-12 w-full rounded-2xl" />
-                  <Skeleton className="h-12 w-full rounded-2xl" />
+                  <Skeleton className="h-12 w-full rounded-box" />
+                  <Skeleton className="h-12 w-full rounded-box" />
+                  <Skeleton className="h-12 w-full rounded-box" />
+                  <Skeleton className="h-12 w-full rounded-box" />
                 </div>
               </div>
             </div>
@@ -283,11 +283,11 @@ export function ProfilePage() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           {/* LEFT SIDEBAR */}
           <aside className="space-y-6 md:col-span-4">
-            <div className="bg-background-elevated border-border relative overflow-hidden rounded-none border p-6 text-center shadow-sm">
+            <div className="bg-background-elevated border-border relative overflow-hidden rounded-box border p-6 text-center shadow-sm">
               <div className="from-background-muted absolute top-0 left-0 z-0 h-24 w-full bg-linear-to-b to-transparent" />
 
               <div className="relative z-10">
-                <div className="bg-foreground text-background relative mx-auto flex h-24 w-24 items-center justify-center rounded-none text-3xl font-black uppercase shadow-sm">
+                <div className="bg-foreground text-background relative mx-auto flex h-24 w-24 items-center justify-center rounded-box text-3xl font-black uppercase shadow-sm">
                   {getInitials(formData.name)}
                 </div>
 
@@ -298,29 +298,31 @@ export function ProfilePage() {
                   {formData.phone || formData.email}
                 </p>
 
-                <div className="bg-background-muted rounded-4xl p-4 text-left">
+                <div className="bg-background-muted border-border rounded-box border p-4 text-left">
                   <div className="mb-2 flex items-end justify-between">
-                    <span className="text-xs font-bold tracking-tighter uppercase">
+                    <span className="text-[10px] font-black tracking-widest uppercase">
                       Profile Strength
                     </span>
-                    <span className="text-sm font-bold">{completionPercent}%</span>
+                    <span className="font-mono text-xs font-black">{completionPercent}%</span>
                   </div>
-                  <div className="bg-border h-1.5 w-full rounded-full">
+                  <div className="bg-border h-1.5 w-full overflow-hidden rounded-box">
                     <div
-                      className="bg-brand h-1.5 rounded-full transition-all duration-500"
+                      className="bg-foreground h-1.5 rounded-box transition-all duration-500"
                       style={{ width: `${completionPercent}%` }}
                     />
                   </div>
                 </div>
 
-                <Link href="/account/addresses" className="group mt-4 block">
-                  <div className="border-border bg-background hover:border-brand flex items-center justify-between rounded-3xl border p-3 px-4 transition-all hover:shadow-md">
-                    <div className="flex items-center gap-3">
-                      <div className="bg-background-muted group-hover:bg-brand group-hover:text-brand-foreground rounded-full p-2.5 transition-colors">
+                <Link href="/account/addresses" className="group mt-4 block px-1">
+                  <div className="border-border bg-background hover:border-foreground flex -skew-x-[12deg] items-center justify-between rounded-box border p-3 px-4 transition-all">
+                    <div className="flex skew-x-[12deg] items-center gap-3">
+                      <div className="bg-background-muted group-hover:bg-foreground group-hover:text-background rounded-box border border-transparent p-2.5 transition-colors">
                         <MapPinIcon size={18} />
                       </div>
                       <div className="text-left">
-                        <h4 className="text-sm font-bold">My Addresses</h4>
+                        <h4 className="text-xs font-black tracking-wider uppercase">
+                          My Addresses
+                        </h4>
                         <p className="text-foreground-subtle text-[10px]">
                           Manage delivery locations
                         </p>
@@ -328,7 +330,7 @@ export function ProfilePage() {
                     </div>
                     <ChevronRightIcon
                       size={16}
-                      className="text-foreground-subtle group-hover:text-brand"
+                      className="text-foreground-subtle group-hover:text-foreground skew-x-[12deg]"
                     />
                   </div>
                 </Link>
@@ -407,10 +409,10 @@ export function ProfilePage() {
               >
                 <div className="space-y-6">
                   <div>
-                    <label className="text-foreground-subtle mb-3 block text-xs font-bold tracking-wider uppercase">
+                    <label className="text-foreground-subtle mb-3 block px-1 text-[10px] font-black tracking-widest uppercase">
                       I shop for
                     </label>
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-3 gap-3 px-1.5">
                       {['Male', 'Female', 'Other'].map((g) => (
                         <button
                           key={g}
@@ -418,23 +420,23 @@ export function ProfilePage() {
                           onClick={() => {
                             setFormData({ ...formData, gender: g });
                           }}
-                          className={`rounded-4xl border py-3 text-sm font-medium transition-all ${
+                          className={`-skew-x-[12deg] rounded-box border py-3 text-xs font-black tracking-widest uppercase transition-all ${
                             formData.gender === g
-                              ? 'bg-brand text-brand-foreground border-brand scale-[1.02]'
-                              : 'bg-background border-border text-foreground-muted hover:border-foreground-subtle'
+                              ? 'bg-foreground text-background border-foreground'
+                              : 'bg-background border-border text-foreground-muted hover:border-foreground'
                           }`}
                         >
-                          {g}
+                          <span className="inline-block skew-x-[12deg]">{g}</span>
                         </button>
                       ))}
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-foreground-subtle mb-3 block text-xs font-bold tracking-wider uppercase">
+                    <label className="text-foreground-subtle mb-3 block px-1 text-[10px] font-black tracking-widest uppercase">
                       My Style Vibe
                     </label>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2.5 px-1.5">
                       {['Casual', 'Formal', 'Streetwear', 'Minimalist', 'Vintage'].map((style) => {
                         const isSelected = formData.stylePreference.includes(style);
                         return (
@@ -447,13 +449,13 @@ export function ProfilePage() {
                                 : [...formData.stylePreference, style];
                               setFormData({ ...formData, stylePreference: newStyles });
                             }}
-                            className={`rounded-full border-2 px-4 py-2 text-sm font-medium transition-all ${
+                            className={`-skew-x-[12deg] rounded-box border px-5 py-2 text-[11px] font-black tracking-wider uppercase transition-all ${
                               isSelected
-                                ? 'bg-brand text-brand-foreground border-brand'
-                                : 'text-foreground-muted border-border hover:border-brand'
+                                ? 'bg-foreground text-background border-foreground'
+                                : 'text-foreground-muted border-border hover:border-foreground'
                             }`}
                           >
-                            {style}
+                            <span className="inline-block skew-x-[12deg]">{style}</span>
                           </button>
                         );
                       })}
@@ -490,26 +492,28 @@ export function ProfilePage() {
                     exit={{ y: 20, opacity: 0 }}
                     className="sticky bottom-16 z-20 flex w-full items-center justify-center pt-4 md:bottom-4"
                   >
-                    <div className="bg-foreground flex gap-3 rounded-4xl p-2 shadow-xl backdrop-blur-xl">
+                    <div className="bg-background border-border flex gap-3 rounded-box border p-2 shadow-xl backdrop-blur-xl">
                       <button
                         type="button"
                         onClick={handleDiscard}
-                        className="text-background hover:bg-background rounded-4xl px-6 py-3 font-medium transition-colors"
+                        className="text-foreground border-border hover:border-foreground -skew-x-[12deg] rounded-box border px-6 py-3 text-xs font-black tracking-widest uppercase transition-colors"
                       >
-                        Discard
+                        <span className="inline-block skew-x-[12deg]">Discard</span>
                       </button>
                       <button
                         type="submit"
                         disabled={isSaving}
-                        className="bg-background text-foreground flex items-center gap-2 rounded-4xl px-8 py-3 font-semibold transition-all hover:opacity-90"
+                        className="bg-foreground text-background flex -skew-x-[12deg] items-center rounded-box px-8 py-3 text-xs font-black tracking-widest uppercase transition-all hover:opacity-90"
                       >
-                        {isSaving ? (
-                          <LoaderIcon className="animate-spin" size={18} />
-                        ) : (
-                          <>
-                            <SaveIcon size={18} /> Save All
-                          </>
-                        )}
+                        <span className="flex skew-x-[12deg] items-center gap-2">
+                          {isSaving ? (
+                            <LoaderIcon className="animate-spin" size={16} />
+                          ) : (
+                            <>
+                              <SaveIcon size={16} /> Save All
+                            </>
+                          )}
+                        </span>
                       </button>
                     </div>
                   </motion.div>
@@ -536,17 +540,17 @@ export function ProfilePage() {
               initial={{ y: 100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 100, opacity: 0 }}
-              className="bg-background border-border fixed bottom-0 left-0 z-[110] w-full max-w-xl rounded-t-[3.5rem] border-t p-10 shadow-2xl lg:top-1/2 lg:bottom-auto lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rounded-[3rem] lg:border lg:p-12"
+              className="bg-background border-border fixed bottom-0 left-0 z-[110] w-full max-w-xl rounded-box border-t p-8 shadow-2xl lg:top-1/2 lg:bottom-auto lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:border lg:p-10"
             >
               <div className="mb-8 flex items-start justify-between">
-                <div className="bg-brand/10 text-brand rounded-3xl p-4">
+                <div className="bg-foreground/10 text-foreground rounded-box border border-current/20 p-4">
                   <ShieldCheckIcon size={32} />
                 </div>
                 <button
                   onClick={() => {
                     setShowOtpModal(false);
                   }}
-                  className="hover:bg-background-muted rounded-full p-2 transition-colors"
+                  className="hover:bg-background-muted border-border rounded-box border p-2 transition-colors"
                 >
                   <CloseIcon size={24} />
                 </button>
@@ -561,30 +565,36 @@ export function ProfilePage() {
                   {otpType === 'phone' ? 'WhatsApp number' : 'email'}.
                 </p>
 
-                <div className="flex justify-center gap-2 py-4 sm:gap-4">
+                <div className="flex justify-center gap-2 py-4 sm:gap-3">
                   {otp.map((digit, index) => (
-                    <input
+                    <div
                       key={index}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={1}
-                      value={digit}
-                      ref={(el) => {
-                        otpInputRefs.current[index] = el;
-                      }}
-                      onPaste={index === 0 ? handleOtpPaste : undefined}
-                      onChange={(e) => {
-                        handleOtpChange(index, e.target.value);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Backspace' && !otp[index] && index > 0) {
-                          otpInputRefs.current[index - 1]?.focus();
-                        }
-                      }}
-                      className={`text-foreground h-11 w-11 rounded-full border-2 bg-transparent text-center text-xl font-bold transition-all outline-none sm:h-16 sm:w-16 sm:text-2xl ${
-                        otpError ? 'border-red-500' : 'border-border focus:border-brand'
+                      className={`-skew-x-[12deg] rounded-box border-2 bg-transparent transition-all ${
+                        otpError
+                          ? 'border-red-500'
+                          : 'border-border focus-within:border-foreground'
                       }`}
-                    />
+                    >
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={1}
+                        value={digit}
+                        ref={(el) => {
+                          otpInputRefs.current[index] = el;
+                        }}
+                        onPaste={index === 0 ? handleOtpPaste : undefined}
+                        onChange={(e) => {
+                          handleOtpChange(index, e.target.value);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Backspace' && !otp[index] && index > 0) {
+                            otpInputRefs.current[index - 1]?.focus();
+                          }
+                        }}
+                        className="text-foreground h-11 w-10 skew-x-[12deg] bg-transparent text-center font-mono text-xl font-black outline-none sm:h-14 sm:w-12 sm:text-2xl"
+                      />
+                    </div>
                   ))}
                 </div>
 
@@ -596,13 +606,15 @@ export function ProfilePage() {
                   )}
                 </div>
 
-                <div className="space-y-3 pt-4">
+                <div className="space-y-3 px-1.5 pt-4">
                   <button
                     onClick={submitOtpVerify}
                     disabled={isVerifyingOtp}
-                    className="bg-brand text-brand-foreground w-full rounded-full py-5 text-[10px] font-black tracking-widest uppercase shadow-2xl transition-all active:scale-95 disabled:opacity-50"
+                    className="bg-foreground text-background w-full -skew-x-[12deg] rounded-box py-4 text-xs font-black tracking-[0.2em] uppercase shadow-xl transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
                   >
-                    {isVerifyingOtp ? 'Verifying...' : 'Confirm OTP'}
+                    <span className="inline-block skew-x-[12deg]">
+                      {isVerifyingOtp ? 'Verifying...' : 'Confirm OTP'}
+                    </span>
                   </button>
                 </div>
               </div>
