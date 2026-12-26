@@ -113,6 +113,40 @@ export function useCampaigns() {
     }
   };
 
+  const handleReorderBanners = async (placement: BannerPlacement, orderedIds: string[]) => {
+    const previous = banners;
+
+    setBanners((curr) => {
+      const others = curr.filter((b) => b.placement !== placement);
+      const sectionMap = new Map(
+        curr.filter((b) => b.placement === placement).map((b) => [b.id, b]),
+      );
+      const reordered: CampaignBanner[] = [];
+      orderedIds.forEach((id, idx) => {
+        const item = sectionMap.get(id);
+        if (item) {
+          reordered.push({ ...item, position: idx });
+        }
+      });
+      return [...others, ...reordered];
+    });
+
+    try {
+      const res = await fetch(`${API_URL}/admin/campaigns/reorder`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids: orderedIds }),
+      });
+      if (!res.ok) {
+        throw new Error('Failed to reorder campaigns');
+      }
+    } catch (error) {
+      setBanners(previous);
+      alert('Error saving campaign order. Please try again.');
+      console.error(error);
+    }
+  };
+
   return {
     banners,
     isModalOpen,
@@ -124,6 +158,7 @@ export function useCampaigns() {
     handleSaveBanner,
     handleToggleActive,
     handleDeleteCampaign,
+    handleReorderBanners,
     refreshBanners: fetchBanners,
   };
 }

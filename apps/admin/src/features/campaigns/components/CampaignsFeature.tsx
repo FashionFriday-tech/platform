@@ -21,12 +21,65 @@ export function CampaignsFeature() {
     handleOpenEdit,
     handleSaveBanner,
     handleDeleteCampaign,
+    handleReorderBanners,
   } = useCampaigns();
 
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+  const [draggedBanner, setDraggedBanner] = useState<{
+    id: string;
+    placement: BannerPlacement;
+  } | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+
+  const moveBannerByOffset = (
+    placement: BannerPlacement,
+    sectionIds: string[],
+    fromIndex: number,
+    offset: -1 | 1,
+  ) => {
+    const toIndex = fromIndex + offset;
+    if (toIndex < 0 || toIndex >= sectionIds.length) {
+      return;
+    }
+    const nextIds = [...sectionIds];
+    const [moved] = nextIds.splice(fromIndex, 1);
+    if (!moved) {
+      return;
+    }
+    nextIds.splice(toIndex, 0, moved);
+    void handleReorderBanners(placement, nextIds);
+  };
+
+  const handleDropOnCard = (
+    placement: BannerPlacement,
+    sectionIds: string[],
+    targetId: string,
+  ) => {
+    if (!draggedBanner || draggedBanner.placement !== placement || draggedBanner.id === targetId) {
+      setDraggedBanner(null);
+      setDragOverId(null);
+      return;
+    }
+    const fromIndex = sectionIds.indexOf(draggedBanner.id);
+    const toIndex = sectionIds.indexOf(targetId);
+    if (fromIndex === -1 || toIndex === -1) {
+      setDraggedBanner(null);
+      setDragOverId(null);
+      return;
+    }
+    const nextIds = [...sectionIds];
+    const [moved] = nextIds.splice(fromIndex, 1);
+    if (moved) {
+      nextIds.splice(toIndex, 0, moved);
+      void handleReorderBanners(placement, nextIds);
+    }
+    setDraggedBanner(null);
+    setDragOverId(null);
+  };
 
   const renderSection = (placement: BannerPlacement) => {
     const sectionBanners = banners.filter((b) => b.placement === placement);
+    const sectionIds = sectionBanners.map((b) => b.id);
     const aspectRatioClass = PLACEMENT_ASPECT_RATIOS[placement] ?? 'aspect-video';
 
     let cardWidthClass = 'w-[300px]';
@@ -44,15 +97,62 @@ export function CampaignsFeature() {
 
     return (
       <section key={placement} className="mb-10 w-full overflow-hidden">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex items-center justify-between gap-4">
           <h2 className="text-xl font-bold text-black dark:text-white">
             {PLACEMENT_LABELS[placement]}
           </h2>
+          {sectionBanners.length > 1 && (
+            <span className="text-xs font-medium text-black/45 dark:text-white/45">
+              Drag or use arrows to reorder
+            </span>
+          )}
         </div>
         <div className="scrollbar-hide flex snap-x gap-6 overflow-x-auto pb-4">
-          {sectionBanners.map((banner) => (
-            <div key={banner.id} className={`${cardWidthClass} shrink-0 snap-start`}>
-              <CampaignBannerCard banner={banner} onEdit={handleOpenEdit} />
+          {sectionBanners.map((banner, index) => (
+            <div
+              key={banner.id}
+              draggable={sectionBanners.length > 1}
+              onDragStart={(e) => {
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', banner.id);
+                setDraggedBanner({ id: banner.id, placement });
+              }}
+              onDragOver={(e) => {
+                if (draggedBanner?.placement === placement && draggedBanner.id !== banner.id) {
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = 'move';
+                  setDragOverId(banner.id);
+                }
+              }}
+              onDragLeave={() => {
+                if (dragOverId === banner.id) {
+                  setDragOverId(null);
+                }
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                handleDropOnCard(placement, sectionIds, banner.id);
+              }}
+              onDragEnd={() => {
+                setDraggedBanner(null);
+                setDragOverId(null);
+              }}
+              className={`${cardWidthClass} shrink-0 snap-start`}
+            >
+              <CampaignBannerCard
+                banner={banner}
+                index={index}
+                totalCount={sectionBanners.length}
+                isDragging={draggedBanner?.id === banner.id}
+                isDragOver={dragOverId === banner.id}
+                onEdit={handleOpenEdit}
+                onMoveLeft={() => {
+                  moveBannerByOffset(placement, sectionIds, index, -1);
+                }}
+                onMoveRight={() => {
+                  moveBannerByOffset(placement, sectionIds, index, 1);
+                }}
+              />
             </div>
           ))}
 

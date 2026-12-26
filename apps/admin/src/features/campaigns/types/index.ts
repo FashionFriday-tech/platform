@@ -18,6 +18,7 @@ export interface CampaignBanner {
   linkUrl: string;
   placement: BannerPlacement;
   isActive: boolean;
+  position?: number;
   createdAt: string;
 }
 
