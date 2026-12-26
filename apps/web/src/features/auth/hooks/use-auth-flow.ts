@@ -26,6 +26,8 @@ export function useAuthFlow() {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [profile, setProfile] = useState({ name: '', email: '' });
+  const [referralCode, setReferralCode] = useState('');
+  const [hasPendingReferral, setHasPendingReferral] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [timer, setTimer] = useState(0);
@@ -41,6 +43,15 @@ export function useAuthFlow() {
   const authLogin = useAuthStore((state) => state.login);
 
   const [resendCount, setResendCount] = useState(1);
+
+  // Prefill referral code if the user arrived via an invite link
+  useEffect(() => {
+    const pendingRef = getPendingReferralCode();
+    if (pendingRef) {
+      setReferralCode(pendingRef);
+      setHasPendingReferral(true);
+    }
+  }, []);
 
   // Timer interval countdown
   useEffect(() => {
@@ -186,13 +197,14 @@ export function useAuthFlow() {
           }
         }
       } else {
-        const pendingRefCode = getPendingReferralCode();
+        const resolvedRefCode =
+          referralCode.trim().toUpperCase() || getPendingReferralCode() || undefined;
         const signupResult = await signupAction(
           phoneNumber,
           profile.name,
           profile.email,
           otpToken,
-          pendingRefCode,
+          resolvedRefCode,
         );
         if (!signupResult.success) {
           toast.error(signupResult.error);
@@ -224,6 +236,7 @@ export function useAuthFlow() {
     phoneNumber,
     otp,
     profile,
+    referralCode,
     otpToken,
     validate,
     startTimer,
@@ -310,6 +323,9 @@ export function useAuthFlow() {
     setOtp,
     profile,
     setProfile,
+    referralCode,
+    setReferralCode,
+    hasPendingReferral,
     errors,
     setErrors,
     loading,

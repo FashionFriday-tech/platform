@@ -19,6 +19,9 @@ export function AuthPage() {
     otp,
     profile,
     setProfile,
+    referralCode,
+    setReferralCode,
+    hasPendingReferral,
     errors,
     setErrors,
     loading,
@@ -105,6 +108,9 @@ export function AuthPage() {
             <ProfileSetupStep
               profile={profile}
               setProfile={setProfile}
+              referralCode={referralCode}
+              setReferralCode={setReferralCode}
+              hasPendingReferral={hasPendingReferral}
               errors={errors}
               clearError={clearError}
               phoneNumber={phoneNumber}
