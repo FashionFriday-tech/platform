@@ -23,7 +23,7 @@ export default async function SnkrsPage() {
     <div className="flex w-full flex-col">
       <div className="w-full max-w-none px-4 pt-2 sm:pt-4 md:px-8 md:pt-24 xl:px-10 2xl:px-14">
         <div className="w-full lg:pl-80">
-          <section className="relative flex h-[35vh] w-full items-center justify-center overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-zinc-900 via-neutral-950 to-black md:h-[45vh]">
+          <section className="relative flex h-[35svh] w-full items-center justify-center overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-zinc-900 via-neutral-950 to-black md:h-[45svh]">
             <div className="from-background/50 absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
             <div className="relative z-10 px-4 text-center">
               <span className="mb-2.5 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11px] font-black tracking-widest text-white uppercase">

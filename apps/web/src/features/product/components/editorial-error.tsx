@@ -7,7 +7,7 @@ import { motion } from 'motion/react';
 
 export default function EditorialError({ slug }: { slug: string }) {
   return (
-    <div className="bg-background flex h-screen flex-col items-center justify-center p-6 text-center">
+    <div className="bg-background flex h-[100svh] flex-col items-center justify-center p-6 text-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

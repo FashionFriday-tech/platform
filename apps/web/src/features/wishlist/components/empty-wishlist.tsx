@@ -5,7 +5,7 @@ import { ArrowUpRightIcon, HeartIcon } from '@ff/ui';
 
 export function EmptyWishlist() {
   return (
-    <div className="flex min-h-[55vh] flex-col items-center justify-center px-4 py-12 text-center">
+    <div className="flex min-h-[55svh] flex-col items-center justify-center px-4 py-12 text-center">
       <div className="border-border/60 bg-background-muted/30 relative flex w-full max-w-md flex-col items-center rounded-tl-[2.5rem] rounded-tr-lg rounded-br-[2.5rem] rounded-bl-lg border px-6 py-12 shadow-sm">
         <span
           aria-hidden="true"

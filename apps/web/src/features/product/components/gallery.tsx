@@ -110,7 +110,7 @@ export default function MediaStage({ images, videoUrl }: { images: string[]; vid
       <div className="hidden h-[inherit] max-h-full w-50 shrink-0 flex-col gap-4 lg:flex">
         <div
           className="no-scrollbar flex flex-col gap-4 overflow-y-auto rounded-xl"
-          style={{ maxHeight: 'calc(100vh - 100px)' }}
+          style={{ maxHeight: 'calc(100svh - 100px)' }}
         >
           {images.map((img, i) => (
             <button

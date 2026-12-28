@@ -15,7 +15,7 @@ export function AboutPage() {
   return (
     <div className="selection:bg-brand overflow-x-hidden bg-[#0a0a0a] font-sans text-white selection:text-black">
       {/* 1. HERO: THE CINEMATIC STATEMENT */}
-      <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
+      <section className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-zinc-900 via-black to-zinc-900">
           <img
             src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"

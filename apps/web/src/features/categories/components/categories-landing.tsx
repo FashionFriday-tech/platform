@@ -81,7 +81,7 @@ export function CategoriesLanding({
   };
 
   return (
-    <div className="bg-background h-screen pb-14 select-none">
+    <div className="bg-background h-[100svh] pb-14 select-none">
       {/* --- HEADER: Fixed width constraints --- */}
       <header className="bg-background/95 fixed top-14 right-0 left-0 z-50 w-full backdrop-blur-md">
         <div className="mx-auto flex max-w-md items-center justify-around gap-0 px-4 pt-0 pb-3">

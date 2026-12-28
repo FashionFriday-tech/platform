@@ -2,7 +2,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function SearchLoading() {
   return (
-    <div className="bg-background text-foreground min-h-[calc(100vh-80px)] w-full">
+    <div className="bg-background text-foreground min-h-[calc(100svh-80px)] w-full">
       {/* 1. Top Search Bar Skeleton */}
       <div className="bg-background/95 border-border/40 sticky top-14 z-30 w-full border-b px-4 py-3 backdrop-blur-xl sm:px-6 lg:top-20 lg:px-12">
         <div className="mx-auto w-full max-w-4xl">
