@@ -10,8 +10,6 @@ import { Header } from '@/components/layout/Header';
 import { MaintenanceGuard } from '@/components/layout/MaintenanceGuard';
 import { StoreInitializer } from '@/components/layout/StoreInitializer';
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
-import { ChristmasAudio } from '@/components/ui/christmas-audio';
-import { ChristmasSnow } from '@/components/ui/christmas-snow';
 import { SAME_AS_URLS } from '@/config/social';
 
 import { SmoothScrollProvider } from './providers/smooth-scroll-provider';
@@ -270,8 +268,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <MicrosoftClarity />
             <StoreInitializer />
             <ServiceWorkerRegister />
-            <ChristmasSnow />
-            <ChristmasAudio />
             <MaintenanceGuard>
               <Header />
               <AppErrorBoundary name="root-content">{children}</AppErrorBoundary>

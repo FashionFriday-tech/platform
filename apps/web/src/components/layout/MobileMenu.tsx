@@ -23,7 +23,6 @@ import { SearchBox } from '@/components/ui/search-box';
 import { SOCIAL_PROFILES } from '@/config/social';
 import { usePwaInstall } from '@/lib/pwa/usePwaInstall';
 import { useAuthStore } from '@/store/auth-store';
-import { useSnowStore } from '@/store/snow-store';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -54,8 +53,6 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
   const router = useRouter();
   const user = useAuthStore((state) => state.user);
   const { setTheme, resolvedTheme } = useTheme();
-  const snowEnabled = useSnowStore((state) => state.enabled);
-  const toggleSnow = useSnowStore((state) => state.toggle);
   const { isInstalled, install, platform } = usePwaInstall();
   const [showInstallGuide, setShowInstallGuide] = useState(false);
   const [selectedPlatformTab, setSelectedPlatformTab] = useState<'ios' | 'android' | 'desktop'>(
@@ -225,45 +222,6 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                 >
                   <ChevronLeftIcon className="h-6 w-6 -translate-x-0.5" />
                 </button>
-
-                {mounted && (
-                  <button
-                    type="button"
-                    onClick={toggleSnow}
-                    className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-all active:scale-90 ${
-                      snowEnabled
-                        ? 'text-foreground/90 hover:text-foreground'
-                        : 'text-foreground/35 hover:text-foreground/60'
-                    }`}
-                    aria-label={snowEnabled ? 'Turn off Christmas snow' : 'Turn on Christmas snow'}
-                    title={snowEnabled ? 'Snow: On (Click to turn off)' : 'Snow: Off (Click to turn on)'}
-                  >
-                    <svg
-                      className={`h-4.5 w-4.5 ${snowEnabled ? 'animate-spin [animation-duration:10s]' : ''}`}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <line x1="12" y1="2" x2="12" y2="22" />
-                      <line x1="2" y1="12" x2="22" y2="12" />
-                      <line x1="4.9" y1="4.9" x2="19.1" y2="19.1" />
-                      <line x1="19.1" y1="4.9" x2="4.9" y2="19.1" />
-                      <path d="M12 5l-2-2m2 2l2-2" />
-                      <path d="M12 19l-2 2m2-2l2 2" />
-                      <path d="M5 12l-2-2m2 2l-2 2" />
-                      <path d="M19 12l2-2m-2 2l2 2" />
-                    </svg>
-                    {!snowEnabled && (
-                      <span
-                        aria-hidden="true"
-                        className="bg-foreground/70 absolute h-0.5 w-5 -rotate-45 rounded-full"
-                      />
-                    )}
-                  </button>
-                )}
               </div>
 
               <Link
