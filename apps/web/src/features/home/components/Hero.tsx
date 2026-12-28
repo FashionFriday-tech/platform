@@ -127,6 +127,55 @@ export default function Hero({
   const visibleOffsets = [-2, -1, 0, 1, 2];
 
   // Dynamic mobile card sizing keeping strict 3:5 aspect ratio:
+  // Lock mobile hero height to prevent mobile browser toolbar hide/show jumps.
+  // Only re-measure when the viewport width actually changes (e.g. rotation / resize).
+  const sectionElRef = useRef<HTMLElement | null>(null);
+  const lastWidthRef = useRef<number>(0);
+  const chromeOffsetRef = useRef<number | null>(null);
+  const [lockedMobileHeight, setLockedMobileHeight] = useState<number | null>(null);
+
+  const setSectionRef = (node: HTMLElement | null) => {
+    sectionElRef.current = node;
+    containerRef(node);
+  };
+
+  useEffect(() => {
+    const syncHeight = () => {
+      const width = window.innerWidth;
+      if (width >= 1024) {
+        lastWidthRef.current = width;
+        setLockedMobileHeight(null);
+        return;
+      }
+
+      // On mobile/tablet, ignore pure vertical resizes (browser address/tab bar toggling)
+      if (lastWidthRef.current === width && lastWidthRef.current !== 0) {
+        return;
+      }
+
+      lastWidthRef.current = width;
+
+      // Capture exact CSS offset (82px + env(safe-area-inset-top)) once on initial mount
+      if (chromeOffsetRef.current === null && sectionElRef.current) {
+        const renderedHeight = sectionElRef.current.getBoundingClientRect().height;
+        chromeOffsetRef.current = Math.max(0, window.innerHeight - renderedHeight);
+        setLockedMobileHeight(Math.round(renderedHeight));
+        return;
+      }
+
+      const offset = chromeOffsetRef.current ?? 82;
+      setLockedMobileHeight(Math.max(320, Math.round(window.innerHeight - offset)));
+    };
+
+    syncHeight();
+    window.addEventListener('resize', syncHeight);
+    window.addEventListener('orientationchange', syncHeight);
+    return () => {
+      window.removeEventListener('resize', syncHeight);
+      window.removeEventListener('orientationchange', syncHeight);
+    };
+  }, []);
+
   const mobileCardStyle = {
     height: '100%',
     maxHeight: '550px',
@@ -137,8 +186,13 @@ export default function Hero({
 
   return (
     <section
-      ref={containerRef}
-      className="relative flex h-[calc(100svh-82px-env(safe-area-inset-top,0px))] max-h-[calc(100svh-82px-env(safe-area-inset-top,0px))] w-full flex-col items-center justify-between px-0 pb-12 lg:mt-20 lg:block lg:h-auto lg:max-h-none lg:min-h-0 lg:px-0 lg:pt-6 lg:pb-0"
+      ref={setSectionRef}
+      style={
+        !isDesktop && lockedMobileHeight !== null
+          ? { height: `${lockedMobileHeight}px`, maxHeight: `${lockedMobileHeight}px` }
+          : undefined
+      }
+      className="relative flex h-[calc(100svh-82px-env(safe-area-inset-top,0px))] max-h-[calc(100svh-82px-env(safe-area-inset-top,0px))] w-full flex-col items-center justify-between px-0 pb-12 transition-[height,max-height] duration-300 ease-out lg:mt-20 lg:block lg:h-auto lg:max-h-none lg:min-h-0 lg:px-0 lg:pt-6 lg:pb-0"
     >
       <h1 className="sr-only">Curated Sneakers, Streetwear &amp; Watches</h1>
       {/* 1. Mobile Search Input: Only shown on small devices */}
@@ -286,13 +340,13 @@ export default function Hero({
             direction="left"
             speed={35}
             isPaused={!isInView || !isDesktop}
-            className="h-[75vh]"
+            className="h-[75vh] transition-[height] duration-300 ease-out"
           >
             {cards.map((card, idx) => (
               <Link
                 key={`${card.id}-${idx}`}
                 href={card.linkUrl || '/products'}
-                className="group relative aspect-[3/5] h-[75vh] shrink-0 overflow-hidden bg-black/5 dark:bg-white/5"
+                className="group relative aspect-[3/5] h-[75vh] shrink-0 overflow-hidden bg-black/5 transition-[height] duration-300 ease-out dark:bg-white/5"
               >
                 <Image
                   src={card.src}

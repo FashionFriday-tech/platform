@@ -13,7 +13,7 @@ export function HeroSkeleton(): JSX.Element {
   };
 
   return (
-    <section className="relative flex h-[calc(100svh-82px-env(safe-area-inset-top,0px))] max-h-[calc(100svh-82px-env(safe-area-inset-top,0px))] w-full flex-col items-center justify-between px-0 pb-12 lg:mt-20 lg:block lg:h-auto lg:max-h-none lg:min-h-0 lg:px-0 lg:pt-6 lg:pb-0">
+    <section className="relative flex h-[calc(100svh-82px-env(safe-area-inset-top,0px))] max-h-[calc(100svh-82px-env(safe-area-inset-top,0px))] w-full flex-col items-center justify-between px-0 pb-12 transition-[height,max-height] duration-300 ease-out lg:mt-20 lg:block lg:h-auto lg:max-h-none lg:min-h-0 lg:px-0 lg:pt-6 lg:pb-0">
       {/* Mobile Search Bar Skeleton: Exact match with search-box.tsx trigger mode */}
       <div className="flex w-full shrink-0 items-center justify-center px-4 py-3 sm:py-4 lg:hidden">
         <div className="relative flex w-full -skew-x-[12deg] items-center overflow-hidden rounded-none border border-black/40 bg-white px-5 py-2.5 sm:-skew-x-[14deg] dark:border-white/40 dark:bg-black">
