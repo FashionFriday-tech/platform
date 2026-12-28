@@ -27,7 +27,7 @@ function CollectionMarqueeCard({
   return (
     <article
       className={cn(
-        'group relative aspect-[3/4] shrink-0 -skew-x-[6deg] overflow-hidden border border-black/10 shadow-sm duration-500 hover:scale-95 dark:border-white/10',
+        'group rounded-border relative aspect-[3/4] shrink-0 -skew-x-[6deg] overflow-hidden shadow-sm duration-500 hover:scale-95',
         isMobile
           ? 'h-[260px] w-[195px]'
           : 'h-[260px] w-[195px] sm:h-[270px] sm:w-[202px] md:h-[280px] md:w-[210px]',
@@ -147,11 +147,11 @@ export default function CollectionsSection({
           <div className="group relative inline-flex">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+              className="rounded-border pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
             />
             <Link
               href="/collections"
-              className="relative z-10 inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
+              className="rounded-border relative z-10 inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
             >
               <span className="flex skew-x-[12deg] items-center px-6 py-3 text-xs font-black tracking-widest text-white uppercase transition-colors sm:px-7 sm:py-3.5 sm:text-sm dark:text-black">
                 View All Collections

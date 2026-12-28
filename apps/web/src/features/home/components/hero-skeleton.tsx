@@ -16,7 +16,7 @@ export function HeroSkeleton(): JSX.Element {
     <section className="relative flex h-[calc(100svh-82px-env(safe-area-inset-top,0px))] max-h-[calc(100svh-82px-env(safe-area-inset-top,0px))] w-full flex-col items-center justify-between px-0 pb-12 transition-[height,max-height] duration-300 ease-out lg:mt-20 lg:block lg:h-auto lg:max-h-none lg:min-h-0 lg:px-0 lg:pt-6 lg:pb-0">
       {/* Mobile Search Bar Skeleton: Exact match with search-box.tsx trigger mode */}
       <div className="flex w-full shrink-0 items-center justify-center px-4 py-3 sm:py-4 lg:hidden">
-        <div className="relative flex w-full -skew-x-[12deg] items-center overflow-hidden rounded-none border border-black/40 bg-white px-5 py-2.5 sm:-skew-x-[14deg] dark:border-white/40 dark:bg-black">
+        <div className="rounded-border relative flex w-full -skew-x-[12deg] items-center overflow-hidden border border-black/40 bg-white px-5 py-2.5 sm:-skew-x-[14deg] dark:border-white/40 dark:bg-black">
           <div className="flex w-full skew-x-[12deg] items-center gap-3 sm:skew-x-[14deg]">
             <SearchIcon className="h-4.5 w-4.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
             <div className="h-3.5 w-44 animate-pulse rounded-sm bg-zinc-200/90 dark:bg-zinc-800" />
@@ -38,7 +38,7 @@ export function HeroSkeleton(): JSX.Element {
                 ...mobileCardStyle,
                 transform: 'translate(calc(-50% - 103%), -50%) scale(0.92)',
               }}
-              className="absolute top-1/2 left-1/2 overflow-hidden border border-zinc-200/60 bg-zinc-100/70 opacity-80 sm:opacity-90 dark:border-white/5 dark:bg-zinc-900/60"
+              className="rounded-border absolute top-1/2 left-1/2 overflow-hidden border border-zinc-200/60 bg-zinc-100/70 opacity-80 sm:opacity-90 dark:border-white/5 dark:bg-zinc-900/60"
             >
               <div className="hero-skeleton-shine absolute inset-0" />
             </div>
@@ -50,7 +50,7 @@ export function HeroSkeleton(): JSX.Element {
                 transform: 'translate(-50%, -50%) scale(1)',
                 zIndex: 20,
               }}
-              className="absolute top-1/2 left-1/2 overflow-hidden border border-zinc-300/80 bg-zinc-200/90 shadow-2xl dark:border-white/10 dark:bg-zinc-900/95"
+              className="rounded-border absolute top-1/2 left-1/2 overflow-hidden border border-zinc-300/80 bg-zinc-200/90 shadow-2xl dark:border-white/10 dark:bg-zinc-900/95"
             >
               {/* Luxury Shimmer Sweep */}
               <div className="hero-skeleton-shine absolute inset-0 z-10" />
@@ -82,7 +82,7 @@ export function HeroSkeleton(): JSX.Element {
                 ...mobileCardStyle,
                 transform: 'translate(calc(-50% + 103%), -50%) scale(0.92)',
               }}
-              className="absolute top-1/2 left-1/2 overflow-hidden border border-zinc-200/60 bg-zinc-100/70 opacity-80 sm:opacity-90 dark:border-white/5 dark:bg-zinc-900/60"
+              className="rounded-border absolute top-1/2 left-1/2 overflow-hidden border border-zinc-200/60 bg-zinc-100/70 opacity-80 sm:opacity-90 dark:border-white/5 dark:bg-zinc-900/60"
             >
               <div className="hero-skeleton-shine absolute inset-0" />
             </div>
@@ -118,7 +118,7 @@ export function HeroSkeleton(): JSX.Element {
           {Array.from({ length: 4 }).map((_, idx) => (
             <div
               key={idx}
-              className="relative aspect-[3/5] h-full shrink-0 overflow-hidden border border-zinc-300/60 bg-zinc-200/80 dark:border-white/10 dark:bg-zinc-900/90"
+              className="rounded-border relative aspect-[3/5] h-full shrink-0 overflow-hidden border border-zinc-300/60 bg-zinc-200/80 dark:border-white/10 dark:bg-zinc-900/90"
             >
               <div className="hero-skeleton-shine absolute inset-0" />
               <div className="flex h-full w-full flex-col justify-end p-8 opacity-40">

@@ -33,7 +33,7 @@ export const BrandCard = ({ brand, className, skewed = false }: BrandCardProps) 
     <Link href={`/brands/${brand.slug}`} className="group block h-full w-full">
       <div
         className={cn(
-          'group relative flex aspect-[3/4] h-full w-full items-center justify-center overflow-hidden p-4 shadow-sm duration-500 hover:scale-95 sm:p-5 md:p-5',
+          'group rounded-border relative flex aspect-[3/4] h-full w-full items-center justify-center overflow-hidden p-4 shadow-sm duration-500 hover:scale-95 sm:p-5 md:p-5',
           hasBgImage ? 'border-0 bg-black' : 'border border-black/5 dark:border-white/10',
           skewed && '-skew-x-[6deg]',
           !hasBgImage && (isBlack ? 'bg-black dark:bg-white' : ''),

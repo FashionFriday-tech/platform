@@ -203,7 +203,7 @@ export default function Hero({
       {/* Mobile/Tablet View (Single Card or Circular Carousel with Strict 3:5 Aspect Ratio) */}
       {cards.length === 1 && (
         <div className="relative flex w-full flex-1 shrink-0 items-center justify-center select-none lg:hidden">
-          <div style={mobileCardStyle} className="relative overflow-hidden">
+          <div style={mobileCardStyle} className="rounded-border relative overflow-hidden">
             <Link href={cards[0].linkUrl || '/products'} className="relative block h-full w-full">
               <Image
                 src={cards[0].src}
@@ -289,7 +289,7 @@ export default function Hero({
                         ? 'none'
                         : 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
                     }}
-                    className={`pointer-events-auto absolute top-1/2 left-1/2 overflow-hidden will-change-transform ${
+                    className={`rounded-border pointer-events-auto absolute top-1/2 left-1/2 overflow-hidden will-change-transform ${
                       isPeek ? 'cursor-pointer hover:opacity-100' : ''
                     }`}
                   >
@@ -346,7 +346,7 @@ export default function Hero({
               <Link
                 key={`${card.id}-${idx}`}
                 href={card.linkUrl || '/products'}
-                className="group relative aspect-[3/5] h-[75vh] shrink-0 overflow-hidden bg-black/5 transition-[height] duration-300 ease-out dark:bg-white/5"
+                className="group rounded-border relative aspect-[3/5] h-[75vh] shrink-0 overflow-hidden bg-black/5 transition-[height] duration-300 ease-out dark:bg-white/5"
               >
                 <Image
                   src={card.src}
