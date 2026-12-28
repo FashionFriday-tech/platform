@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -46,6 +46,50 @@ export function Header() {
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hasLoadedMenu, setHasLoadedMenu] = useState(false);
+  const bottomNavRef = useRef<HTMLElement | null>(null);
+
+  // Keep mobile bottom nav glued to the visual viewport bottom (bottom: 0)
+  // while the browser's default address/tab bar hides or reappears on scroll.
+  useEffect(() => {
+    if (isBottomNavHidden) {
+      return;
+    }
+    const vv = window.visualViewport;
+    if (!vv) {
+      return;
+    }
+
+    let rafId = 0;
+    const syncBottomNav = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+      rafId = requestAnimationFrame(() => {
+        const nav = bottomNavRef.current;
+        if (!nav) {
+          return;
+        }
+        // Ignore large viewport shrinkages caused by the mobile virtual keyboard
+        const delta = Math.round(vv.offsetTop + vv.height - window.innerHeight);
+        if (window.innerHeight - vv.height > 150) {
+          nav.style.transform = 'translate3d(0, 0, 0)';
+          return;
+        }
+        nav.style.transform = `translate3d(0, ${delta}px, 0)`;
+      });
+    };
+
+    syncBottomNav();
+    vv.addEventListener('resize', syncBottomNav);
+    vv.addEventListener('scroll', syncBottomNav);
+    return () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+      vv.removeEventListener('resize', syncBottomNav);
+      vv.removeEventListener('scroll', syncBottomNav);
+    };
+  }, [isBottomNavHidden]);
 
   const handleOpenMobileMenu = useCallback(() => {
     setHasLoadedMenu(true);
@@ -378,7 +422,10 @@ export function Header() {
       </div>
 
       {!isBottomNavHidden && (
-        <nav className="bg-background/95 border-border/40 fixed inset-x-0 bottom-0 z-[100] flex h-[calc(3.25rem+var(--bottom-nav-safe-pb))] items-center justify-between border-t px-4 pb-[var(--bottom-nav-safe-pb)] backdrop-blur-md lg:hidden">
+        <nav
+          ref={bottomNavRef}
+          className="bg-background/95 border-border/40 after:bg-background/95 fixed inset-x-0 bottom-0 z-[100] flex h-[calc(3.25rem+var(--bottom-nav-safe-pb))] transform-gpu items-center justify-between border-t px-4 pb-[var(--bottom-nav-safe-pb)] backdrop-blur-md will-change-transform after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-16 lg:hidden"
+        >
           <Link
             href="/category/men"
             aria-label="Men's Category"
