@@ -138,7 +138,7 @@ export default function Hero({
   return (
     <section
       ref={containerRef}
-      className="relative flex h-[calc(100dvh-82px-env(safe-area-inset-top,0px))] max-h-[calc(100dvh-82px-env(safe-area-inset-top,0px))] w-full flex-col items-center justify-between px-0 pb-12 lg:mt-20 lg:block lg:h-auto lg:max-h-none lg:min-h-0 lg:px-0 lg:pt-6 lg:pb-0"
+      className="relative flex h-[calc(100svh-82px-env(safe-area-inset-top,0px))] max-h-[calc(100svh-82px-env(safe-area-inset-top,0px))] w-full flex-col items-center justify-between px-0 pb-12 lg:mt-20 lg:block lg:h-auto lg:max-h-none lg:min-h-0 lg:px-0 lg:pt-6 lg:pb-0"
     >
       <h1 className="sr-only">Curated Sneakers, Streetwear &amp; Watches</h1>
       {/* 1. Mobile Search Input: Only shown on small devices */}
