@@ -101,6 +101,34 @@ export class UploadService {
             .toBuffer();
           fileExtension = 'webp';
           contentType = 'image/webp';
+        } else if (folder === 'affiliates/logos') {
+          // Affiliate header logos: compact horizontal WebP with transparency preserved
+          const pipeline = sharp(file.buffer).rotate();
+          try {
+            processedBuffer = await pipeline
+              .trim({ threshold: 10 })
+              .resize({
+                width: 600,
+                height: 200,
+                fit: 'inside',
+                withoutEnlargement: true,
+              })
+              .webp({ quality: 92, alphaQuality: 100, effort: 5 })
+              .toBuffer();
+          } catch {
+            processedBuffer = await sharp(file.buffer)
+              .rotate()
+              .resize({
+                width: 600,
+                height: 200,
+                fit: 'inside',
+                withoutEnlargement: true,
+              })
+              .webp({ quality: 92, alphaQuality: 100, effort: 5 })
+              .toBuffer();
+          }
+          fileExtension = 'webp';
+          contentType = 'image/webp';
         } else if (folder === 'brands/backgrounds' || folder === 'brand-backgrounds') {
           // Brand card background images: 3:4 portrait/card cover optimized as compact WebP
           processedBuffer = await sharp(file.buffer)

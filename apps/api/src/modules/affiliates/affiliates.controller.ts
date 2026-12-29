@@ -1,6 +1,20 @@
-import { Body, Controller, Get, Param, Patch, Post, Request, UseGuards } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Request,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 
 import { JwtAuthGuard } from '../auth/guards/jwt.guard';
+import { UploadService } from '../upload/upload.service';
 import { AffiliatesService } from './affiliates.service';
 import {
   ApplyAffiliateDto,
@@ -10,7 +24,10 @@ import {
 
 @Controller('affiliates')
 export class AffiliatesController {
-  constructor(private readonly affiliatesService: AffiliatesService) {}
+  constructor(
+    private readonly affiliatesService: AffiliatesService,
+    private readonly uploadService: UploadService,
+  ) {}
 
   @Get('resolve/:slug')
   async resolveSlug(@Param('slug') slug: string) {
@@ -22,6 +39,32 @@ export class AffiliatesController {
   @UseGuards(JwtAuthGuard)
   async getMyDashboard(@Request() req: { user: { id: string } }) {
     return this.affiliatesService.getMyDashboard(req.user.id);
+  }
+
+  @Post('upload-logo')
+  @UseGuards(JwtAuthGuard)
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: 5 * 1024 * 1024 },
+    }),
+  )
+  async uploadLogo(
+    @Request() req: { user: { id: string } },
+    @UploadedFile() file: Express.Multer.File,
+    @Body('slug') slug?: string,
+  ) {
+    if (!file) {
+      throw new BadRequestException('Please select a logo image.');
+    }
+    if (!file.mimetype.startsWith('image/')) {
+      throw new BadRequestException('Only image files (PNG, WebP, JPG) are allowed.');
+    }
+    const safeSlug = (slug || req.user.id.slice(0, 8))
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, '-')
+      .slice(0, 32);
+    const url = await this.uploadService.uploadFile(file, safeSlug, 'affiliates/logos');
+    return { url };
   }
 
   @Post('apply')
