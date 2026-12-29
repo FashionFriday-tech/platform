@@ -48,7 +48,7 @@ export default function HomeFeedbackSection() {
     <div className="my-24 flex items-center justify-center px-4 py-12 md:px-8 md:py-20">
       <div className="w-full max-w-6xl gap-8 lg:flex lg:items-stretch lg:justify-between">
         {/* Left Box - Image Card */}
-        <div className="group relative hidden min-h-[500px] flex-1 items-center justify-center overflow-hidden rounded-[2.5rem] border border-white/10 bg-zinc-900 shadow-2xl lg:flex">
+        <div className="group rounded-border relative hidden min-h-[500px] flex-1 items-center justify-center overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl lg:flex">
           <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-zinc-900 via-zinc-800 to-black" />
           <Image
             src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
@@ -100,7 +100,7 @@ export default function HomeFeedbackSection() {
         </div>
 
         {/* Right Box - Form Card */}
-        <div className="flex flex-1 flex-col justify-center rounded-none border border-white/10 bg-zinc-950 p-8 shadow-2xl lg:p-16">
+        <div className="rounded-border flex flex-1 flex-col justify-center border border-white/10 bg-zinc-950 p-8 shadow-2xl lg:p-16">
           <h3 className="mb-2 text-3xl font-black text-white uppercase">Feedback & suggestions</h3>
           <p className="mb-8 text-sm font-medium text-zinc-400">
             Tell us what is on your mind. We read every submission.
@@ -108,7 +108,7 @@ export default function HomeFeedbackSection() {
 
           <form onSubmit={handleSubmit} className="space-y-6 text-start">
             {success && (
-              <div className="rounded-none border border-green-500/20 bg-green-500/10 p-4">
+              <div className="rounded-border border border-green-500/20 bg-green-500/10 p-4">
                 <p className="text-xs font-bold tracking-wider text-green-500 uppercase">
                   {success}
                 </p>
@@ -116,7 +116,7 @@ export default function HomeFeedbackSection() {
             )}
 
             {error && (
-              <div className="rounded-none border border-[#FF0000]/20 bg-[#FF0000]/10 p-4">
+              <div className="rounded-border border border-[#FF0000]/20 bg-[#FF0000]/10 p-4">
                 <p className="text-xs font-bold tracking-wider text-[#FF0000] uppercase">{error}</p>
               </div>
             )}
@@ -134,7 +134,7 @@ export default function HomeFeedbackSection() {
                     onClick={() => {
                       setType(t);
                     }}
-                    className={`-skew-x-[12deg] border px-5 py-2 text-xs font-bold tracking-wider uppercase transition-all ${
+                    className={`rounded-border -skew-x-[12deg] border px-5 py-2 text-xs font-bold tracking-wider uppercase transition-all ${
                       type === t
                         ? 'border-white bg-white text-black'
                         : 'border-white/20 bg-transparent text-white hover:border-white/50'
@@ -158,7 +158,7 @@ export default function HomeFeedbackSection() {
                 onChange={(e) => {
                   setEmail(e.target.value);
                 }}
-                className="rounded-none border border-white/10 bg-white/5 px-5 py-4 text-sm text-white transition-colors outline-none placeholder:text-zinc-600 focus:border-white"
+                className="rounded-border border border-white/10 bg-white/5 px-5 py-4 text-sm text-white transition-colors outline-none placeholder:text-zinc-600 focus:border-white"
               />
             </div>
 
@@ -174,14 +174,14 @@ export default function HomeFeedbackSection() {
                 onChange={(e) => {
                   setDescription(e.target.value);
                 }}
-                className="resize-none rounded-none border border-white/10 bg-white/5 px-5 py-4 text-sm text-white transition-colors outline-none placeholder:text-zinc-600 focus:border-white"
+                className="rounded-border resize-none border border-white/10 bg-white/5 px-5 py-4 text-sm text-white transition-colors outline-none placeholder:text-zinc-600 focus:border-white"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="group mt-4 flex w-full -skew-x-[12deg] items-center justify-center bg-white px-10 py-3.5 font-black tracking-widest text-black uppercase transition-all hover:bg-white/90 active:scale-95 disabled:opacity-50"
+              className="group rounded-border mt-4 flex w-full -skew-x-[12deg] items-center justify-center bg-white px-10 py-3.5 font-black tracking-widest text-black uppercase transition-all hover:bg-white/90 active:scale-95 disabled:opacity-50"
             >
               {loading ? 'Submitting...' : 'Send Feedback'}
             </button>

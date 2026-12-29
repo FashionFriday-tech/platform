@@ -63,7 +63,7 @@ const InfiniteColumn = ({
           type="button"
           onClick={() => onSelectImage?.(src)}
           aria-label={`View customer review ${i + 1}`}
-          className="group relative aspect-[9/19] w-full cursor-pointer overflow-hidden rounded-none border border-white/10 bg-white/5 text-left opacity-80 transition-all duration-300 hover:border-white/30 hover:opacity-100 hover:shadow-2xl"
+          className="group rounded-border relative aspect-[9/19] w-full cursor-pointer overflow-hidden border border-white/10 bg-white/5 text-left opacity-80 transition-all duration-300 hover:border-white/30 hover:opacity-100 hover:shadow-2xl"
         >
           <img
             src={src}
@@ -357,7 +357,7 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="flex w-full flex-col items-center text-center lg:items-start lg:text-left"
             >
-              <span className="mb-4 inline-block -skew-x-[12deg] bg-[#FF0000] px-3 py-1 text-[10px] font-black tracking-[0.25em] text-white uppercase">
+              <span className="mb-4 inline-block -skew-x-[12deg] rounded-sm bg-[#FF0000] px-3 py-1 text-[10px] font-black tracking-[0.25em] text-white uppercase">
                 <span className="inline-block skew-x-[12deg]">Quality Checked • Pan-India</span>
               </span>
               <h2 className="text-4xl leading-[0.9] font-black tracking-tighter uppercase italic sm:text-5xl lg:text-6xl">
@@ -424,18 +424,18 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
                 <div className="grid h-full w-full grid-cols-3 gap-3 p-4 lg:p-6">
                   {/* Column 1 Placeholder */}
                   <div className="flex flex-col gap-4">
-                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
-                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
+                    <div className="rounded-border aspect-[9/19] animate-pulse bg-black/5 dark:bg-white/5" />
+                    <div className="rounded-border aspect-[9/19] animate-pulse bg-black/5 dark:bg-white/5" />
                   </div>
                   {/* Column 2 Placeholder */}
                   <div className="flex flex-col gap-4 pt-24">
-                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
-                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
+                    <div className="rounded-border aspect-[9/19] animate-pulse bg-black/5 dark:bg-white/5" />
+                    <div className="rounded-border aspect-[9/19] animate-pulse bg-black/5 dark:bg-white/5" />
                   </div>
                   {/* Column 3 Placeholder */}
                   <div className="flex flex-col gap-4 pt-12">
-                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
-                    <div className="aspect-[9/19] animate-pulse rounded-none bg-black/5 dark:bg-white/5" />
+                    <div className="rounded-border aspect-[9/19] animate-pulse bg-black/5 dark:bg-white/5" />
+                    <div className="rounded-border aspect-[9/19] animate-pulse bg-black/5 dark:bg-white/5" />
                   </div>
                 </div>
               </div>
@@ -447,11 +447,11 @@ export default function SplitFeatureSection({ initialReviews }: { initialReviews
                 <div className="group relative inline-flex">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                    className="rounded-border pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
                   />
                   <Link
                     href="/whatsapp-reviews"
-                    className="relative z-10 inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
+                    className="rounded-border relative z-10 inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
                   >
                     <span className="flex skew-x-[12deg] items-center px-6 py-3 text-xs font-black tracking-widest text-white uppercase transition-colors sm:px-7 sm:py-3.5 sm:text-sm dark:text-black">
                       See More Reviews

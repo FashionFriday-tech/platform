@@ -149,7 +149,7 @@ export default function RecentlyViewedSection() {
               >
                 {/* Theme-adaptive Card Shell (black in light mode, white in dark mode) */}
                 <div
-                  className="relative flex flex-col overflow-hidden bg-black text-white shadow-md transition-transform duration-300 group-hover:scale-[0.985] dark:bg-white dark:text-black"
+                  className="rounded-border relative flex flex-col overflow-hidden bg-black text-white shadow-md transition-transform duration-300 group-hover:scale-[0.985] dark:bg-white dark:text-black"
                   style={{
                     clipPath:
                       'polygon(0 18px, 34% 18px, 42% 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%)',
@@ -162,7 +162,7 @@ export default function RecentlyViewedSection() {
                   />
 
                   {/* Framed Product Image */}
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-zinc-900">
+                  <div className="rounded-border relative aspect-[4/5] w-full overflow-hidden bg-zinc-900">
                     <img
                       src={item.image || '/images/placeholder.png'}
                       alt={item.name}
@@ -197,7 +197,7 @@ export default function RecentlyViewedSection() {
                         onClick={(e) => {
                           handleAddToCart(e, item);
                         }}
-                        className="relative z-30 flex h-7 shrink-0 -skew-x-[14deg] cursor-pointer items-center justify-center bg-white px-2.5 text-[10px] font-black tracking-wider text-black uppercase shadow-xs transition-colors hover:bg-zinc-200 active:scale-95 dark:bg-black dark:text-white dark:hover:bg-zinc-800"
+                        className="relative z-30 flex h-7 shrink-0 -skew-x-[14deg] cursor-pointer items-center justify-center rounded-sm bg-white px-2.5 text-[10px] font-black tracking-wider text-black uppercase shadow-xs transition-colors hover:bg-zinc-200 active:scale-95 dark:bg-black dark:text-white dark:hover:bg-zinc-800"
                       >
                         <span className="skew-x-[14deg]">+ ADD</span>
                       </button>

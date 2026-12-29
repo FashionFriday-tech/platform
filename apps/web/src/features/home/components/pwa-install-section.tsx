@@ -224,7 +224,7 @@ export default function PWAInstallSection() {
         >
           <motion.span
             variants={fadeInUp}
-            className="border-border text-foreground flex w-fit items-center justify-center border px-4 py-1 text-[10px] font-bold tracking-widest uppercase"
+            className="border-border text-foreground rounded-sm flex w-fit items-center justify-center border px-4 py-1 text-[10px] font-bold tracking-widest uppercase"
           >
             <span className="flex items-center">
               <DownloadIcon className="mr-2 text-xl" /> Install our Web App
@@ -251,7 +251,7 @@ export default function PWAInstallSection() {
           <motion.div variants={fadeInUp} className="grid gap-4">
             {FEATURES.map(({ icon: Icon, title, desc }, i) => (
               <div key={i} className="text-foreground flex gap-3">
-                <div className="border-border flex h-10 w-10 shrink-0 items-center justify-center border">
+                <div className="border-border rounded-border flex h-10 w-10 shrink-0 items-center justify-center border">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
@@ -270,7 +270,7 @@ export default function PWAInstallSection() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
-                  className="relative mb-4 rounded-xl border p-4 text-sm"
+                  className="rounded-border relative mb-4 border p-4 text-sm"
                 >
                   <button
                     type="button"
@@ -319,14 +319,14 @@ export default function PWAInstallSection() {
             <div className="group relative inline-flex w-full">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                className="rounded-border pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
               />
               <button
                 type="button"
                 onClick={() => {
                   void install();
                 }}
-                className="relative z-10 flex w-full -skew-x-[12deg] items-stretch justify-between overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 active:scale-[0.98] dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
+                className="rounded-border relative z-10 flex w-full -skew-x-[12deg] items-stretch justify-between overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 active:scale-[0.98] dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
               >
                 <span className="flex skew-x-[12deg] items-center px-5 py-3 text-white dark:text-black">
                   <Image
