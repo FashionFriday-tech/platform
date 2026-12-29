@@ -67,7 +67,7 @@ export default function ProductsLoading() {
             <Skeleton className="hidden h-5 w-36 rounded-md sm:block" />
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
             {Array.from({ length: 12 }).map((_, i) => (
               <div key={i} className="flex flex-col gap-3">
                 <Skeleton className="aspect-[3/4] w-full rounded-xl lg:rounded-2xl" />
