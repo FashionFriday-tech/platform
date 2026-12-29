@@ -120,9 +120,6 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
 
                   {/* Content Overlay */}
                   <div className="absolute inset-0 z-20 flex flex-col justify-end p-6 sm:p-10">
-                    <span className="mb-1 text-xs font-bold tracking-widest text-zinc-300 uppercase">
-                      {cat.subtitle}
-                    </span>
                     <h3 className="mb-6 text-3xl font-black tracking-tighter text-white uppercase sm:text-5xl">
                       {cat.title}
                     </h3>
