@@ -5,6 +5,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { PrismaModule } from './database/prisma.module';
 import { AddressesModule } from './modules/addresses/addresses.module';
+import { AffiliatesModule } from './modules/affiliates/affiliates.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { BrandsModule } from './modules/brands/brands.module';
@@ -46,6 +47,7 @@ import { WishlistModule } from './modules/wishlist/wishlist.module';
     PrismaModule,
     AuthModule,
     AddressesModule,
+    AffiliatesModule,
     BrandsModule,
     CollectionsModule,
     ColorsModule,
