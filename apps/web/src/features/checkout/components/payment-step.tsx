@@ -624,7 +624,7 @@ export function PaymentStep() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                className="flex items-center gap-3 border border-emerald-500/25 bg-emerald-500/5 px-4 py-3"
+                className="rounded-border flex items-center gap-3 border border-emerald-500/25 bg-emerald-500/5 px-4 py-3"
               >
                 <ZapIcon
                   size={16}
@@ -641,7 +641,7 @@ export function PaymentStep() {
           </AnimatePresence>
 
           {/* Compact Trust & Security Section */}
-          <div className="border-border bg-background-muted/20 border p-4 sm:p-5">
+          <div className="border-border bg-background-muted/20 rounded-border border p-4 sm:p-5">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="flex items-start gap-2.5">
                 <ShieldCheckIcon
@@ -685,7 +685,7 @@ export function PaymentStep() {
 
             <div className="border-border/60 mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 bg-amber-500/15 px-2 py-0.5 text-[10px] font-black text-amber-700 dark:text-amber-400">
+                <span className="inline-flex items-center gap-1 rounded-sm bg-amber-500/15 px-2 py-0.5 text-[10px] font-black text-amber-700 dark:text-amber-400">
                   4.9 <StarIcon size={10} className="fill-amber-500 text-amber-500" />
                 </span>
                 <span className="text-foreground text-xs font-bold">
@@ -786,13 +786,13 @@ export function PaymentStep() {
               <div className="group relative max-w-xs flex-1">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                  className="rounded-border pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
                 />
                 <button
                   type="button"
                   disabled={isPlacing}
                   onClick={handlePlaceOrder}
-                  className="relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border border-zinc-800 bg-black px-5 text-white shadow-lg transition-transform outline-none active:scale-95 disabled:opacity-50 dark:border-zinc-300 dark:bg-white dark:text-black"
+                  className="rounded-border relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border border-zinc-800 bg-black px-5 text-white shadow-lg transition-transform outline-none active:scale-95 disabled:opacity-50 dark:border-zinc-300 dark:bg-white dark:text-black"
                 >
                   <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-[0.16em] whitespace-nowrap uppercase">
                     {!isPlacing && <LockIcon size={13} />}
@@ -828,7 +828,7 @@ export function PaymentStep() {
             <motion.div
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              className="bg-background border-border fixed top-1/2 left-1/2 z-[70] w-full max-w-sm -translate-x-1/2 -translate-y-1/2 border p-8 shadow-2xl"
+              className="bg-background border-border rounded-border fixed top-1/2 left-1/2 z-[70] w-full max-w-sm -translate-x-1/2 -translate-y-1/2 border p-8 shadow-2xl"
             >
               <div className="mb-6 flex items-center justify-between">
                 <h3 className="text-xl font-black tracking-tighter uppercase italic">
@@ -839,7 +839,7 @@ export function PaymentStep() {
                   onClick={() => {
                     setShowInfo(false);
                   }}
-                  className="bg-background-muted border-border flex h-8 w-8 -skew-x-[12deg] cursor-pointer items-center justify-center border p-2 transition-colors hover:opacity-80"
+                  className="bg-background-muted border-border rounded-border flex h-8 w-8 -skew-x-[12deg] cursor-pointer items-center justify-center border p-2 transition-colors hover:opacity-80"
                   aria-label="Close payment info"
                 >
                   <span className="skew-x-[12deg]">

@@ -91,7 +91,7 @@ export function OrderSummary() {
               onClick={() => {
                 setIsExpanded(false);
               }}
-              className="text-foreground-muted hover:text-foreground border-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center border transition-colors"
+              className="text-foreground-muted hover:text-foreground border-border rounded-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center border transition-colors"
               aria-label="Close summary"
             >
               <span className="skew-x-[8deg]">
@@ -319,7 +319,7 @@ export function OrderSummary() {
                             onClick={() => {
                               setIsExpanded(false);
                             }}
-                            className="text-foreground-muted hover:text-foreground border-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center border transition-colors"
+                            className="text-foreground-muted hover:text-foreground border-border rounded-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center border transition-colors"
                             aria-label="Close summary"
                           >
                             <span className="skew-x-[8deg]">
@@ -400,7 +400,7 @@ export function OrderSummary() {
                       </div>
 
                       {/* Promo Code Input - Sharp Crossed Style */}
-                      <div className="border-border relative mt-6 mb-6 -skew-x-[12deg] overflow-hidden border bg-transparent shadow-xs">
+                      <div className="border-border rounded-border relative mt-6 mb-6 -skew-x-[12deg] overflow-hidden border bg-transparent shadow-xs">
                         <div className="text-foreground-subtle pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 skew-x-[12deg]">
                           <TagIcon size={16} />
                         </div>
@@ -423,7 +423,7 @@ export function OrderSummary() {
                           onClick={() => {
                             handleApplyPromo();
                           }}
-                          className="bg-foreground text-background absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95"
+                          className="bg-foreground text-background absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded-sm px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95"
                         >
                           <span className="block skew-x-[12deg]">Apply</span>
                         </button>
@@ -459,7 +459,7 @@ export function OrderSummary() {
               {/* Checkout Button: Reduced height (h-[46px]), fixed matching width (w-[200px] sm:w-[220px]), theme-dependent colors, no shadow */}
               <Link
                 href="/checkout/review"
-                className="border-foreground bg-foreground text-background flex h-[46px] w-[200px] -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border transition-transform outline-none active:scale-95 sm:w-[220px]"
+                className="border-foreground bg-foreground text-background rounded-border flex h-[46px] w-[200px] -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border transition-transform outline-none active:scale-95 sm:w-[220px]"
               >
                 <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-widest whitespace-nowrap uppercase">
                   <ShieldCheckIcon size={15} className="text-emerald-500 dark:text-emerald-400" />

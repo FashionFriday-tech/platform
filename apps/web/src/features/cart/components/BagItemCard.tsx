@@ -154,7 +154,7 @@ export function CartItemsCard({ item }: BagItemCardProps) {
               onClick={() => {
                 setIsConfirming((prev) => !prev);
               }}
-              className={`group/del flex h-10 w-10 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border transition-all duration-300 active:scale-90 ${
+              className={`group/del rounded-border flex h-10 w-10 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border transition-all duration-300 active:scale-90 ${
                 isConfirming
                   ? 'border-foreground bg-foreground text-background'
                   : 'border-border text-foreground-subtle hover:text-destructive hover:border-destructive'
@@ -167,7 +167,7 @@ export function CartItemsCard({ item }: BagItemCardProps) {
             </button>
 
             {/* Quantity Toggle - Crossed Style */}
-            <div className="border-border bg-background-muted/30 flex h-10 -skew-x-[12deg] items-center overflow-hidden border px-1">
+            <div className="border-border bg-background-muted/30 rounded-border flex h-10 -skew-x-[12deg] items-center overflow-hidden border px-1">
               <button
                 type="button"
                 onClick={handleDecrement}

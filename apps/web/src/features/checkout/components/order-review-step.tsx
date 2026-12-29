@@ -301,7 +301,7 @@ export function OrderReviewStep() {
                         onClick={() => {
                           setIsExpanded(false);
                         }}
-                        className="text-foreground-muted hover:text-foreground border-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center border transition-colors"
+                        className="text-foreground-muted hover:text-foreground border-border rounded-border flex h-8 w-8 -skew-x-[8deg] cursor-pointer items-center justify-center border transition-colors"
                         aria-label="Close summary"
                       >
                         <span className="skew-x-[8deg]">
@@ -373,11 +373,11 @@ export function OrderReviewStep() {
             <div className="group relative w-[200px] sm:w-[220px]">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                className="rounded-border pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
               />
               <button
                 onClick={handleContinue}
-                className="border-foreground bg-foreground text-background relative z-10 flex h-[46px] w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border transition-transform outline-none active:scale-95"
+                className="border-foreground bg-foreground text-background rounded-border relative z-10 flex h-[46px] w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2 overflow-hidden border transition-transform outline-none active:scale-95"
               >
                 <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-widest whitespace-nowrap uppercase">
                   {address ? (
