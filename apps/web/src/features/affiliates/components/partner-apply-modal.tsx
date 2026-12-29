@@ -64,9 +64,9 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-      <div className="bg-background border-border max-h-[92vh] w-full max-w-md space-y-5 overflow-y-auto rounded-t-3xl border p-6 shadow-2xl sm:rounded-3xl">
-        <div className="flex items-center justify-between">
+    <div className="fixed inset-0 z-[200] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+      <div className="bg-background border-border rounded-border flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden border shadow-2xl">
+        <div className="border-border flex shrink-0 items-center justify-between border-b px-6 py-4">
           <div>
             <p className="text-[9px] font-black tracking-[0.25em] uppercase opacity-50">
               FF Partners
@@ -79,7 +79,7 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
             <button
               type="button"
               onClick={onClose}
-              className="hover:bg-foreground/10 rounded-xl p-2 transition-colors"
+              className="hover:bg-foreground/10 rounded-border p-2 transition-colors"
               aria-label="Close"
             >
               <CloseIcon size={18} />
@@ -87,6 +87,7 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
           )}
         </div>
 
+        <div className="flex-1 overflow-y-auto px-6 py-5">
         {createdProfile ? (
           <PartnerStoreSetupAnimation
             profile={createdProfile}
@@ -97,7 +98,7 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
             }}
           />
         ) : (
-          <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
+          <form id="ff-partner-apply-form" onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
             <div className="space-y-1.5">
               <label className="text-[10px] font-black tracking-widest uppercase opacity-60">
                 Partner / Brand Name *
@@ -192,15 +193,23 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
                 className="border-border bg-foreground/[0.03] w-full rounded-2xl border px-4 py-3 text-sm font-medium outline-none focus:border-emerald-500"
               />
             </div>
+          </form>
+        )}
+        </div>
 
+        {!createdProfile && (
+          <div className="border-border bg-background shrink-0 border-t px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <button
               type="submit"
+              form="ff-partner-apply-form"
               disabled={submitting}
-              className="bg-foreground text-background h-12 w-full rounded-2xl text-[11px] font-black tracking-[0.2em] uppercase transition-opacity disabled:opacity-50"
+              className="bg-foreground text-background rounded-border h-12 w-full -skew-x-[12deg] text-[11px] font-black tracking-[0.2em] uppercase transition-opacity disabled:opacity-50"
             >
-              {submitting ? 'Creating Partner Store...' : 'Create My Partner Store'}
+              <span className="inline-block skew-x-[12deg]">
+                {submitting ? 'Creating Partner Store...' : 'Create My Partner Store'}
+              </span>
             </button>
-          </form>
+          </div>
         )}
       </div>
     </div>

@@ -103,9 +103,9 @@ export function PartnerStoreSetupAnimation({
           <button
             type="button"
             onClick={onComplete}
-            className="bg-foreground text-background h-12 w-full rounded-2xl text-[11px] font-black tracking-[0.2em] uppercase"
+            className="bg-foreground text-background rounded-border h-12 w-full -skew-x-[12deg] text-[11px] font-black tracking-[0.2em] uppercase"
           >
-            Open Partner Dashboard
+            <span className="inline-block skew-x-[12deg]">Open Partner Dashboard</span>
           </button>
         </motion.div>
       )}

@@ -175,9 +175,11 @@ export function PartnerDashboardView({
                 <button
                   type="button"
                   onClick={() => void handleShare()}
-                  className="flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-8 text-[11px] font-black tracking-widest text-black uppercase shadow-xl transition-all active:scale-95"
+                  className="rounded-border flex h-12 -skew-x-[12deg] items-center justify-center bg-white px-8 text-[11px] font-black tracking-widest text-black uppercase shadow-xl transition-all active:scale-95"
                 >
-                  <ShareIcon size={16} /> Share Store Link
+                  <span className="flex skew-x-[12deg] items-center gap-2">
+                    <ShareIcon size={16} /> Share Store Link
+                  </span>
                 </button>
               </div>
             ) : (
@@ -277,9 +279,11 @@ export function PartnerDashboardView({
                 <button
                   type="submit"
                   disabled={requesting || profile.availableBalance < minPayoutAmount}
-                  className="bg-foreground text-background h-10 rounded-xl px-5 text-[10px] font-black tracking-widest uppercase transition-opacity disabled:opacity-40"
+                  className="bg-foreground text-background rounded-border h-10 -skew-x-[12deg] px-5 text-[10px] font-black tracking-widest uppercase transition-opacity disabled:opacity-40"
                 >
-                  {requesting ? 'Sending...' : 'Withdraw'}
+                  <span className="inline-block skew-x-[12deg]">
+                    {requesting ? 'Sending...' : 'Withdraw'}
+                  </span>
                 </button>
               </form>
             </div>
