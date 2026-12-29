@@ -61,7 +61,7 @@ export default function RelatedProducts({ products, initialBrands }: RelatedProd
     return null;
   }
   return (
-    <section className="w-full py-6 lg:py-20">
+    <section id="similar-drops" className="w-full py-6 lg:py-20">
       {/* Header */}
       <div className="mb-8 flex items-end justify-between px-4 lg:px-8">
         <h2 className="text-3xl font-black tracking-tighter uppercase italic lg:text-4xl">

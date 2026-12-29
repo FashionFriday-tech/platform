@@ -82,9 +82,15 @@ export default function ProductPageMaster({
       const isPastReviewSection = reviewSection
         ? reviewSection.getBoundingClientRect().bottom <= viewportHeight
         : false;
+      const similarDropsSection = document.getElementById('similar-drops');
+      const isInSimilarDrops = similarDropsSection
+        ? similarDropsSection.getBoundingClientRect().top <= viewportHeight
+        : false;
       // Only show sticky CTA after the user scrolls down so first-view product images stay unobstructed,
-      // and hide it once the user reaches the end of the product review section
-      setShowStickyCTA(window.scrollY > 180 && !isBuyButtonInView && !isPastReviewSection);
+      // and hide it once the user reaches the end of reviews or enters the Similar Drops section
+      setShowStickyCTA(
+        window.scrollY > 180 && !isBuyButtonInView && !isPastReviewSection && !isInSimilarDrops,
+      );
     };
 
     checkVisibility();
