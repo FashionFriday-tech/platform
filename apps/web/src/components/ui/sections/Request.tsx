@@ -162,7 +162,7 @@ export default function SourcingSection() {
 
           <form onSubmit={handleSourceSubmit} className="mt-6 w-full max-w-xl space-y-4 text-start">
             {successMsg && (
-              <div className="mb-6 rounded-2xl border border-green-500/20 bg-green-500/10 p-4">
+              <div className="rounded-border mb-6 border border-green-500/20 bg-green-500/10 p-4">
                 <p className="text-xs font-bold tracking-wider text-green-500 uppercase">
                   {successMsg}
                 </p>
@@ -170,7 +170,7 @@ export default function SourcingSection() {
             )}
 
             {errors.submit && (
-              <div className="mb-6 rounded-2xl border border-red-500/20 bg-red-500/10 p-4">
+              <div className="rounded-border mb-6 border border-red-500/20 bg-red-500/10 p-4">
                 <p className="text-xs font-bold tracking-wider text-red-500 uppercase">
                   {errors.submit}
                 </p>
@@ -184,7 +184,7 @@ export default function SourcingSection() {
                   Product Name
                 </label>
                 <div
-                  className={`bg-foreground/2 flex -skew-x-[12deg] items-center overflow-hidden rounded-xl border-2 px-6 py-4 transition-all ${
+                  className={`bg-foreground/2 rounded-border flex -skew-x-[12deg] items-center overflow-hidden border-2 px-6 py-4 transition-all ${
                     errors.productName
                       ? 'border-red-500'
                       : 'border-foreground-subtle focus-within:border-foreground'
@@ -222,7 +222,7 @@ export default function SourcingSection() {
                 </label>
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className={`bg-foreground/2 flex -skew-x-[12deg] cursor-pointer items-center overflow-hidden rounded-xl border-2 px-6 py-4 transition-all ${
+                  className={`bg-foreground/2 rounded-border flex -skew-x-[12deg] cursor-pointer items-center overflow-hidden border-2 px-6 py-4 transition-all ${
                     errors.image
                       ? 'border-red-500'
                       : 'border-foreground-subtle hover:border-foreground'
@@ -255,7 +255,7 @@ export default function SourcingSection() {
             {/* Preview Image block */}
             {previewUrl && (
               <div className="mt-4 flex justify-center">
-                <div className="relative h-40 w-40 overflow-hidden rounded-2xl border border-black/10 dark:border-white/10">
+                <div className="rounded-border relative h-40 w-40 overflow-hidden border border-black/10 dark:border-white/10">
                   <Image src={previewUrl} alt="Upload Preview" fill className="object-cover" />
                 </div>
               </div>
@@ -264,7 +264,7 @@ export default function SourcingSection() {
             <button
               type="submit"
               disabled={loading}
-              className="bg-foreground text-background hover:bg-foreground/90 group mt-6 flex w-full -skew-x-[12deg] items-center justify-center px-10 py-4 font-black tracking-widest uppercase transition-all active:scale-95 disabled:opacity-50"
+              className="bg-foreground text-background hover:bg-foreground/90 group rounded-border mt-6 flex w-full -skew-x-[12deg] items-center justify-center px-10 py-4 font-black tracking-widest uppercase transition-all active:scale-95 disabled:opacity-50"
             >
               <div className="skew-x-[12deg]">
                 {!user

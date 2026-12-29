@@ -181,7 +181,7 @@ export default function HomeFeedbackSection() {
             <button
               type="submit"
               disabled={loading}
-              className="group rounded-border mt-4 flex w-full -skew-x-[12deg] items-center justify-center bg-white px-10 py-3.5 font-black tracking-widest text-black uppercase transition-all hover:bg-white/90 active:scale-95 disabled:opacity-50"
+              className="group rounded-border mt-4 flex w-full items-center justify-center bg-white px-10 py-3.5 font-black tracking-widest text-black uppercase transition-all hover:bg-white/90 active:scale-95 disabled:opacity-50"
             >
               {loading ? 'Submitting...' : 'Send Feedback'}
             </button>
