@@ -285,10 +285,10 @@ export function Header() {
                   {marqueeSegments.map((item, i) => (
                     <div
                       key={i}
-                      className={`mx-1.5 flex -skew-x-[16deg] items-center rounded-sm px-10 py-2 text-white transition-all sm:-skew-x-[14deg] ${item.isRed ? 'bg-[#CC0000]' : 'bg-[#0052FF]'
+                      className={`mx-1.5 flex -skew-x-[28deg] items-center rounded-xs px-10 py-2 text-white transition-all sm:-skew-x-[32deg] ${item.isRed ? 'bg-[#CC0000]' : 'bg-[#0052FF]'
                         }`}
                     >
-                      <span className="flex skew-x-[16deg] items-center gap-3 sm:skew-x-[14deg]">
+                      <span className="flex skew-x-[28deg] items-center gap-3 sm:skew-x-[32deg]">
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
                         <span className="text-[10px] font-black tracking-[0.25em] uppercase">
                           {item.link ? (
@@ -392,10 +392,10 @@ export function Header() {
                   {marqueeSegments.map((item, i) => (
                     <div
                       key={i}
-                      className={`mx-1 flex h-full -skew-x-[12deg] items-center rounded-sm px-6 text-white sm:-skew-x-[14deg] ${item.isRed ? 'bg-[#CC0000]' : 'bg-[#0052FF]'
+                      className={`mx-1 flex h-full -skew-x-[28deg] items-center rounded-xs px-6 text-white sm:-skew-x-[32deg] ${item.isRed ? 'bg-[#CC0000]' : 'bg-[#0052FF]'
                         }`}
                     >
-                      <span className="flex skew-x-[12deg] items-center gap-2 sm:skew-x-[14deg]">
+                      <span className="flex skew-x-[28deg] items-center gap-2 sm:skew-x-[32deg]">
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
                         <span className="text-[9px] font-black tracking-[0.22em] uppercase">
                           {item.link ? (
