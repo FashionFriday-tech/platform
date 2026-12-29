@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { HandshakeIcon } from '@ff/ui';
+
 import { AnimatedLogo } from '@/components/ui/animated-logo';
 
 import {
@@ -15,10 +17,10 @@ interface AffiliateBrandLogoProps {
 }
 
 /**
- * Pure CSS flip logo for full-website affiliate mode.
- * Alternates between the affiliate's logo/name and "FASHION FRIDAY"
- * with a subtle blinking "AFFILIATE" badge beside it.
- * Falls back to the standard AnimatedLogo when no partner is active.
+ * Dead-centered flip logo for full-website affiliate mode.
+ * Alternates between the partner's logo/name and "FASHION FRIDAY".
+ * A small pulsing Affiliate icon sits outside the flow on the right
+ * so the logo itself remains perfectly centered in the Header.
  */
 export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
   const [partner, setPartner] = useState<ActiveAffiliatePartner | null>(null);
@@ -48,13 +50,13 @@ export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
   }
 
   return (
-    <span className="inline-flex items-center gap-2 select-none">
+    <span className="relative inline-flex items-center justify-center select-none">
       <span
-        className="relative inline-grid h-8 items-center overflow-hidden align-middle"
+        className="relative inline-grid h-8 items-center justify-items-center overflow-hidden align-middle"
         style={{ perspective: '600px' }}
       >
         <span
-          className="col-start-1 row-start-1 inline-flex items-center transition-all duration-500 ease-in-out"
+          className="col-start-1 row-start-1 inline-flex items-center justify-center transition-all duration-500 ease-in-out"
           style={{
             transform: showPartner ? 'rotateX(0deg)' : 'rotateX(90deg)',
             opacity: showPartner ? 1 : 0,
@@ -74,7 +76,7 @@ export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
         </span>
 
         <span
-          className="col-start-1 row-start-1 inline-flex items-center transition-all duration-500 ease-in-out"
+          className="col-start-1 row-start-1 inline-flex items-center justify-center transition-all duration-500 ease-in-out"
           style={{
             transform: showPartner ? 'rotateX(-90deg)' : 'rotateX(0deg)',
             opacity: showPartner ? 0 : 1,
@@ -85,9 +87,13 @@ export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
         </span>
       </span>
 
-      <span className="inline-flex animate-pulse items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[8px] font-black tracking-[0.18em] text-emerald-500 uppercase">
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-        Affiliate
+      {/* Pulsing Affiliate icon placed outside layout flow so the logo stays dead-center */}
+      <span
+        aria-label="Affiliate partner store"
+        title={`Partner: ${partner.displayName}`}
+        className="absolute left-full ml-1.5 inline-flex h-5 w-5 animate-pulse items-center justify-center rounded-full border border-[#d4a238]/60 bg-[#d4a238]/15 text-[#f5d68a] shadow-[0_0_10px_rgba(212,162,56,0.45)]"
+      >
+        <HandshakeIcon size={11} />
       </span>
     </span>
   );

@@ -5,6 +5,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckIcon, RefreshCcwIcon, SparklesIcon, UploadIcon } from '@ff/ui';
 import { toast } from 'sonner';
 
+import { DemoHeaderPreview } from './demo-header-preview';
+
 interface AffiliateLogoEditorProps {
   displayName: string;
   slug: string;
@@ -124,18 +126,8 @@ export function AffiliateLogoEditor({
   const [removeBg, setRemoveBg] = useState(false);
   const [tolerance, setTolerance] = useState(32);
   const [darkPreview, setDarkPreview] = useState(true);
-  const [flipPreview, setFlipPreview] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [previewDataUrl, setPreviewDataUrl] = useState<string>('');
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setFlipPreview((p) => !p);
-    }, 2600);
-    return () => {
-      window.clearInterval(timer);
-    };
-  }, []);
 
   const renderCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -494,49 +486,13 @@ export function AffiliateLogoEditor({
         </div>
       )}
 
-      {/* Live Header Flip Preview */}
-      <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-zinc-950 px-4 py-2.5 text-white">
-        <span className="text-[9px] font-black tracking-[0.18em] text-white/45 uppercase">
-          Header Preview
-        </span>
-        <div className="inline-flex items-center gap-2">
-          <span className="relative inline-grid h-7 items-center overflow-hidden">
-            <span
-              className="col-start-1 row-start-1 inline-flex items-center transition-all duration-500"
-              style={{
-                transform: flipPreview ? 'rotateX(0deg)' : 'rotateX(90deg)',
-                opacity: flipPreview ? 1 : 0,
-              }}
-            >
-              {previewDataUrl || uploadedUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={previewDataUrl || uploadedUrl}
-                  alt={displayName || 'Logo preview'}
-                  className="h-6 max-w-[110px] object-contain"
-                />
-              ) : (
-                <span className="text-xs font-black tracking-tight uppercase italic">
-                  {displayName || 'YOUR LOGO'}
-                </span>
-              )}
-            </span>
-            <span
-              className="col-start-1 row-start-1 inline-flex items-center text-xs font-black tracking-tight uppercase transition-all duration-500"
-              style={{
-                transform: flipPreview ? 'rotateX(-90deg)' : 'rotateX(0deg)',
-                opacity: flipPreview ? 0 : 1,
-              }}
-            >
-              FASHION FRIDAY
-            </span>
-          </span>
-          <span className="inline-flex animate-pulse items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 text-[7px] font-black tracking-[0.15em] text-emerald-400 uppercase">
-            <span className="h-1 w-1 rounded-full bg-emerald-400" />
-            Affiliate
-          </span>
-        </div>
-      </div>
+      {/* Full Live Header Flip Preview (with real Menu, Search, Wishlist, Cart icons) */}
+      <DemoHeaderPreview
+        partnerName={displayName || 'YOUR LOGO'}
+        logoImageUrl={previewDataUrl || uploadedUrl || undefined}
+        dark={darkPreview}
+        label="Header Preview"
+      />
 
       {uploadedUrl && (
         <p className="flex items-center gap-1.5 text-[10px] font-bold text-emerald-500">

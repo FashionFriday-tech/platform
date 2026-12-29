@@ -6,6 +6,7 @@ import { CheckIcon, SparklesIcon } from '@ff/ui';
 import { motion } from 'motion/react';
 
 import { type AffiliateProfileData } from '../types';
+import { DemoHeaderPreview } from './demo-header-preview';
 
 interface PartnerStoreSetupAnimationProps {
   profile: AffiliateProfileData;
@@ -23,7 +24,6 @@ export function PartnerStoreSetupAnimation({
   onComplete,
 }: PartnerStoreSetupAnimationProps) {
   const [stepIndex, setStepIndex] = useState(0);
-  const [flip, setFlip] = useState(true);
   const done = stepIndex >= STEPS.length;
 
   useEffect(() => {
@@ -38,15 +38,6 @@ export function PartnerStoreSetupAnimation({
     };
   }, [done, stepIndex]);
 
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setFlip((f) => !f);
-    }, 1900);
-    return () => {
-      window.clearInterval(timer);
-    };
-  }, []);
-
   return (
     <div className="space-y-6 py-4 text-center">
       <div className="inline-flex items-center gap-2 rounded-full border border-[#d4a238]/40 bg-[#d4a238]/10 px-3 py-1 text-[9px] font-black tracking-[0.22em] uppercase">
@@ -56,46 +47,16 @@ export function PartnerStoreSetupAnimation({
         </span>
       </div>
 
-      {/* Live Co-Branded Header Animation */}
-      <div className="ff-gold-bg-gloss mx-auto flex max-w-sm flex-col items-center gap-3 rounded-2xl border p-6 text-white">
-        <div className="inline-flex items-center gap-2">
-          <span className="relative inline-grid h-9 items-center overflow-hidden">
-            <span
-              className="col-start-1 row-start-1 inline-flex items-center transition-all duration-500"
-              style={{
-                transform: flip ? 'rotateX(0deg)' : 'rotateX(90deg)',
-                opacity: flip ? 1 : 0,
-              }}
-            >
-              {profile.logoType === 'IMAGE' && profile.logoImageUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={profile.logoImageUrl}
-                  alt={profile.displayName}
-                  className="h-8 max-w-[140px] object-contain"
-                />
-              ) : (
-                <span className="text-lg font-black tracking-tight uppercase italic">
-                  {profile.logoText || profile.displayName}
-                </span>
-              )}
-            </span>
-            <span
-              className="col-start-1 row-start-1 inline-flex items-center text-lg font-black tracking-tight uppercase transition-all duration-500"
-              style={{
-                transform: flip ? 'rotateX(-90deg)' : 'rotateX(0deg)',
-                opacity: flip ? 0 : 1,
-              }}
-            >
-              FASHION FRIDAY
-            </span>
-          </span>
-          <span className="inline-flex animate-pulse items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[8px] font-black tracking-[0.18em] text-emerald-400 uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            Affiliate
-          </span>
-        </div>
-        <p className="font-mono text-[11px] text-white/60">/a/{profile.slug}</p>
+      {/* Live Co-Branded Header Animation (with real header icons) */}
+      <div className="space-y-2 text-left">
+        <DemoHeaderPreview
+          partnerName={profile.logoText || profile.displayName}
+          logoImageUrl={
+            profile.logoType === 'IMAGE' && profile.logoImageUrl ? profile.logoImageUrl : undefined
+          }
+          dark
+        />
+        <p className="text-center font-mono text-[11px] opacity-60">/a/{profile.slug}</p>
       </div>
 
       {/* Progress steps */}
