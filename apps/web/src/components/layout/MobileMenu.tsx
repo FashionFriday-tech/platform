@@ -400,7 +400,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   href={SOCIAL_PROFILES.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#25D366]/30 bg-[#25D366]/10 text-[#25D366] transition-all hover:scale-105 hover:border-[#25D366]/60 hover:bg-[#25D366]/20 active:scale-95"
+                  className="rounded-border flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#25D366]/30 bg-[#25D366]/10 text-[#25D366] transition-all hover:scale-105 hover:border-[#25D366]/60 hover:bg-[#25D366]/20 active:scale-95"
                   aria-label="Chat on WhatsApp"
                   title="WhatsApp"
                 >
@@ -412,7 +412,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   href={SOCIAL_PROFILES.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#E1306C]/30 bg-[#E1306C]/10 text-[#E1306C] transition-all hover:scale-105 hover:border-[#E1306C]/60 hover:bg-[#E1306C]/20 active:scale-95"
+                  className="rounded-border flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#E1306C]/30 bg-[#E1306C]/10 text-[#E1306C] transition-all hover:scale-105 hover:border-[#E1306C]/60 hover:bg-[#E1306C]/20 active:scale-95"
                   aria-label="Follow on Instagram"
                   title="Instagram"
                 >
@@ -424,7 +424,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   href={SOCIAL_PROFILES.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#FF0000]/30 bg-[#FF0000]/10 text-[#FF0000] transition-all hover:scale-105 hover:border-[#FF0000]/60 hover:bg-[#FF0000]/20 active:scale-95"
+                  className="rounded-border flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#FF0000]/30 bg-[#FF0000]/10 text-[#FF0000] transition-all hover:scale-105 hover:border-[#FF0000]/60 hover:bg-[#FF0000]/20 active:scale-95"
                   aria-label="Watch on YouTube"
                   title="YouTube"
                 >
@@ -436,7 +436,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                   href={SOCIAL_PROFILES.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#1877F2]/30 bg-[#1877F2]/10 text-[#1877F2] transition-all hover:scale-105 hover:border-[#1877F2]/60 hover:bg-[#1877F2]/20 active:scale-95"
+                  className="rounded-border flex h-9 w-9 -skew-x-[12deg] items-center justify-center overflow-hidden border border-[#1877F2]/30 bg-[#1877F2]/10 text-[#1877F2] transition-all hover:scale-105 hover:border-[#1877F2]/60 hover:bg-[#1877F2]/20 active:scale-95"
                   aria-label="Follow on Facebook"
                   title="Facebook"
                 >
@@ -456,7 +456,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                     transition={{ duration: 0.2 }}
                     className="overflow-hidden"
                   >
-                    <div className="border-border/60 bg-foreground/[0.04] relative rounded-2xl border p-3.5 shadow-sm dark:bg-white/[0.05]">
+                    <div className="border-border/60 bg-foreground/[0.04] rounded-border relative border p-3.5 shadow-sm dark:bg-white/[0.05]">
                       <div className="border-border/20 mb-2.5 flex items-center justify-between border-b pb-2">
                         <div className="flex items-center gap-2">
                           <svg
@@ -498,13 +498,13 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                       </div>
 
                       {/* Device Tabs: Allows user to toggle between Android, iPhone/iPad, and Computer */}
-                      <div className="bg-foreground/5 mb-3 flex items-center gap-1 rounded-xl p-1">
+                      <div className="bg-foreground/5 rounded-border mb-3 flex items-center gap-1 p-1">
                         <button
                           type="button"
                           onClick={() => {
                             setSelectedPlatformTab('android');
                           }}
-                          className={`flex-1 rounded-lg py-1 text-[11px] font-bold transition-all ${
+                          className={`rounded-border flex-1 py-1 text-[11px] font-bold transition-all ${
                             selectedPlatformTab === 'android'
                               ? 'bg-foreground text-background shadow-xs'
                               : 'text-foreground/60 hover:text-foreground'
@@ -517,7 +517,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                           onClick={() => {
                             setSelectedPlatformTab('ios');
                           }}
-                          className={`flex-1 rounded-lg py-1 text-[11px] font-bold transition-all ${
+                          className={`rounded-border flex-1 py-1 text-[11px] font-bold transition-all ${
                             selectedPlatformTab === 'ios'
                               ? 'bg-foreground text-background shadow-xs'
                               : 'text-foreground/60 hover:text-foreground'
@@ -530,7 +530,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                           onClick={() => {
                             setSelectedPlatformTab('desktop');
                           }}
-                          className={`flex-1 rounded-lg py-1 text-[11px] font-bold transition-all ${
+                          className={`rounded-border flex-1 py-1 text-[11px] font-bold transition-all ${
                             selectedPlatformTab === 'desktop'
                               ? 'bg-foreground text-background shadow-xs'
                               : 'text-foreground/60 hover:text-foreground'
@@ -651,7 +651,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                     <Link
                       href="/login"
                       onClick={onClose}
-                      className="group flex flex-1 -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white"
+                      className="group rounded-border flex flex-1 -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white"
                     >
                       <span className="flex flex-1 skew-x-[12deg] items-center justify-center truncate px-2.5 py-3 text-center text-xs font-black tracking-wider text-white uppercase transition-colors sm:px-4 sm:tracking-widest dark:text-black">
                         Sign In
@@ -668,7 +668,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                     <button
                       type="button"
                       onClick={handleInstallClick}
-                      className="group flex flex-1 -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white"
+                      className="group rounded-border flex flex-1 -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white"
                     >
                       <span className="flex flex-1 skew-x-[12deg] items-center justify-center truncate px-2.5 py-3 text-center text-xs font-black tracking-wider text-white uppercase transition-colors sm:px-4 sm:tracking-widest dark:text-black">
                         Install App
