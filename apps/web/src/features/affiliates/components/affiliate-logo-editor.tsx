@@ -16,90 +16,123 @@ interface AffiliateLogoEditorProps {
 
 const CANVAS_W = 540;
 const CANVAS_H = 180; // 3:1 header logo ratio
+const SNAP_THRESHOLD = 10; // Magnetic center snap distance in canvas px
 
 /**
  * Edge-connected flood-fill background remover.
- * Removes solid backgrounds touching the image border without erasing matching interior colors.
+ * Runs directly on the SOURCE image (not the padded canvas) so corners
+ * actually contain the real image background color. Includes soft edge feathering.
  */
-function removeEdgeBackground(imageData: ImageData, tolerance: number): ImageData {
-  const { width, height, data } = imageData;
-  const visited = new Uint8Array(width * height);
-  const stack: number[] = [];
+function buildBgRemovedCanvas(img: HTMLImageElement, tolerance: number): HTMLCanvasElement {
+  const maxDim = 900;
+  const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+  const w = Math.max(1, Math.round(img.width * scale));
+  const h = Math.max(1, Math.round(img.height * scale));
 
-  // Sample average corner color as target background color
-  const corners = [
-    0,
-    (width - 1) * 4,
-    (height - 1) * width * 4,
-    ((height - 1) * width + (width - 1)) * 4,
-  ];
-  let tr = 0;
-  let tg = 0;
-  let tb = 0;
-  let count = 0;
-  for (const idx of corners) {
+  const off = document.createElement('canvas');
+  off.width = w;
+  off.height = h;
+  const ctx = off.getContext('2d');
+  if (!ctx) {
+    return off;
+  }
+
+  ctx.drawImage(img, 0, 0, w, h);
+  const imageData = ctx.getImageData(0, 0, w, h);
+  const { data } = imageData;
+
+  // Sample border pixels (prefer corners, fallback to all opaque border pixels)
+  const samples: [number, number, number][] = [];
+  const samplePixel = (x: number, y: number) => {
+    const idx = (y * w + x) * 4;
     if (data[idx + 3] > 20) {
-      tr += data[idx];
-      tg += data[idx + 1];
-      tb += data[idx + 2];
-      count++;
+      samples.push([data[idx], data[idx + 1], data[idx + 2]]);
     }
-  }
-  if (count === 0) {
-    return imageData;
-  }
-  tr /= count;
-  tg /= count;
-  tb /= count;
+  };
 
-  const tolSq = tolerance * tolerance * 3;
-  const matches = (i: number) => {
-    const idx = i * 4;
-    if (data[idx + 3] === 0) {
-      return true;
+  samplePixel(0, 0);
+  samplePixel(w - 1, 0);
+  samplePixel(0, h - 1);
+  samplePixel(w - 1, h - 1);
+
+  if (samples.length === 0) {
+    const stepX = Math.max(1, Math.floor(w / 24));
+    for (let x = 0; x < w; x += stepX) {
+      samplePixel(x, 0);
+      samplePixel(x, h - 1);
     }
+  }
+  if (samples.length === 0) {
+    return off;
+  }
+
+  const tr = samples.reduce((s, p) => s + p[0], 0) / samples.length;
+  const tg = samples.reduce((s, p) => s + p[1], 0) / samples.length;
+  const tb = samples.reduce((s, p) => s + p[2], 0) / samples.length;
+
+  const hardDist = tolerance * Math.sqrt(3);
+  const softDist = (tolerance + 16) * Math.sqrt(3);
+
+  const visited = new Uint8Array(w * h);
+  const queue = new Int32Array(w * h);
+  let head = 0;
+  let tail = 0;
+
+  const colorDist = (i: number) => {
+    const idx = i * 4;
     const dr = data[idx] - tr;
     const dg = data[idx + 1] - tg;
     const db = data[idx + 2] - tb;
-    return dr * dr + dg * dg + db * db <= tolSq;
+    return Math.sqrt(dr * dr + dg * dg + db * db);
   };
 
-  const pushIfMatch = (x: number, y: number) => {
-    if (x < 0 || x >= width || y < 0 || y >= height) {
+  const enqueue = (x: number, y: number) => {
+    if (x < 0 || x >= w || y < 0 || y >= h) {
       return;
     }
-    const i = y * width + x;
+    const i = y * w + x;
     if (visited[i]) {
       return;
     }
-    if (matches(i)) {
+    const idx = i * 4;
+    if (data[idx + 3] === 0) {
       visited[i] = 1;
-      stack.push(i);
+      queue[tail++] = i;
+      return;
+    }
+    const dist = colorDist(i);
+    if (dist <= hardDist) {
+      visited[i] = 1;
+      queue[tail++] = i;
+    } else if (dist <= softDist) {
+      // Soft feather at the boundary to avoid jagged halos
+      const alphaFactor = (dist - hardDist) / (softDist - hardDist);
+      data[idx + 3] = Math.round(data[idx + 3] * alphaFactor);
     }
   };
 
-  for (let x = 0; x < width; x++) {
-    pushIfMatch(x, 0);
-    pushIfMatch(x, height - 1);
+  for (let x = 0; x < w; x++) {
+    enqueue(x, 0);
+    enqueue(x, h - 1);
   }
-  for (let y = 0; y < height; y++) {
-    pushIfMatch(0, y);
-    pushIfMatch(width - 1, y);
-  }
-
-  while (stack.length > 0) {
-    const i = stack.pop()!;
-    const idx = i * 4;
-    data[idx + 3] = 0;
-    const x = i % width;
-    const y = (i - x) / width;
-    pushIfMatch(x + 1, y);
-    pushIfMatch(x - 1, y);
-    pushIfMatch(x, y + 1);
-    pushIfMatch(x, y - 1);
+  for (let y = 0; y < h; y++) {
+    enqueue(0, y);
+    enqueue(w - 1, y);
   }
 
-  return imageData;
+  while (head < tail) {
+    const i = queue[head++];
+    data[i * 4 + 3] = 0;
+    const x = i % w;
+    const y = (i - x) / w;
+    enqueue(x + 1, y);
+    enqueue(x - 1, y);
+    enqueue(x, y + 1);
+    enqueue(x, y - 1);
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+  return off;
 }
 
 export function AffiliateLogoEditor({
@@ -111,6 +144,7 @@ export function AffiliateLogoEditor({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sourceImgRef = useRef<HTMLImageElement | null>(null);
+  const processedSourceRef = useRef<HTMLCanvasElement | null>(null);
   const dragRef = useRef<{ dragging: boolean; x: number; y: number; ox: number; oy: number }>({
     dragging: false,
     x: 0,
@@ -123,11 +157,24 @@ export function AffiliateLogoEditor({
   const [zoom, setZoom] = useState(1);
   const [offsetX, setOffsetX] = useState(0);
   const [offsetY, setOffsetY] = useState(0);
+  const [snappedX, setSnappedX] = useState(true);
+  const [snappedY, setSnappedY] = useState(true);
+  const [isDragging, setIsDragging] = useState(false);
   const [removeBg, setRemoveBg] = useState(false);
-  const [tolerance, setTolerance] = useState(32);
+  const [tolerance, setTolerance] = useState(38);
   const [darkPreview, setDarkPreview] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [previewDataUrl, setPreviewDataUrl] = useState<string>('');
+
+  // Rebuild background-removed source image whenever toggle/tolerance changes
+  useEffect(() => {
+    const img = sourceImgRef.current;
+    if (!img || !hasImage) {
+      processedSourceRef.current = null;
+      return;
+    }
+    processedSourceRef.current = removeBg ? buildBgRemovedCanvas(img, tolerance) : null;
+  }, [hasImage, removeBg, tolerance]);
 
   const renderCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -140,23 +187,19 @@ export function AffiliateLogoEditor({
       return;
     }
 
+    const drawSource = processedSourceRef.current || img;
+    const srcW = drawSource.width;
+    const srcH = drawSource.height;
+
     ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
 
-    // Draw scaled & centered image
-    const baseScale = Math.min((CANVAS_W * 0.9) / img.width, (CANVAS_H * 0.9) / img.height);
-    const drawW = img.width * baseScale * zoom;
-    const drawH = img.height * baseScale * zoom;
+    const baseScale = Math.min((CANVAS_W * 0.88) / srcW, (CANVAS_H * 0.88) / srcH);
+    const drawW = srcW * baseScale * zoom;
+    const drawH = srcH * baseScale * zoom;
     const dx = (CANVAS_W - drawW) / 2 + offsetX;
     const dy = (CANVAS_H - drawH) / 2 + offsetY;
 
-    ctx.drawImage(img, dx, dy, drawW, drawH);
-
-    if (removeBg) {
-      const imageData = ctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
-      const processed = removeEdgeBackground(imageData, tolerance);
-      ctx.putImageData(processed, 0, 0);
-    }
-
+    ctx.drawImage(drawSource, dx, dy, drawW, drawH);
     setPreviewDataUrl(canvas.toDataURL('image/png'));
   }, [offsetX, offsetY, removeBg, tolerance, zoom]);
 
@@ -184,9 +227,12 @@ export function AffiliateLogoEditor({
       const img = new Image();
       img.onload = () => {
         sourceImgRef.current = img;
+        processedSourceRef.current = null;
         setZoom(1);
         setOffsetX(0);
         setOffsetY(0);
+        setSnappedX(true);
+        setSnappedY(true);
         setRemoveBg(false);
         setHasImage(true);
       };
@@ -199,8 +245,10 @@ export function AffiliateLogoEditor({
     setZoom(1);
     setOffsetX(0);
     setOffsetY(0);
+    setSnappedX(true);
+    setSnappedY(true);
     setRemoveBg(false);
-    setTolerance(32);
+    setTolerance(38);
   };
 
   const handleUploadToR2 = async () => {
@@ -250,24 +298,59 @@ export function AffiliateLogoEditor({
     }
   };
 
-  const startDrag = (clientX: number, clientY: number) => {
-    dragRef.current = { dragging: true, x: clientX, y: clientY, ox: offsetX, oy: offsetY };
+  // Pointer Events with capture: prevents page scrolling while dragging on mobile & desktop
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setIsDragging(true);
+    dragRef.current = { dragging: true, x: e.clientX, y: e.clientY, ox: offsetX, oy: offsetY };
   };
-  const moveDrag = (clientX: number, clientY: number) => {
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragRef.current.dragging) {
       return;
     }
-    setOffsetX(dragRef.current.ox + (clientX - dragRef.current.x) * 1.4);
-    setOffsetY(dragRef.current.oy + (clientY - dragRef.current.y) * 1.4);
+    e.preventDefault();
+    const rect = e.currentTarget.getBoundingClientRect();
+    const scaleX = rect.width > 0 ? CANVAS_W / rect.width : 1;
+    const scaleY = rect.height > 0 ? CANVAS_H / rect.height : 1;
+
+    let nextX = dragRef.current.ox + (e.clientX - dragRef.current.x) * scaleX;
+    let nextY = dragRef.current.oy + (e.clientY - dragRef.current.y) * scaleY;
+
+    // Canva-style magnetic snap to exact center
+    const isSnapX = Math.abs(nextX) <= SNAP_THRESHOLD;
+    const isSnapY = Math.abs(nextY) <= SNAP_THRESHOLD;
+    if (isSnapX) {
+      nextX = 0;
+    }
+    if (isSnapY) {
+      nextY = 0;
+    }
+
+    setSnappedX(isSnapX);
+    setSnappedY(isSnapY);
+    setOffsetX(nextX);
+    setOffsetY(nextY);
   };
-  const endDrag = () => {
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragRef.current.dragging) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // Ignore if already released
+      }
+    }
     dragRef.current.dragging = false;
+    setIsDragging(false);
   };
 
   return (
     <div className="space-y-3">
       {/* Demo Guide: Best Logo Tips + Good vs Bad example */}
-      <div className="border-border bg-foreground/[0.02] space-y-2.5 rounded-2xl border p-3.5">
+      <div className="border-border bg-foreground/[0.02] rounded-border space-y-2.5 border p-3.5">
         <div className="flex items-center justify-between">
           <p className="text-[9px] font-black tracking-[0.22em] uppercase opacity-60">
             Demo Guide • Best Header Logo
@@ -278,8 +361,7 @@ export function AffiliateLogoEditor({
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          {/* GOOD demo */}
-          <div className="rounded-xl border border-emerald-500/30 bg-zinc-950 p-2 text-center">
+          <div className="rounded-border border border-emerald-500/30 bg-zinc-950 p-2 text-center">
             <div className="flex h-8 items-center justify-center">
               <span className="font-black tracking-[0.18em] text-white italic">DRIP HOUSE</span>
             </div>
@@ -287,8 +369,7 @@ export function AffiliateLogoEditor({
               Good: Transparent & Wide
             </p>
           </div>
-          {/* BAD demo */}
-          <div className="rounded-xl border border-red-500/30 bg-zinc-950 p-2 text-center">
+          <div className="rounded-border border border-red-500/30 bg-zinc-950 p-2 text-center">
             <div className="flex h-8 items-center justify-center">
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-white text-[7px] font-black text-black">
                 BOX
@@ -301,13 +382,15 @@ export function AffiliateLogoEditor({
         </div>
 
         <ul className="space-y-0.5 text-[10px] leading-snug opacity-65">
-          <li>• Use a horizontal logo (PNG/WebP/JPG, max 5MB). We auto-convert to WebP.</li>
-          <li>• Bold text or clean icon works best at header height (28px).</li>
-          <li>• Use <span className="font-bold">Remove BG</span> below if your logo has a solid white/dark box.</li>
+          <li>• Use a horizontal logo (PNG/WebP/JPG, max 5MB). Auto-optimized to WebP.</li>
+          <li>• Drag inside the box — it snaps magnetically to exact center.</li>
+          <li>
+            • Click <span className="font-bold">Remove Background</span> to clear solid white/dark
+            backgrounds cleanly.
+          </li>
         </ul>
       </div>
 
-      {/* Upload / Editor Canvas */}
       <input
         ref={fileInputRef}
         type="file"
@@ -322,21 +405,22 @@ export function AffiliateLogoEditor({
           onClick={() => {
             fileInputRef.current?.click();
           }}
-          className="border-border hover:border-emerald-500/60 bg-foreground/[0.02] flex w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed py-6 transition-colors"
+          className="border-border hover:border-emerald-500/60 bg-foreground/[0.02] rounded-border flex w-full flex-col items-center justify-center gap-2 border-2 border-dashed py-6 transition-colors"
         >
-          <span className="bg-foreground/5 rounded-xl p-2.5">
+          <span className="bg-foreground/5 rounded-border p-2.5">
             <UploadIcon size={18} />
           </span>
           <span className="text-xs font-bold">
             {uploadedUrl ? 'Change Logo Image' : 'Upload Logo Image'}
           </span>
-          <span className="text-[10px] opacity-50">PNG, WebP, or JPG • Crop & Remove BG included</span>
+          <span className="text-[10px] opacity-50">
+            PNG, WebP, or JPG • Crop, Center Snap & Remove BG
+          </span>
         </button>
       ) : (
-        <div className="border-border space-y-3 rounded-2xl border p-3">
-          {/* Interactive Crop Canvas */}
+        <div className="border-border rounded-border space-y-3 border p-3">
           <div className="flex items-center justify-between text-[9px] font-black tracking-widest uppercase opacity-60">
-            <span>Drag to reposition</span>
+            <span>{isDragging && (snappedX || snappedY) ? 'Centered!' : 'Drag to reposition'}</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -359,8 +443,9 @@ export function AffiliateLogoEditor({
             </div>
           </div>
 
+          {/* Interactive Crop Canvas with touch-none & Canva-style magnetic center guides */}
           <div
-            className="relative overflow-hidden rounded-xl border border-dashed border-emerald-500/40 select-none"
+            className="rounded-border relative touch-none overflow-hidden border border-dashed border-emerald-500/40 select-none"
             style={{
               backgroundColor: darkPreview ? '#09090b' : '#f4f4f5',
               backgroundImage: darkPreview
@@ -368,37 +453,28 @@ export function AffiliateLogoEditor({
                 : 'radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px)',
               backgroundSize: '12px 12px',
             }}
-            onMouseDown={(e) => {
-              startDrag(e.clientX, e.clientY);
-            }}
-            onMouseMove={(e) => {
-              moveDrag(e.clientX, e.clientY);
-            }}
-            onMouseUp={endDrag}
-            onMouseLeave={endDrag}
-            onTouchStart={(e) => {
-              const t = e.touches[0];
-              if (t) {
-                startDrag(t.clientX, t.clientY);
-              }
-            }}
-            onTouchMove={(e) => {
-              const t = e.touches[0];
-              if (t) {
-                moveDrag(t.clientX, t.clientY);
-              }
-            }}
-            onTouchEnd={endDrag}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
           >
             <canvas
               ref={canvasRef}
               width={CANVAS_W}
               height={CANVAS_H}
-              className="h-auto w-full cursor-move"
+              className="pointer-events-none block h-auto w-full"
             />
+
+            {/* Canva-style magnetic center snap guide lines */}
+            {isDragging && snappedX && (
+              <div className="pointer-events-none absolute inset-y-0 left-1/2 w-[1.5px] -translate-x-1/2 bg-[#d4a238] shadow-[0_0_8px_rgba(212,162,56,0.9)]" />
+            )}
+            {isDragging && snappedY && (
+              <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[1.5px] -translate-y-1/2 bg-[#d4a238] shadow-[0_0_8px_rgba(212,162,56,0.9)]" />
+            )}
           </div>
 
-          {/* Controls: Zoom, Remove BG, Tolerance, Reset */}
+          {/* Controls */}
           <div className="space-y-2">
             <div className="flex items-center gap-3">
               <span className="w-12 text-[9px] font-black tracking-wider uppercase opacity-50">
@@ -426,7 +502,7 @@ export function AffiliateLogoEditor({
                 onClick={() => {
                   setRemoveBg((prev) => !prev);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[10px] font-black tracking-wider uppercase transition-all ${
+                className={`rounded-border inline-flex items-center gap-1.5 border px-3 py-1.5 text-[10px] font-black tracking-wider uppercase transition-all ${
                   removeBg
                     ? 'border-emerald-500 bg-emerald-500/15 text-emerald-500'
                     : 'border-border hover:bg-foreground/5'
@@ -438,8 +514,21 @@ export function AffiliateLogoEditor({
 
               <button
                 type="button"
+                onClick={() => {
+                  setOffsetX(0);
+                  setOffsetY(0);
+                  setSnappedX(true);
+                  setSnappedY(true);
+                }}
+                className="border-border hover:bg-foreground/5 rounded-border inline-flex items-center gap-1 border px-3 py-1.5 text-[10px] font-bold uppercase opacity-80"
+              >
+                Center
+              </button>
+
+              <button
+                type="button"
                 onClick={handleReset}
-                className="border-border hover:bg-foreground/5 inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-[10px] font-bold uppercase opacity-70"
+                className="border-border hover:bg-foreground/5 rounded-border inline-flex items-center gap-1 border px-3 py-1.5 text-[10px] font-bold uppercase opacity-70"
               >
                 <RefreshCcwIcon size={11} /> Reset
               </button>
@@ -452,8 +541,8 @@ export function AffiliateLogoEditor({
                 </span>
                 <input
                   type="range"
-                  min="10"
-                  max="90"
+                  min="12"
+                  max="100"
                   step="2"
                   value={tolerance}
                   onChange={(e) => {
@@ -466,22 +555,23 @@ export function AffiliateLogoEditor({
             )}
           </div>
 
-          {/* Save & Upload to R2 */}
           <button
             type="button"
             onClick={() => void handleUploadToR2()}
             disabled={uploading}
-            className="bg-emerald-500 text-zinc-950 flex h-10 w-full items-center justify-center gap-2 rounded-xl text-[10px] font-black tracking-[0.18em] uppercase transition-opacity disabled:opacity-50"
+            className="rounded-border flex h-10 w-full -skew-x-[12deg] items-center justify-center bg-emerald-500 text-[10px] font-black tracking-[0.18em] text-zinc-950 uppercase transition-opacity disabled:opacity-50"
           >
-            {uploading ? (
-              'Optimizing & Uploading...'
-            ) : uploadedUrl ? (
-              <>
-                <CheckIcon size={14} /> Update Uploaded Logo
-              </>
-            ) : (
-              'Optimize & Use This Logo'
-            )}
+            <span className="flex skew-x-[12deg] items-center gap-2">
+              {uploading ? (
+                'Optimizing & Uploading...'
+              ) : uploadedUrl ? (
+                <>
+                  <CheckIcon size={14} /> Update Uploaded Logo
+                </>
+              ) : (
+                'Optimize & Use This Logo'
+              )}
+            </span>
           </button>
         </div>
       )}

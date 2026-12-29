@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from 'react';
 
-import { HandshakeIcon, SearchIcon, ShoppingBagIcon, WishlistIcon } from '@ff/ui';
+import { SearchIcon, ShoppingBagIcon, WishlistIcon } from '@ff/ui';
+
+import { PartnerBadgeIcon } from './affiliate-brand-logo';
 
 interface DemoHeaderPreviewProps {
   partnerName?: string;
@@ -13,8 +15,8 @@ interface DemoHeaderPreviewProps {
 
 /**
  * Realistic mini preview of the Fashion Friday Header bar
- * showing the real hamburger menu, dead-center flipping logo + pulsing
- * Affiliate icon, and Search / Wishlist / Cart icons.
+ * showing the hamburger menu, dead-center flipping logo + verified partner icon
+ * (only shown when "FASHION FRIDAY" is visible), and Search / Wishlist / Cart icons.
  */
 export function DemoHeaderPreview({
   partnerName = 'YOUR BRAND',
@@ -41,7 +43,7 @@ export function DemoHeaderPreview({
             {label}
           </span>
           <span className="inline-flex items-center gap-1 text-[8px] font-bold tracking-widest text-[#d4a238] uppercase">
-            <HandshakeIcon size={10} /> Live Header Preview
+            <PartnerBadgeIcon className="h-3 w-3 text-[#f5d68a]" /> Live Header Preview
           </span>
         </div>
       )}
@@ -72,7 +74,7 @@ export function DemoHeaderPreview({
           </svg>
         </div>
 
-        {/* Center: Flipping Partner Logo <-> FASHION FRIDAY + Pulsing Affiliate Icon */}
+        {/* Center: Flipping Partner Logo <-> FASHION FRIDAY + Verified Partner Icon (FF frame only) */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
           <span className="relative inline-flex items-center justify-center whitespace-nowrap select-none">
             <span
@@ -115,9 +117,13 @@ export function DemoHeaderPreview({
 
             <span
               title="Affiliate Partner Store"
-              className="absolute left-full ml-1.5 inline-flex h-4 w-4 animate-pulse items-center justify-center rounded-full border border-[#d4a238]/60 bg-[#d4a238]/20 text-[#f5d68a] shadow-[0_0_8px_rgba(212,162,56,0.5)]"
+              className={`pointer-events-none absolute left-full ml-1.5 inline-flex h-4 w-4 items-center justify-center transition-all duration-400 ${
+                !showPartner
+                  ? 'scale-100 animate-pulse text-[#f5d68a] opacity-100 drop-shadow-[0_0_8px_rgba(212,162,56,0.7)]'
+                  : 'scale-50 opacity-0'
+              }`}
             >
-              <HandshakeIcon size={9} />
+              <PartnerBadgeIcon className="h-3.5 w-3.5" />
             </span>
           </span>
         </div>
