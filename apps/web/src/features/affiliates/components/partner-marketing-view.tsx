@@ -13,6 +13,7 @@ import {
 } from '@ff/ui';
 import { motion } from 'motion/react';
 
+import { PartnerBadgeIcon } from './affiliate-brand-logo';
 import { DemoHeaderPreview } from './demo-header-preview';
 
 interface PartnerMarketingViewProps {
@@ -25,23 +26,22 @@ interface PartnerMarketingViewProps {
 
 // Dummy showcase data for launch preview (replace with live stats later)
 const DUMMY_PARTNERS = [
-  'DRIP HOUSE',
-  'URBAN KERALA',
-  'KICKS CLUB',
-  'MONO STUDIO',
-  'STREET ARCHIVE',
-  'CALICUT FITS',
-  'VELVET EDIT',
-  'SUNDAY DROP',
+  { name: 'DRIP HOUSE', tag: 'Streetwear' },
+  { name: 'URBAN KERALA', tag: 'Creator' },
+  { name: 'KICKS CLUB', tag: 'Sneakers' },
+  { name: 'MONO STUDIO', tag: 'Minimal' },
+  { name: 'STREET ARCHIVE', tag: 'Fits' },
+  { name: 'CALICUT FITS', tag: 'Stylist' },
+  { name: 'VELVET EDIT', tag: 'Luxury' },
+  { name: 'SUNDAY DROP', tag: 'Drops' },
 ];
 
 const DUMMY_RECENT_PAYOUTS = [
-  { id: '1', name: 'Arjun M.', amount: 2450, date: '2h ago', orders: 26 },
-  { id: '2', name: 'Neha K.', amount: 1800, date: '5h ago', orders: 19 },
-  { id: '3', name: 'Ramees P.', amount: 3200, date: 'Yesterday', orders: 34 },
-  { id: '4', name: 'Fathima S.', amount: 950, date: 'Yesterday', orders: 10 },
-  { id: '5', name: 'Vishnu R.', amount: 1450, date: '2 days ago', orders: 15 },
-  { id: '6', name: 'Ananya V.', amount: 4100, date: '3 days ago', orders: 43 },
+  { id: '1', name: 'Arjun Menon', initials: 'AM', amount: 2450, date: '2h ago', orders: 26 },
+  { id: '2', name: 'Neha Krishnan', initials: 'NK', amount: 1800, date: '5h ago', orders: 19 },
+  { id: '3', name: 'Ramees P.', initials: 'RP', amount: 3200, date: 'Yesterday', orders: 34 },
+  { id: '4', name: 'Fathima S.', initials: 'FS', amount: 950, date: 'Yesterday', orders: 10 },
+  { id: '5', name: 'Vishnu Raj', initials: 'VR', amount: 1450, date: '2 days ago', orders: 15 },
 ];
 
 export function PartnerMarketingView({
@@ -51,15 +51,45 @@ export function PartnerMarketingView({
   minPayoutAmount,
   onJoinClick,
 }: PartnerMarketingViewProps) {
+  const steps = [
+    {
+      step: '01',
+      title: 'Apply & Upload Your Logo',
+      subtitle: 'Co-Branded Header Setup',
+      desc: 'Pick your partner name, upload your logo with built-in crop, magnetic center snap, and one-tap background removal. Add your UPI ID and submit.',
+      badge: 'Takes 2 min',
+      icon: <CheckCircleIcon size={20} />,
+      accent: 'from-[#d4a238]/20 to-transparent border-[#d4a238]/40',
+    },
+    {
+      step: '02',
+      title: 'Share One Partner Link',
+      subtitle: 'Full-Website Attribution',
+      desc: 'Share your /a/your-name link on Instagram, WhatsApp, or YouTube. Visitors browse the whole store with your logo flipping in the header.',
+      badge: 'Whole Cart Earns',
+      icon: <ShareIcon size={20} />,
+      accent: 'from-blue-500/15 to-transparent border-blue-500/35',
+    },
+    {
+      step: '03',
+      title: 'Withdraw Real Cash to UPI',
+      subtitle: 'Zero Platform Fees',
+      desc: `Every delivered order unlocks automatically after ${returnWindowDays} days. Request payouts directly to your UPI starting from ₹${minPayoutAmount}.`,
+      badge: `${defaultRate}% • Max ₹${defaultMaxCommission}`,
+      icon: <WalletIcon size={20} />,
+      accent: 'from-emerald-500/15 to-transparent border-emerald-500/35',
+    },
+  ];
+
   return (
     <div className="bg-background text-foreground min-h-screen px-4 pt-6 pb-48 md:px-8 md:pt-24 lg:pb-32">
-      <main className="mx-auto max-w-5xl space-y-6">
+      <main className="mx-auto max-w-5xl space-y-10">
         {/* Hero Card — Fashion Friday Branded Sharp Editorial Style */}
         <section className="ff-gold-bg-gloss rounded-border relative border p-6 text-white shadow-2xl md:p-10">
           <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#d4a238]/15 blur-3xl" />
 
           <div className="relative z-10 space-y-6">
-            <div className="inline-flex -skew-x-[12deg] items-center gap-2 border border-[#d4a238]/50 bg-[#d4a238]/10 px-3.5 py-1.5">
+            <div className="inline-flex -skew-x-[12deg] items-center border border-[#d4a238]/50 bg-[#d4a238]/10 px-3.5 py-1.5">
               <span className="flex skew-x-[12deg] items-center gap-1.5 text-[9px] font-black tracking-[0.25em] uppercase">
                 <SparklesIcon size={12} className="text-[#f5d68a]" />
                 <span className="ff-gold-text-gloss">FF Partners • Affiliate Program</span>
@@ -79,20 +109,19 @@ export function PartnerMarketingView({
               </p>
             </div>
 
-            {/* Full Realistic Header Demo Preview (with Menu, Search, Wishlist, Cart icons) */}
             <DemoHeaderPreview partnerName="DRIP HOUSE" dark label="How Your Store Looks" />
           </div>
         </section>
 
         {/* Key Numbers — Branded 3-col Grid */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="bg-background-muted/30 border-border rounded-border flex items-center gap-4 border p-5">
             <div className="border-border bg-background rounded-border flex h-11 w-11 shrink-0 items-center justify-center border text-[#d4a238]">
               <WalletIcon size={20} />
             </div>
             <div>
               <p className="text-[8px] font-black tracking-[0.22em] uppercase opacity-45">
-                Commission
+                Default Commission
               </p>
               <h3 className="text-lg font-black tracking-tighter italic">
                 {defaultRate}% (Max ₹{defaultMaxCommission})
@@ -106,7 +135,7 @@ export function PartnerMarketingView({
             </div>
             <div>
               <p className="text-[8px] font-black tracking-[0.22em] uppercase opacity-45">
-                Order Hold
+                Return Protection
               </p>
               <h3 className="text-lg font-black tracking-tighter italic">
                 {returnWindowDays} Days Post-Delivery
@@ -127,123 +156,161 @@ export function PartnerMarketingView({
               </h3>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Partner Logo Marquee (dummy showcase) */}
-        <section className="space-y-2.5 pt-2">
-          <p className="text-[9px] font-black tracking-[0.3em] uppercase opacity-50">
-            Featured Partners & Creators
-          </p>
-          <div className="border-border bg-background-muted/20 rounded-border overflow-hidden border py-3.5">
-            <div className="flex w-max animate-[marquee_24s_linear_infinite] items-center gap-4 px-4">
-              {[...DUMMY_PARTNERS, ...DUMMY_PARTNERS].map((brand, idx) => (
-                <div
-                  key={`${brand}-${idx}`}
-                  className="border-border bg-background flex h-10 shrink-0 -skew-x-[12deg] items-center border px-5"
-                >
-                  <span className="flex skew-x-[12deg] items-center gap-2 text-[11px] font-black tracking-[0.18em] whitespace-nowrap uppercase italic">
-                    <HandshakeIcon size={12} className="text-[#d4a238]" />
-                    {brand}
-                  </span>
+        {/* Partners Marquee — uses global GPU marquee keyframes with clean edge fades */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <p className="text-[9px] font-black tracking-[0.3em] uppercase opacity-55">
+              Featured Partners & Creators
+            </p>
+            <span className="text-[8px] font-bold tracking-widest uppercase opacity-35">
+              Sample Showcase
+            </span>
+          </div>
+
+          <div className="border-border bg-background-muted/20 rounded-border relative overflow-hidden border py-4">
+            {/* Subtle edge fade masks */}
+            <div className="from-background pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r to-transparent" />
+            <div className="from-background pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l to-transparent" />
+
+            <div
+              className="flex w-max items-center will-change-transform"
+              style={{ animation: 'marquee 32s linear infinite' }}
+            >
+              {[0, 1].map((dup) => (
+                <div key={dup} className="flex shrink-0 items-center gap-3 pr-3">
+                  {DUMMY_PARTNERS.map((brand) => (
+                    <div
+                      key={`${dup}-${brand.name}`}
+                      className="border-border bg-background rounded-border flex h-14 shrink-0 items-center gap-3 border px-4 shadow-xs"
+                    >
+                      <span className="rounded-border flex h-8 w-8 items-center justify-center border border-[#d4a238]/35 bg-[#d4a238]/10 text-[10px] font-black text-[#d4a238]">
+                        {brand.name.slice(0, 2)}
+                      </span>
+                      <div className="leading-tight">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[11px] font-black tracking-[0.12em] whitespace-nowrap uppercase italic">
+                            {brand.name}
+                          </span>
+                          <PartnerBadgeIcon className="h-3 w-3 shrink-0 text-[#d4a238]" />
+                        </div>
+                        <span className="text-[8px] font-bold tracking-[0.2em] uppercase opacity-40">
+                          {brand.tag}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* How It Works */}
-        <section className="space-y-3 pt-2">
-          <p className="text-[9px] font-black tracking-[0.3em] uppercase opacity-50">
-            How It Works
-          </p>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            {[
-              {
-                step: '01',
-                title: 'Apply & Upload Logo',
-                desc: 'Set your partner name, crop & remove background from your logo, and add your UPI ID.',
-                icon: <CheckCircleIcon size={18} />,
-              },
-              {
-                step: '02',
-                title: 'Share One Link',
-                desc: 'Post your /a/your-name link on Instagram or WhatsApp. Your logo appears in the header store-wide.',
-                icon: <ShareIcon size={18} />,
-              },
-              {
-                step: '03',
-                title: 'Withdraw to UPI',
-                desc: `Delivered orders unlock after ${returnWindowDays} days. Request payout directly to UPI from ₹${minPayoutAmount}.`,
-                icon: <WalletIcon size={18} />,
-              },
-            ].map((item) => (
-              <div
+        {/* How It Works — Modern Sticky Stacking Cards */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <p className="text-[9px] font-black tracking-[0.3em] uppercase opacity-55">
+              How It Works
+            </p>
+            <span className="text-[8px] font-bold tracking-widest uppercase opacity-35">
+              3 Simple Steps
+            </span>
+          </div>
+
+          <div className="relative space-y-5 pb-4">
+            {steps.map((item, idx) => (
+              <motion.article
                 key={item.step}
-                className="bg-background-muted/30 border-border rounded-border space-y-3 border p-5"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                style={{ top: `calc(5.5rem + ${idx * 18}px)`, zIndex: idx + 1 }}
+                className={`bg-background rounded-border sticky overflow-hidden border bg-gradient-to-br p-6 shadow-lg md:p-8 ${item.accent}`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="border-border bg-background rounded-border flex h-9 w-9 items-center justify-center border">
-                    {item.icon}
-                  </span>
-                  <span className="font-mono text-xs font-black tracking-widest opacity-25">
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="border-border bg-background rounded-border flex h-10 w-10 items-center justify-center border">
+                        {item.icon}
+                      </span>
+                      <span className="font-mono text-xs font-black tracking-[0.22em] opacity-40">
+                        STEP {item.step}
+                      </span>
+                      <span className="border-border bg-background inline-flex -skew-x-[12deg] items-center border px-2.5 py-0.5 text-[8px] font-black tracking-[0.18em] uppercase">
+                        <span className="skew-x-[12deg]">{item.badge}</span>
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-black tracking-tight uppercase italic md:text-2xl">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 max-w-2xl text-xs leading-relaxed opacity-70 md:text-sm">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="hidden font-mono text-6xl font-black tracking-tighter opacity-[0.06] select-none sm:block">
                     {item.step}
                   </span>
                 </div>
-                <div>
-                  <h3 className="text-sm font-black tracking-tight uppercase italic">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed opacity-65">{item.desc}</p>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+
+        {/* Recent Partner Payouts — Modern Clean Payout Ledger */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <p className="text-[9px] font-black tracking-[0.3em] uppercase opacity-55">
+              Recent Partner Payouts
+            </p>
+            <span className="text-[8px] font-bold tracking-widest uppercase opacity-35">
+              Sample Preview
+            </span>
+          </div>
+
+          <div className="border-border bg-background rounded-border divide-border/50 divide-y overflow-hidden border shadow-sm">
+            {DUMMY_RECENT_PAYOUTS.map((p) => (
+              <div
+                key={p.id}
+                className="hover:bg-foreground/[0.02] flex items-center justify-between gap-4 px-4 py-3.5 transition-colors sm:px-6"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="rounded-border flex h-10 w-10 shrink-0 items-center justify-center border border-[#d4a238]/35 bg-[#d4a238]/10 text-xs font-black text-[#d4a238]">
+                    {p.initials}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <h4 className="truncate text-sm font-black tracking-tight uppercase italic">
+                        {p.name}
+                      </h4>
+                      <PartnerBadgeIcon className="h-3.5 w-3.5 shrink-0 text-[#d4a238]" />
+                    </div>
+                    <p className="text-[9px] font-bold tracking-[0.16em] uppercase opacity-40">
+                      {p.orders} orders • UPI Transfer • {p.date}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="shrink-0 text-right">
+                  <p className="text-base font-black tracking-tight italic">
+                    ₹{p.amount.toLocaleString('en-IN')}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-[8px] font-black tracking-[0.2em] text-emerald-500 uppercase">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_emerald]" />
+                    Paid
+                  </span>
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Recent Payouts Showcase (dummy data) */}
-        <section className="space-y-3 pt-2">
-          <div className="flex items-center justify-between">
-            <p className="text-[9px] font-black tracking-[0.3em] uppercase opacity-50">
-              Recent Partner Payouts
-            </p>
-            <span className="text-[8px] font-bold tracking-widest uppercase opacity-30">
-              Sample Preview
-            </span>
-          </div>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-            {DUMMY_RECENT_PAYOUTS.map((p) => (
-              <motion.div
-                key={p.id}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="bg-background border-border rounded-border flex h-28 flex-col justify-between border p-4 shadow-xs"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_emerald]" />
-                  <span className="text-[8px] font-black tracking-widest text-emerald-500 uppercase">
-                    Paid
-                  </span>
-                </div>
-                <div>
-                  <h4 className="truncate text-[11px] font-black tracking-tight uppercase italic">
-                    {p.name}
-                  </h4>
-                  <div className="mt-1 flex items-center justify-between">
-                    <span className="text-[8px] font-bold tracking-widest uppercase opacity-35">
-                      {p.orders} orders • {p.date}
-                    </span>
-                    <span className="text-xs font-black italic">
-                      ₹{p.amount.toLocaleString('en-IN')}
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* Terms */}
+        {/* Program Rules */}
         <section className="bg-background-muted/20 border-border rounded-border space-y-2 border p-5">
           <p className="text-[9px] font-black tracking-[0.3em] uppercase opacity-50">
             Program Rules
@@ -257,7 +324,7 @@ export function PartnerMarketingView({
         </section>
       </main>
 
-      {/* Bottom Sticky CTA — positioned cleanly ABOVE the mobile bottom nav bar! */}
+      {/* Bottom Sticky CTA — positioned cleanly ABOVE the mobile bottom nav bar */}
       <div className="border-border bg-background/95 fixed inset-x-0 bottom-[calc(3.25rem+var(--bottom-nav-safe-pb))] z-[90] border-t px-4 py-3 backdrop-blur-xl lg:bottom-0">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
           <div className="hidden sm:block">
@@ -271,7 +338,7 @@ export function PartnerMarketingView({
           <button
             type="button"
             onClick={onJoinClick}
-            className="ff-gold-bg-gloss group flex h-12 w-full -skew-x-[12deg] items-center justify-center border px-8 shadow-xl transition-transform active:scale-[0.98] sm:w-auto"
+            className="ff-gold-bg-gloss rounded-border group flex h-12 w-full -skew-x-[12deg] items-center justify-center border px-8 shadow-xl transition-transform active:scale-[0.98] sm:w-auto"
           >
             <span className="flex skew-x-[12deg] items-center gap-2 text-[11px] font-black tracking-[0.22em] uppercase">
               <SparklesIcon size={14} className="text-[#f5d68a]" />
@@ -284,17 +351,6 @@ export function PartnerMarketingView({
           </button>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes marquee {
-          0% {
-            transform: translateX(0%);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-      `}</style>
     </div>
   );
 }

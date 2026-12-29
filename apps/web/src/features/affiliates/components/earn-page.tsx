@@ -56,13 +56,46 @@ export function EarnPage() {
 
   if (loading) {
     return (
-      <div className="bg-background text-foreground min-h-screen px-4 py-10 md:px-8">
-        <main className="mx-auto max-w-4xl space-y-4 md:pt-20">
-          <div className="bg-foreground/5 h-56 animate-pulse rounded-xl rounded-tr-[4rem] rounded-bl-[4rem]" />
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            <div className="bg-foreground/5 h-24 animate-pulse rounded-2xl" />
-            <div className="bg-foreground/5 h-24 animate-pulse rounded-2xl" />
-            <div className="bg-foreground/5 h-24 animate-pulse rounded-2xl" />
+      <div className="bg-background text-foreground min-h-screen px-4 pt-6 pb-48 md:px-8 md:pt-24 lg:pb-32">
+        <main className="mx-auto max-w-5xl space-y-6">
+          {/* Hero skeleton matching latest rounded-border card + demo header strip */}
+          <div className="border-border bg-background-muted/30 rounded-border space-y-5 border p-6 md:p-10">
+            <div className="bg-foreground/10 h-6 w-52 animate-pulse -skew-x-[12deg]" />
+            <div className="space-y-2">
+              <div className="bg-foreground/10 h-9 w-3/4 animate-pulse rounded-sm md:h-12" />
+              <div className="bg-foreground/5 h-4 w-full max-w-xl animate-pulse rounded-sm" />
+              <div className="bg-foreground/5 h-4 w-2/3 max-w-md animate-pulse rounded-sm" />
+            </div>
+            <div className="bg-foreground/10 rounded-border h-12 w-full animate-pulse" />
+          </div>
+
+          {/* 3-col metrics skeleton */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                className="border-border bg-background-muted/30 rounded-border flex items-center gap-4 border p-5"
+              >
+                <div className="bg-foreground/10 rounded-border h-11 w-11 shrink-0 animate-pulse" />
+                <div className="flex-1 space-y-2">
+                  <div className="bg-foreground/5 h-2.5 w-20 animate-pulse rounded-sm" />
+                  <div className="bg-foreground/10 h-5 w-28 animate-pulse rounded-sm" />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Marquee skeleton */}
+          <div className="border-border bg-background-muted/20 rounded-border h-16 w-full animate-pulse border" />
+
+          {/* Stacked cards skeleton */}
+          <div className="space-y-3">
+            {[0, 1].map((i) => (
+              <div
+                key={i}
+                className="border-border bg-background-muted/25 rounded-border h-32 w-full animate-pulse border"
+              />
+            ))}
           </div>
         </main>
       </div>
