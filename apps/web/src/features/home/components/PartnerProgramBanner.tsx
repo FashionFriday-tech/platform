@@ -9,7 +9,7 @@ export default function PartnerProgramBanner() {
     <section className="mx-auto w-full max-w-7xl px-4 py-10 md:px-8 md:py-14">
       <Link
         href="/account/earn"
-        className="ff-gold-bg-gloss group relative block rounded-xl rounded-tr-[3.5rem] rounded-bl-[3.5rem] border p-6 text-white transition-transform duration-500 hover:-translate-y-1 md:p-10"
+        className="ff-gold-bg-gloss rounded-border group relative block border p-6 text-white transition-transform duration-500 hover:-translate-y-1 md:p-10"
       >
         <div className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full bg-[#d4a238]/15 blur-3xl" />
 
