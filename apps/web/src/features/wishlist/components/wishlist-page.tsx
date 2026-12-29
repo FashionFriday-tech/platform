@@ -28,13 +28,13 @@ export function WishlistPage() {
           </div>
 
           {hasItems && (
-            <div className="border-border/60 bg-background-muted/40 flex items-center gap-1 rounded-none border p-1">
+            <div className="border-border/60 bg-background-muted/40 flex items-center gap-1 rounded-border border p-1">
               <button
                 type="button"
                 onClick={() => {
                   setLayoutMode('list');
                 }}
-                className={`rounded-none px-2.5 py-1.5 transition-colors ${
+                className={`rounded-border px-2.5 py-1.5 transition-colors ${
                   layoutMode === 'list'
                     ? 'bg-foreground text-background shadow-xs'
                     : 'text-foreground-subtle hover:text-foreground'
@@ -48,7 +48,7 @@ export function WishlistPage() {
                 onClick={() => {
                   setLayoutMode('grid');
                 }}
-                className={`rounded-none px-2.5 py-1.5 transition-colors ${
+                className={`rounded-border px-2.5 py-1.5 transition-colors ${
                   layoutMode === 'grid'
                     ? 'bg-foreground text-background shadow-xs'
                     : 'text-foreground-subtle hover:text-foreground'
