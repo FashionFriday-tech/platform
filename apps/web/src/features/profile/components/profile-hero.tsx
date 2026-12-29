@@ -28,7 +28,7 @@ export function ProfileHero() {
   if (loading) {
     return (
       <section className="mx-auto max-w-7xl px-4 pt-6 md:px-8 md:pt-16">
-        <div className="border-border bg-background-muted/30 h-32 animate-pulse rounded-none border" />
+        <div className="border-border bg-background-muted/30 rounded-border h-32 animate-pulse border" />
       </section>
     );
   }
@@ -43,10 +43,10 @@ export function ProfileHero() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 pt-6 md:px-8 md:pt-14">
-      <div className="border-border bg-background flex flex-col justify-between gap-6 rounded-none border p-5 sm:flex-row sm:items-center sm:p-8">
+      <div className="border-border bg-background rounded-border flex flex-col justify-between gap-6 border p-5 sm:flex-row sm:items-center sm:p-8">
         {/* Real User Identity */}
         <div className="flex min-w-0 items-center gap-4 sm:gap-5">
-          <div className="bg-foreground text-background flex h-16 w-16 shrink-0 items-center justify-center rounded-none text-xl font-black tracking-tight uppercase sm:h-20 sm:w-20 sm:text-2xl">
+          <div className="bg-foreground text-background rounded-border flex h-16 w-16 shrink-0 items-center justify-center text-xl font-black tracking-tight uppercase sm:h-20 sm:w-20 sm:text-2xl">
             {initials}
           </div>
 

@@ -97,7 +97,7 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
         onClick={handleCardClick}
         className="block w-full cursor-pointer"
       >
-        <div className="bg-background-muted relative aspect-4/5 w-full overflow-hidden rounded-xl lg:rounded-2xl">
+        <div className="bg-background-muted rounded-border relative aspect-4/5 w-full overflow-hidden">
           <Image
             src={imgSrc}
             alt={product.name}
@@ -116,7 +116,7 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
           {/* Sold Out Badge */}
           {(product.inventory?.totalStock ?? 1) <= 0 && (
             <div className="absolute top-3.5 left-3.5 z-10 sm:top-4 sm:left-4">
-              <span className="inline-flex -skew-x-[12deg] items-center rounded-md border border-white/20 bg-black/80 px-2.5 py-1 text-[9px] font-black tracking-widest text-white uppercase shadow-md backdrop-blur-md">
+              <span className="inline-flex -skew-x-[12deg] items-center rounded-sm border border-white/20 bg-black/80 px-2.5 py-1 text-[9px] font-black tracking-widest text-white uppercase shadow-md backdrop-blur-md">
                 <span className="skew-x-[12deg]">Sold Out</span>
               </span>
             </div>
@@ -140,7 +140,7 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
                 {brandName}
               </span>
             )}
-            <span className="border-border inline-flex -skew-x-[12deg] items-center justify-center border px-2 py-0.5 font-bold text-blue-500 uppercase">
+            <span className="border-border inline-flex -skew-x-[12deg] items-center justify-center rounded-sm border px-2 py-0.5 font-bold text-blue-500 uppercase">
               <span className="flex skew-x-[12deg] items-center gap-1">
                 <StarBadgeIcon />{' '}
                 {product.attributes.quality === 'SEMI_UA'
