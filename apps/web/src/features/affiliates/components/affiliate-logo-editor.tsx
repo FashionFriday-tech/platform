@@ -355,25 +355,13 @@ export function AffiliateLogoEditor({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-border border border-emerald-500/30 bg-zinc-950 p-2 text-center">
-            <div className="flex h-8 items-center justify-center">
-              <span className="font-black tracking-[0.18em] text-white italic">DRIP HOUSE</span>
-            </div>
-            <p className="mt-1 text-[8px] font-bold text-emerald-400 uppercase">
-              Good: Transparent & Wide
-            </p>
+        <div className="rounded-border border border-emerald-500/30 bg-zinc-950 px-3 py-2.5 text-center">
+          <div className="flex h-8 items-center justify-center">
+            <span className="font-black tracking-[0.18em] text-white italic">YOUR BRAND</span>
           </div>
-          <div className="rounded-border border border-red-500/30 bg-zinc-950 p-2 text-center">
-            <div className="flex h-8 items-center justify-center">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-white text-[7px] font-black text-black">
-                BOX
-              </span>
-            </div>
-            <p className="mt-1 text-[8px] font-bold text-red-400 uppercase">
-              Avoid: Square / White Box
-            </p>
-          </div>
+          <p className="mt-1 text-[8px] font-bold text-emerald-400 uppercase">
+            Recommended: Transparent & Wide Logo
+          </p>
         </div>
 
         <ul className="space-y-0.5 text-[10px] leading-snug opacity-65">
