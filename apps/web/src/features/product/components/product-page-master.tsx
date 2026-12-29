@@ -562,7 +562,7 @@ export default function ProductPageMaster({
                         setSelectedSize(size);
                         setSizeError(false);
                       }}
-                      className={`-skew-x-[12deg] cursor-pointer overflow-hidden border py-1 text-center transition-all duration-200 active:scale-95 lg:flex-1 lg:px-2 ${
+                      className={`rounded-border -skew-x-[12deg] cursor-pointer overflow-hidden border py-1 text-center transition-all duration-200 active:scale-95 lg:flex-1 lg:px-2 ${
                         selectedSize === size
                           ? 'scale-[0.98] border-zinc-900 bg-black text-white shadow-md dark:border-zinc-100 dark:bg-white dark:text-black'
                           : 'text-foreground hover:bg-foreground/5 border-zinc-300/80 bg-transparent hover:border-zinc-500 dark:border-zinc-800 dark:hover:border-zinc-600'
@@ -583,12 +583,12 @@ export default function ProductPageMaster({
                   <div className="group relative w-full">
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                      className="rounded-border pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
                     />
                     <button
                       type="button"
                       onClick={handleBuyNow}
-                      className="relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-zinc-800 bg-black text-white shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:text-black dark:hover:border-zinc-100"
+                      className="rounded-border relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-zinc-800 bg-black text-white shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:text-black dark:hover:border-zinc-100"
                     >
                       <span className="skew-x-[12deg] text-sm font-black tracking-widest uppercase sm:text-base">
                         Buy Now
@@ -599,7 +599,7 @@ export default function ProductPageMaster({
                   <button
                     type="button"
                     onClick={handleNotifyMe}
-                    className={`flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-3 overflow-hidden border-2 font-black tracking-[0.2em] uppercase shadow-lg transition-all active:scale-95 ${
+                    className={`rounded-border flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-3 overflow-hidden border-2 font-black tracking-[0.2em] uppercase shadow-lg transition-all active:scale-95 ${
                       isNotified
                         ? 'border-emerald-500 bg-emerald-600/10 text-emerald-500'
                         : 'border-destructive text-destructive hover:bg-destructive/10'
@@ -617,13 +617,13 @@ export default function ProductPageMaster({
                 <div className="group relative shrink-0">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                    className="rounded-border pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
                   />
                   <button
                     type="button"
                     onClick={handleWishlistToggle}
                     aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                    className={`relative z-10 flex h-12 w-12 -skew-x-[12deg] items-center justify-center overflow-hidden border shadow-lg transition-all duration-200 active:scale-90 ${
+                    className={`rounded-border relative z-10 flex h-12 w-12 -skew-x-[12deg] items-center justify-center overflow-hidden border shadow-lg transition-all duration-200 active:scale-90 ${
                       isWishlisted
                         ? 'border-zinc-900 bg-black text-white dark:border-zinc-100 dark:bg-white dark:text-black'
                         : 'border-zinc-300 bg-white text-zinc-800 hover:border-zinc-500 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-black dark:text-zinc-200 dark:hover:border-zinc-500 dark:hover:bg-zinc-800'
@@ -646,12 +646,12 @@ export default function ProductPageMaster({
                   <div className="group relative flex-1">
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
+                      className="rounded-border pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-black/80 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5 dark:border-white/80"
                     />
                     <button
                       type="button"
                       onClick={handleAddToCart}
-                      className="relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-zinc-800 bg-white font-black text-black shadow-lg transition-all hover:bg-zinc-100 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-black dark:text-white dark:hover:bg-zinc-900"
+                      className="rounded-border relative z-10 flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-zinc-800 bg-white font-black text-black shadow-lg transition-all hover:bg-zinc-100 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-black dark:text-white dark:hover:bg-zinc-900"
                     >
                       <span className="skew-x-[12deg] text-sm font-black tracking-widest uppercase sm:text-base">
                         Add to Cart
@@ -662,7 +662,7 @@ export default function ProductPageMaster({
                   <button
                     type="button"
                     disabled
-                    className="flex h-12 flex-1 -skew-x-[12deg] cursor-not-allowed items-center justify-center overflow-hidden border border-zinc-300/40 bg-zinc-100/50 text-xs font-black tracking-widest text-zinc-400 uppercase dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-600"
+                    className="rounded-border flex h-12 flex-1 -skew-x-[12deg] cursor-not-allowed items-center justify-center overflow-hidden border border-zinc-300/40 bg-zinc-100/50 text-xs font-black tracking-widest text-zinc-400 uppercase dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-600"
                   >
                     <span className="skew-x-[12deg]">Sold Out</span>
                   </button>
@@ -691,7 +691,7 @@ export default function ProductPageMaster({
               ].map((perk, i) => (
                 <div
                   key={i}
-                  className="-skew-x-[12deg] overflow-hidden rounded-none border border-zinc-300/80 bg-zinc-50/50 p-3 shadow-xs transition-all hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:border-zinc-700"
+                  className="rounded-border -skew-x-[12deg] overflow-hidden border border-zinc-300/80 bg-zinc-50/50 p-3 shadow-xs transition-all hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:border-zinc-700"
                 >
                   <div className="flex skew-x-[12deg] items-center gap-3">
                     <div className="text-foreground-muted shrink-0">{perk.icon}</div>
@@ -707,7 +707,7 @@ export default function ProductPageMaster({
             </div>
 
             {/* Payment & Delivery Policy Notice */}
-            <div className="mt-3 flex items-center gap-2.5 rounded-none border border-zinc-200/80 bg-zinc-50/60 px-3.5 py-2.5 text-xs dark:border-zinc-800/80 dark:bg-zinc-900/40">
+            <div className="rounded-border mt-3 flex items-center gap-2.5 border border-zinc-200/80 bg-zinc-50/60 px-3.5 py-2.5 text-xs dark:border-zinc-800/80 dark:bg-zinc-900/40">
               <span
                 className={`flex h-2 w-2 shrink-0 rounded-full ${
                   product.isCodAvailable ? 'bg-emerald-500' : 'bg-blue-500'

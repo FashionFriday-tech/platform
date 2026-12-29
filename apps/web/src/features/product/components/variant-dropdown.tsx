@@ -235,7 +235,7 @@ export default function VariantDropdown({ variants = [], currentSlug }: VariantD
 
   return (
     <div className="w-full">
-      <div className="rounded-none border border-zinc-200/80 bg-zinc-50/70 p-3.5 transition-all duration-300 dark:border-white/10 dark:bg-zinc-900/40">
+      <div className="rounded-border border border-zinc-200/80 bg-zinc-50/70 p-3.5 transition-all duration-300 dark:border-white/10 dark:bg-zinc-900/40">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-foreground text-[10px] font-black tracking-[0.2em] uppercase">
@@ -282,13 +282,34 @@ export default function VariantDropdown({ variants = [], currentSlug }: VariantD
                       title={`${label} (${v.name})${isSoldOut ? ' - Sold Out' : ''}`}
                     >
                       <div
-                        className={`relative flex items-center justify-center rounded-none p-0.5 transition-all duration-200 ${
+                        className={`relative flex items-center justify-center p-1.5 transition-all duration-200 ${
                           isCurrent
-                            ? 'scale-105 shadow-md ring-2 ring-black dark:ring-white'
-                            : 'opacity-80 ring-1 ring-transparent hover:scale-100 hover:opacity-100 hover:ring-zinc-400 dark:hover:ring-zinc-600'
+                            ? 'opacity-100'
+                            : 'opacity-75 hover:opacity-100'
                         }`}
                       >
-                        <div className="relative h-14 w-14 overflow-hidden rounded-none bg-zinc-100 dark:bg-zinc-800">
+                        {/* 4-corner bracket indicator for selected color */}
+                        {isCurrent && (
+                          <>
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-0 left-0 h-2.5 w-2.5 border-t-2 border-l-2 border-black dark:border-white"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-0 right-0 h-2.5 w-2.5 border-t-2 border-r-2 border-black dark:border-white"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute bottom-0 left-0 h-2.5 w-2.5 border-b-2 border-l-2 border-black dark:border-white"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute right-0 bottom-0 h-2.5 w-2.5 border-r-2 border-b-2 border-black dark:border-white"
+                            />
+                          </>
+                        )}
+                        <div className="relative h-14 w-14 overflow-hidden bg-zinc-100 dark:bg-zinc-800">
                           {v.mainImage ? (
                             <Image
                               src={v.mainImage}

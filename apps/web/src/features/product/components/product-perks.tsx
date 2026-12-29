@@ -31,7 +31,7 @@ export default function ProductPerks({ isCodAvailable = false }: { isCodAvailabl
       {perks.map((perk, i) => (
         <div
           key={i}
-          className="flex items-center gap-4 rounded-[1.5rem] border border-[var(--border-default)] bg-[var(--surface-muted)] p-5"
+          className="rounded-border flex items-center gap-4 border border-[var(--border-default)] bg-[var(--surface-muted)] p-5"
         >
           <div className="shrink-0 text-[var(--brand-primary)]">{perk.icon}</div>
           <div>
