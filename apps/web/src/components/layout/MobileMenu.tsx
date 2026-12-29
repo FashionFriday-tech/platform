@@ -300,7 +300,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
             </div>
 
             {/* Mobile Search Input */}
-            <div className="border-border/20 shrink-0 border-b px-5 py-3">
+            <div className="border-border/20 shrink-0 border-b px-3 py-3">
               <SearchBox interactive onSubmit={handleSearchSubmit} />
             </div>
 

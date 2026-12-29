@@ -196,7 +196,7 @@ export default function Hero({
     >
       <h1 className="sr-only">Curated Sneakers, Streetwear &amp; Watches</h1>
       {/* 1. Mobile Search Input: Only shown on small devices */}
-      <div className="flex w-full shrink-0 items-center justify-center px-4 py-3 sm:py-4 lg:hidden">
+      <div className="flex w-full shrink-0 items-center justify-center px-3 py-3 sm:py-4 lg:hidden">
         <SearchBox interactive onSubmit={handleSearchSubmit} />
       </div>
 

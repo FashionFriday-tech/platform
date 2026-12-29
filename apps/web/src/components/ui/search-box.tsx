@@ -94,7 +94,7 @@ export function SearchBox({
       <div
         onClick={onClick}
         className={cn(
-          'border-border/40 bg-background hover:border-border/70 rounded-border relative flex w-full -skew-x-[12deg] cursor-pointer items-center overflow-hidden border px-5 py-2.5 transition-all duration-200 active:scale-98 sm:-skew-x-[14deg]',
+          'border-border/40 bg-background hover:border-border/70 rounded-border relative flex w-full -skew-x-[12deg] cursor-pointer items-center overflow-hidden border px-3 py-2.5 transition-all duration-200 active:scale-98 sm:-skew-x-[14deg]',
           className,
         )}
       >
@@ -121,7 +121,7 @@ export function SearchBox({
         inputRef.current?.focus();
       }}
       className={cn(
-        'bg-background rounded-border relative flex w-full -skew-x-[12deg] cursor-text items-center overflow-hidden border border-black/40 px-5 py-2.5 transition-all duration-200 focus-within:border-black focus-within:ring-1 focus-within:ring-black/30 sm:-skew-x-[14deg] dark:border-white/40 dark:focus-within:border-white dark:focus-within:ring-white/30',
+        'bg-background rounded-border relative flex w-full -skew-x-[12deg] cursor-text items-center overflow-hidden border border-black/40 px-3 py-2.5 transition-all duration-200 focus-within:border-black focus-within:ring-1 focus-within:ring-black/30 sm:-skew-x-[14deg] dark:border-white/40 dark:focus-within:border-white dark:focus-within:ring-white/30',
         className,
       )}
     >
