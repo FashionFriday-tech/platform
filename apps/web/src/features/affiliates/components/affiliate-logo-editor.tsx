@@ -5,6 +5,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckIcon, RefreshCcwIcon, SparklesIcon, UploadIcon } from '@ff/ui';
 import { toast } from 'sonner';
 
+import { fetcher } from '@/lib/api-client';
+
 import { DemoHeaderPreview } from './demo-header-preview';
 
 interface AffiliateLogoEditorProps {
@@ -12,6 +14,7 @@ interface AffiliateLogoEditorProps {
   slug: string;
   uploadedUrl: string;
   onUploaded: (url: string) => void;
+  onPendingImageChange?: (hasPending: boolean) => void;
 }
 
 const CANVAS_W = 540;
@@ -140,6 +143,7 @@ export function AffiliateLogoEditor({
   slug,
   uploadedUrl,
   onUploaded,
+  onPendingImageChange,
 }: AffiliateLogoEditorProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -235,6 +239,7 @@ export function AffiliateLogoEditor({
         setSnappedY(true);
         setRemoveBg(false);
         setHasImage(true);
+        onPendingImageChange?.(true);
       };
       img.src = String(reader.result);
     };
@@ -273,23 +278,13 @@ export function AffiliateLogoEditor({
         formData.append('slug', slug);
       }
 
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3002';
-      const token =
-        typeof window !== 'undefined' ? window.localStorage.getItem('accessToken') : null;
-      const res = await fetch(`${API_URL}/affiliates/upload-logo`, {
+      const data = await fetcher<{ url: string }>('/affiliates/upload-logo', {
         method: 'POST',
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-        credentials: 'include',
         body: formData,
+        signal: AbortSignal.timeout(30000),
       });
-
-      if (!res.ok) {
-        const errBody = await res.json().catch(() => ({}));
-        throw new Error(errBody?.message || 'Logo upload failed.');
-      }
-
-      const data = (await res.json()) as { url: string };
       onUploaded(data.url);
+      onPendingImageChange?.(false);
       toast.success('Logo optimized & uploaded to Cloudflare!');
     } catch (err: any) {
       toast.error(err?.message || 'Failed to upload logo.');

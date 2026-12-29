@@ -26,6 +26,8 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
   const [upiId, setUpiId] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [createdProfile, setCreatedProfile] = useState<AffiliateProfileData | null>(null);
+  const [hasPendingLogo, setHasPendingLogo] = useState(false);
+  const [logoError, setLogoError] = useState<string | null>(null);
 
   if (!open) {
     return null;
@@ -38,9 +40,14 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
       return;
     }
     if (logoType === 'IMAGE' && !logoImageUrl.trim()) {
-      toast.error('Please upload & optimize your logo image first.');
+      const msg = hasPendingLogo
+        ? 'Click the green "Optimize & Use This Logo" button above to save your edited logo first.'
+        : 'Please upload a logo image first, or switch to "Text Logo".';
+      setLogoError(msg);
+      toast.error(msg);
       return;
     }
+    setLogoError(null);
 
     setSubmitting(true);
     try {
@@ -110,8 +117,8 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
                 onChange={(e) => {
                   setDisplayName(e.target.value);
                 }}
-                placeholder="e.g. Drip House"
-                className="border-border bg-foreground/[0.03] w-full rounded-2xl border px-4 py-3 text-sm font-medium outline-none focus:border-emerald-500"
+                placeholder="Your Brand Name"
+                className="border-border bg-foreground/[0.03] rounded-border w-full border px-4 py-3 text-sm font-medium outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -119,18 +126,34 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
               <label className="text-[10px] font-black tracking-widest uppercase opacity-60">
                 Custom Link Slug (optional)
               </label>
-              <div className="border-border bg-foreground/[0.03] flex items-center rounded-2xl border px-4 py-3">
-                <span className="font-mono text-xs opacity-40">/a/</span>
-                <input
-                  type="text"
-                  value={slug}
-                  onChange={(e) => {
-                    setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''));
-                  }}
-                  placeholder="drip-house"
-                  className="w-full bg-transparent pl-1 font-mono text-sm font-bold outline-none"
-                />
-              </div>
+              {(() => {
+                const autoSlug = displayName
+                  .trim()
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]+/g, '-')
+                  .replace(/^-+|-+$/g, '')
+                  .slice(0, 36);
+                const previewSlug = slug.trim() || autoSlug || 'your-brand';
+                return (
+                  <>
+                    <div className="border-border bg-foreground/[0.03] rounded-border flex items-center border px-4 py-3">
+                      <span className="font-mono text-xs opacity-40">/a/</span>
+                      <input
+                        type="text"
+                        value={slug}
+                        onChange={(e) => {
+                          setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''));
+                        }}
+                        placeholder={autoSlug || 'your-brand'}
+                        className="w-full bg-transparent pl-1 font-mono text-sm font-bold outline-none"
+                      />
+                    </div>
+                    <p className="px-1 font-mono text-[10px] opacity-45">
+                      Link preview: /a/{previewSlug}
+                    </p>
+                  </>
+                );
+              })()}
             </div>
 
             <div className="space-y-2">
@@ -164,7 +187,7 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
                     setLogoText(e.target.value);
                   }}
                   placeholder={displayName || 'Text shown in header'}
-                  className="border-border bg-foreground/[0.03] w-full rounded-2xl border px-4 py-3 text-sm font-medium outline-none focus:border-emerald-500"
+                  className="border-border bg-foreground/[0.03] rounded-border w-full border px-4 py-3 text-sm font-medium outline-none focus:border-emerald-500"
                 />
               ) : (
                 <AffiliateLogoEditor
@@ -173,8 +196,20 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
                   uploadedUrl={logoImageUrl}
                   onUploaded={(url) => {
                     setLogoImageUrl(url);
+                    setLogoError(null);
+                  }}
+                  onPendingImageChange={(pending) => {
+                    setHasPendingLogo(pending);
+                    if (pending) {
+                      setLogoError(null);
+                    }
                   }}
                 />
+              )}
+              {logoType === 'IMAGE' && logoError && (
+                <div className="rounded-border border border-red-500/40 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-red-500">
+                  {logoError}
+                </div>
               )}
             </div>
 
@@ -190,7 +225,7 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
                   setUpiId(e.target.value);
                 }}
                 placeholder="name@upi"
-                className="border-border bg-foreground/[0.03] w-full rounded-2xl border px-4 py-3 text-sm font-medium outline-none focus:border-emerald-500"
+                className="border-border bg-foreground/[0.03] rounded-border w-full border px-4 py-3 text-sm font-medium outline-none focus:border-emerald-500"
               />
             </div>
           </form>
