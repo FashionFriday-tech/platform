@@ -46,6 +46,7 @@ export function QuickLinksGrid() {
     <div className="mx-auto mt-6 grid max-w-7xl grid-cols-1 px-0 sm:grid-cols-2 sm:gap-5 sm:px-4 md:px-8 lg:grid-cols-5">
       {linksToDisplay.map((link) => {
         const isLogoutLink = 'action' in link && link.action === 'logout';
+        const isPartnerLink = link.href === '/account/earn';
         const Icon = link.icon;
         const needsLogin = Boolean(link.requiresAuth && !user);
         const destinationHref = needsLogin
@@ -54,31 +55,61 @@ export function QuickLinksGrid() {
 
         const content = (
           <>
-            {/* Icon Container - Uses semantic background-muted */}
-            <div className="border-border group-hover:bg-foreground group-hover:text-background rounded-border relative flex h-12 w-12 shrink-0 items-center justify-center border shadow-sm transition-all duration-500 group-hover:rotate-6 sm:mb-6 sm:h-16 sm:w-16">
+            {isPartnerLink && (
+              <span className="absolute top-2.5 right-10 rounded-full border border-[#d4a238]/50 bg-[#d4a238]/15 px-2 py-0.5 text-[8px] font-black tracking-[0.2em] text-[#f5d68a] uppercase sm:top-4 sm:right-auto sm:left-4">
+                Earn
+              </span>
+            )}
+
+            {/* Icon Container - Uses semantic background-muted or luxury gold for FF Partners */}
+            <div
+              className={
+                isPartnerLink
+                  ? 'rounded-border relative z-10 flex h-12 w-12 shrink-0 items-center justify-center border border-[#d4a238]/50 bg-[#d4a238]/10 text-[#f5d68a] shadow-sm transition-all duration-500 group-hover:rotate-6 sm:mb-6 sm:h-16 sm:w-16'
+                  : 'border-border group-hover:bg-foreground group-hover:text-background rounded-border relative flex h-12 w-12 shrink-0 items-center justify-center border shadow-sm transition-all duration-500 group-hover:rotate-6 sm:mb-6 sm:h-16 sm:w-16'
+              }
+            >
               <Icon size={24} />
             </div>
 
             {/* Content Area */}
-            <div className="flex-1 sm:flex-none">
-              <h3 className="text-foreground text-lg tracking-tighter uppercase sm:text-xl sm:font-bold">
+            <div className="relative z-10 flex-1 sm:flex-none">
+              <h3
+                className={
+                  isPartnerLink
+                    ? 'ff-gold-text-gloss text-lg font-black tracking-tighter uppercase sm:text-xl'
+                    : 'text-foreground text-lg tracking-tighter uppercase sm:text-xl sm:font-bold'
+                }
+              >
                 {link.label}
               </h3>
-              <p className="text-foreground mt-2 hidden text-xs leading-relaxed font-medium tracking-widest uppercase opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:block">
+              <p
+                className={
+                  isPartnerLink
+                    ? 'mt-2 hidden text-xs leading-relaxed font-semibold tracking-widest text-[#f5d68a]/80 uppercase opacity-90 transition-opacity duration-500 group-hover:opacity-100 sm:block'
+                    : 'text-foreground mt-2 hidden text-xs leading-relaxed font-medium tracking-widest uppercase opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:block'
+                }
+              >
                 {link.description}
               </p>
             </div>
 
             {/* Visual indicator: Lock icon if login required for guests, else arrow box icon */}
-            <div className="text-foreground-subtle group-hover:text-foreground transition-colors sm:absolute sm:top-5 sm:right-5">
+            <div
+              className={
+                isPartnerLink
+                  ? 'relative z-10 text-[#f5d68a]/70 transition-colors group-hover:text-[#fff2c6] sm:absolute sm:top-5 sm:right-5'
+                  : 'text-foreground-subtle group-hover:text-foreground transition-colors sm:absolute sm:top-5 sm:right-5'
+              }
+            >
               {needsLogin ? (
                 <LockIcon
-                  className="opacity-40 transition-opacity group-hover:opacity-100"
+                  className="opacity-60 transition-opacity group-hover:opacity-100"
                   size={14}
                 />
               ) : (
                 <ExternalLinkIcon
-                  className="opacity-40 transition-opacity group-hover:opacity-100"
+                  className="opacity-60 transition-opacity group-hover:opacity-100"
                   size={14}
                 />
               )}
@@ -86,8 +117,9 @@ export function QuickLinksGrid() {
           </>
         );
 
-        const className =
-          'bg-background border-border sm:bg-background-muted/30 hover:bg-background sm:hover:shadow-foreground/5 sm:hover:border-foreground/20 sm:rounded-border group relative flex items-center gap-6 border-b p-4 transition-all duration-500 sm:flex-col sm:items-center sm:border sm:p-6 sm:text-center sm:hover:-translate-y-2 sm:hover:shadow-2xl';
+        const className = isPartnerLink
+          ? 'ff-gold-bg-gloss sm:rounded-border group relative flex items-center gap-6 border-b p-4 text-white transition-all duration-500 sm:flex-col sm:items-center sm:border sm:p-6 sm:text-center sm:hover:-translate-y-2 sm:hover:shadow-2xl'
+          : 'bg-background border-border sm:bg-background-muted/30 hover:bg-background sm:hover:shadow-foreground/5 sm:hover:border-foreground/20 sm:rounded-border group relative flex items-center gap-6 border-b p-4 transition-all duration-500 sm:flex-col sm:items-center sm:border sm:p-6 sm:text-center sm:hover:-translate-y-2 sm:hover:shadow-2xl';
 
         if (isLogoutLink) {
           return (

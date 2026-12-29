@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 
 const InfluencerCarousel = dynamic(() => import('./InfluencerCarousel'), { ssr: false });
+const PartnerProgramBanner = dynamic(() => import('./PartnerProgramBanner'), { ssr: false });
 const WhyChooseUs = dynamic(() => import('./WhyChooseUs'), { ssr: false });
 const PWAInstallSection = dynamic(() => import('./pwa-install-section'), { ssr: false });
 const HomeFeedbackSection = dynamic(() => import('@/components/ui/sections/HomeFeedback'), {
@@ -49,6 +50,7 @@ export function DeferredHomeSections({
       {shouldRender && (
         <>
           <InfluencerCarousel initialCampaigns={influencerCampaigns} />
+          <PartnerProgramBanner />
           <WhyChooseUs initialReviews={initialReviews} />
           <PWAInstallSection />
           <HomeFeedbackSection />

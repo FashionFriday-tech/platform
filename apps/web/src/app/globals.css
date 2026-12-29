@@ -248,6 +248,88 @@
   }
 }
 
+/* =================================================
+   PREMIUM GOLD GLOSS ANIMATION (FF PARTNERS)
+================================================= */
+@keyframes ff-gold-text-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes ff-gold-sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  65%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.ff-gold-text-gloss {
+  background-image: linear-gradient(
+    110deg,
+    #b88928 0%,
+    #f5d68a 22%,
+    #fff6d1 42%,
+    #d4a238 62%,
+    #9f711c 80%,
+    #f5d68a 100%
+  );
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ff-gold-text-flow 4.5s ease-in-out infinite;
+}
+
+.ff-gold-bg-gloss {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(22, 18, 10, 0.98) 0%,
+    rgba(42, 31, 10, 0.96) 50%,
+    rgba(18, 14, 8, 0.98) 100%
+  );
+  border-color: rgba(212, 162, 56, 0.45);
+  box-shadow:
+    0 10px 30px -12px rgba(212, 162, 56, 0.28),
+    inset 0 1px 0 rgba(255, 240, 190, 0.18);
+}
+
+.ff-gold-bg-gloss::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 232, 163, 0.08) 30%,
+    rgba(255, 245, 205, 0.24) 50%,
+    rgba(255, 232, 163, 0.08) 70%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  animation: ff-gold-sheen-sweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-gold-text-gloss,
+  .ff-gold-bg-gloss::before {
+    animation: none !important;
+  }
+}
+
 .animate-placeholder {
   display: inline-block;
   animation: placeholder-slide 3s infinite;
