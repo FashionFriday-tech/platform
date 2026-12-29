@@ -15,26 +15,19 @@ interface AffiliateBrandLogoProps {
 }
 
 /**
- * Crisp minimal verified-partner emblem shown ONLY while "FASHION FRIDAY" is visible.
+ * Ultra-minimal geometric 4-point partner mark shown ONLY while "FASHION FRIDAY" is visible.
  */
 export function PartnerBadgeIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 16 16"
       fill="none"
       className={className}
       aria-hidden="true"
     >
       <path
-        d="M12 2.5l2.6 2.1 3.3-.2 1.2 3.1 2.9 1.6-.9 3.2.9 3.2-2.9 1.6-1.2 3.1-3.3-.2L12 21.5l-2.6-2.1-3.3.2-1.2-3.1L2 14.9l.9-3.2L2 8.5l2.9-1.6 1.2-3.1 3.3.2L12 2.5z"
+        d="M8 1.2c.35 3.45 3.35 6.45 6.8 6.8-3.45.35-6.45 3.35-6.8 6.8-.35-3.45-3.35-6.45-6.8-6.8 3.45-.35 6.45-3.35 6.8-6.8Z"
         fill="currentColor"
-      />
-      <path
-        d="M8.7 12.1l2.2 2.2 4.6-4.7"
-        stroke="#09090b"
-        strokeWidth="2.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
       />
     </svg>
   );
@@ -111,17 +104,17 @@ export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
         </span>
       </span>
 
-      {/* Verified partner icon — visible ONLY while "FASHION FRIDAY" is showing */}
+      {/* Minimal partner mark — visible ONLY while "FASHION FRIDAY" is showing */}
       <span
         aria-label="Affiliate partner store"
         title={`Partner: ${partner.displayName}`}
-        className={`pointer-events-none absolute left-full ml-1.5 inline-flex h-4.5 w-4.5 items-center justify-center transition-all duration-400 ${
+        className={`pointer-events-none absolute left-full ml-1.5 inline-flex h-3.5 w-3.5 items-center justify-center transition-all duration-400 ${
           !showPartner
-            ? 'scale-100 animate-pulse text-[#f5d68a] opacity-100 drop-shadow-[0_0_8px_rgba(212,162,56,0.7)]'
+            ? 'scale-100 animate-pulse text-[#d4a238] opacity-100'
             : 'scale-50 opacity-0'
         }`}
       >
-        <PartnerBadgeIcon className="h-4 w-4" />
+        <PartnerBadgeIcon className="h-3 w-3" />
       </span>
     </span>
   );
