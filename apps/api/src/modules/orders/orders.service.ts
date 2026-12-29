@@ -11,6 +11,7 @@ import {
 } from '@nestjs/common';
 
 import { PrismaService } from '../../database/prisma.service';
+import { AffiliatesService } from '../affiliates/affiliates.service';
 import { MetricsCacheService } from '../metrics-cache/metrics-cache.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { PromosService, type ValidatedPromoResult } from '../promos/promos.service';
@@ -31,6 +32,7 @@ export class OrdersService {
     @Optional() private readonly metricsCache?: MetricsCacheService,
     @Optional() private readonly referralsService?: ReferralsService,
     @Optional() private readonly promosService?: PromosService,
+    @Optional() private readonly affiliatesService?: AffiliatesService,
   ) {}
 
   async createOrder(userId: string, dto: CreateOrderDto) {
@@ -133,9 +135,28 @@ export class OrdersService {
         );
       }
     }
-    // Server-side promo code validation (only one code allowed per order)
+    // Resolve affiliate attribution (blocks self-referral by userId or phone)
+    let eligibleAffiliate: { id: string; slug: string } | null = null;
+    if (dto.affiliateSlug && dto.affiliateSlug.trim().length > 0 && this.affiliatesService) {
+      const buyer = await this.prisma.db.user.findUnique({
+        where: { id: userId },
+        select: { phone: true },
+      });
+      eligibleAffiliate = await this.affiliatesService.resolveEligibleAffiliateForOrder(
+        dto.affiliateSlug,
+        userId,
+        buyer?.phone,
+      );
+    }
+
+    // Server-side promo code validation (only one code allowed per order; disabled on affiliate orders)
     let validatedPromo: ValidatedPromoResult | null = null;
     if (dto.promoCode && dto.promoCode.trim().length > 0 && this.promosService) {
+      if (eligibleAffiliate) {
+        throw new BadRequestException(
+          'Promo codes and discounts are not applicable on partner/affiliate orders.',
+        );
+      }
       validatedPromo = await this.promosService.validatePromo(dto.promoCode, totalAmount, userId);
     }
 
@@ -315,6 +336,7 @@ export class OrdersService {
         paymentStatus: PaymentStatus.PENDING,
         paymentMethod: isCod ? PaymentMethod.COD : PaymentMethod.RAZORPAY,
         razorpayOrderId: rzpOrder.id,
+        affiliateId: eligibleAffiliate ? eligibleAffiliate.id : null,
         totalAmount,
         discountAmount,
         promoCode: validatedPromo ? validatedPromo.code : null,
@@ -468,15 +490,27 @@ export class OrdersService {
     });
     this.metricsCache?.invalidateOrders();
 
-    // Create PENDING referral reward if this is the referred user's first qualifying order
-    try {
-      await this.referralsService?.createPendingRewardForOrder(
-        this.prisma.db,
-        userId,
-        updatedOrder.id,
-      );
-    } catch (refErr: unknown) {
-      this.logger.warn(`[OrdersService] Referral reward creation warning:`, refErr);
+    // Affiliate beats Referral: if order has an affiliateId, only create affiliate commission.
+    if (updatedOrder.affiliateId) {
+      try {
+        await this.affiliatesService?.createPendingCommissionForOrder(
+          this.prisma.db,
+          updatedOrder.id,
+        );
+      } catch (affErr: unknown) {
+        this.logger.warn(`[OrdersService] Affiliate commission creation warning:`, affErr);
+      }
+    } else {
+      // Create PENDING referral reward if this is the referred user's first qualifying order
+      try {
+        await this.referralsService?.createPendingRewardForOrder(
+          this.prisma.db,
+          userId,
+          updatedOrder.id,
+        );
+      } catch (refErr: unknown) {
+        this.logger.warn(`[OrdersService] Referral reward creation warning:`, refErr);
+      }
     }
 
     // Clear user's ordered items in DB now that payment is confirmed
@@ -1210,14 +1244,25 @@ export class OrdersService {
           });
           this.metricsCache?.invalidateOrders();
 
-          try {
-            await this.referralsService?.createPendingRewardForOrder(
-              this.prisma.db,
-              order.userId,
-              order.id,
-            );
-          } catch (refErr: unknown) {
-            this.logger.warn(`[OrdersService] Webhook referral reward warning:`, refErr);
+          if (order.affiliateId) {
+            try {
+              await this.affiliatesService?.createPendingCommissionForOrder(
+                this.prisma.db,
+                order.id,
+              );
+            } catch (affErr: unknown) {
+              this.logger.warn(`[OrdersService] Webhook affiliate commission warning:`, affErr);
+            }
+          } else {
+            try {
+              await this.referralsService?.createPendingRewardForOrder(
+                this.prisma.db,
+                order.userId,
+                order.id,
+              );
+            } catch (refErr: unknown) {
+              this.logger.warn(`[OrdersService] Webhook referral reward warning:`, refErr);
+            }
           }
 
           const orderedProductIds = order.items?.map((i) => i.productId) || [];
@@ -1927,11 +1972,13 @@ export class OrdersService {
     try {
       if (dto.status === OrderStatus.DELIVERED && existing.status !== OrderStatus.DELIVERED) {
         await this.referralsService?.scheduleReleaseOnDelivery(this.prisma.db, orderId);
+        await this.affiliatesService?.scheduleReleaseOnDelivery(this.prisma.db, orderId);
       } else if (
         dto.status === OrderStatus.CANCELLED &&
         existing.status !== OrderStatus.CANCELLED
       ) {
         await this.referralsService?.cancelRewardForOrder(this.prisma.db, orderId);
+        await this.affiliatesService?.cancelCommissionForOrder(this.prisma.db, orderId);
       }
     } catch (referralErr: unknown) {
       this.logger.warn(
