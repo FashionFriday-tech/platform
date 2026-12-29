@@ -75,12 +75,12 @@ export function OrderSummary() {
 
   const renderSummaryCard = (isModal = false) => (
     <div
-      className={`bg-background text-foreground border-border border p-6 shadow-xl md:p-8 lg:p-8`}
+      className={`bg-background text-foreground border-border rounded-border border p-6 shadow-xl md:p-8 lg:p-8`}
     >
       <div className="mb-6 flex items-center justify-between">
         <h2 className="text-foreground text-2xl font-medium tracking-tight">Summary</h2>
         <div className="flex items-center gap-3">
-          <span className="border-border text-foreground -skew-x-[12deg] border px-3 py-1 text-[10px] font-black tracking-widest uppercase">
+          <span className="border-border text-foreground rounded-sm -skew-x-[12deg] border px-3 py-1 text-[10px] font-black tracking-widest uppercase">
             <span className="block skew-x-[12deg]">
               {itemCount} {itemCount === 1 ? 'Item' : 'Items'}
             </span>
@@ -171,7 +171,7 @@ export function OrderSummary() {
       </div>
 
       {/* Promo Code Input - Sharp Crossed Style */}
-      <div className="border-border relative mt-8 mb-8 -skew-x-[12deg] overflow-hidden border bg-transparent shadow-xs">
+      <div className="border-border rounded-border relative mt-8 mb-8 -skew-x-[12deg] overflow-hidden border bg-transparent shadow-xs">
         <div className="text-foreground-subtle pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 skew-x-[12deg]">
           <TagIcon size={16} />
         </div>
@@ -196,7 +196,7 @@ export function OrderSummary() {
             void handleApplyPromo();
           }}
           disabled={!promoCode.trim() || isApplyingPromo}
-          className="bg-foreground text-background absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95 disabled:opacity-50"
+          className="bg-foreground text-background rounded-sm absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95 disabled:opacity-50"
         >
           <span className="block skew-x-[12deg]">{isApplyingPromo ? '...' : 'Apply'}</span>
         </button>
@@ -208,7 +208,7 @@ export function OrderSummary() {
           {hasItems ? (
             <Link
               href="/checkout/review"
-              className="bg-foreground text-background shadow-brand/10 group border-foreground hidden w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2.5 border py-4 font-black tracking-widest uppercase shadow-xl transition-all hover:opacity-95 active:scale-[0.98] lg:flex"
+              className="bg-foreground text-background shadow-brand/10 group border-foreground rounded-border hidden w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-2.5 border py-4 font-black tracking-widest uppercase shadow-xl transition-all hover:opacity-95 active:scale-[0.98] lg:flex"
             >
               <span className="flex skew-x-[12deg] items-center gap-2 text-xs font-black tracking-widest uppercase">
                 <ShieldCheckIcon size={16} className="text-emerald-400" />
@@ -309,7 +309,7 @@ export function OrderSummary() {
                           Summary
                         </h2>
                         <div className="flex items-center gap-3">
-                          <span className="border-border text-foreground -skew-x-[12deg] border px-3 py-1 text-[10px] font-black tracking-widest uppercase">
+                          <span className="border-border text-foreground rounded-sm -skew-x-[12deg] border px-3 py-1 text-[10px] font-black tracking-widest uppercase">
                             <span className="block skew-x-[12deg]">
                               {itemCount} {itemCount === 1 ? 'Item' : 'Items'}
                             </span>

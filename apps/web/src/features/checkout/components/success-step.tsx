@@ -68,7 +68,7 @@ export function SuccessStep() {
   if (!displayOrderRef) {
     return (
       <div className="bg-background text-foreground flex min-h-screen items-center justify-center px-4 pt-20 pb-20">
-        <div className="border-border bg-background-muted/20 w-full max-w-md border p-8 text-center shadow-xl">
+        <div className="border-border bg-background-muted/20 rounded-border w-full max-w-md border p-8 text-center shadow-xl">
           <h1 className="text-foreground text-xl font-black tracking-tight uppercase">
             Order Details Not Found
           </h1>
@@ -79,13 +79,13 @@ export function SuccessStep() {
           <div className="mt-6 flex flex-col gap-3">
             <Link
               href="/account/orders"
-              className="bg-foreground text-background flex h-11 -skew-x-[12deg] items-center justify-center text-xs font-black tracking-widest uppercase transition-opacity hover:opacity-90"
+              className="bg-foreground text-background rounded-border flex h-11 -skew-x-[12deg] items-center justify-center text-xs font-black tracking-widest uppercase transition-opacity hover:opacity-90"
             >
               <span className="skew-x-[12deg]">View My Orders</span>
             </Link>
             <Link
               href="/products"
-              className="border-border text-foreground hover:bg-foreground/5 flex h-11 -skew-x-[12deg] items-center justify-center border text-xs font-black tracking-widest uppercase transition-colors"
+              className="border-border text-foreground hover:bg-foreground/5 rounded-border flex h-11 -skew-x-[12deg] items-center justify-center border text-xs font-black tracking-widest uppercase transition-colors"
             >
               <span className="skew-x-[12deg]">Continue Shopping</span>
             </Link>
@@ -114,7 +114,7 @@ export function SuccessStep() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="border-border bg-background-muted/20 overflow-hidden border p-6 shadow-xl sm:p-10"
+          className="border-border bg-background-muted/20 rounded-border overflow-hidden border p-6 shadow-xl sm:p-10"
         >
           {/* Success Header */}
           <div className="flex flex-col items-center text-center">
@@ -122,7 +122,7 @@ export function SuccessStep() {
               initial={{ scale: 0.6, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 220, damping: 16, delay: 0.1 }}
-              className="mb-5 flex h-16 w-16 items-center justify-center bg-emerald-500 text-white shadow-lg shadow-emerald-500/25"
+              className="rounded-border mb-5 flex h-16 w-16 items-center justify-center bg-emerald-500 text-white shadow-lg shadow-emerald-500/25"
             >
               <CheckCircleIcon size={34} />
             </motion.div>
@@ -142,7 +142,7 @@ export function SuccessStep() {
             </p>
 
             {displayOrderRef && (
-              <div className="border-border bg-background mt-5 inline-flex items-center gap-2.5 border px-4 py-2">
+              <div className="border-border bg-background rounded-border mt-5 inline-flex items-center gap-2.5 border px-4 py-2">
                 <span className="text-foreground-muted text-[10px] font-bold tracking-widest uppercase">
                   Order ID
                 </span>
@@ -167,7 +167,7 @@ export function SuccessStep() {
 
           {/* Payment Summary */}
           {(paid > 0 || total > 0) && (
-            <div className="border-border bg-background mt-7 border p-5">
+            <div className="border-border bg-background rounded-border mt-7 border p-5">
               <p className="text-foreground-muted mb-3 text-[10px] font-black tracking-[0.2em] uppercase">
                 Payment Summary
               </p>

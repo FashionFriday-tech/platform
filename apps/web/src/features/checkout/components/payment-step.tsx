@@ -436,7 +436,7 @@ export function PaymentStep() {
                   type="button"
                   disabled={isPlacing}
                   onClick={handlePlaceOrder}
-                  className="bg-foreground text-background shrink-0 -skew-x-[12deg] cursor-pointer px-4 py-1.5 text-[11px] font-bold uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
+                  className="bg-foreground text-background shrink-0 -skew-x-[12deg] cursor-pointer rounded-sm px-4 py-1.5 text-[11px] font-bold uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
                 >
                   <span className="block skew-x-[12deg]">Retry</span>
                 </button>
@@ -460,7 +460,7 @@ export function PaymentStep() {
               onClick={() => {
                 setPaymentMethod('prepay');
               }}
-              className={`group relative flex w-full cursor-pointer items-center justify-between gap-4 border p-4 text-left transition-all sm:p-5 ${
+              className={`group rounded-border relative flex w-full cursor-pointer items-center justify-between gap-4 border p-4 text-left transition-all sm:p-5 ${
                 paymentMethod === 'prepay'
                   ? 'border-foreground bg-foreground text-background shadow-lg'
                   : 'border-border bg-background hover:border-foreground/40'
@@ -486,7 +486,7 @@ export function PaymentStep() {
                       UPI / Online Payment
                     </h3>
                     <span
-                      className={`px-2 py-0.5 text-[9px] font-black tracking-wider uppercase ${
+                      className={`rounded-sm px-2 py-0.5 text-[9px] font-black tracking-wider uppercase ${
                         paymentMethod === 'prepay'
                           ? 'bg-emerald-400 text-black'
                           : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
@@ -535,7 +535,7 @@ export function PaymentStep() {
                 }
                 setPaymentMethod('cod');
               }}
-              className={`group relative flex w-full items-center justify-between gap-4 border p-4 text-left transition-all sm:p-5 ${
+              className={`group rounded-border relative flex w-full items-center justify-between gap-4 border p-4 text-left transition-all sm:p-5 ${
                 !isCodEligible
                   ? 'border-border/60 bg-background-muted/40 cursor-not-allowed border-dashed opacity-55'
                   : paymentMethod === 'cod'
@@ -563,7 +563,7 @@ export function PaymentStep() {
                       Cash on Delivery
                     </h3>
                     {!isCodEligible && (
-                      <span className="bg-amber-500/15 px-2 py-0.5 text-[9px] font-black text-amber-700 uppercase dark:text-amber-400">
+                      <span className="rounded-sm bg-amber-500/15 px-2 py-0.5 text-[9px] font-black text-amber-700 uppercase dark:text-amber-400">
                         Prepaid Only
                       </span>
                     )}
@@ -599,7 +599,7 @@ export function PaymentStep() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                className="flex items-start gap-3 border border-amber-500/30 bg-amber-500/5 px-4 py-3"
+                className="rounded-border flex items-start gap-3 border border-amber-500/30 bg-amber-500/5 px-4 py-3"
               >
                 <TruckIcon size={16} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
                 <p className="text-foreground-muted text-xs leading-relaxed">

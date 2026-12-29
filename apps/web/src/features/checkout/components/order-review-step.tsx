@@ -67,10 +67,10 @@ export function OrderReviewStep() {
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="border-foreground bg-background shadow-foreground/5 flex items-start justify-between border-2 p-8 shadow-xl"
+                    className="border-foreground bg-background shadow-foreground/5 rounded-border flex items-start justify-between border-2 p-8 shadow-xl"
                   >
                     <div className="flex gap-6">
-                      <div className="bg-foreground text-background flex h-12 w-12 shrink-0 items-center justify-center">
+                      <div className="bg-foreground text-background rounded-border flex h-12 w-12 shrink-0 items-center justify-center">
                         <MapPinIcon size={20} />
                       </div>
                       <div>
@@ -95,7 +95,7 @@ export function OrderReviewStep() {
 
                     <button
                       onClick={handleOpenAddressSelection}
-                      className="border-border text-foreground hover:border-foreground -skew-x-[12deg] cursor-pointer border px-4 py-1.5 text-[10px] font-black tracking-widest uppercase transition-all active:scale-95"
+                      className="border-border text-foreground hover:border-foreground rounded-sm -skew-x-[12deg] cursor-pointer border px-4 py-1.5 text-[10px] font-black tracking-widest uppercase transition-all active:scale-95"
                     >
                       <span className="block skew-x-[12deg]">Change</span>
                     </button>
@@ -105,7 +105,7 @@ export function OrderReviewStep() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     onClick={handleOpenAddressSelection}
-                    className="border-border hover:border-foreground/50 flex w-full cursor-pointer items-center justify-center gap-3 border-2 border-dashed py-8 transition-colors active:scale-98"
+                    className="border-border hover:border-foreground/50 rounded-border flex w-full cursor-pointer items-center justify-center gap-3 border-2 border-dashed py-8 transition-colors active:scale-98"
                   >
                     <div className="bg-foreground/5 border-border flex h-8 w-8 items-center justify-center border">
                       <PlusIcon size={16} />
@@ -144,9 +144,9 @@ export function OrderReviewStep() {
                     return (
                       <div
                         key={item.id}
-                        className="border-border bg-background-muted/5 flex items-center gap-6 border p-5"
+                        className="border-border bg-background-muted/5 rounded-border flex items-center gap-6 border p-5"
                       >
-                        <div className="bg-background-muted border-border relative h-22 w-20 overflow-hidden border">
+                        <div className="bg-background-muted border-border rounded-border relative h-22 w-20 overflow-hidden border">
                           <Image
                             src={mainImage}
                             alt={name}
@@ -183,7 +183,7 @@ export function OrderReviewStep() {
           </div>
 
           <aside className="sticky top-32 hidden w-96 shrink-0 space-y-4 self-start lg:block">
-            <div className="bg-foreground text-background p-8 shadow-2xl">
+            <div className="bg-foreground text-background rounded-border p-8 shadow-2xl">
               <h3 className="mb-8 text-center text-[10px] font-black tracking-[0.3em] uppercase opacity-50">
                 Checkout Summary
               </h3>
@@ -217,11 +217,11 @@ export function OrderReviewStep() {
               <div className="group relative w-full">
                 <span
                   aria-hidden="true"
-                  className="border-background/80 pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5"
+                  className="border-background/80 rounded-border pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5"
                 />
                 <button
                   onClick={handleContinue}
-                  className="bg-background text-foreground relative z-10 flex w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-3 py-5 text-sm font-black tracking-widest uppercase shadow-xl transition-all active:scale-95"
+                  className="bg-background text-foreground rounded-border relative z-10 flex w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-3 py-5 text-sm font-black tracking-widest uppercase shadow-xl transition-all active:scale-95"
                 >
                   <span className="flex skew-x-[12deg] items-center gap-2">
                     {!address && <PlusIcon size={18} />}

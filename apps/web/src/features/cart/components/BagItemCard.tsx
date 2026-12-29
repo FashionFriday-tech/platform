@@ -77,7 +77,7 @@ export function CartItemsCard({ item }: BagItemCardProps) {
   return (
     <div className="border-border group relative flex w-full flex-row gap-6 border-b py-6 transition-all last:border-0 md:gap-10 md:py-8">
       {/* 1. Optimized Image */}
-      <div className="bg-background-muted relative aspect-square w-40 shrink-0 overflow-hidden md:w-60">
+      <div className="bg-background-muted rounded-border relative aspect-square w-40 shrink-0 overflow-hidden md:w-60">
         <Link href={slug ? `/product/${slug}` : '#'}>
           <Image
             src={mainImage}
@@ -95,14 +95,14 @@ export function CartItemsCard({ item }: BagItemCardProps) {
             <button
               type="button"
               onClick={handleRemove}
-              className="w-full max-w-[140px] -skew-x-[12deg] cursor-pointer bg-red-600 px-3 py-2 text-[10px] font-black tracking-widest text-white uppercase shadow-md transition-opacity hover:opacity-90 active:scale-95 sm:text-[11px]"
+              className="rounded-border w-full max-w-[140px] -skew-x-[12deg] cursor-pointer bg-red-600 px-3 py-2 text-[10px] font-black tracking-widest text-white uppercase shadow-md transition-opacity hover:opacity-90 active:scale-95 sm:text-[11px]"
             >
               <span className="block skew-x-[12deg]">Remove</span>
             </button>
             <button
               type="button"
               onClick={handleMoveToWishlist}
-              className="bg-foreground text-background w-full max-w-[140px] -skew-x-[12deg] cursor-pointer px-3 py-2 text-[10px] font-black tracking-widest uppercase shadow-md transition-opacity hover:opacity-90 active:scale-95 sm:text-[11px]"
+              className="bg-foreground text-background rounded-border w-full max-w-[140px] -skew-x-[12deg] cursor-pointer px-3 py-2 text-[10px] font-black tracking-widest uppercase shadow-md transition-opacity hover:opacity-90 active:scale-95 sm:text-[11px]"
             >
               <span className="block skew-x-[12deg]">+ Wishlist</span>
             </button>

@@ -28,7 +28,7 @@ export function CartStep() {
                     {[1, 2].map((i) => (
                       <div
                         key={i}
-                        className="bg-background-elevated/40 border-border h-48 animate-pulse border"
+                        className="bg-background-elevated/40 border-border rounded-border h-48 animate-pulse border"
                       />
                     ))}
                   </div>
@@ -36,7 +36,7 @@ export function CartStep() {
                   cartItems.map((item) => <CartItemsCard key={item.id} item={item} />)
                 ) : (
                   <div className="py-24 text-center">
-                    <div className="bg-background-muted text-foreground-subtle mx-auto mb-6 flex h-20 w-20 items-center justify-center">
+                    <div className="bg-background-muted text-foreground-subtle rounded-border mx-auto mb-6 flex h-20 w-20 items-center justify-center">
                       <ShoppingBagIcon size={32} />
                     </div>
                     <h2 className="mb-2 text-2xl font-black tracking-tighter uppercase">
@@ -47,7 +47,7 @@ export function CartStep() {
                     </p>
                     <Link
                       href="/products"
-                      className="border-border bg-foreground text-background hover:bg-foreground/90 inline-flex h-12 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border px-8 shadow-lg transition-all active:scale-95 dark:border-white/10"
+                      className="border-border bg-foreground text-background hover:bg-foreground/90 rounded-border inline-flex h-12 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border px-8 shadow-lg transition-all active:scale-95 dark:border-white/10"
                     >
                       <span className="skew-x-[12deg] text-xs font-black tracking-widest uppercase">
                         Explore Collections
