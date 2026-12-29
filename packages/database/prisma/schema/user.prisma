@@ -22,6 +22,7 @@ model User {
   referralRewardsReceived ReferralReward[]      @relation("ReferredUser")
   referralRewardsSent     ReferralReward[]      @relation("Referrer")
   referral                Referral?
+  affiliateProfile        AffiliateProfile?
   reviews                 Review[]
   searchLogs              SearchLog[]
   walletTransactions      WalletTransaction[]

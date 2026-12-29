@@ -21,8 +21,11 @@ model Order {
   razorpayOrderId   String?          @unique
   razorpayPaymentId String?          @unique
   razorpaySignature String?
+  affiliateId       String?
   items             OrderItem[]
   promoRedemption   PromoRedemption?
+  affiliate         AffiliateProfile?    @relation(fields: [affiliateId], references: [id], onDelete: SetNull)
+  affiliateCommission AffiliateCommission?
   user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
@@ -30,6 +33,7 @@ model Order {
   @@index([status])
   @@index([paymentStatus])
   @@index([createdAt])
+  @@index([affiliateId])
   @@map("orders")
 }
 
