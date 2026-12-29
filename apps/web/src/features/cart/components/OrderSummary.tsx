@@ -1,12 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 import { ArrowRightIcon, ChevronUpIcon, CloseIcon, ShieldCheckIcon, TagIcon } from '@ff/ui';
 import { AnimatePresence, motion } from 'motion/react';
 import { toast } from 'sonner';
 
+import {
+  getActiveAffiliate,
+  subscribeActiveAffiliate,
+} from '@/features/affiliates/utils/affiliate-storage';
 import { fetcher } from '@/lib/api-client';
 import { useCartStore } from '@/store/cart-store';
 
@@ -21,6 +25,20 @@ export function OrderSummary() {
   const [promoCode, setPromoCode] = useState(appliedPromo || '');
   const [isApplyingPromo, setIsApplyingPromo] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [hasActiveAffiliate, setHasActiveAffiliate] = useState(false);
+
+  useEffect(() => {
+    const sync = (partner: ReturnType<typeof getActiveAffiliate>) => {
+      const active = Boolean(partner);
+      setHasActiveAffiliate(active);
+      if (active) {
+        clearPromo();
+        setPromoCode('');
+      }
+    };
+    sync(getActiveAffiliate());
+    return subscribeActiveAffiliate(sync);
+  }, [clearPromo]);
 
   const subtotal = totals.subtotal;
   const standardDiscount = totals.discount;
@@ -170,37 +188,43 @@ export function OrderSummary() {
         </div>
       </div>
 
-      {/* Promo Code Input - Sharp Crossed Style */}
-      <div className="border-border rounded-border relative mt-8 mb-8 -skew-x-[12deg] overflow-hidden border bg-transparent shadow-xs">
-        <div className="text-foreground-subtle pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 skew-x-[12deg]">
-          <TagIcon size={16} />
+      {/* Promo Code Input - Disabled in Affiliate/Partner mode */}
+      {hasActiveAffiliate ? (
+        <div className="border-emerald-500/30 bg-emerald-500/10 mt-8 mb-8 rounded-2xl border px-4 py-3 text-center text-[11px] font-bold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
+          Partner store active — promo codes are disabled
         </div>
-        <input
-          type="text"
-          value={promoCode}
-          onChange={(e) => {
-            setPromoCode(e.target.value);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
+      ) : (
+        <div className="border-border rounded-border relative mt-8 mb-8 -skew-x-[12deg] overflow-hidden border bg-transparent shadow-xs">
+          <div className="text-foreground-subtle pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 skew-x-[12deg]">
+            <TagIcon size={16} />
+          </div>
+          <input
+            type="text"
+            value={promoCode}
+            onChange={(e) => {
+              setPromoCode(e.target.value);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                void handleApplyPromo();
+              }
+            }}
+            placeholder="ENTER PROMO CODE"
+            disabled={isApplyingPromo}
+            className="text-foreground placeholder:text-foreground-subtle/50 w-full skew-x-[12deg] bg-transparent py-3.5 pr-24 pl-12 text-xs font-black tracking-widest uppercase focus:outline-none disabled:opacity-50"
+          />
+          <button
+            type="button"
+            onClick={() => {
               void handleApplyPromo();
-            }
-          }}
-          placeholder="ENTER PROMO CODE"
-          disabled={isApplyingPromo}
-          className="text-foreground placeholder:text-foreground-subtle/50 w-full skew-x-[12deg] bg-transparent py-3.5 pr-24 pl-12 text-xs font-black tracking-widest uppercase focus:outline-none disabled:opacity-50"
-        />
-        <button
-          type="button"
-          onClick={() => {
-            void handleApplyPromo();
-          }}
-          disabled={!promoCode.trim() || isApplyingPromo}
-          className="bg-foreground text-background rounded-sm absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95 disabled:opacity-50"
-        >
-          <span className="block skew-x-[12deg]">{isApplyingPromo ? '...' : 'Apply'}</span>
-        </button>
-      </div>
+            }}
+            disabled={!promoCode.trim() || isApplyingPromo}
+            className="bg-foreground text-background rounded-sm absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-opacity hover:opacity-90 active:scale-95 disabled:opacity-50"
+          >
+            <span className="block skew-x-[12deg]">{isApplyingPromo ? '...' : 'Apply'}</span>
+          </button>
+        </div>
+      )}
 
       {!isModal && (
         <>

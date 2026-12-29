@@ -19,6 +19,7 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 import { toast } from 'sonner';
 
+import { getActiveAffiliateSlug } from '@/features/affiliates/utils/affiliate-storage';
 import {
   cancelPendingOrderAction,
   createOrderAction,
@@ -161,11 +162,13 @@ export function PaymentStep() {
       const isCod = paymentMethod === 'cod';
       const localToken = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
 
+      const activeAffiliateSlug = getActiveAffiliateSlug();
       const orderPayload = {
         paymentMethod: isCod ? ('COD' as const) : ('RAZORPAY' as const),
         addressId: shippingAddress.id,
         shippingAddress: shippingPayload,
-        promoCode: useCartStore.getState().promoCode || undefined,
+        affiliateSlug: activeAffiliateSlug || undefined,
+        promoCode: activeAffiliateSlug ? undefined : useCartStore.getState().promoCode || undefined,
         items:
           isBuyNowMode && buyNowItem
             ? [

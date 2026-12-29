@@ -15,7 +15,7 @@ import {
   WishlistIcon,
 } from '@ff/ui';
 
-import { AnimatedLogo } from '@/components/ui/animated-logo';
+import { AffiliateBrandLogo } from '@/features/affiliates/components/affiliate-brand-logo';
 import { useCart } from '@/features/cart';
 import { useNotifications } from '@/features/notifications/hooks/use-notifications';
 import { useAuthStore } from '@/store/auth-store';
@@ -224,7 +224,7 @@ export function Header() {
             href="/"
             className="absolute top-1/2 left-1/2 z-50 flex h-8 -translate-x-1/2 -translate-y-1/2 items-center transition-transform active:scale-95"
           >
-            <AnimatedLogo className="text-2xl font-black tracking-tighter uppercase lg:text-3xl" />
+            <AffiliateBrandLogo className="text-2xl font-black tracking-tighter uppercase lg:text-3xl" />
           </Link>
 
           <div className="text-foreground z-50 flex items-center gap-1 sm:gap-2">
@@ -364,7 +364,7 @@ export function Header() {
               aria-label="Fashion Friday Home"
               className="flex items-center whitespace-nowrap transition-transform active:scale-95"
             >
-              <AnimatedLogo className="text-xl font-black tracking-tighter uppercase sm:text-2xl" />
+              <AffiliateBrandLogo className="text-xl font-black tracking-tighter uppercase sm:text-2xl" />
             </Link>
           </div>
 

@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+
+import { getActiveAffiliateSlug } from '@/features/affiliates/utils/affiliate-storage';
 
 import { VerifiedUserIcon } from '@ff/ui';
 
@@ -24,6 +26,11 @@ export function ProfileSetupStep({
   phoneNumber,
 }: ProfileSetupStepProps) {
   const [showReferralInput, setShowReferralInput] = useState(hasPendingReferral);
+  const [hasActiveAffiliate, setHasActiveAffiliate] = useState(false);
+
+  useEffect(() => {
+    setHasActiveAffiliate(Boolean(getActiveAffiliateSlug()));
+  }, []);
   const hasNameError = Boolean(errors.name);
   const hasEmailError = Boolean(errors.email);
 
@@ -97,7 +104,8 @@ export function ProfileSetupStep({
         </span>
       </div>
 
-      {/* Collapsible Referral Code Field */}
+      {/* Collapsible Referral Code Field (hidden when shopping via an affiliate link) */}
+      {!hasActiveAffiliate && (
       <div className="pt-0.5">
         {!showReferralInput ? (
           <div className="px-1">
@@ -145,6 +153,7 @@ export function ProfileSetupStep({
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }
