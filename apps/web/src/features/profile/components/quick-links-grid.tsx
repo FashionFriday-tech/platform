@@ -56,9 +56,14 @@ export function QuickLinksGrid() {
         const content = (
           <>
             {isPartnerLink && (
-              <span className="absolute top-0 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d4a238]/60 bg-[#1a1408] px-2.5 py-0.5 text-[8px] font-black tracking-[0.2em] text-[#f5d68a] uppercase shadow-sm">
-                Earn
-              </span>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none"
+              >
+                <span className="ff-gold-watermark-text text-center text-3xl leading-none font-black tracking-[0.14em] whitespace-nowrap uppercase sm:text-xl sm:leading-tight sm:tracking-[0.2em] sm:whitespace-normal">
+                  Fashion Friday
+                </span>
+              </div>
             )}
 
             {/* Icon Container - Uses semantic background-muted or luxury gold for FF Partners */}
@@ -94,7 +99,12 @@ export function QuickLinksGrid() {
               </p>
             </div>
 
-            {/* Visual indicator: Lock icon if login required for guests, else arrow box icon */}
+            {/* Visual indicator: Earn pill inline before arrow on mobile (top-left on desktop), plus Lock/Arrow */}
+            {isPartnerLink && (
+              <span className="relative z-10 shrink-0 rounded-full border border-[#d4a238]/50 bg-[#d4a238]/15 px-2.5 py-0.5 text-[8px] font-black tracking-[0.2em] text-[#f5d68a] uppercase sm:absolute sm:top-4 sm:left-4">
+                Earn
+              </span>
+            )}
             <div
               className={
                 isPartnerLink
