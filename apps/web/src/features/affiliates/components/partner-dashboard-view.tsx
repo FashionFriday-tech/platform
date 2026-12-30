@@ -23,6 +23,7 @@ import {
 } from '../types';
 import { PartnerBadgeIcon } from './affiliate-brand-logo';
 import { DemoHeaderPreview } from './demo-header-preview';
+import { PartnerEditProfileModal } from './partner-edit-profile-modal';
 
 interface PartnerDashboardViewProps {
   profile: AffiliateProfileData;
@@ -46,6 +47,7 @@ export function PartnerDashboardView({
   const [payoutAmount, setPayoutAmount] = useState('');
   const [upiInput, setUpiInput] = useState(profile.upiId || '');
   const [requesting, setRequesting] = useState(false);
+  const [showEditProfile, setShowEditProfile] = useState(false);
 
   const shareUrl =
     typeof window !== 'undefined'
@@ -135,11 +137,22 @@ export function PartnerDashboardView({
                 </span>
               </div>
 
-              <span
-                className={`inline-flex -skew-x-[12deg] items-center border px-3 py-1 text-[9px] font-black tracking-[0.22em] uppercase ${statusTone}`}
-              >
-                <span className="skew-x-[12deg]">{profile.status}</span>
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowEditProfile(true);
+                  }}
+                  className="rounded-border inline-flex -skew-x-[12deg] items-center border border-white/20 bg-white/10 px-3 py-1 text-[9px] font-black tracking-[0.2em] text-white uppercase transition hover:bg-white/20"
+                >
+                  <span className="skew-x-[12deg]">Edit Profile</span>
+                </button>
+                <span
+                  className={`inline-flex -skew-x-[12deg] items-center border px-3 py-1 text-[9px] font-black tracking-[0.22em] uppercase ${statusTone}`}
+                >
+                  <span className="skew-x-[12deg]">{profile.status}</span>
+                </span>
+              </div>
             </div>
 
             <div className="space-y-1.5">
@@ -442,6 +455,15 @@ export function PartnerDashboardView({
           </section>
         )}
       </main>
+
+      <PartnerEditProfileModal
+        open={showEditProfile}
+        profile={profile}
+        onClose={() => {
+          setShowEditProfile(false);
+        }}
+        onSaved={onRefresh}
+      />
     </div>
   );
 }

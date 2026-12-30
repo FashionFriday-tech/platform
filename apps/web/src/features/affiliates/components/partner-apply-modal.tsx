@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
-import { CloseIcon } from '@ff/ui';
+import { CheckIcon, CloseIcon } from '@ff/ui';
 import { toast } from 'sonner';
 
 import { fetcher } from '@/lib/api-client';
@@ -28,6 +28,45 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
   const [createdProfile, setCreatedProfile] = useState<AffiliateProfileData | null>(null);
   const [hasPendingLogo, setHasPendingLogo] = useState(false);
   const [logoError, setLogoError] = useState<string | null>(null);
+  const [slugCheck, setSlugCheck] = useState<{
+    available: boolean;
+    slug: string;
+    reason: string | null;
+    suggestions: string[];
+  } | null>(null);
+  const [checkingSlug, setCheckingSlug] = useState(false);
+
+  // Debounced live slug availability check
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const clean = slug.trim().toLowerCase();
+    if (!clean) {
+      setSlugCheck(null);
+      setCheckingSlug(false);
+      return;
+    }
+    const timer = window.setTimeout(async () => {
+      setCheckingSlug(true);
+      try {
+        const res = await fetcher<{
+          available: boolean;
+          slug: string;
+          reason: string | null;
+          suggestions: string[];
+        }>(`/affiliates/check-slug/${encodeURIComponent(clean)}`);
+        setSlugCheck(res);
+      } catch {
+        setSlugCheck(null);
+      } finally {
+        setCheckingSlug(false);
+      }
+    }, 350);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [open, slug]);
 
   if (!open) {
     return null;
@@ -37,6 +76,10 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
     e.preventDefault();
     if (!displayName.trim() || !upiId.trim()) {
       toast.error('Please enter your partner name and UPI ID.');
+      return;
+    }
+    if (slugCheck && !slugCheck.available) {
+      toast.error(slugCheck.reason || 'Please pick an available store link.');
       return;
     }
     if (logoType === 'IMAGE' && !logoImageUrl.trim()) {
@@ -148,9 +191,42 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
                         className="w-full bg-transparent pl-1 font-mono text-sm font-bold outline-none"
                       />
                     </div>
-                    <p className="px-1 font-mono text-[10px] opacity-45">
-                      Link preview: /a/{previewSlug}
-                    </p>
+                    {checkingSlug ? (
+                      <p className="px-1 text-[10px] opacity-50">Checking availability...</p>
+                    ) : slugCheck ? (
+                      <div className="space-y-1.5 px-1">
+                        {slugCheck.available ? (
+                          <p className="flex items-center gap-1 text-[10px] font-bold text-emerald-500">
+                            <CheckIcon size={12} /> /a/{slugCheck.slug} is available
+                          </p>
+                        ) : (
+                          <>
+                            <p className="text-[10px] font-bold text-red-500">{slugCheck.reason}</p>
+                            {slugCheck.suggestions.length > 0 && (
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-[9px] uppercase opacity-50">Try:</span>
+                                {slugCheck.suggestions.map((s) => (
+                                  <button
+                                    key={s}
+                                    type="button"
+                                    onClick={() => {
+                                      setSlug(s);
+                                    }}
+                                    className="border-border bg-foreground/5 hover:border-emerald-500 rounded-border border px-2 py-0.5 font-mono text-[10px] font-bold"
+                                  >
+                                    /a/{s}
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="px-1 font-mono text-[10px] opacity-45">
+                        Link preview: /a/{previewSlug}
+                      </p>
+                    )}
                   </>
                 );
               })()}
@@ -237,7 +313,7 @@ export function PartnerApplyModal({ open, onClose, onSuccess }: PartnerApplyModa
             <button
               type="submit"
               form="ff-partner-apply-form"
-              disabled={submitting}
+              disabled={submitting || Boolean(slugCheck && !slugCheck.available)}
               className="bg-foreground text-background rounded-border h-12 w-full -skew-x-[12deg] text-[11px] font-black tracking-[0.2em] uppercase transition-opacity disabled:opacity-50"
             >
               <span className="inline-block skew-x-[12deg]">
