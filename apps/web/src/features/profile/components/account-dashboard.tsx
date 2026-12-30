@@ -15,7 +15,7 @@ export function AccountDashboard() {
   const user = useAuthStore((state) => state.user);
   const loading = useAuthStore((state) => state.loading);
 
-  if (loading) {
+  if (loading && !user) {
     return (
       <div className="bg-background text-foreground min-h-screen">
         <main className="max-w-8xl mx-auto px-4 py-8 sm:px-10 sm:py-16">

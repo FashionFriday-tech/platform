@@ -21,9 +21,12 @@ export function StoreInitializer() {
     if (hasInitializedRef.current) {
       return;
     }
-    hasInitializedRef.current = true;
 
     const runInit = () => {
+      if (hasInitializedRef.current) {
+        return;
+      }
+      hasInitializedRef.current = true;
       void refreshUser();
       syncSettings();
       void autoSyncCustomerPushSubscription(useAuthStore.getState().user?.id);

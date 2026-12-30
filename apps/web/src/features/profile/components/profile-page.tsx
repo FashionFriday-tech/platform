@@ -152,7 +152,7 @@ export function ProfilePage() {
     };
   }, [hasChanges]);
 
-  if (loading) {
+  if (loading && !user) {
     return (
       <div className="bg-background text-foreground min-h-screen pb-10 transition-colors lg:pt-20">
         <main className="mx-auto max-w-6xl px-4 py-8">

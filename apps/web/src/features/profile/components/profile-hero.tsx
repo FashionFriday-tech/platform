@@ -51,7 +51,7 @@ export function ProfileHero() {
     };
   }, [user]);
 
-  if (loading) {
+  if (loading && !user) {
     return (
       <section className="mx-auto max-w-7xl px-4 pt-6 md:px-8 md:pt-16">
         <div className="border-border bg-background-muted/30 rounded-border h-32 animate-pulse border" />
