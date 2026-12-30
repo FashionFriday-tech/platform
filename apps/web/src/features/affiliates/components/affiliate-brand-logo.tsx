@@ -93,14 +93,14 @@ export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
         </span>
 
         <span
-          className="col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-all duration-500 ease-in-out"
+          className="col-start-1 row-start-1 inline-flex items-center justify-center gap-0.5 whitespace-nowrap transition-all duration-500 ease-in-out"
           style={{
             transform: showPartner ? 'rotateX(-90deg)' : 'rotateX(0deg)',
             opacity: showPartner ? 0 : 1,
             backfaceVisibility: 'hidden',
           }}
         >
-          <span className="text-[9px] font-black tracking-[0.22em] text-[#d4a238] uppercase opacity-90 sm:text-[10px]">
+          <span className="-mr-0.5 inline-block -rotate-90 text-[8px] leading-none font-black tracking-tight text-[#d4a238] uppercase sm:text-[9px]">
             BY
           </span>
           <span className={className}>FASHION FRIDAY</span>

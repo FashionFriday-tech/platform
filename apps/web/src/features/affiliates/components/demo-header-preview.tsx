@@ -103,13 +103,13 @@ export function DemoHeaderPreview({
               </span>
 
               <span
-                className="col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-all duration-500 ease-in-out"
+                className="col-start-1 row-start-1 inline-flex items-center justify-center gap-0.5 whitespace-nowrap transition-all duration-500 ease-in-out"
                 style={{
                   transform: showPartner ? 'rotateX(-90deg)' : 'rotateX(0deg)',
                   opacity: showPartner ? 0 : 1,
                 }}
               >
-                <span className="text-[8px] font-black tracking-[0.2em] text-[#d4a238] uppercase opacity-90 sm:text-[9px]">
+                <span className="-mr-0.5 inline-block -rotate-90 text-[7px] leading-none font-black tracking-tight text-[#d4a238] uppercase sm:text-[8px]">
                   BY
                 </span>
                 <span className="text-xs font-black tracking-tighter uppercase sm:text-sm">
