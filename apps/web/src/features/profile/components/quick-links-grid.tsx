@@ -58,11 +58,110 @@ export function QuickLinksGrid() {
             {isPartnerLink && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none"
+                className="ff-money-shine-mask pointer-events-none absolute inset-0 z-0 flex items-center justify-around gap-3 overflow-hidden px-3 text-black/70 select-none dark:text-white/75"
               >
-                <span className="ff-gold-watermark-text -skew-x-[12deg] -rotate-12 text-center text-5xl leading-[0.9] font-black tracking-[0.06em] whitespace-nowrap uppercase italic sm:text-4xl sm:whitespace-normal">
-                  Fashion Friday
-                </span>
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <svg
+                    key={i}
+                    viewBox="0 0 120 60"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className={`h-14 w-auto shrink-0 sm:h-16 ${
+                      i >= 2 ? 'hidden sm:block' : ''
+                    } ${i % 2 === 0 ? '-rotate-12 -translate-y-1' : 'rotate-12 translate-y-2'}`}
+                  >
+                    {/* Outer banknote body */}
+                    <rect
+                      x="2"
+                      y="2"
+                      width="116"
+                      height="56"
+                      rx="4"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      fill="currentColor"
+                      fillOpacity="0.06"
+                    />
+                    {/* Inner ornate security frame */}
+                    <rect
+                      x="7"
+                      y="7"
+                      width="106"
+                      height="46"
+                      rx="2"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                      strokeDasharray="3 2"
+                      opacity="0.7"
+                    />
+                    {/* Corner brackets & denomination lines */}
+                    <path
+                      d="M13 18h14M13 23h9M93 37h14M98 42h9"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                      opacity="0.8"
+                    />
+                    {/* Subtle security thread */}
+                    <line
+                      x1="38"
+                      y1="7"
+                      x2="38"
+                      y2="53"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                      strokeDasharray="4 3"
+                      opacity="0.45"
+                    />
+                    {/* Center oval medallion */}
+                    <ellipse
+                      cx="64"
+                      cy="30"
+                      rx="18"
+                      ry="20"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                      fill="currentColor"
+                      fillOpacity="0.08"
+                    />
+                    {/* Crisp Rupee (₹) symbol */}
+                    <text
+                      x="64"
+                      y="38"
+                      textAnchor="middle"
+                      fill="currentColor"
+                      fontSize="24"
+                      fontWeight="900"
+                      fontFamily="system-ui, sans-serif"
+                    >
+                      ₹
+                    </text>
+                    {/* Small corner ₹ marks */}
+                    <text
+                      x="16"
+                      y="46"
+                      fill="currentColor"
+                      fontSize="11"
+                      fontWeight="800"
+                      fontFamily="system-ui, sans-serif"
+                      opacity="0.8"
+                    >
+                      ₹
+                    </text>
+                    <text
+                      x="104"
+                      y="21"
+                      textAnchor="end"
+                      fill="currentColor"
+                      fontSize="11"
+                      fontWeight="800"
+                      fontFamily="system-ui, sans-serif"
+                      opacity="0.8"
+                    >
+                      ₹
+                    </text>
+                  </svg>
+                ))}
               </div>
             )}
 

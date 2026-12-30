@@ -323,14 +323,48 @@
   pointer-events: none;
 }
 
-.ff-gold-watermark-text {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(212, 162, 56, 0.18);
+@keyframes ff-money-mask-sweep {
+  0% {
+    -webkit-mask-position: 180% 50%;
+    mask-position: 180% 50%;
+  }
+  65%,
+  100% {
+    -webkit-mask-position: -80% 50%;
+    mask-position: -80% 50%;
+  }
+}
+
+.ff-money-shine-mask {
+  -webkit-mask-image: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 34%,
+    rgba(0, 0, 0, 1) 46%,
+    rgba(0, 0, 0, 1) 54%,
+    transparent 66%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 34%,
+    rgba(0, 0, 0, 1) 46%,
+    rgba(0, 0, 0, 1) 54%,
+    transparent 66%,
+    transparent 100%
+  );
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: ff-money-mask-sweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ff-gold-text-gloss,
-  .ff-gold-bg-gloss::before {
+  .ff-gold-bg-gloss::before,
+  .ff-money-shine-mask {
     animation: none !important;
   }
 }
