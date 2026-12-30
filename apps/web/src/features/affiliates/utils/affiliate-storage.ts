@@ -12,7 +12,7 @@ export interface ActiveAffiliatePartner {
 
 const STORAGE_KEY = 'ff_active_affiliate';
 const COOKIE_NAME = 'ff_aff';
-const MAX_AGE_DAYS = 30;
+const MAX_AGE_DAYS = 15;
 const CHANGE_EVENT = 'ff-affiliate-change';
 
 export function getActiveAffiliate(): ActiveAffiliatePartner | null {
