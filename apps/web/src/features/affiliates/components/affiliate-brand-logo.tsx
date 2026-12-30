@@ -100,7 +100,7 @@ export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
             backfaceVisibility: 'hidden',
           }}
         >
-          <span className="-mr-0.5 inline-block -rotate-90 text-[8px] leading-none font-black tracking-tight text-[#d4a238] uppercase sm:text-[9px]">
+          <span className="-mr-1 inline-block -rotate-90 text-[10px] leading-none font-black tracking-[-0.08em] text-[#d4a238] uppercase sm:text-xs">
             BY
           </span>
           <span className={className}>FASHION FRIDAY</span>

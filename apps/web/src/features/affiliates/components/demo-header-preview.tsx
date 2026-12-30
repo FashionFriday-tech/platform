@@ -109,7 +109,7 @@ export function DemoHeaderPreview({
                   opacity: showPartner ? 0 : 1,
                 }}
               >
-                <span className="-mr-0.5 inline-block -rotate-90 text-[7px] leading-none font-black tracking-tight text-[#d4a238] uppercase sm:text-[8px]">
+                <span className="-mr-1 inline-block -rotate-90 text-[9px] leading-none font-black tracking-[-0.08em] text-[#d4a238] uppercase sm:text-[10px]">
                   BY
                 </span>
                 <span className="text-xs font-black tracking-tighter uppercase sm:text-sm">
