@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 export const alt = 'Fashion Friday Partner Store';
 export const size = {
   width: 1200,
@@ -69,8 +69,8 @@ export default async function PartnerOpenGraphImage({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            flex: 1,
             width: '100%',
+            height: '100%',
           }}
         >
           {logoImageUrl ? (
@@ -79,15 +79,15 @@ export default async function PartnerOpenGraphImage({
               src={logoImageUrl}
               alt={displayText}
               style={{
-                maxWidth: '680px',
-                maxHeight: '280px',
+                maxWidth: '720px',
+                maxHeight: '340px',
                 objectFit: 'contain',
               }}
             />
           ) : (
             <div
               style={{
-                fontSize: 88,
+                fontSize: 96,
                 fontWeight: 900,
                 letterSpacing: '-0.04em',
                 color: '#000000',
@@ -97,22 +97,6 @@ export default async function PartnerOpenGraphImage({
               {displayText}
             </div>
           )}
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '12px',
-            fontSize: 22,
-            fontWeight: 800,
-            letterSpacing: '0.28em',
-            color: '#52525b',
-            textTransform: 'uppercase',
-          }}
-        >
-          <span>×</span>
-          <span style={{ color: '#000000' }}>FASHION FRIDAY</span>
         </div>
       </div>
     ),
