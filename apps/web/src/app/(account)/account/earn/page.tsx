@@ -3,9 +3,7 @@ import type { Metadata } from 'next';
 import { EarnPage } from '@/features/affiliates/components/earn-page';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
-// Demo stock image (1200x630 OG ratio) — replace with your own banner URL later
-const AFFILIATE_OG_IMAGE =
-  'https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&h=630&q=80';
+const AFFILIATE_OG_IMAGE = `${SITE_URL}/account/earn/opengraph-image`;
 
 const TITLE = 'Join FF Partners — Official Creator & Affiliate Program';
 const DESCRIPTION =
