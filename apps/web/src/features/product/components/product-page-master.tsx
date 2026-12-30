@@ -366,7 +366,7 @@ export default function ProductPageMaster({
 
   const handleShare = () => {
     const shareUrl = affiliateProfile
-      ? `${window.location.origin}/a/${affiliateProfile.slug}?to=${encodeURIComponent(`/product/${product.slug}`)}`
+      ? `${window.location.origin}/product/${product.slug}?ref=${encodeURIComponent(affiliateProfile.slug)}`
       : window.location.href;
 
     const performShare = async () => {

@@ -47,21 +47,15 @@ function AffiliateRedirectInner() {
           clearPromo();
           setPartnerName(res.partner.displayName);
           setStatus('valid');
-          setTimeout(() => {
-            router.replace(safeTarget);
-          }, 900);
+          router.replace(safeTarget);
         } else {
           setStatus('invalid');
-          setTimeout(() => {
-            router.replace(safeTarget);
-          }, 1400);
+          router.replace(safeTarget);
         }
       } catch {
         if (!cancelled) {
           setStatus('invalid');
-          setTimeout(() => {
-            router.replace(safeTarget);
-          }, 1400);
+          router.replace(safeTarget);
         }
       }
     };

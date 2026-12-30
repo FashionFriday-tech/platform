@@ -2,7 +2,13 @@
 
 import { useEffect, useRef } from 'react';
 
+import {
+  type ActiveAffiliatePartner,
+  getActiveAffiliateSlug,
+  saveActiveAffiliate,
+} from '@/features/affiliates/utils/affiliate-storage';
 import { autoSyncCustomerPushSubscription } from '@/features/notifications/services/push-sync';
+import { fetcher } from '@/lib/api-client';
 import { useAuthStore } from '@/store/auth-store';
 import { useCartStore } from '@/store/cart-store';
 import { useSettingsStore } from '@/store/settings-store';
@@ -14,8 +20,44 @@ export function StoreInitializer() {
   const syncSettings = useSettingsStore((state) => state.syncSettings);
   const syncWishlist = useWishlistStore((state) => state.syncWithServer);
   const syncCart = useCartStore((state) => state.syncWithServer);
+  const clearPromo = useCartStore((state) => state.clearPromo);
 
   const hasInitializedRef = useRef(false);
+
+  // Capture ?ref=<partner-slug> on any page (e.g. direct shared product links)
+  // so the product loads immediately with full OG/Twitter meta tags AND activates 15-day attribution.
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const params = new URLSearchParams(window.location.search);
+    const refSlug = params.get('ref')?.trim().toLowerCase();
+    if (!refSlug || !/^[a-z0-9-]+$/.test(refSlug)) {
+      return;
+    }
+
+    let cancelled = false;
+    fetcher<{ valid: boolean; partner: Omit<ActiveAffiliatePartner, 'savedAt'> | null }>(
+      `/affiliates/resolve/${encodeURIComponent(refSlug)}`,
+    )
+      .then((res) => {
+        if (cancelled || !res?.valid || !res.partner) {
+          return;
+        }
+        const prevSlug = getActiveAffiliateSlug();
+        saveActiveAffiliate(res.partner);
+        if (prevSlug !== res.partner.slug) {
+          clearPromo();
+        }
+      })
+      .catch(() => {
+        // Ignore invalid/unreachable ref slugs
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [clearPromo]);
 
   useEffect(() => {
     if (hasInitializedRef.current) {
