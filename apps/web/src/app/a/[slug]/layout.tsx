@@ -6,7 +6,13 @@ const DEFAULT_PARTNER_TITLE = 'FF Partners × Fashion Friday — Shop Curated Dr
 const DEFAULT_PARTNER_DESCRIPTION =
   'Shop curated streetwear, trending sneakers, oversized fits & statement watches through an official Fashion Friday Partner store. Express pan-India delivery & quality-checked drops.';
 
-async function resolvePartnerName(slug: string): Promise<string | null> {
+interface ResolvedPartner {
+  displayName?: string | null;
+  logoType?: 'TEXT' | 'IMAGE';
+  logoImageUrl?: string | null;
+}
+
+async function resolvePartner(slug: string): Promise<ResolvedPartner | null> {
   if (!slug) {
     return null;
   }
@@ -20,11 +26,9 @@ async function resolvePartnerName(slug: string): Promise<string | null> {
     }
     const data = (await res.json()) as {
       valid?: boolean;
-      partner?: { displayName?: string | null } | null;
+      partner?: ResolvedPartner | null;
     };
-    return data?.valid && data.partner?.displayName?.trim()
-      ? data.partner.displayName.trim()
-      : null;
+    return data?.valid && data.partner ? data.partner : null;
   } catch {
     return null;
   }
@@ -36,7 +40,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const partnerName = await resolvePartnerName(slug);
+  const partner = await resolvePartner(slug);
+  const partnerName = partner?.displayName?.trim() || null;
 
   const title = partnerName
     ? `${partnerName} × Fashion Friday — Partner Store`
@@ -45,7 +50,30 @@ export async function generateMetadata({
     ? `Shop curated streetwear, sneakers, watches & oversized fits with ${partnerName} on Fashion Friday. Express pan-India delivery & quality-checked drops.`
     : DEFAULT_PARTNER_DESCRIPTION;
   const canonicalUrl = `${SITE_URL}/a/${encodeURIComponent(slug)}`;
-  const ogImageUrl = `${canonicalUrl}/opengraph-image`;
+
+  // next/og (Satori) cannot render .webp logos directly.
+  // For existing .webp logos, use the direct R2 logo URL so WhatsApp/Instagram always show it.
+  // For .png/.jpg or text logos, use the dynamic 1200x630 white-background opengraph-image.
+  const logoUrl =
+    partner?.logoType === 'IMAGE' && partner.logoImageUrl ? partner.logoImageUrl : null;
+  const isWebpLogo = Boolean(logoUrl && /\.webp(\?|$)/i.test(logoUrl));
+
+  const ogImage =
+    isWebpLogo && logoUrl
+      ? {
+          url: logoUrl,
+          secureUrl: logoUrl,
+          type: 'image/webp',
+          alt: title,
+        }
+      : {
+          url: `${canonicalUrl}/opengraph-image`,
+          secureUrl: `${canonicalUrl}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          type: 'image/png',
+          alt: title,
+        };
 
   return {
     title: {
@@ -62,20 +90,13 @@ export async function generateMetadata({
       siteName: SITE_NAME,
       title,
       description,
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
+      images: [ogImage],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [ogImageUrl],
+      images: [ogImage.url],
     },
   };
 }

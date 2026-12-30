@@ -45,8 +45,10 @@ export default async function PartnerOpenGraphImage({
   const { slug } = await params;
   const partner = await resolvePartner(slug);
 
-  const logoImageUrl =
+  const rawLogoUrl =
     partner?.logoType === 'IMAGE' && partner.logoImageUrl ? partner.logoImageUrl : null;
+  // Satori (next/og) only supports PNG/JPEG/GIF/SVG — skip WebP URLs so it falls back cleanly to text
+  const logoImageUrl = rawLogoUrl && !/\.webp(\?|$)/i.test(rawLogoUrl) ? rawLogoUrl : null;
   const displayText = (partner?.logoText || partner?.displayName || 'FF PARTNERS').toUpperCase();
 
   return new ImageResponse(
