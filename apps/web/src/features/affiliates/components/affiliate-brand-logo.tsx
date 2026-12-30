@@ -93,28 +93,18 @@ export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
         </span>
 
         <span
-          className="col-start-1 row-start-1 inline-flex items-center justify-center transition-all duration-500 ease-in-out"
+          className="col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-all duration-500 ease-in-out"
           style={{
             transform: showPartner ? 'rotateX(-90deg)' : 'rotateX(0deg)',
             opacity: showPartner ? 0 : 1,
             backfaceVisibility: 'hidden',
           }}
         >
+          <span className="text-[9px] font-black tracking-[0.22em] text-[#d4a238] uppercase opacity-90 sm:text-[10px]">
+            BY
+          </span>
           <span className={className}>FASHION FRIDAY</span>
         </span>
-      </span>
-
-      {/* Minimal partner mark — visible ONLY while "FASHION FRIDAY" is showing */}
-      <span
-        aria-label="Affiliate partner store"
-        title={`Partner: ${partner.displayName}`}
-        className={`pointer-events-none absolute left-full ml-1.5 inline-flex h-3.5 w-3.5 items-center justify-center transition-all duration-400 ${
-          !showPartner
-            ? 'scale-100 animate-pulse text-[#d4a238] opacity-100'
-            : 'scale-50 opacity-0'
-        }`}
-      >
-        <PartnerBadgeIcon className="h-3 w-3" />
       </span>
     </span>
   );

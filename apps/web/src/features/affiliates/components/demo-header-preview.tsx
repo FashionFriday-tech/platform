@@ -103,27 +103,19 @@ export function DemoHeaderPreview({
               </span>
 
               <span
-                className="col-start-1 row-start-1 inline-flex items-center justify-center transition-all duration-500 ease-in-out"
+                className="col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-all duration-500 ease-in-out"
                 style={{
                   transform: showPartner ? 'rotateX(-90deg)' : 'rotateX(0deg)',
                   opacity: showPartner ? 0 : 1,
                 }}
               >
+                <span className="text-[8px] font-black tracking-[0.2em] text-[#d4a238] uppercase opacity-90 sm:text-[9px]">
+                  BY
+                </span>
                 <span className="text-xs font-black tracking-tighter uppercase sm:text-sm">
                   FASHION FRIDAY
                 </span>
               </span>
-            </span>
-
-            <span
-              title="Affiliate Partner Store"
-              className={`pointer-events-none absolute left-full ml-1.5 inline-flex h-4 w-4 items-center justify-center transition-all duration-400 ${
-                !showPartner
-                  ? 'scale-100 animate-pulse text-[#f5d68a] opacity-100 drop-shadow-[0_0_8px_rgba(212,162,56,0.7)]'
-                  : 'scale-50 opacity-0'
-              }`}
-            >
-              <PartnerBadgeIcon className="h-3.5 w-3.5" />
             </span>
           </span>
         </div>
