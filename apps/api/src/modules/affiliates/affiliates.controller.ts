@@ -3,15 +3,19 @@ import {
   Body,
   Controller,
   Get,
+  NotFoundException,
   Param,
   Patch,
   Post,
   Request,
+  Res,
   UploadedFile,
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
+import type { Response } from 'express';
+import sharp from 'sharp';
 
 import { JwtAuthGuard } from '../auth/guards/jwt.guard';
 import { UploadService } from '../upload/upload.service';
@@ -33,6 +37,31 @@ export class AffiliatesController {
   async resolveSlug(@Param('slug') slug: string) {
     const partner = await this.affiliatesService.resolveBySlug(slug);
     return { valid: Boolean(partner), partner };
+  }
+
+  @Get('og-logo/:slug')
+  async getOgLogo(@Param('slug') slug: string, @Res() res: Response) {
+    const partner = await this.affiliatesService.resolveBySlug(slug);
+    if (!partner || partner.logoType !== 'IMAGE' || !partner.logoImageUrl) {
+      throw new NotFoundException('Partner logo image not found');
+    }
+
+    const upstream = await fetch(partner.logoImageUrl, {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!upstream.ok) {
+      throw new NotFoundException('Could not fetch partner logo image');
+    }
+
+    const inputBuffer = Buffer.from(await upstream.arrayBuffer());
+    const pngBuffer = await sharp(inputBuffer)
+      .resize({ width: 900, height: 420, fit: 'inside', withoutEnlargement: false })
+      .png()
+      .toBuffer();
+
+    res.setHeader('Content-Type', 'image/png');
+    res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=3600');
+    res.send(pngBuffer);
   }
 
   @Get('check-slug/:slug')
