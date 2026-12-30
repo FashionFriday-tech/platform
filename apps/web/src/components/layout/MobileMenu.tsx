@@ -18,7 +18,7 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 
 import { updateStatusThemeColor } from '@/app/providers/theme-provider';
-import { AnimatedLogo } from '@/components/ui/animated-logo';
+import { AffiliateBrandLogo } from '@/features/affiliates/components/affiliate-brand-logo';
 import { SearchBox } from '@/components/ui/search-box';
 import { SOCIAL_PROFILES } from '@/config/social';
 import { usePwaInstall } from '@/lib/pwa/usePwaInstall';
@@ -230,7 +230,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                 aria-label="Fashion Friday Home"
                 className="flex items-center justify-center"
               >
-                <AnimatedLogo className="text-center text-xl font-black tracking-tighter uppercase" />
+                <AffiliateBrandLogo className="text-center text-xl font-black tracking-tighter uppercase" />
               </Link>
 
               {/* Top-Right: Notification & Theme Toggle */}
