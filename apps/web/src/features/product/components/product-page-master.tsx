@@ -531,15 +531,15 @@ export default function ProductPageMaster({
                       onClick={handleShare}
                       aria-label={`Share affiliate link and earn ₹${affiliateCommission}`}
                       title={`Share partner link & earn ₹${affiliateCommission} (${affiliateProfile.commissionRate}% commission)`}
-                      className="rounded-border relative flex h-9 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-amber-200/90 bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 px-3.5 text-black shadow-[0_0_16px_rgba(245,158,11,0.45)] transition-all duration-200 hover:shadow-[0_0_22px_rgba(245,158,11,0.7)] active:scale-95"
+                      className="relative flex h-7 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-amber-200/90 bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 px-2.5 text-black shadow-[0_0_14px_rgba(245,158,11,0.4)] transition-all duration-200 hover:shadow-[0_0_20px_rgba(245,158,11,0.65)] active:scale-95"
                     >
                       <span
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent"
                         style={{ animation: 'ff-gold-shimmer 2.4s ease-in-out infinite' }}
                       />
-                      <span className="relative z-10 flex skew-x-[12deg] items-center gap-1.5 text-[11px] font-black tracking-wide uppercase">
-                        <ShareIcon size={14} />
+                      <span className="relative z-10 flex skew-x-[12deg] items-center gap-1 text-[10px] font-black tracking-wide uppercase">
+                        <ShareIcon size={12} />
                         <span>Earn ₹{affiliateCommission}</span>
                       </span>
                     </button>
