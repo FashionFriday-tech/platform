@@ -178,8 +178,19 @@ export class UploadService {
           fileExtension = 'webp';
           contentType = 'image/webp';
         } else {
-          // Products, WhatsApp reviews & other uploads: preserve full resolution in lossless WebP
-          processedBuffer = await sharp(file.buffer).webp({ lossless: true }).toBuffer();
+          // Products, WhatsApp reviews & other uploads:
+          // Cap max dimensions and use high-quality lossy WebP to prevent CPU/RAM spikes (503/OOM)
+          // from full-resolution lossless encoding during multi-image product uploads.
+          processedBuffer = await sharp(file.buffer)
+            .rotate()
+            .resize({
+              width: 1600,
+              height: 2000,
+              fit: 'inside',
+              withoutEnlargement: true,
+            })
+            .webp({ quality: 85, effort: 4 })
+            .toBuffer();
           fileExtension = 'webp';
           contentType = 'image/webp';
         }
