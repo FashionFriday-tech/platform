@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 
 import { fetcher } from '@/lib/api-client';
 import { useAuthStore } from '@/store/auth-store';
@@ -20,7 +19,6 @@ const DEFAULT_CONFIG = {
 
 export function EarnPage() {
   const user = useAuthStore((state) => state.user);
-  const router = useRouter();
   const [data, setData] = useState<MyAffiliateDashboardResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [showApply, setShowApply] = useState(false);
@@ -47,14 +45,10 @@ export function EarnPage() {
   }, [load]);
 
   const handleJoinClick = () => {
-    if (!user) {
-      router.push('/login?next=/account/earn');
-      return;
-    }
     setShowApply(true);
   };
 
-  if (loading) {
+  if (loading && !showApply) {
     return (
       <div className="bg-background text-foreground min-h-screen px-4 pt-6 pb-48 md:px-8 md:pt-24 lg:pb-32">
         <main className="mx-auto max-w-5xl space-y-6">

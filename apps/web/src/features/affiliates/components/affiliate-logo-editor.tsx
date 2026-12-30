@@ -15,6 +15,9 @@ interface AffiliateLogoEditorProps {
   uploadedUrl: string;
   onUploaded: (url: string) => void;
   onPendingImageChange?: (hasPending: boolean) => void;
+  deferUpload?: boolean;
+  hasDeferredBlob?: boolean;
+  onPendingBlobChange?: (blob: Blob | null) => void;
 }
 
 const CANVAS_W = 540;
@@ -144,6 +147,9 @@ export function AffiliateLogoEditor({
   uploadedUrl,
   onUploaded,
   onPendingImageChange,
+  deferUpload = false,
+  hasDeferredBlob = false,
+  onPendingBlobChange,
 }: AffiliateLogoEditorProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -270,6 +276,13 @@ export function AffiliateLogoEditor({
       });
       if (!blob) {
         throw new Error('Could not export edited logo.');
+      }
+
+      if (deferUpload) {
+        onPendingBlobChange?.(blob);
+        onPendingImageChange?.(false);
+        toast.success('Logo ready! It will upload automatically after WhatsApp verification.');
+        return;
       }
 
       const formData = new FormData();
@@ -547,12 +560,12 @@ export function AffiliateLogoEditor({
             <span className="flex skew-x-[12deg] items-center gap-2">
               {uploading ? (
                 'Optimizing & Uploading...'
-              ) : uploadedUrl ? (
+              ) : uploadedUrl || (deferUpload && hasDeferredBlob) ? (
                 <>
-                  <CheckIcon size={14} /> Update Uploaded Logo
+                  <CheckIcon size={14} /> {deferUpload ? 'Logo Ready (Update)' : 'Update Uploaded Logo'}
                 </>
               ) : (
-                'Optimize & Use This Logo'
+                deferUpload ? 'Use This Logo' : 'Optimize & Use This Logo'
               )}
             </span>
           </button>
@@ -567,11 +580,15 @@ export function AffiliateLogoEditor({
         label="Header Preview"
       />
 
-      {uploadedUrl && (
+      {uploadedUrl ? (
         <p className="flex items-center gap-1.5 text-[10px] font-bold text-emerald-500">
           <CheckIcon size={12} /> Saved to Cloudflare R2 (affiliates/logos/)
         </p>
-      )}
+      ) : deferUpload && hasDeferredBlob ? (
+        <p className="flex items-center gap-1.5 text-[10px] font-bold text-emerald-500">
+          <CheckIcon size={12} /> Logo ready — will upload after WhatsApp verification
+        </p>
+      ) : null}
     </div>
   );
 }
