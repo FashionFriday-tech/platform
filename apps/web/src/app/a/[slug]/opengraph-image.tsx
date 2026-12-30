@@ -47,13 +47,10 @@ async function resolvePartner(slug: string): Promise<PartnerResolveData['partner
 }
 
 async function fetchLogoAsDataUri(url: string): Promise<string | null> {
-  if (/\.webp(\?|$)/i.test(url)) {
-    return null;
-  }
   try {
     const res = await fetch(url, {
       next: { revalidate: 300 },
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(4500),
     });
     if (!res.ok) {
       return null;
@@ -67,6 +64,22 @@ async function fetchLogoAsDataUri(url: string): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+function resolveDisplayText(
+  partner: PartnerResolveData['partner'] | null,
+  slug: string,
+): string {
+  const displayName = partner?.displayName?.trim() || '';
+  const rawLogoText = partner?.logoText?.trim() || '';
+  const isPlaceholder = rawLogoText.toLowerCase() === 'your brand';
+
+  // When a store uses an IMAGE logo and we fall back to text, always show the real brand name
+  if (partner?.logoType === 'IMAGE') {
+    return (displayName || (!isPlaceholder ? rawLogoText : '') || slug || 'FF PARTNERS').toUpperCase();
+  }
+
+  return ((!isPlaceholder ? rawLogoText : '') || displayName || slug || 'FF PARTNERS').toUpperCase();
 }
 
 function getLetterFontSize(text: string): number {
@@ -94,13 +107,18 @@ export default async function PartnerOpenGraphImage({
   const { slug } = await params;
   const partner = await resolvePartner(slug);
 
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3002';
   const rawLogoUrl =
     partner?.logoType === 'IMAGE' && partner.logoImageUrl ? partner.logoImageUrl : null;
-  const logoDataUri = rawLogoUrl ? await fetchLogoAsDataUri(rawLogoUrl) : null;
+  const isWebpLogo = Boolean(rawLogoUrl && /\.webp(\?|$)/i.test(rawLogoUrl));
+  const logoFetchUrl = rawLogoUrl
+    ? isWebpLogo
+      ? `${apiUrl}/affiliates/og-logo/${encodeURIComponent(slug)}`
+      : rawLogoUrl
+    : null;
+  const logoDataUri = logoFetchUrl ? await fetchLogoAsDataUri(logoFetchUrl) : null;
 
-  const displayText = (partner?.logoText || partner?.displayName || slug || 'FF PARTNERS')
-    .trim()
-    .toUpperCase();
+  const displayText = resolveDisplayText(partner, slug);
   const fontSize = getLetterFontSize(displayText);
 
   return new ImageResponse(
