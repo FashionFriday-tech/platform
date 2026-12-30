@@ -48,6 +48,39 @@ export class AffiliatesService {
   readonly returnWindowDays: number;
   readonly minPayoutAmount: number;
 
+  // Reserved slugs to protect system routes & prevent brand impersonation
+  private readonly RESERVED_SLUGS = new Set([
+    'admin',
+    'api',
+    'account',
+    'login',
+    'signup',
+    'checkout',
+    'cart',
+    'product',
+    'products',
+    'category',
+    'categories',
+    'brands',
+    'collections',
+    'sale',
+    'search',
+    'help',
+    'earn',
+    'partner',
+    'partners',
+    'affiliate',
+    'affiliates',
+    'invite',
+    'www',
+    'support',
+    'official',
+    'store',
+    'shop',
+    'fashion-friday',
+    'fashionfriday',
+  ]);
+
   // Lightweight in-memory TTL cache so full-site browsing adds ~0 DB queries
   private readonly resolveCache = new Map<string, CacheEntry>();
   private readonly CACHE_TTL_MS = 5 * 60 * 1000;
@@ -180,6 +213,71 @@ export class AffiliatesService {
   }
 
   /**
+   * Industry-standard live slug availability check with reserved-word protection
+   * and automatic free suggestions when a slug is already taken.
+   */
+  async checkSlugAvailability(rawSlug: string, excludeUserId?: string) {
+    const slug = this.normalizeSlug(rawSlug || '');
+    if (!slug || slug.length < 3) {
+      return {
+        available: false,
+        slug,
+        reason: 'Slug must be at least 3 characters (letters, numbers, hyphens).',
+        suggestions: [],
+      };
+    }
+
+    if (this.RESERVED_SLUGS.has(slug)) {
+      return {
+        available: false,
+        slug,
+        reason: 'This link name is reserved. Please choose a different one.',
+        suggestions: await this.buildSlugSuggestions(slug),
+      };
+    }
+
+    const existing = await this.prisma.db.affiliateProfile.findUnique({
+      where: { slug },
+      select: { id: true, userId: true },
+    });
+
+    if (!existing || (excludeUserId && existing.userId === excludeUserId)) {
+      return {
+        available: true,
+        slug,
+        reason: null,
+        suggestions: [],
+      };
+    }
+
+    return {
+      available: false,
+      slug,
+      reason: 'This store link is already taken.',
+      suggestions: await this.buildSlugSuggestions(slug),
+    };
+  }
+
+  private async buildSlugSuggestions(baseSlug: string): Promise<string[]> {
+    const base = baseSlug.slice(0, 26);
+    const candidates = [
+      `${base}-store`,
+      `${base}-official`,
+      `${base}-in`,
+      `${base}-${Math.floor(10 + Math.random() * 89)}`,
+    ].map((c) => this.normalizeSlug(c));
+
+    const taken = await this.prisma.db.affiliateProfile.findMany({
+      where: { slug: { in: candidates } },
+      select: { slug: true },
+    });
+    const takenSet = new Set(taken.map((t) => t.slug));
+    return candidates
+      .filter((c) => c.length >= 3 && !this.RESERVED_SLUGS.has(c) && !takenSet.has(c))
+      .slice(0, 3);
+  }
+
+  /**
    * Customer applies to join Earn with Fashion Friday (admin approval required).
    */
   async apply(userId: string, dto: ApplyAffiliateDto) {
@@ -190,28 +288,44 @@ export class AffiliatesService {
       throw new ConflictException('You have already applied for the affiliate program.');
     }
 
-    const slug = await this.ensureUniqueSlug(dto.slug, dto.displayName);
+    let slug: string;
+    if (dto.slug && dto.slug.trim().length > 0) {
+      const check = await this.checkSlugAvailability(dto.slug);
+      if (!check.available) {
+        throw new ConflictException(check.reason || 'This store link is already taken.');
+      }
+      slug = check.slug;
+    } else {
+      slug = await this.ensureUniqueSlug(undefined, dto.displayName);
+    }
 
-    const created = await this.prisma.db.affiliateProfile.create({
-      data: {
-        userId,
-        slug,
-        displayName: dto.displayName.trim(),
-        logoType: dto.logoType,
-        logoText:
-          dto.logoType === AffiliateLogoType.TEXT
-            ? (dto.logoText || dto.displayName).trim()
-            : null,
-        logoImageUrl:
-          dto.logoType === AffiliateLogoType.IMAGE ? dto.logoImageUrl?.trim() || null : null,
-        upiId: dto.upiId.trim(),
-        status: AffiliateStatus.PENDING,
-        commissionRate: this.defaultRate,
-        maxCommissionPerOrder: this.defaultMaxCommission,
-      },
-    });
+    try {
+      const created = await this.prisma.db.affiliateProfile.create({
+        data: {
+          userId,
+          slug,
+          displayName: dto.displayName.trim(),
+          logoType: dto.logoType,
+          logoText:
+            dto.logoType === AffiliateLogoType.TEXT
+              ? (dto.logoText || dto.displayName).trim()
+              : null,
+          logoImageUrl:
+            dto.logoType === AffiliateLogoType.IMAGE ? dto.logoImageUrl?.trim() || null : null,
+          upiId: dto.upiId.trim(),
+          status: AffiliateStatus.PENDING,
+          commissionRate: this.defaultRate,
+          maxCommissionPerOrder: this.defaultMaxCommission,
+        },
+      });
 
-    return this.serializeProfile(created);
+      return this.serializeProfile(created);
+    } catch (err: any) {
+      if (err?.code === 'P2002') {
+        throw new ConflictException('This store link is already taken. Please pick another.');
+      }
+      throw err;
+    }
   }
 
   /**
@@ -301,21 +415,42 @@ export class AffiliatesService {
       throw new NotFoundException('Affiliate profile not found.');
     }
 
-    const updated = await this.prisma.db.affiliateProfile.update({
-      where: { id: existing.id },
-      data: {
-        ...(dto.displayName !== undefined ? { displayName: dto.displayName.trim() } : {}),
-        ...(dto.logoType !== undefined ? { logoType: dto.logoType } : {}),
-        ...(dto.logoText !== undefined ? { logoText: dto.logoText.trim() || null } : {}),
-        ...(dto.logoImageUrl !== undefined
-          ? { logoImageUrl: dto.logoImageUrl.trim() || null }
-          : {}),
-        ...(dto.upiId !== undefined ? { upiId: dto.upiId.trim() } : {}),
-      },
-    });
+    let nextSlug = existing.slug;
+    if (dto.slug !== undefined && dto.slug.trim().length > 0) {
+      const normalized = this.normalizeSlug(dto.slug);
+      if (normalized !== existing.slug) {
+        const check = await this.checkSlugAvailability(normalized, userId);
+        if (!check.available) {
+          throw new ConflictException(check.reason || 'This store link is already taken.');
+        }
+        nextSlug = check.slug;
+      }
+    }
 
-    this.invalidateCache(existing.slug);
-    return this.serializeProfile(updated);
+    try {
+      const updated = await this.prisma.db.affiliateProfile.update({
+        where: { id: existing.id },
+        data: {
+          slug: nextSlug,
+          ...(dto.displayName !== undefined ? { displayName: dto.displayName.trim() } : {}),
+          ...(dto.logoType !== undefined ? { logoType: dto.logoType } : {}),
+          ...(dto.logoText !== undefined ? { logoText: dto.logoText.trim() || null } : {}),
+          ...(dto.logoImageUrl !== undefined
+            ? { logoImageUrl: dto.logoImageUrl.trim() || null }
+            : {}),
+          ...(dto.upiId !== undefined ? { upiId: dto.upiId.trim() } : {}),
+        },
+      });
+
+      this.invalidateCache(existing.slug);
+      this.invalidateCache(nextSlug);
+      return this.serializeProfile(updated);
+    } catch (err: any) {
+      if (err?.code === 'P2002') {
+        throw new ConflictException('This store link is already taken. Please pick another.');
+      }
+      throw err;
+    }
   }
 
   /**

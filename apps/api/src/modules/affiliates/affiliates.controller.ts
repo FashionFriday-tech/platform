@@ -35,6 +35,20 @@ export class AffiliatesController {
     return { valid: Boolean(partner), partner };
   }
 
+  @Get('check-slug/:slug')
+  async checkSlug(@Param('slug') slug: string) {
+    return this.affiliatesService.checkSlugAvailability(slug);
+  }
+
+  @Get('check-my-slug/:slug')
+  @UseGuards(JwtAuthGuard)
+  async checkMySlug(
+    @Request() req: { user: { id: string } },
+    @Param('slug') slug: string,
+  ) {
+    return this.affiliatesService.checkSlugAvailability(slug, req.user.id);
+  }
+
   @Get('me')
   @UseGuards(JwtAuthGuard)
   async getMyDashboard(@Request() req: { user: { id: string } }) {

@@ -15,6 +15,7 @@ export class ApplyAffiliateDto extends createZodDto(applyAffiliateSchema) {}
 
 const updateMyAffiliateSchema = z.object({
   displayName: z.string().trim().min(2).max(60).optional(),
+  slug: z.string().trim().min(3).max(40).optional(),
   logoType: z.nativeEnum(AffiliateLogoType).optional(),
   logoText: z.string().trim().max(30).optional(),
   logoImageUrl: z.string().trim().max(500).optional(),
