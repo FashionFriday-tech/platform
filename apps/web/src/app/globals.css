@@ -323,36 +323,14 @@
   pointer-events: none;
 }
 
-@keyframes ff-gold-watermark-sweep {
-  0% {
-    background-position: 180% 50%;
-  }
-  65%,
-  100% {
-    background-position: -80% 50%;
-  }
-}
-
 .ff-gold-watermark-text {
-  background-image: linear-gradient(
-    110deg,
-    rgba(212, 162, 56, 0.04) 0%,
-    rgba(212, 162, 56, 0.04) 41%,
-    rgba(255, 242, 196, 0.45) 50%,
-    rgba(212, 162, 56, 0.04) 59%,
-    rgba(212, 162, 56, 0.04) 100%
-  );
-  background-size: 260% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
   color: transparent;
-  animation: ff-gold-watermark-sweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  -webkit-text-stroke: 1px rgba(212, 162, 56, 0.18);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ff-gold-text-gloss,
-  .ff-gold-bg-gloss::before,
-  .ff-gold-watermark-text {
+  .ff-gold-bg-gloss::before {
     animation: none !important;
   }
 }

@@ -60,7 +60,7 @@ export function QuickLinksGrid() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none"
               >
-                <span className="ff-gold-watermark-text text-center text-3xl leading-none font-black tracking-[0.14em] whitespace-nowrap uppercase sm:text-xl sm:leading-tight sm:tracking-[0.2em] sm:whitespace-normal">
+                <span className="ff-gold-watermark-text -skew-x-[12deg] -rotate-12 text-center text-5xl leading-[0.9] font-black tracking-[0.06em] whitespace-nowrap uppercase italic sm:text-4xl sm:whitespace-normal">
                   Fashion Friday
                 </span>
               </div>
