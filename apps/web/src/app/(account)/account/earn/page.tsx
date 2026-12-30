@@ -4,11 +4,10 @@ import { EarnPage } from '@/features/affiliates/components/earn-page';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
 const AFFILIATE_OG_IMAGE =
-  'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/afliate-poster.webp';
+  'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/affiliates/ff-partners-og.jpg';
 
-const TITLE = 'Join Fashion Friday Partners — Official Creator & Affiliate Program';
-const DESCRIPTION =
-  'Partner with Fashion Friday, share curated streetwear & sneaker drops with your audience, and grow with our official creator community.';
+const TITLE = 'Fashion Friday Partners — Your Brand. Our Store.';
+const DESCRIPTION = 'Launch your own fashion store for ₹0. No stock, no packing, zero stress.';
 
 export const metadata: Metadata = {
   title: {
@@ -28,8 +27,10 @@ export const metadata: Metadata = {
     images: [
       {
         url: AFFILIATE_OG_IMAGE,
+        secureUrl: AFFILIATE_OG_IMAGE,
         width: 1200,
         height: 630,
+        type: 'image/jpeg',
         alt: TITLE,
       },
     ],

@@ -164,7 +164,7 @@ export function PartnerMarketingView({
 
             <div className="space-y-3">
               <h1 className="max-w-2xl text-3xl leading-[1.03] font-black tracking-tighter uppercase italic md:text-5xl">
-                <span className="ff-gold-text-gloss">Your Logo. Our Store. Real Cash.</span>
+                <span className="ff-gold-text-gloss">Your Brand. Our Store. Real Cash.</span>
               </h1>
               <p className="max-w-xl text-xs leading-relaxed text-white/75 md:text-sm">
                 Launch a co-branded Fashion Friday store with your logo flipping in the center of
