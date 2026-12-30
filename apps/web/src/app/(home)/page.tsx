@@ -16,7 +16,7 @@ import {
   getHomeCollections,
   getHomeReviews,
 } from '@/features/home/services/queries';
-import { SITE_NAME, SITE_URL } from '@/lib/seo';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo';
 
 // Production standard: 1h ISR cache, invalidated instantly on-demand when campaigns/collections update
 export const revalidate = 604800;
@@ -37,11 +37,14 @@ function getHeroImageUrls(campaigns: CampaignItem[]): string[] {
         typeof c?.mediaUrl === 'string' &&
         c.mediaUrl.trim() !== '' &&
         c.mediaType !== 'video' &&
-        (!c.placement || c.placement === 'hero' || c.placement === 'HERO'),
+        (!c.placement ||
+          c.placement === 'hero' ||
+          c.placement === 'HERO' ||
+          c.placement === 'home-carousel'),
     )
     .map((c) => c.mediaUrl!);
 
-  return heroImages.length > 0 ? heroImages.slice(0, 4) : [`${SITE_URL}/bg-hero.png`];
+  return heroImages.length > 0 ? heroImages.slice(0, 4) : [`${SITE_URL}${DEFAULT_OG_IMAGE}`];
 }
 
 export async function generateMetadata(): Promise<Metadata> {
