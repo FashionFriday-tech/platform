@@ -102,7 +102,8 @@ export class UploadService {
           fileExtension = 'webp';
           contentType = 'image/webp';
         } else if (folder === 'affiliates/logos') {
-          // Affiliate header logos: compact horizontal WebP with transparency preserved
+          // Affiliate header logos: compact horizontal PNG with transparency preserved
+          // (PNG ensures compatibility with next/og Satori social preview cards as well as browsers)
           const pipeline = sharp(file.buffer).rotate();
           try {
             processedBuffer = await pipeline
@@ -113,7 +114,7 @@ export class UploadService {
                 fit: 'inside',
                 withoutEnlargement: true,
               })
-              .webp({ quality: 92, alphaQuality: 100, effort: 5 })
+              .png({ compressionLevel: 9 })
               .toBuffer();
           } catch {
             processedBuffer = await sharp(file.buffer)
@@ -124,11 +125,11 @@ export class UploadService {
                 fit: 'inside',
                 withoutEnlargement: true,
               })
-              .webp({ quality: 92, alphaQuality: 100, effort: 5 })
+              .png({ compressionLevel: 9 })
               .toBuffer();
           }
-          fileExtension = 'webp';
-          contentType = 'image/webp';
+          fileExtension = 'png';
+          contentType = 'image/png';
         } else if (folder === 'brands/backgrounds' || folder === 'brand-backgrounds') {
           // Brand card background images: 3:4 portrait/card cover optimized as compact WebP
           processedBuffer = await sharp(file.buffer)
