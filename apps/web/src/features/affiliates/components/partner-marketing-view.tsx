@@ -6,9 +6,13 @@ import {
   ArrowRightIcon,
   CheckCircleIcon,
   HandshakeIcon,
+  PackageIcon,
   ShareIcon,
   ShieldCheckIcon,
   SparklesIcon,
+  StoreIcon,
+  TruckIcon,
+  UsersIcon,
   WalletIcon,
 } from '@ff/ui';
 import { motion } from 'motion/react';
@@ -67,10 +71,55 @@ export function PartnerMarketingView({
     },
   ];
 
+  const benefits = [
+    {
+      title: '₹0 Investment',
+      tag: 'Save Lakhs',
+      desc: 'Building a custom e-commerce web app normally costs lakhs of rupees. Launch your own co-branded store with us for ₹0.',
+      icon: <WalletIcon size={18} />,
+    },
+    {
+      title: 'Zero Running Costs',
+      tag: 'No Bills',
+      desc: 'No server fees, no database bills, no domain or hosting renewals, and zero maintenance or developer expenses — ever.',
+      icon: <ShieldCheckIcon size={18} />,
+    },
+    {
+      title: 'Complete Store Affiliated',
+      tag: 'Whole Cart',
+      desc: 'Your partner link activates our entire Fashion Friday store under your brand logo — earn on every item in the customer’s cart.',
+      icon: <StoreIcon size={18} />,
+    },
+    {
+      title: 'No Product Management',
+      tag: 'Auto-Synced',
+      desc: 'No need to source stock, shoot photos, upload products, or update prices. Fresh drops and live inventory stay synced automatically.',
+      icon: <PackageIcon size={18} />,
+    },
+    {
+      title: 'No Packing or Orders',
+      tag: 'We Fulfill',
+      desc: 'Zero warehouse, zero boxes, zero couriers. Our team handles quality checks, packing, dispatch, and pan-India tracked delivery.',
+      icon: <TruckIcon size={18} />,
+    },
+    {
+      title: 'No Customer Support',
+      tag: 'Zero Headache',
+      desc: 'We manage every customer query, delivery update, return request, and order issue directly — you just focus on sharing.',
+      icon: <UsersIcon size={18} />,
+    },
+    {
+      title: 'Ready Payments & Payouts',
+      tag: 'Zero Fees',
+      desc: 'Built-in UPI, cards, and COD checkout with live tracking. Request direct bank/UPI payouts with zero platform fees.',
+      icon: <ShieldCheckIcon size={18} />,
+    },
+  ];
+
   const terms = [
     {
       title: 'Eligibility & Approval',
-      body: 'Anyone can apply to join FF Partners. All applications are reviewed and approved by the Fashion Friday team before your partner link becomes active.',
+      body: 'Anyone can apply to join Fashion Friday Partners. All applications are reviewed and approved by the Fashion Friday team before your partner link becomes active.',
     },
     {
       title: 'Commission Structure',
@@ -119,8 +168,11 @@ export function PartnerMarketingView({
               </h1>
               <p className="max-w-xl text-xs leading-relaxed text-white/75 md:text-sm">
                 Launch a co-branded Fashion Friday store with your logo flipping in the center of
-                the header. Share one link and earn{' '}
-                <span className="font-bold text-[#f5d68a]">{defaultRate}% cash</span> (up to{' '}
+                the header. Share one link and{' '}
+                <span className="font-bold text-[#f5d68a]">
+                  make unlimited money without any stress
+                </span>{' '}
+                — earn <span className="font-bold text-[#f5d68a]">{defaultRate}% cash</span> (up to{' '}
                 <span className="font-bold text-[#f5d68a]">₹{defaultMaxCommission}</span> per order)
                 on the entire cart.
               </p>
@@ -172,6 +224,76 @@ export function PartnerMarketingView({
                 ₹{minPayoutAmount} • Zero Fee
               </h3>
             </div>
+          </div>
+        </section>
+
+        {/* Partner Benefits — Zero Cost Full E-Commerce Store */}
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="text-[9px] font-black tracking-[0.3em] uppercase opacity-55">
+                Why Become a Partner
+              </p>
+              <h2 className="mt-1 text-2xl font-black tracking-tighter uppercase italic md:text-3xl">
+                Build a Store Worth Lakhs for{' '}
+                <span className="ff-gold-text-gloss">₹0 Cost</span>
+              </h2>
+            </div>
+            <span className="border-border bg-background-muted/30 inline-flex -skew-x-[12deg] items-center rounded-sm border px-2.5 py-1 text-[9px] font-black tracking-[0.2em] uppercase">
+              <span className="skew-x-[12deg]">Zero Risk • Zero Investment</span>
+            </span>
+          </div>
+
+          {/* Comparison Strip */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="border-border bg-background-muted/20 rounded-border border p-5">
+              <p className="text-[9px] font-black tracking-[0.22em] uppercase opacity-45">
+                Building Your Own E-Commerce App
+              </p>
+              <p className="text-foreground/60 mt-1 text-2xl font-black tracking-tighter line-through">
+                ₹1,50,000 – ₹5,00,000+
+              </p>
+              <p className="mt-1.5 text-xs opacity-60">
+                App development, servers, database, hosting, inventory, product shoots, packing
+                staff, courier setup &amp; ongoing maintenance.
+              </p>
+            </div>
+
+            <div className="ff-gold-bg-gloss rounded-border border p-5 text-white">
+              <p className="text-[9px] font-black tracking-[0.22em] text-[#f5d68a] uppercase">
+                With Fashion Friday Partners
+              </p>
+              <p className="ff-gold-text-gloss mt-1 text-2xl font-black tracking-tighter">
+                ₹0 To Launch
+              </p>
+              <p className="mt-1.5 text-xs text-white/75">
+                Complete store ready instantly under your logo — make unlimited money without any
+                stress. No products, no packing, no customers to manage.
+              </p>
+            </div>
+          </div>
+
+          {/* Benefits Grid */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {benefits.map((item) => (
+              <div
+                key={item.title}
+                className="bg-background border-border hover:border-foreground/30 rounded-border flex flex-col gap-3 border p-5 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-10 w-10 shrink-0 items-center justify-center border">
+                    {item.icon}
+                  </div>
+                  <span className="border-border bg-background-muted/30 inline-flex -skew-x-[12deg] items-center rounded-sm border px-2 py-0.5 text-[8px] font-black tracking-[0.18em] uppercase opacity-80">
+                    <span className="skew-x-[12deg]">{item.tag}</span>
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-sm font-black tracking-tight uppercase">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed opacity-65">{item.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -323,7 +445,7 @@ export function PartnerMarketingView({
           >
             <span className="flex skew-x-[12deg] items-center gap-2 text-[11px] font-black tracking-[0.22em] uppercase">
               <SparklesIcon size={14} className="text-[#f5d68a]" />
-              <span className="ff-gold-text-gloss">Join FF Partners</span>
+              <span className="ff-gold-text-gloss">Join Fashion Friday Partners</span>
               <ArrowRightIcon
                 size={14}
                 className="text-[#f5d68a] transition-transform group-hover:translate-x-0.5"

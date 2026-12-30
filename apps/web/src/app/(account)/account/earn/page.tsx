@@ -3,9 +3,10 @@ import type { Metadata } from 'next';
 import { EarnPage } from '@/features/affiliates/components/earn-page';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
-const AFFILIATE_OG_IMAGE = `${SITE_URL}/account/earn/opengraph-image`;
+const AFFILIATE_OG_IMAGE =
+  'https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/afliate-poster.webp';
 
-const TITLE = 'Join FF Partners — Official Creator & Affiliate Program';
+const TITLE = 'Join Fashion Friday Partners — Official Creator & Affiliate Program';
 const DESCRIPTION =
   'Partner with Fashion Friday, share curated streetwear & sneaker drops with your audience, and grow with our official creator community.';
 
