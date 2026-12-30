@@ -150,7 +150,7 @@ export default function PartnerProgramBanner() {
             <span className="ff-gold-bg-gloss rounded-border inline-flex h-12 -skew-x-[12deg] items-center border px-8 shadow-xl transition-transform duration-300 group-hover:scale-[1.03]">
               <span className="flex skew-x-[12deg] items-center gap-2 text-[11px] font-black tracking-[0.22em] uppercase">
                 <SparklesIcon size={14} className="text-[#f5d68a]" />
-                <span className="ff-gold-text-gloss">Join FF Partners</span>
+                <span className="ff-gold-text-gloss">Join Fashion Friday Partners</span>
                 <ArrowRightIcon
                   size={15}
                   className="text-[#f5d68a] transition-transform duration-300 group-hover:translate-x-1"
