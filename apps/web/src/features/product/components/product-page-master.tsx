@@ -23,6 +23,10 @@ import {
 } from '@ff/ui';
 import { toast } from 'sonner';
 
+import {
+  type AffiliateProfileData,
+  type MyAffiliateDashboardResponse,
+} from '@/features/affiliates/types';
 import { useBrands } from '@/features/brand';
 import { type CartItem, type CartProduct, useCart } from '@/features/cart';
 import WhatsAppReviewsSection from '@/features/home/components/WhyChooseUs';
@@ -31,6 +35,7 @@ import { trackViewItem } from '@/lib/analytics/ga4';
 import { fetcher } from '@/lib/api-client';
 import { getBrandLogo } from '@/lib/brand-logo';
 import { addRecentlyViewedProduct } from '@/lib/recently-viewed';
+import { useAuthStore } from '@/store/auth-store';
 import { useCartStore } from '@/store/cart-store';
 
 import { useLiveProductMetric } from '../hooks/use-live-product-metric';
@@ -107,6 +112,43 @@ export default function ProductPageMaster({
   const { isItemWishlisted, toggleWishlist } = useWishlist();
   const { cartItems, addItem } = useCart();
   const setBuyNowItem = useCartStore((state) => state.setBuyNowItem);
+  const user = useAuthStore((state) => state.user);
+  const [affiliateProfile, setAffiliateProfile] = useState<AffiliateProfileData | null>(null);
+
+  useEffect(() => {
+    if (!user) {
+      setAffiliateProfile(null);
+      return;
+    }
+    let cancelled = false;
+    fetcher<MyAffiliateDashboardResponse>('/affiliates/me')
+      .then((res) => {
+        if (cancelled) {
+          return;
+        }
+        if (res?.enrolled && res.profile?.status === 'APPROVED') {
+          setAffiliateProfile(res.profile);
+        } else {
+          setAffiliateProfile(null);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setAffiliateProfile(null);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  const affiliateCommission = affiliateProfile
+    ? Math.min(
+        Math.round((product.price.sellingPrice * affiliateProfile.commissionRate) / 100),
+        affiliateProfile.maxCommissionPerOrder,
+      )
+    : 0;
+
   const { brands } = useBrands(initialBrands);
   const productId = product.id;
   const isWishlisted = isItemWishlisted(productId);
@@ -323,14 +365,33 @@ export default function ProductPageMaster({
   const cols = Math.ceil(displaySizes.length < 6 ? displaySizes.length : displaySizes.length / 2);
 
   const handleShare = () => {
+    const shareUrl = affiliateProfile
+      ? `${window.location.origin}/a/${affiliateProfile.slug}?to=${encodeURIComponent(`/product/${product.slug}`)}`
+      : window.location.href;
+
     const performShare = async () => {
       if (navigator.share) {
         try {
           await navigator.share({
             title: product.name,
             text: `Check out the ${product.name} ${product.attributes.quality} Quality on Fashion Friday! \n\n`,
-            url: window.location.href,
+            url: shareUrl,
           });
+          return;
+        } catch {
+          // User dismissed share sheet or share failed
+          return;
+        }
+      }
+
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          toast.success(
+            affiliateProfile
+              ? `Partner link copied! Earn ₹${affiliateCommission} per order.`
+              : 'Product link copied!',
+          );
         } catch {
           // Silent catch
         }
@@ -464,14 +525,34 @@ export default function ProductPageMaster({
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleShare}
-                    aria-label="Share product"
-                    className="border-border hover:bg-background-muted flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all active:scale-90"
-                  >
-                    <ShareIcon size={16} />
-                  </button>
+                  {affiliateProfile ? (
+                    <button
+                      type="button"
+                      onClick={handleShare}
+                      aria-label={`Share affiliate link and earn ₹${affiliateCommission}`}
+                      title={`Share partner link & earn ₹${affiliateCommission} (${affiliateProfile.commissionRate}% commission)`}
+                      className="rounded-border relative flex h-9 shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center overflow-hidden border border-amber-200/90 bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 px-3.5 text-black shadow-[0_0_16px_rgba(245,158,11,0.45)] transition-all duration-200 hover:shadow-[0_0_22px_rgba(245,158,11,0.7)] active:scale-95"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                        style={{ animation: 'ff-gold-shimmer 2.4s ease-in-out infinite' }}
+                      />
+                      <span className="relative z-10 flex skew-x-[12deg] items-center gap-1.5 text-[11px] font-black tracking-wide uppercase">
+                        <ShareIcon size={14} />
+                        <span>Earn ₹{affiliateCommission}</span>
+                      </span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleShare}
+                      aria-label="Share product"
+                      className="border-border hover:bg-background-muted flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all active:scale-90"
+                    >
+                      <ShareIcon size={16} />
+                    </button>
+                  )}
                 </div>
 
                 <h1 className="text-foreground text-2xl leading-tight font-black tracking-tight uppercase md:text-4xl md:leading-[1.1] lg:text-5xl lg:leading-[1.05]">

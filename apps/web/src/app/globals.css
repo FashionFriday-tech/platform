@@ -539,3 +539,13 @@
     border-radius: 0.5rem;
   }
 }
+
+@keyframes ff-gold-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  55%,
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
