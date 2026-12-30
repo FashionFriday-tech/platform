@@ -51,29 +51,15 @@ export async function generateMetadata({
     : DEFAULT_PARTNER_DESCRIPTION;
   const canonicalUrl = `${SITE_URL}/a/${encodeURIComponent(slug)}`;
 
-  // next/og (Satori) cannot render .webp logos directly.
-  // For existing .webp logos, use the direct R2 logo URL so WhatsApp/Instagram always show it.
-  // For .png/.jpg or text logos, use the dynamic 1200x630 white-background opengraph-image.
-  const logoUrl =
-    partner?.logoType === 'IMAGE' && partner.logoImageUrl ? partner.logoImageUrl : null;
-  const isWebpLogo = Boolean(logoUrl && /\.webp(\?|$)/i.test(logoUrl));
-
-  const ogImage =
-    isWebpLogo && logoUrl
-      ? {
-          url: logoUrl,
-          secureUrl: logoUrl,
-          type: 'image/webp',
-          alt: title,
-        }
-      : {
-          url: `${canonicalUrl}/opengraph-image`,
-          secureUrl: `${canonicalUrl}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          type: 'image/png',
-          alt: title,
-        };
+  const ogImageUrl = `${canonicalUrl}/opengraph-image`;
+  const ogImage = {
+    url: ogImageUrl,
+    secureUrl: ogImageUrl,
+    width: 1200,
+    height: 630,
+    type: 'image/png',
+    alt: title,
+  };
 
   return {
     title: {
