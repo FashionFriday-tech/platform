@@ -6,6 +6,7 @@ import {
   PackageIcon,
   SettingsIcon,
   ShareIcon,
+  ShieldCheckIcon,
   UserIcon,
   WalletIcon,
   WishlistIcon,
@@ -80,7 +81,7 @@ export const quickLinks: QuickLinkItem[] = [
   {
     label: 'Legal & Help',
     description: 'Access legal information and get help',
-    icon: HandshakeIcon,
+    icon: ShieldCheckIcon,
     href: '/help',
     requiresAuth: false,
   },
