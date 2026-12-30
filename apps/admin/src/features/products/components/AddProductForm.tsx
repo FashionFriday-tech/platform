@@ -555,7 +555,8 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
           },
         );
         if (!res.ok) {
-          throw new Error('Upload failed');
+          const errText = await res.text().catch(() => '');
+          throw new Error(`Upload failed (${res.status})${errText ? `: ${errText}` : ''}`);
         }
         const data = await res.json();
         return data.url;
@@ -564,16 +565,27 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
       let finalImages: string[] = [];
 
       if (images.length > 0) {
-        finalImages = await Promise.all(
-          images.map(async (img) => {
-            if (img.isNew && img.file) {
-              const url = await uploadBlob(img.file, img.file.name, productName);
-              newlyUploadedUrls.push(url);
-              return url;
+        // Upload sequentially (one at a time) so the API server never gets overwhelmed
+        // by simultaneous sharp image processing requests.
+        const newCount = images.filter((img) => img.isNew && img.file).length;
+        let uploadedCount = 0;
+
+        for (const img of images) {
+          if (img.isNew && img.file) {
+            uploadedCount += 1;
+            if (!isDraft && newCount > 1) {
+              setToast({
+                message: `Uploading image ${uploadedCount} of ${newCount}...`,
+                type: 'success',
+              });
             }
-            return img.url;
-          }),
-        );
+            const url = await uploadBlob(img.file, img.file.name, productName);
+            newlyUploadedUrls.push(url);
+            finalImages.push(url);
+          } else {
+            finalImages.push(img.url);
+          }
+        }
 
         // Update local images state so uploaded URLs can be reused if user retries or re-saves
         setImages((prev) =>
