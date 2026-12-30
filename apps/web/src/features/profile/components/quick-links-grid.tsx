@@ -56,7 +56,7 @@ export function QuickLinksGrid() {
         const content = (
           <>
             {isPartnerLink && (
-              <span className="absolute top-2.5 right-10 rounded-full border border-[#d4a238]/50 bg-[#d4a238]/15 px-2 py-0.5 text-[8px] font-black tracking-[0.2em] text-[#f5d68a] uppercase sm:top-4 sm:right-auto sm:left-4">
+              <span className="absolute top-0 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d4a238]/60 bg-[#1a1408] px-2.5 py-0.5 text-[8px] font-black tracking-[0.2em] text-[#f5d68a] uppercase shadow-sm">
                 Earn
               </span>
             )}

@@ -1,9 +1,11 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { ShieldCheckIcon } from '@ff/ui';
 
+import { type MyAffiliateDashboardResponse } from '@/features/affiliates/types';
+import { fetcher } from '@/lib/api-client';
 import { useAuthStore } from '@/store/auth-store';
 
 function getInitials(name?: string | null, phone?: string | null): string {
@@ -24,6 +26,30 @@ function getInitials(name?: string | null, phone?: string | null): string {
 export function ProfileHero() {
   const user = useAuthStore((state) => state.user);
   const loading = useAuthStore((state) => state.loading);
+  const [isAffiliate, setIsAffiliate] = useState(false);
+
+  useEffect(() => {
+    if (!user) {
+      setIsAffiliate(false);
+      return;
+    }
+    let cancelled = false;
+    fetcher<MyAffiliateDashboardResponse>('/affiliates/me')
+      .then((res) => {
+        if (cancelled) {
+          return;
+        }
+        setIsAffiliate(Boolean(res?.enrolled && res.profile?.status === 'APPROVED'));
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setIsAffiliate(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   if (loading) {
     return (
@@ -46,7 +72,13 @@ export function ProfileHero() {
       <div className="border-border bg-background rounded-border flex flex-col justify-between gap-6 border p-5 sm:flex-row sm:items-center sm:p-8">
         {/* Real User Identity */}
         <div className="flex min-w-0 items-center gap-4 sm:gap-5">
-          <div className="bg-foreground text-background rounded-border flex h-16 w-16 shrink-0 items-center justify-center text-xl font-black tracking-tight uppercase sm:h-20 sm:w-20 sm:text-2xl">
+          <div
+            className={`rounded-border flex h-16 w-16 shrink-0 items-center justify-center text-xl font-black tracking-tight uppercase sm:h-20 sm:w-20 sm:text-2xl ${
+              isAffiliate
+                ? 'border border-amber-200/80 bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 text-black shadow-[0_0_20px_rgba(245,158,11,0.35)]'
+                : 'bg-foreground text-background'
+            }`}
+          >
             {initials}
           </div>
 
@@ -56,9 +88,16 @@ export function ProfileHero() {
                 {displayName}
               </h1>
               {isVerified && (
-                <span className="inline-flex shrink-0 items-center gap-1 border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
-                  <ShieldCheckIcon size={12} />
-                  Verified
+                <span
+                  title={isAffiliate ? 'Verified Partner' : 'Verified Member'}
+                  aria-label={isAffiliate ? 'Verified Partner' : 'Verified Member'}
+                  className={`inline-flex shrink-0 items-center justify-center ${
+                    isAffiliate
+                      ? 'text-amber-400 drop-shadow-[0_0_6px_rgba(245,158,11,0.5)]'
+                      : 'text-emerald-500'
+                  }`}
+                >
+                  <ShieldCheckIcon size={18} />
                 </span>
               )}
             </div>
