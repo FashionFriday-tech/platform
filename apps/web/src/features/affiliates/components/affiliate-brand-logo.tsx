@@ -85,7 +85,7 @@ export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
             <img
               src={partner.logoImageUrl}
               alt={partner.displayName}
-              className="h-7 max-w-[140px] object-contain invert-0 dark:invert"
+              className="h-7 max-w-[140px] object-contain dark:invert dark:hue-rotate-180"
             />
           ) : (
             <span className={className}>{partner.logoText || partner.displayName}</span>
