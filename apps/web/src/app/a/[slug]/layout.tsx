@@ -2,10 +2,6 @@ import type { Metadata } from 'next';
 
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
-// Demo stock image (1200x630 OG ratio) — replace with your own banner URL later
-const PARTNER_OG_IMAGE =
-  'https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&h=630&q=80';
-
 const DEFAULT_PARTNER_TITLE = 'FF Partners × Fashion Friday — Shop Curated Drops';
 const DEFAULT_PARTNER_DESCRIPTION =
   'Shop curated streetwear, trending sneakers, oversized fits & statement watches through an official Fashion Friday Partner store. Express pan-India delivery & quality-checked drops.';
@@ -49,6 +45,7 @@ export async function generateMetadata({
     ? `Shop curated streetwear, sneakers, watches & oversized fits with ${partnerName} on Fashion Friday. Express pan-India delivery & quality-checked drops.`
     : DEFAULT_PARTNER_DESCRIPTION;
   const canonicalUrl = `${SITE_URL}/a/${encodeURIComponent(slug)}`;
+  const ogImageUrl = `${canonicalUrl}/opengraph-image`;
 
   return {
     title: {
@@ -67,7 +64,7 @@ export async function generateMetadata({
       description,
       images: [
         {
-          url: PARTNER_OG_IMAGE,
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: title,
@@ -78,7 +75,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [PARTNER_OG_IMAGE],
+      images: [ogImageUrl],
     },
   };
 }
