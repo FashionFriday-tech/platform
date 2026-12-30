@@ -7,26 +7,24 @@ import { ChevronLeftIcon, ChevronRightIcon, ImageIcon, PauseIcon, PlayIcon } fro
 import { AnimatePresence, motion } from 'motion/react';
 
 export default function MediaStage({ images, videoUrl }: { images: string[]; videoUrl?: string }) {
+  const cleanVideoId = videoUrl?.trim() ?? '';
+  const hasVideo = Boolean(
+    cleanVideoId !== '' && cleanVideoId !== 'null' && cleanVideoId !== 'undefined',
+  );
+
   const [index, setIndex] = useState(0);
-  const [activeMode, setActiveMode] = useState<'image' | 'video'>('image');
+  const [activeMode, setActiveMode] = useState<'image' | 'video'>(hasVideo ? 'video' : 'image');
   const [isZoomed, setIsZoomed] = useState(false);
 
   const firstImage = images[0];
   useEffect(() => {
     setIndex(0);
     setIsZoomed(false);
-    setActiveMode('image');
-  }, [firstImage]);
+    setActiveMode(hasVideo ? 'video' : 'image');
+  }, [firstImage, hasVideo]);
 
   const safeIndex = images.length > 0 ? Math.min(Math.max(0, index), images.length - 1) : 0;
   const currentImage = images[safeIndex] || '/images/placeholder.png';
-
-  const hasVideo = Boolean(
-    videoUrl &&
-    videoUrl.trim() !== '' &&
-    videoUrl.trim() !== 'null' &&
-    videoUrl.trim() !== 'undefined',
-  );
 
   const lastTap = useRef<number>(0);
   const ZOOM_LEVEL = 2.7;
@@ -220,7 +218,7 @@ export default function MediaStage({ images, videoUrl }: { images: string[]; vid
                 <iframe
                   width={353}
                   height={628}
-                  src={`https://www.youtube.com/embed/${videoUrl ?? ''}`}
+                  src={`https://www.youtube.com/embed/${encodeURIComponent(cleanVideoId)}?autoplay=1&mute=1&playsinline=1&rel=0`}
                   title="Sneaker"
                   style={{ border: 0 }}
                   allow="autoplay; encrypted-media; picture-in-picture"
