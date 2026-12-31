@@ -43,7 +43,8 @@ export default function PartnerProgramBanner() {
 
           <p className="text-foreground/70 text-xs leading-relaxed md:text-sm">
             Launch your co-branded Fashion Friday store with your logo in the header. Share one
-            link and earn real cash straight to your UPI — no caps on total monthly payouts.
+            link and earn <span className="text-foreground font-bold">up to 40% margin share</span>{' '}
+            straight to your UPI — no caps on total monthly payouts.
           </p>
 
           <div className="flex flex-wrap items-center gap-2 pt-1">

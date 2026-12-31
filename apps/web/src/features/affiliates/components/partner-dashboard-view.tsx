@@ -280,11 +280,9 @@ export function PartnerDashboardView({
                 </div>
 
                 <div className="flex items-center justify-between gap-1 font-mono text-[10px] font-bold tracking-[0.12em] whitespace-nowrap text-[#f7e2a8] uppercase drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)] sm:text-sm sm:tracking-[0.2em]">
-                  <span>{profile.commissionRate}%</span>
+                  <span>UP TO 40%</span>
                   <span>•</span>
-                  <span>UPTO ₹{profile.maxCommissionPerOrder}</span>
-                  <span>•</span>
-                  <span>PER ORDER</span>
+                  <span>MARGIN SHARE</span>
                 </div>
               </div>
 

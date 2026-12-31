@@ -41,8 +41,8 @@ const DUMMY_PARTNERS = [
 ];
 
 export function PartnerMarketingView({
-  defaultRate,
-  defaultMaxCommission,
+  defaultRate: _defaultRate,
+  defaultMaxCommission: _defaultMaxCommission,
   returnWindowDays,
   minPayoutAmount,
   onJoinClick,
@@ -66,7 +66,7 @@ export function PartnerMarketingView({
       step: '03',
       title: 'Withdraw Cash to UPI',
       desc: `Every delivered order unlocks after ${returnWindowDays} days. Request payouts directly to your UPI starting from ₹${minPayoutAmount} with zero fees.`,
-      badge: `${defaultRate}% • Max ₹${defaultMaxCommission}`,
+      badge: 'Up to 40% Margin Share',
       icon: <WalletIcon size={18} />,
     },
   ];
@@ -123,7 +123,7 @@ export function PartnerMarketingView({
     },
     {
       title: 'Commission Structure',
-      body: `The default commission is ${defaultRate}% of the order subtotal (excluding shipping), capped at ₹${defaultMaxCommission} per order. High-performing partners may receive custom higher rates.`,
+      body: 'Partners earn up to 40% share of product margin on qualifying orders (excluding shipping). Exact payout is calculated automatically by Fashion Friday, and high-performing partners may unlock custom higher tiers.',
     },
     {
       title: 'Whole-Cart Attribution & No Stacking',
@@ -172,8 +172,8 @@ export function PartnerMarketingView({
                 <span className="font-bold text-[#f5d68a]">
                   make unlimited money without any stress
                 </span>{' '}
-                — earn <span className="font-bold text-[#f5d68a]">{defaultRate}% cash</span> (up to{' '}
-                <span className="font-bold text-[#f5d68a]">₹{defaultMaxCommission}</span> per order)
+                — earn <span className="font-bold text-[#f5d68a]">up to 40% margin share</span>{' '}
+                in real cash
                 on the entire cart.
               </p>
             </div>
@@ -193,7 +193,7 @@ export function PartnerMarketingView({
                 Default Commission
               </p>
               <h3 className="text-lg font-black tracking-tighter italic">
-                {defaultRate}% (Max ₹{defaultMaxCommission})
+                Up to 40% Margin Share
               </h3>
             </div>
           </div>
@@ -435,7 +435,7 @@ export function PartnerMarketingView({
               Fashion Friday Partners
             </p>
             <p className="text-xs font-bold opacity-80">
-              Free to join • Earn {defaultRate}% up to ₹{defaultMaxCommission}/order
+              Free to join • Earn up to 40% margin share
             </p>
           </div>
           <button
