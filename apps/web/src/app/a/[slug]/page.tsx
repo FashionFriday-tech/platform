@@ -45,6 +45,23 @@ function AffiliateRedirectInner() {
         if (res.valid && res.partner) {
           saveActiveAffiliate(res.partner);
           clearPromo();
+
+          // Lightweight daily-deduped visit tracking (non-blocking, batched on server)
+          try {
+            const today = new Date().toISOString().slice(0, 10);
+            const seenKey = `ff_aff_seen_${res.partner.slug}_${today}`;
+            const isUnique = !window.localStorage.getItem(seenKey);
+            if (isUnique) {
+              window.localStorage.setItem(seenKey, '1');
+            }
+            void fetcher('/affiliates/track-visit', {
+              method: 'POST',
+              body: JSON.stringify({ slug: res.partner.slug, isUnique }),
+            }).catch(() => undefined);
+          } catch {
+            // Never block redirect if storage/tracking fails
+          }
+
           setPartnerName(res.partner.displayName);
           setStatus('valid');
           router.replace(safeTarget);

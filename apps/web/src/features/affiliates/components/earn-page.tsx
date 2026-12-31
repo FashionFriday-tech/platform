@@ -102,6 +102,7 @@ export function EarnPage() {
     return (
       <PartnerDashboardView
         profile={data.profile}
+        analytics={data.analytics}
         commissions={data.commissions}
         payouts={data.payouts}
         minPayoutAmount={config.minPayoutAmount}

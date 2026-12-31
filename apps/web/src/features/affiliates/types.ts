@@ -24,6 +24,27 @@ export interface AffiliateProfileData {
   createdAt: string;
 }
 
+export interface AffiliateOrderProduct {
+  id: string;
+  name: string;
+  image: string;
+  quantity: number;
+}
+
+export interface AffiliateDailyTrendPoint {
+  date: string;
+  visitors: number;
+  clicks: number;
+  orders: number;
+  earnings: number;
+}
+
+export interface AffiliateAnalyticsSummary {
+  totalVisitors: number;
+  totalClicks: number;
+  trends: AffiliateDailyTrendPoint[];
+}
+
 export interface AffiliateCommissionItem {
   id: string;
   orderId: string;
@@ -37,6 +58,7 @@ export interface AffiliateCommissionItem {
   releaseAfter: string | null;
   releasedAt: string | null;
   createdAt: string;
+  items?: AffiliateOrderProduct[];
 }
 
 export interface AffiliatePayoutItem {
@@ -59,6 +81,7 @@ export interface MyAffiliateDashboardResponse {
     minPayoutAmount: number;
   };
   profile: AffiliateProfileData | null;
+  analytics?: AffiliateAnalyticsSummary;
   commissions: AffiliateCommissionItem[];
   payouts: AffiliatePayoutItem[];
 }

@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import { fetcher } from '@/lib/api-client';
 
 import {
+  type AffiliateAnalyticsSummary,
   type AffiliateCommissionItem,
   type AffiliateCommissionStatus,
   type AffiliatePayoutItem,
@@ -24,9 +25,11 @@ import {
 import { PartnerBadgeIcon } from './affiliate-brand-logo';
 import { DemoHeaderPreview } from './demo-header-preview';
 import { PartnerEditProfileModal } from './partner-edit-profile-modal';
+import { PartnerTrendsChart } from './partner-trends-chart';
 
 interface PartnerDashboardViewProps {
   profile: AffiliateProfileData;
+  analytics?: AffiliateAnalyticsSummary;
   commissions: AffiliateCommissionItem[];
   payouts: AffiliatePayoutItem[];
   minPayoutAmount: number;
@@ -105,6 +108,7 @@ function ContactlessSvg() {
 
 export function PartnerDashboardView({
   profile,
+  analytics,
   commissions,
   payouts,
   minPayoutAmount,
@@ -191,10 +195,10 @@ export function PartnerDashboardView({
   }[profile.status];
 
   return (
-    <div className="bg-background text-foreground min-h-screen px-4 pt-6 pb-28 transition-colors duration-500 md:px-8 md:pt-24 lg:pb-20">
-      <main className="mx-auto max-w-5xl space-y-6">
+    <div className="bg-background text-foreground min-h-screen overflow-x-clip px-3 pt-4 pb-28 transition-colors duration-500 sm:px-6 md:px-8 md:pt-24 lg:pb-20">
+      <main className="mx-auto max-w-5xl space-y-4 sm:space-y-6">
         {/* Hero Card — Latest Luxury Black + Brushed Gold Editorial Style */}
-        <section className="ff-gold-bg-gloss rounded-border relative space-y-6 border p-6 text-white shadow-2xl md:p-8">
+        <section className="ff-gold-bg-gloss rounded-border relative space-y-4 border p-4 text-white shadow-2xl sm:space-y-6 sm:p-6 md:p-8">
           <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#d4a238]/12 blur-3xl" />
 
           <div className="relative z-10 space-y-5">
@@ -252,7 +256,7 @@ export function PartnerDashboardView({
             />
 
             {/* Personalized Luxury Matte-Black & Gold Metal Partner Card */}
-            <div className="ff-gold-bg-gloss relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#d4a238]/55 p-5 text-white shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65),0_0_40px_-12px_rgba(212,162,56,0.35)] sm:p-6">
+            <div className="ff-gold-bg-gloss relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] flex-col justify-between overflow-hidden rounded-[18px] border border-[#d4a238]/55 p-4 text-white shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65),0_0_40px_-12px_rgba(212,162,56,0.35)] sm:rounded-[20px] sm:p-6">
               <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[#d4a238]/20 blur-3xl" />
               <div className="pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[#f5d68a]/10 blur-3xl" />
               <div
@@ -263,30 +267,30 @@ export function PartnerDashboardView({
                 }}
               />
 
-              <div className="relative z-10 flex items-start justify-between">
-                <div>
-                  <p className="ff-gold-text-gloss text-sm font-black tracking-[0.22em] uppercase italic sm:text-base">
+              <div className="relative z-10 flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="ff-gold-text-gloss text-xs font-black tracking-[0.2em] uppercase italic sm:text-base sm:tracking-[0.22em]">
                     Fashion Friday
                   </p>
-                  <p className="text-[8px] font-bold tracking-[0.32em] text-white/50 uppercase">
+                  <p className="text-[7px] font-bold tracking-[0.28em] text-white/50 uppercase sm:text-[8px] sm:tracking-[0.32em]">
                     Partners Metal Card
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 rounded-full border border-[#d4a238]/40 bg-black/40 px-2.5 py-1">
-                  <PartnerBadgeIcon className="h-3.5 w-3.5 text-[#f5d68a]" />
-                  <span className="text-[8px] font-black tracking-[0.2em] text-[#f5d68a] uppercase">
+                <div className="flex shrink-0 items-center gap-1 rounded-full border border-[#d4a238]/40 bg-black/40 px-2 py-0.5 sm:gap-1.5 sm:px-2.5 sm:py-1">
+                  <PartnerBadgeIcon className="h-3 w-3 text-[#f5d68a] sm:h-3.5 sm:w-3.5" />
+                  <span className="text-[7px] font-black tracking-[0.16em] text-[#f5d68a] uppercase sm:text-[8px] sm:tracking-[0.2em]">
                     {profile.status}
                   </span>
                 </div>
               </div>
 
-              <div className="relative z-10 space-y-3 sm:space-y-4">
-                <div className="flex items-center gap-3">
+              <div className="relative z-10 space-y-2 sm:space-y-4">
+                <div className="flex items-center gap-2.5 sm:gap-3">
                   <CardChipSvg />
                   <ContactlessSvg />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold tracking-[0.2em] text-[#f7e2a8] uppercase drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)] sm:text-sm">
+                <div className="flex items-center justify-between gap-1 font-mono text-[10px] font-bold tracking-[0.12em] whitespace-nowrap text-[#f7e2a8] uppercase drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)] sm:text-sm sm:tracking-[0.2em]">
                   <span>{profile.commissionRate}%</span>
                   <span>•</span>
                   <span>UPTO ₹{profile.maxCommissionPerOrder}</span>
@@ -295,43 +299,43 @@ export function PartnerDashboardView({
                 </div>
               </div>
 
-              <div className="relative z-10 flex items-end justify-between gap-4">
-                <div className="flex items-center gap-5">
-                  <div>
-                    <p className="text-[7px] font-bold tracking-[0.25em] text-white/40 uppercase">
+              <div className="relative z-10 flex items-end justify-between gap-2 sm:gap-4">
+                <div className="flex min-w-0 items-center gap-3 sm:gap-5">
+                  <div className="min-w-0">
+                    <p className="text-[6px] font-bold tracking-[0.22em] text-white/40 uppercase sm:text-[7px] sm:tracking-[0.25em]">
                       Card Holder
                     </p>
-                    <p className="ff-gold-text-gloss max-w-[180px] truncate text-[11px] font-black tracking-[0.16em] uppercase sm:text-xs">
+                    <p className="ff-gold-text-gloss max-w-[120px] truncate text-[10px] font-black tracking-[0.12em] uppercase sm:max-w-[180px] sm:text-xs sm:tracking-[0.16em]">
                       {profile.displayName}
                     </p>
                   </div>
-                  <div>
-                    <p className="text-[7px] font-bold tracking-[0.25em] text-white/40 uppercase">
+                  <div className="shrink-0">
+                    <p className="text-[6px] font-bold tracking-[0.22em] text-white/40 uppercase sm:text-[7px] sm:tracking-[0.25em]">
                       Payout Min
                     </p>
-                    <p className="font-mono text-[11px] font-bold tracking-wider text-white/90 sm:text-xs">
+                    <p className="font-mono text-[10px] font-bold tracking-wider whitespace-nowrap text-white/90 sm:text-xs">
                       ₹{minPayoutAmount} / UPI
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center -space-x-2.5 opacity-90" aria-hidden="true">
-                  <span className="h-6 w-6 rounded-full bg-[#c9972c]/90 sm:h-7 sm:w-7" />
-                  <span className="h-6 w-6 rounded-full border border-[#f5d68a]/40 bg-[#f5d68a]/75 backdrop-blur-xs sm:h-7 sm:w-7" />
+                <div className="flex shrink-0 items-center -space-x-2 opacity-90 sm:-space-x-2.5" aria-hidden="true">
+                  <span className="h-5 w-5 rounded-full bg-[#c9972c]/90 sm:h-7 sm:w-7" />
+                  <span className="h-5 w-5 rounded-full border border-[#f5d68a]/40 bg-[#f5d68a]/75 backdrop-blur-xs sm:h-7 sm:w-7" />
                 </div>
               </div>
             </div>
 
-            {/* Affiliate Store Link + Copy right at the top (always visible) */}
-            <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row">
-              <div className="rounded-border flex flex-1 items-center gap-3 border border-white/15 bg-black/50 px-4 py-3">
-                <span className="truncate font-mono text-[11px] font-bold tracking-wide text-white/90">
+            {/* Affiliate Store Link + Copy right at the top (always visible, mobile-safe truncation) */}
+            <div className="flex flex-col items-stretch gap-2.5 pt-1 sm:flex-row sm:gap-3">
+              <div className="rounded-border flex min-w-0 flex-1 items-center gap-2 border border-white/15 bg-black/50 px-3.5 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
+                <span className="min-w-0 flex-1 truncate font-mono text-[11px] font-bold tracking-wide text-white/90">
                   {shareUrl}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="ml-auto flex shrink-0 items-center gap-1 text-white/60 transition hover:text-white"
+                  className="ml-1 flex shrink-0 items-center gap-1 rounded-sm bg-white/10 px-2.5 py-1.5 text-white/85 transition hover:bg-white/20 hover:text-white active:scale-95"
                 >
                   {copied ? (
                     <>
@@ -382,50 +386,69 @@ export function PartnerDashboardView({
           </div>
         </section>
 
-        {/* Metrics — Clean Monochrome Branded Grid */}
-        <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="bg-background border-border rounded-border flex items-center gap-4 border p-5">
-            <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-11 w-11 shrink-0 items-center justify-center border">
-              <WalletIcon size={19} />
+        {/* Metrics — Clean Monochrome Branded Grid (mobile 2x2 stacked, desktop 4-col) */}
+        <section className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+          <div className="bg-background border-border rounded-border flex flex-col items-start gap-2.5 border p-3.5 sm:flex-row sm:items-center sm:gap-3 sm:p-5">
+            <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-9 w-9 shrink-0 items-center justify-center border sm:h-10 sm:w-10">
+              <SparklesIcon size={17} className="text-[#d4a238]" />
             </div>
-            <div>
-              <p className="text-[8px] font-black tracking-[0.22em] uppercase opacity-45">
-                Available to Withdraw
+            <div className="min-w-0">
+              <p className="text-[8px] font-black tracking-[0.2em] uppercase opacity-45">
+                Visitors
               </p>
-              <h3 className="text-xl font-black tracking-tighter italic">
+              <h3 className="text-lg font-black tracking-tighter tabular-nums italic sm:text-xl">
+                {(analytics?.totalVisitors ?? 0).toLocaleString('en-IN')}
+              </h3>
+            </div>
+          </div>
+
+          <div className="bg-background border-border rounded-border flex flex-col items-start gap-2.5 border p-3.5 sm:flex-row sm:items-center sm:gap-3 sm:p-5">
+            <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-9 w-9 shrink-0 items-center justify-center border sm:h-10 sm:w-10">
+              <WalletIcon size={17} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[8px] font-black tracking-[0.2em] uppercase opacity-45">
+                Available
+              </p>
+              <h3 className="text-lg font-black tracking-tighter tabular-nums italic sm:text-xl">
                 ₹{profile.availableBalance.toLocaleString('en-IN')}
               </h3>
             </div>
           </div>
 
-          <div className="bg-background border-border rounded-border flex items-center gap-4 border p-5">
-            <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-11 w-11 shrink-0 items-center justify-center border">
-              <ShieldCheckIcon size={19} />
+          <div className="bg-background border-border rounded-border flex flex-col items-start gap-2.5 border p-3.5 sm:flex-row sm:items-center sm:gap-3 sm:p-5">
+            <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-9 w-9 shrink-0 items-center justify-center border sm:h-10 sm:w-10">
+              <ShieldCheckIcon size={17} />
             </div>
-            <div>
-              <p className="text-[8px] font-black tracking-[0.22em] uppercase opacity-45">
-                Pending ({returnWindowDays}d Hold)
+            <div className="min-w-0">
+              <p className="text-[8px] font-black tracking-[0.2em] uppercase opacity-45">
+                Pending ({returnWindowDays}d)
               </p>
-              <h3 className="text-xl font-black tracking-tighter italic opacity-80">
+              <h3 className="text-lg font-black tracking-tighter tabular-nums italic opacity-80 sm:text-xl">
                 ₹{profile.pendingBalance.toLocaleString('en-IN')}
               </h3>
             </div>
           </div>
 
-          <div className="bg-background border-border rounded-border flex items-center gap-4 border p-5">
-            <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-11 w-11 shrink-0 items-center justify-center border">
-              <CheckIcon size={19} />
+          <div className="bg-background border-border rounded-border flex flex-col items-start gap-2.5 border p-3.5 sm:flex-row sm:items-center sm:gap-3 sm:p-5">
+            <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-9 w-9 shrink-0 items-center justify-center border sm:h-10 sm:w-10">
+              <CheckIcon size={17} />
             </div>
-            <div>
-              <p className="text-[8px] font-black tracking-[0.22em] uppercase opacity-45">
-                Total Paid Out
+            <div className="min-w-0">
+              <p className="text-[8px] font-black tracking-[0.2em] uppercase opacity-45">
+                Paid Out
               </p>
-              <h3 className="text-xl font-black tracking-tighter italic">
+              <h3 className="text-lg font-black tracking-tighter tabular-nums italic sm:text-xl">
                 ₹{profile.totalPaidOut.toLocaleString('en-IN')}
               </h3>
             </div>
           </div>
         </section>
+
+        {/* Visitors & Orders Trends Graph + Separate Daily Earnings Table */}
+        {analytics?.trends && analytics.trends.length > 0 && (
+          <PartnerTrendsChart trends={analytics.trends} />
+        )}
 
         {/* Payout Request Card */}
         {profile.status === 'APPROVED' && (
@@ -479,11 +502,11 @@ export function PartnerDashboardView({
 
         {/* Orders / Commissions Section */}
         <section className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center sm:justify-between">
             <h3 className="text-[9px] font-black tracking-[0.28em] uppercase opacity-55">
               Partner Orders ({commissions.length})
             </h3>
-            <div className="bg-background-muted/40 border-border rounded-border flex items-center gap-1 border p-1">
+            <div className="bg-background-muted/40 border-border rounded-border flex max-w-full items-center gap-1 overflow-x-auto border p-1">
               {(['ALL', 'PENDING', 'RELEASED', 'CANCELLED'] as const).map((s) => (
                 <button
                   key={s}
@@ -491,7 +514,7 @@ export function PartnerDashboardView({
                   onClick={() => {
                     setFilter(s);
                   }}
-                  className={`rounded-border px-3 py-1.5 text-[8px] font-black tracking-widest uppercase transition-all ${
+                  className={`rounded-border shrink-0 px-3 py-1.5 text-[8px] font-black tracking-widest whitespace-nowrap uppercase transition-all ${
                     filter === s ? 'bg-foreground text-background shadow-xs' : 'opacity-45'
                   }`}
                 >
@@ -547,7 +570,33 @@ export function PartnerDashboardView({
                         <h4 className="truncate text-sm font-black tracking-tight uppercase italic">
                           {item.buyerName}
                         </h4>
-                        <div className="mt-2 flex items-end justify-between border-t border-dashed border-current/10 pt-2">
+
+                        {/* Products bought: thumbnail + name */}
+                        {item.items && item.items.length > 0 && (
+                          <div className="mt-2.5 space-y-1.5">
+                            {item.items.slice(0, 2).map((prod) => (
+                              <div key={prod.id} className="flex items-center gap-2.5">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={prod.image}
+                                  alt={prod.name}
+                                  className="border-border rounded-border h-9 w-9 shrink-0 border object-cover"
+                                />
+                                <p className="line-clamp-1 text-[11px] font-semibold opacity-80">
+                                  {prod.name}
+                                </p>
+                              </div>
+                            ))}
+                            {item.items.length > 2 && (
+                              <p className="text-[9px] font-bold uppercase opacity-40">
+                                +{item.items.length - 2} more item
+                                {item.items.length - 2 > 1 ? 's' : ''}
+                              </p>
+                            )}
+                          </div>
+                        )}
+
+                        <div className="mt-3 flex items-end justify-between border-t border-dashed border-current/10 pt-2">
                           <span className="text-[10px] font-semibold uppercase opacity-45">
                             Order ₹{item.orderAmount.toLocaleString('en-IN')}
                           </span>
