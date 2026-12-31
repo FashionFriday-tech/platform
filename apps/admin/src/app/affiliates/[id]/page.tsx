@@ -269,6 +269,13 @@ export default function AdminAffiliateDetailPage() {
       subLabel: 'DISBURSED',
       dotColor: 'bg-sky-400',
     },
+    {
+      name: 'Visitors',
+      value: (detail.analytics?.totalVisitors ?? 0).toLocaleString('en-IN'),
+      icon: CheckCircleIcon,
+      subLabel: 'UNIQUE',
+      dotColor: 'bg-emerald-400',
+    },
   ];
 
   return (
@@ -593,6 +600,7 @@ export default function AdminAffiliateDetailPage() {
             <tr>
               <th className="px-4 py-3.5">Order #</th>
               <th className="px-4 py-3.5">Buyer</th>
+              <th className="px-4 py-3.5">Products</th>
               <th className="px-4 py-3.5">Order Amount</th>
               <th className="px-4 py-3.5">Commission</th>
               <th className="px-4 py-3.5">Order Status</th>
@@ -604,7 +612,7 @@ export default function AdminAffiliateDetailPage() {
             {detail.commissions.length === 0 ? (
               <tr>
                 <td
-                  colSpan={7}
+                  colSpan={8}
                   className="px-4 py-10 text-center text-xs text-black/50 dark:text-white/50"
                 >
                   No orders attributed to this partner yet.
@@ -621,6 +629,28 @@ export default function AdminAffiliateDetailPage() {
                   </td>
                   <td className="px-4 py-3.5 text-xs text-black dark:text-white">
                     {c.buyerNameSnapshot}
+                  </td>
+                  <td className="px-4 py-3.5">
+                    <div className="space-y-1">
+                      {c.order.items?.slice(0, 2).map((prod) => (
+                        <div key={prod.id} className="flex items-center gap-2">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={prod.image}
+                            alt={prod.name}
+                            className="h-7 w-7 shrink-0 rounded object-cover"
+                          />
+                          <span className="line-clamp-1 max-w-[160px] text-[11px] text-black/80 dark:text-white/80">
+                            {prod.name}
+                          </span>
+                        </div>
+                      ))}
+                      {c.order.items && c.order.items.length > 2 && (
+                        <span className="text-[10px] text-black/45 dark:text-white/45">
+                          +{c.order.items.length - 2} more
+                        </span>
+                      )}
+                    </div>
                   </td>
                   <td className="px-4 py-3.5 text-xs font-semibold text-black dark:text-white">
                     ₹{c.orderAmount.toLocaleString('en-IN')}

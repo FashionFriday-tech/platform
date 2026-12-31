@@ -66,6 +66,7 @@ export interface AdminAffiliateCommission {
     paymentStatus: string;
     finalAmount: number;
     createdAt: string;
+    items?: { id: string; name: string; image: string; quantity: number }[];
   };
 }
 
@@ -88,6 +89,7 @@ export interface AdminAffiliatePayout {
 }
 
 export interface AdminAffiliateDetail extends AdminAffiliateRow {
+  analytics?: { totalVisitors: number; totalClicks: number };
   commissions: AdminAffiliateCommission[];
   payoutRequests: AdminAffiliatePayout[];
 }
