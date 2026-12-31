@@ -139,11 +139,11 @@ export function PartnerEditProfileModal({
         });
       }
 
-      toast.success('Partner profile updated!');
+      toast.success('Store updated!');
       await onSaved();
       onClose();
     } catch (err: any) {
-      toast.error(err?.message || 'Failed to update profile.');
+      toast.error(err?.message || 'Failed to update store.');
     } finally {
       setSaving(false);
     }
@@ -155,10 +155,10 @@ export function PartnerEditProfileModal({
         <div className="border-border flex shrink-0 items-center justify-between border-b px-6 py-4">
           <div>
             <p className="text-[9px] font-black tracking-[0.25em] uppercase opacity-50">
-              FF Partners
+              Fashion Friday Partner Store
             </p>
             <h2 className="text-lg font-black tracking-tight uppercase italic">
-              Edit Partner Profile
+              Edit Store
             </h2>
           </div>
           <button
@@ -175,7 +175,7 @@ export function PartnerEditProfileModal({
           <form id="ff-partner-edit-form" onSubmit={(e) => void handleSave(e)} className="space-y-4">
             <div className="space-y-1.5">
               <label className="text-[10px] font-black tracking-widest uppercase opacity-60">
-                Partner / Brand Name *
+                Store Name *
               </label>
               <input
                 type="text"
@@ -329,7 +329,7 @@ export function PartnerEditProfileModal({
             className="bg-foreground text-background rounded-border h-12 w-full -skew-x-[12deg] text-[11px] font-black tracking-[0.2em] uppercase transition-opacity disabled:opacity-50"
           >
             <span className="inline-block skew-x-[12deg]">
-              {saving ? 'Saving Changes...' : 'Save Changes'}
+              {saving ? 'Saving Store...' : 'Save Store'}
             </span>
           </button>
         </div>

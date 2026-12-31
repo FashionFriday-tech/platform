@@ -225,28 +225,16 @@ export function PartnerDashboardView({
           <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#d4a238]/12 blur-3xl" />
 
           <div className="relative z-10 space-y-4">
-            {/* Compact top action row: Status (hidden when APPROVED) + Edit Profile */}
-            <div className="flex items-center justify-between gap-2">
-              {profile.status !== 'APPROVED' ? (
+            {/* Show status badge only when not approved */}
+            {profile.status !== 'APPROVED' && (
+              <div className="flex items-center justify-start">
                 <span
                   className={`inline-flex -skew-x-[12deg] items-center border px-3 py-1 text-[9px] font-black tracking-[0.22em] uppercase ${statusTone}`}
                 >
                   <span className="skew-x-[12deg]">{profile.status}</span>
                 </span>
-              ) : (
-                <span />
-              )}
-
-              <button
-                type="button"
-                onClick={() => {
-                  setShowEditProfile(true);
-                }}
-                className="rounded-border inline-flex -skew-x-[12deg] items-center border border-white/20 bg-white/10 px-3.5 py-1.5 text-[9px] font-black tracking-[0.2em] text-white uppercase transition hover:bg-white/20 active:scale-95"
-              >
-                <span className="skew-x-[12deg]">Edit Profile</span>
-              </button>
-            </div>
+              </div>
+            )}
 
             {/* Personalized Luxury Matte-Black & Gold Metal Partner Card */}
             <div className="ff-gold-bg-gloss relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] flex-col justify-between overflow-hidden rounded-[18px] border border-[#d4a238]/55 p-4 text-white shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65),0_0_40px_-12px_rgba(212,162,56,0.35)] sm:rounded-[20px] sm:p-6">
@@ -310,22 +298,15 @@ export function PartnerDashboardView({
                   </div>
                 </div>
 
-                {/* Real Fashion Friday FF logo rendered in metallic brushed gold */}
-                <span
-                  role="img"
-                  aria-label="Fashion Friday"
-                  className="block h-8 w-8 shrink-0 bg-gradient-to-br from-[#fff2c6] via-[#d4a238] to-[#8c6213] drop-shadow-[0_1px_6px_rgba(212,162,56,0.45)] sm:h-10 sm:w-10"
+                {/* Real Fashion Friday FF logo in metallic gold — bottom-right corner */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
+                  alt="Fashion Friday"
+                  className="h-8 w-auto shrink-0 object-contain drop-shadow-[0_1px_6px_rgba(212,162,56,0.45)] sm:h-10"
                   style={{
-                    WebkitMaskImage:
-                      "url('https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp')",
-                    maskImage:
-                      "url('https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp')",
-                    WebkitMaskSize: 'contain',
-                    maskSize: 'contain',
-                    WebkitMaskRepeat: 'no-repeat',
-                    maskRepeat: 'no-repeat',
-                    WebkitMaskPosition: 'center',
-                    maskPosition: 'center',
+                    filter:
+                      'brightness(0) saturate(100%) invert(82%) sepia(42%) saturate(680%) hue-rotate(3deg) brightness(98%) contrast(94%)',
                   }}
                 />
               </div>
@@ -648,6 +629,49 @@ export function PartnerDashboardView({
             </div>
           </section>
         )}
+        {/* Store Settings Card (moved cleanly to the bottom) */}
+        <section className="bg-background border-border rounded-border border p-4 sm:p-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-3.5">
+              <div className="border-border bg-background-muted/40 rounded-border flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border">
+                {profile.logoType === 'IMAGE' && profile.logoImageUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={profile.logoImageUrl}
+                    alt={profile.displayName}
+                    className="h-full w-full object-contain p-1"
+                  />
+                ) : (
+                  <span className="text-[10px] font-black uppercase">
+                    {(profile.logoText || profile.displayName).slice(0, 2)}
+                  </span>
+                )}
+              </div>
+              <div className="min-w-0">
+                <p className="text-[9px] font-black tracking-[0.24em] uppercase opacity-45">
+                  Your Store Settings
+                </p>
+                <p className="truncate text-sm font-black tracking-tight uppercase italic">
+                  {profile.displayName}
+                </p>
+                <p className="truncate font-mono text-[10px] opacity-50">
+                  /a/{profile.slug}
+                  {profile.upiId ? ` • ${profile.upiId}` : ''}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setShowEditProfile(true);
+              }}
+              className="border-border bg-foreground text-background rounded-border h-10 w-full -skew-x-[12deg] border px-6 text-[10px] font-black tracking-[0.2em] uppercase transition-opacity hover:opacity-90 active:scale-95 sm:w-auto"
+            >
+              <span className="inline-block skew-x-[12deg]">Edit Store</span>
+            </button>
+          </div>
+        </section>
       </main>
 
       <PartnerEditProfileModal
