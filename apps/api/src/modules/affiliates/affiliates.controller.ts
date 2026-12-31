@@ -39,6 +39,19 @@ export class AffiliatesController {
     return { valid: Boolean(partner), partner };
   }
 
+  @Post('track-visit')
+  async trackVisit(
+    @Request() req: { headers?: Record<string, string | string[] | undefined> },
+    @Body() body: { slug?: string; isUnique?: boolean },
+  ) {
+    if (!body?.slug) {
+      return { ok: false };
+    }
+    const rawUa = req.headers?.['user-agent'];
+    const ua = Array.isArray(rawUa) ? rawUa[0] : rawUa;
+    return this.affiliatesService.recordVisit(body.slug, Boolean(body.isUnique), ua);
+  }
+
   @Get('og-logo/:slug')
   async getOgLogo(@Param('slug') slug: string, @Res() res: Response) {
     const partner = await this.affiliatesService.resolveBySlug(slug);

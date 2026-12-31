@@ -12,6 +12,8 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  OnModuleDestroy,
+  OnModuleInit,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import crypto from 'node:crypto';
@@ -41,12 +43,155 @@ interface CacheEntry {
 }
 
 @Injectable()
-export class AffiliatesService {
+export class AffiliatesService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(AffiliatesService.name);
   readonly defaultRate: number;
   readonly defaultMaxCommission: number;
   readonly returnWindowDays: number;
   readonly minPayoutAmount: number;
+
+  // In-memory visit counter buffer (flushed once per minute so idle DB scales to zero)
+  private readonly visitBuffer = new Map<
+    string,
+    { affiliateId: string; date: string; clicks: number; uniqueVisitors: number }
+  >();
+  private flushTimer: NodeJS.Timeout | null = null;
+  private isFlushing = false;
+  private readonly BOT_UA_REGEX =
+    /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|twitterbot|telegrambot|discordbot|preview|lighthouse|headless/i;
+
+  onModuleInit() {
+    this.flushTimer = setInterval(() => {
+      void this.flushVisitBuffer();
+    }, 60_000);
+  }
+
+  async onModuleDestroy() {
+    if (this.flushTimer) {
+      clearInterval(this.flushTimer);
+      this.flushTimer = null;
+    }
+    await this.flushVisitBuffer();
+  }
+
+  private todayKey(): string {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  /**
+   * High-scale, non-blocking visit recorder.
+   * Buffers counters in memory and flushes to affiliate_daily_stats once per minute.
+   */
+  async recordVisit(rawSlug: string, isUnique: boolean, userAgent?: string) {
+    if (userAgent && this.BOT_UA_REGEX.test(userAgent)) {
+      return { ok: true, ignored: 'bot' };
+    }
+    const partner = await this.resolveBySlug(rawSlug);
+    if (!partner) {
+      return { ok: false };
+    }
+
+    const date = this.todayKey();
+    const key = `${partner.id}:${date}`;
+    const existing = this.visitBuffer.get(key);
+    if (existing) {
+      existing.clicks += 1;
+      if (isUnique) {
+        existing.uniqueVisitors += 1;
+      }
+    } else {
+      this.visitBuffer.set(key, {
+        affiliateId: partner.id,
+        date,
+        clicks: 1,
+        uniqueVisitors: isUnique ? 1 : 0,
+      });
+    }
+    return { ok: true };
+  }
+
+  async flushVisitBuffer(): Promise<number> {
+    if (this.isFlushing || this.visitBuffer.size === 0) {
+      return 0;
+    }
+    this.isFlushing = true;
+    const entries = Array.from(this.visitBuffer.entries());
+    this.visitBuffer.clear();
+
+    let flushed = 0;
+    for (const [key, item] of entries) {
+      try {
+        await this.prisma.db.affiliateDailyStat.upsert({
+          where: {
+            affiliateId_date: { affiliateId: item.affiliateId, date: item.date },
+          },
+          create: {
+            affiliateId: item.affiliateId,
+            date: item.date,
+            clicks: item.clicks,
+            uniqueVisitors: item.uniqueVisitors,
+          },
+          update: {
+            clicks: { increment: item.clicks },
+            uniqueVisitors: { increment: item.uniqueVisitors },
+          },
+        });
+        flushed++;
+      } catch (err) {
+        this.logger.warn(`Failed to flush visit stats for ${key}:`, err);
+        // Re-queue on transient error so counts are never silently dropped
+        const curr = this.visitBuffer.get(key);
+        if (curr) {
+          curr.clicks += item.clicks;
+          curr.uniqueVisitors += item.uniqueVisitors;
+        } else {
+          this.visitBuffer.set(key, item);
+        }
+      }
+    }
+    this.isFlushing = false;
+    return flushed;
+  }
+
+  private async buildDailyTrends(affiliateId: string, days = 30) {
+    const startDate = new Date();
+    startDate.setUTCDate(startDate.getUTCDate() - (days - 1));
+    const startKey = startDate.toISOString().slice(0, 10);
+
+    const rows = await this.prisma.db.affiliateDailyStat.findMany({
+      where: {
+        affiliateId,
+        date: { gte: startKey },
+      },
+      orderBy: { date: 'asc' },
+    });
+
+    const byDate = new Map(rows.map((r) => [r.date, r]));
+    const trends: {
+      date: string;
+      visitors: number;
+      clicks: number;
+      orders: number;
+      earnings: number;
+    }[] = [];
+
+    for (let i = 0; i < days; i++) {
+      const d = new Date(startDate);
+      d.setUTCDate(startDate.getUTCDate() + i);
+      const dateKey = d.toISOString().slice(0, 10);
+      const row = byDate.get(dateKey);
+      const buf = this.visitBuffer.get(`${affiliateId}:${dateKey}`);
+      trends.push({
+        date: dateKey,
+        visitors: (row?.uniqueVisitors ?? 0) + (buf?.uniqueVisitors ?? 0),
+        clicks: (row?.clicks ?? 0) + (buf?.clicks ?? 0),
+        orders: row?.orders ?? 0,
+        earnings: Number(row?.commissionAmount ?? 0),
+      });
+    }
+
+    return trends;
+  }
 
   // Reserved slugs to protect system routes & prevent brand impersonation
   private readonly RESERVED_SLUGS = new Set([
@@ -142,14 +287,7 @@ export class AffiliatesService {
 
   private formatBuyerName(fullName?: string | null): string {
     const trimmed = (fullName || '').trim();
-    if (!trimmed) {
-      return 'Customer';
-    }
-    const parts = trimmed.split(/\s+/);
-    if (parts.length === 1) {
-      return parts[0];
-    }
-    return `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.`;
+    return trimmed || 'Customer';
   }
 
   private serializeProfile(profile: any) {
@@ -367,7 +505,20 @@ export class AffiliatesService {
           releaseAfter: true,
           releasedAt: true,
           createdAt: true,
-          order: { select: { orderNumber: true, status: true } },
+          order: {
+            select: {
+              orderNumber: true,
+              status: true,
+              items: {
+                select: {
+                  id: true,
+                  name: true,
+                  image: true,
+                  quantity: true,
+                },
+              },
+            },
+          },
         },
       }),
       this.prisma.db.affiliatePayoutRequest.findMany({
@@ -376,6 +527,25 @@ export class AffiliatesService {
         take: 50,
       }),
     ]);
+
+    const [trends, totalAgg] = await Promise.all([
+      this.buildDailyTrends(profile.id, 30),
+      this.prisma.db.affiliateDailyStat.aggregate({
+        where: { affiliateId: profile.id },
+        _sum: { uniqueVisitors: true, clicks: true },
+      }),
+    ]);
+
+    let pendingVisitors = 0;
+    let pendingClicks = 0;
+    for (const item of this.visitBuffer.values()) {
+      if (item.affiliateId === profile.id) {
+        pendingVisitors += item.uniqueVisitors;
+        pendingClicks += item.clicks;
+      }
+    }
+    const totalVisitors = (totalAgg._sum.uniqueVisitors ?? 0) + pendingVisitors;
+    const totalClicks = (totalAgg._sum.clicks ?? 0) + pendingClicks;
 
     return {
       enrolled: true,
@@ -386,6 +556,11 @@ export class AffiliatesService {
         minPayoutAmount: this.minPayoutAmount,
       },
       profile: this.serializeProfile(profile),
+      analytics: {
+        totalVisitors,
+        totalClicks,
+        trends,
+      },
       commissions: commissions.map((c) => ({
         id: c.id,
         orderId: c.orderId,
@@ -399,6 +574,7 @@ export class AffiliatesService {
         releaseAfter: c.releaseAfter,
         releasedAt: c.releasedAt,
         createdAt: c.createdAt,
+        items: c.order.items,
       })),
       payouts: payouts.map((p) => ({
         ...p,
@@ -646,6 +822,24 @@ export class AffiliatesService {
         totalOrders: { increment: 1 },
       },
     });
+
+    // Update daily rollup counters (1 row per affiliate per day)
+    const today = this.todayKey();
+    await tx.affiliateDailyStat.upsert({
+      where: {
+        affiliateId_date: { affiliateId: affiliate.id, date: today },
+      },
+      create: {
+        affiliateId: affiliate.id,
+        date: today,
+        orders: 1,
+        commissionAmount,
+      },
+      update: {
+        orders: { increment: 1 },
+        commissionAmount: { increment: commissionAmount },
+      },
+    });
   }
 
   /**
@@ -867,6 +1061,14 @@ export class AffiliatesService {
                 paymentStatus: true,
                 finalAmount: true,
                 createdAt: true,
+                items: {
+                  select: {
+                    id: true,
+                    name: true,
+                    image: true,
+                    quantity: true,
+                  },
+                },
               },
             },
           },
@@ -882,9 +1084,18 @@ export class AffiliatesService {
       throw new NotFoundException('Affiliate not found.');
     }
 
+    const totalAgg = await this.prisma.db.affiliateDailyStat.aggregate({
+      where: { affiliateId: profile.id },
+      _sum: { uniqueVisitors: true, clicks: true },
+    });
+
     return {
       ...this.serializeProfile(profile),
       user: profile.user,
+      analytics: {
+        totalVisitors: totalAgg._sum.uniqueVisitors ?? 0,
+        totalClicks: totalAgg._sum.clicks ?? 0,
+      },
       commissions: profile.commissions.map((c) => ({
         ...c,
         orderAmount: Number(c.orderAmount),
