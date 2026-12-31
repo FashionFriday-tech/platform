@@ -1,24 +1,22 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 import {
   CheckIcon,
   CopyIcon,
+  PackageIcon,
   ShareIcon,
   ShieldCheckIcon,
   SparklesIcon,
   WalletIcon,
 } from '@ff/ui';
-import { AnimatePresence, motion } from 'motion/react';
 import { toast } from 'sonner';
-
-import { fetcher } from '@/lib/api-client';
 
 import {
   type AffiliateAnalyticsSummary,
   type AffiliateCommissionItem,
-  type AffiliateCommissionStatus,
   type AffiliatePayoutItem,
   type AffiliateProfileData,
 } from '../types';
@@ -109,18 +107,12 @@ function ContactlessSvg() {
 export function PartnerDashboardView({
   profile,
   analytics,
-  commissions,
-  payouts,
   minPayoutAmount,
   returnWindowDays,
   onRefresh,
 }: PartnerDashboardViewProps) {
   const [copied, setCopied] = useState(false);
-  const [filter, setFilter] = useState<'ALL' | AffiliateCommissionStatus>('ALL');
-  const [payoutAmount, setPayoutAmount] = useState('');
-  const [upiInput, setUpiInput] = useState(profile.upiId || '');
-  const [requesting, setRequesting] = useState(false);
-  const [showEditProfile, setShowEditProfile] = useState(false);
+  const [showEditStore, setShowEditStore] = useState(false);
 
   // Show the partner's own flipping store header in the real top Header bar
   // while on /account/earn (without setting any checkout/affiliate cookie).
@@ -153,7 +145,7 @@ export function PartnerDashboardView({
   const handleCopy = () => {
     void navigator.clipboard.writeText(shareUrl);
     setCopied(true);
-    toast.success('Partner link copied!');
+    toast.success('Store link copied!');
     setTimeout(() => {
       setCopied(false);
     }, 2000);
@@ -164,7 +156,7 @@ export function PartnerDashboardView({
       try {
         await navigator.share({
           title: `${profile.displayName} × Fashion Friday`,
-          text: `Shop my curated picks on Fashion Friday!`,
+          text: `Shop my store on Fashion Friday!`,
           url: shareUrl,
         });
         return;
@@ -174,41 +166,6 @@ export function PartnerDashboardView({
     }
     handleCopy();
   };
-
-  const handleRequestPayout = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const amt = Number(payoutAmount);
-    if (!Number.isFinite(amt) || amt < minPayoutAmount) {
-      toast.error(`Minimum payout is ₹${minPayoutAmount}.`);
-      return;
-    }
-    if (amt > profile.availableBalance) {
-      toast.error('Amount exceeds your available balance.');
-      return;
-    }
-    if (!upiInput.trim()) {
-      toast.error('Enter your UPI ID.');
-      return;
-    }
-
-    setRequesting(true);
-    try {
-      await fetcher('/affiliates/payouts', {
-        method: 'POST',
-        body: JSON.stringify({ amount: amt, upiId: upiInput.trim() }),
-      });
-      toast.success('Payout request submitted!');
-      setPayoutAmount('');
-      await onRefresh();
-    } catch (err: any) {
-      toast.error(err?.message || 'Failed to request payout.');
-    } finally {
-      setRequesting(false);
-    }
-  };
-
-  const filteredCommissions =
-    filter === 'ALL' ? commissions : commissions.filter((c) => c.status === filter);
 
   const statusTone = {
     PENDING: 'border-[#d4a238]/50 bg-[#d4a238]/10 text-[#f5d68a]',
@@ -220,8 +177,8 @@ export function PartnerDashboardView({
   return (
     <div className="bg-background text-foreground min-h-screen overflow-x-clip px-3 pt-4 pb-28 transition-colors duration-500 sm:px-6 md:px-8 md:pt-24 lg:pb-20">
       <main className="mx-auto max-w-5xl space-y-4 sm:space-y-6">
-        {/* Hero Card — Latest Luxury Black + Brushed Gold Editorial Style */}
-        <section className="ff-gold-bg-gloss rounded-border relative space-y-4 border p-4 text-white shadow-2xl sm:space-y-6 sm:p-6 md:p-8">
+        {/* Hero: Metal Partner Card + Share Link + Edit Store / Wallet / Sales row */}
+        <section className="ff-gold-bg-gloss rounded-border relative space-y-4 border p-4 text-white shadow-2xl sm:space-y-5 sm:p-6 md:p-8">
           <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#d4a238]/12 blur-3xl" />
 
           <div className="relative z-10 space-y-4">
@@ -298,21 +255,21 @@ export function PartnerDashboardView({
                   </div>
                 </div>
 
-                {/* Real Fashion Friday FF logo in metallic gold — bottom-right corner */}
+                {/* Real Fashion Friday FF logo in bright champagne gold — Mastercard corner */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
                   alt="Fashion Friday"
-                  className="h-8 w-auto shrink-0 object-contain drop-shadow-[0_1px_6px_rgba(212,162,56,0.45)] sm:h-10"
+                  className="mr-1 h-10 w-auto shrink-0 object-contain drop-shadow-[0_1px_8px_rgba(245,214,138,0.4)] sm:mr-2 sm:h-12"
                   style={{
                     filter:
-                      'brightness(0) saturate(100%) invert(82%) sepia(42%) saturate(680%) hue-rotate(3deg) brightness(98%) contrast(94%)',
+                      'brightness(0) saturate(100%) invert(89%) sepia(28%) saturate(500%) hue-rotate(6deg) brightness(106%) contrast(94%)',
                   }}
                 />
               </div>
             </div>
 
-            {/* Affiliate Store Link + Copy right at the top (always visible, mobile-safe truncation) */}
+            {/* Store Link + Copy + Share */}
             <div className="flex flex-col items-stretch gap-2.5 pt-1 sm:flex-row sm:gap-3">
               <div className="rounded-border flex min-w-0 flex-1 items-center gap-2 border border-white/15 bg-black/50 px-3.5 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
                 <span className="min-w-0 flex-1 truncate font-mono text-[11px] font-bold tracking-wide text-white/90">
@@ -350,6 +307,42 @@ export function PartnerDashboardView({
               )}
             </div>
 
+            {/* Single-line Quick Actions right below Share Store Link: Edit Store | Wallet | Sales */}
+            <div className="grid grid-cols-3 gap-2 pt-0.5 sm:gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowEditStore(true);
+                }}
+                className="rounded-border flex h-11 -skew-x-[12deg] items-center justify-center border border-white/20 bg-white/10 px-2 text-[9px] font-black tracking-[0.16em] text-white uppercase transition hover:bg-white/20 active:scale-95 sm:text-[10px]"
+              >
+                <span className="flex skew-x-[12deg] items-center gap-1.5 whitespace-nowrap">
+                  <SparklesIcon size={13} className="text-[#f5d68a]" />
+                  Edit Store
+                </span>
+              </button>
+
+              <Link
+                href="/account/earn/wallet"
+                className="rounded-border flex h-11 -skew-x-[12deg] items-center justify-center border border-white/20 bg-white/10 px-2 text-[9px] font-black tracking-[0.16em] text-white uppercase transition hover:bg-white/20 active:scale-95 sm:text-[10px]"
+              >
+                <span className="flex skew-x-[12deg] items-center gap-1.5 whitespace-nowrap">
+                  <WalletIcon size={13} className="text-[#f5d68a]" />
+                  Wallet
+                </span>
+              </Link>
+
+              <Link
+                href="/account/earn/sales"
+                className="rounded-border flex h-11 -skew-x-[12deg] items-center justify-center border border-white/20 bg-white/10 px-2 text-[9px] font-black tracking-[0.16em] text-white uppercase transition hover:bg-white/20 active:scale-95 sm:text-[10px]"
+              >
+                <span className="flex skew-x-[12deg] items-center gap-1.5 whitespace-nowrap">
+                  <PackageIcon size={13} className="text-[#f5d68a]" />
+                  Sales
+                </span>
+              </Link>
+            </div>
+
             {profile.status !== 'APPROVED' && (
               <div className="rounded-border border border-white/10 bg-black/40 p-4">
                 <p className="text-[9px] font-black tracking-[0.22em] text-[#f5d68a] uppercase">
@@ -361,18 +354,18 @@ export function PartnerDashboardView({
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-white/75">
                   {profile.status === 'PENDING' &&
-                    'Your application is under review by the Fashion Friday team. Your store link above will activate once approved.'}
+                    'Your store is under review by the Fashion Friday team. Your store link above will activate once approved.'}
                   {profile.status === 'SUSPENDED' &&
-                    'Your partner account is currently suspended. Please contact support for assistance.'}
+                    'Your partner store is currently suspended. Please contact support for assistance.'}
                   {profile.status === 'REJECTED' &&
-                    'Your partner application was not approved at this time.'}
+                    'Your store application was not approved at this time.'}
                 </p>
               </div>
             )}
           </div>
         </section>
 
-        {/* Metrics — Clean Monochrome Branded Grid (mobile 2x2 stacked, desktop 4-col) */}
+        {/* Key Executive Metrics (2x2 mobile, 4-col desktop) */}
         <section className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
           <div className="bg-background border-border rounded-border flex flex-col items-start gap-2.5 border p-3.5 sm:flex-row sm:items-center sm:gap-3 sm:p-5">
             <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-9 w-9 shrink-0 items-center justify-center border sm:h-10 sm:w-10">
@@ -388,7 +381,10 @@ export function PartnerDashboardView({
             </div>
           </div>
 
-          <div className="bg-background border-border rounded-border flex flex-col items-start gap-2.5 border p-3.5 sm:flex-row sm:items-center sm:gap-3 sm:p-5">
+          <Link
+            href="/account/earn/wallet"
+            className="bg-background border-border hover:border-[#d4a238]/60 rounded-border flex flex-col items-start gap-2.5 border p-3.5 transition sm:flex-row sm:items-center sm:gap-3 sm:p-5"
+          >
             <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-9 w-9 shrink-0 items-center justify-center border sm:h-10 sm:w-10">
               <WalletIcon size={17} />
             </div>
@@ -400,9 +396,12 @@ export function PartnerDashboardView({
                 ₹{profile.availableBalance.toLocaleString('en-IN')}
               </h3>
             </div>
-          </div>
+          </Link>
 
-          <div className="bg-background border-border rounded-border flex flex-col items-start gap-2.5 border p-3.5 sm:flex-row sm:items-center sm:gap-3 sm:p-5">
+          <Link
+            href="/account/earn/wallet"
+            className="bg-background border-border hover:border-[#d4a238]/60 rounded-border flex flex-col items-start gap-2.5 border p-3.5 transition sm:flex-row sm:items-center sm:gap-3 sm:p-5"
+          >
             <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-9 w-9 shrink-0 items-center justify-center border sm:h-10 sm:w-10">
               <ShieldCheckIcon size={17} />
             </div>
@@ -414,9 +413,12 @@ export function PartnerDashboardView({
                 ₹{profile.pendingBalance.toLocaleString('en-IN')}
               </h3>
             </div>
-          </div>
+          </Link>
 
-          <div className="bg-background border-border rounded-border flex flex-col items-start gap-2.5 border p-3.5 sm:flex-row sm:items-center sm:gap-3 sm:p-5">
+          <Link
+            href="/account/earn/sales"
+            className="bg-background border-border hover:border-[#d4a238]/60 rounded-border flex flex-col items-start gap-2.5 border p-3.5 transition sm:flex-row sm:items-center sm:gap-3 sm:p-5"
+          >
             <div className="border-border bg-background-muted/40 text-foreground rounded-border flex h-9 w-9 shrink-0 items-center justify-center border sm:h-10 sm:w-10">
               <CheckIcon size={17} />
             </div>
@@ -428,257 +430,20 @@ export function PartnerDashboardView({
                 ₹{profile.totalPaidOut.toLocaleString('en-IN')}
               </h3>
             </div>
-          </div>
+          </Link>
         </section>
 
-        {/* Visitors & Orders Trends Graph + Separate Daily Earnings Table */}
+        {/* Visitors & Orders Trends Graph (clean main dashboard overview) */}
         {analytics?.trends && analytics.trends.length > 0 && (
-          <PartnerTrendsChart trends={analytics.trends} />
+          <PartnerTrendsChart trends={analytics.trends} showEarningsTable={false} />
         )}
-
-        {/* Payout Request Card */}
-        {profile.status === 'APPROVED' && (
-          <section className="bg-background border-border rounded-border border p-5">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-              <div className="space-y-1">
-                <h3 className="text-[9px] font-black tracking-[0.28em] uppercase opacity-60">
-                  Request UPI Payout
-                </h3>
-                <p className="text-xs opacity-60">
-                  Minimum ₹{minPayoutAmount} • Zero fee • Manual transfer to your UPI
-                </p>
-              </div>
-              <form
-                onSubmit={(e) => void handleRequestPayout(e)}
-                className="flex w-full flex-col gap-2.5 sm:flex-row md:w-auto"
-              >
-                <input
-                  type="text"
-                  value={upiInput}
-                  onChange={(e) => {
-                    setUpiInput(e.target.value);
-                  }}
-                  placeholder="yourname@upi"
-                  className="border-border bg-foreground/[0.03] rounded-border h-10 border px-3 text-xs font-medium outline-none sm:w-44"
-                />
-                <input
-                  type="number"
-                  min={minPayoutAmount}
-                  step="1"
-                  value={payoutAmount}
-                  onChange={(e) => {
-                    setPayoutAmount(e.target.value);
-                  }}
-                  placeholder={`₹${minPayoutAmount}+`}
-                  className="border-border bg-foreground/[0.03] rounded-border h-10 border px-3 text-xs font-bold outline-none sm:w-28"
-                />
-                <button
-                  type="submit"
-                  disabled={requesting || profile.availableBalance < minPayoutAmount}
-                  className="bg-foreground text-background rounded-border h-10 -skew-x-[12deg] px-6 text-[10px] font-black tracking-[0.2em] uppercase transition-opacity disabled:opacity-40"
-                >
-                  <span className="inline-block skew-x-[12deg]">
-                    {requesting ? 'Sending...' : 'Withdraw'}
-                  </span>
-                </button>
-              </form>
-            </div>
-          </section>
-        )}
-
-        {/* Orders / Commissions Section */}
-        <section className="space-y-3">
-          <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center sm:justify-between">
-            <h3 className="text-[9px] font-black tracking-[0.28em] uppercase opacity-55">
-              Partner Orders ({commissions.length})
-            </h3>
-            <div className="bg-background-muted/40 border-border rounded-border flex max-w-full items-center gap-1 overflow-x-auto border p-1">
-              {(['ALL', 'PENDING', 'RELEASED', 'CANCELLED'] as const).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => {
-                    setFilter(s);
-                  }}
-                  className={`rounded-border shrink-0 px-3 py-1.5 text-[8px] font-black tracking-widest whitespace-nowrap uppercase transition-all ${
-                    filter === s ? 'bg-foreground text-background shadow-xs' : 'opacity-45'
-                  }`}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {filteredCommissions.length === 0 ? (
-            <div className="bg-background-muted/20 border-border rounded-border border p-10 text-center">
-              <p className="text-[11px] font-bold tracking-[0.16em] uppercase opacity-45">
-                No partner orders yet. Share your link to start earning!
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <AnimatePresence mode="popLayout">
-                {filteredCommissions.map((item) => {
-                  const dateLabel = new Date(item.createdAt).toLocaleDateString('en-IN', {
-                    day: '2-digit',
-                    month: 'short',
-                    year: '2-digit',
-                  });
-                  return (
-                    <motion.div
-                      layout
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.96 }}
-                      key={item.id}
-                      className="bg-background border-border rounded-border flex flex-col justify-between gap-4 border p-5"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[9px] font-bold uppercase opacity-40">
-                          {dateLabel}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 text-[8px] font-black tracking-[0.18em] uppercase">
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full ${
-                              item.status === 'RELEASED'
-                                ? 'bg-emerald-500'
-                                : item.status === 'CANCELLED'
-                                  ? 'bg-red-500'
-                                  : 'bg-[#d4a238]'
-                            }`}
-                          />
-                          {item.status}
-                        </span>
-                      </div>
-
-                      <div>
-                        <h4 className="truncate text-sm font-black tracking-tight uppercase italic">
-                          {item.buyerName}
-                        </h4>
-
-                        {/* Products bought: thumbnail + name */}
-                        {item.items && item.items.length > 0 && (
-                          <div className="mt-2.5 space-y-1.5">
-                            {item.items.slice(0, 2).map((prod) => (
-                              <div key={prod.id} className="flex items-center gap-2.5">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                  src={prod.image}
-                                  alt={prod.name}
-                                  className="border-border rounded-border h-9 w-9 shrink-0 border object-cover"
-                                />
-                                <p className="line-clamp-1 text-[11px] font-semibold opacity-80">
-                                  {prod.name}
-                                </p>
-                              </div>
-                            ))}
-                            {item.items.length > 2 && (
-                              <p className="text-[9px] font-bold uppercase opacity-40">
-                                +{item.items.length - 2} more item
-                                {item.items.length - 2 > 1 ? 's' : ''}
-                              </p>
-                            )}
-                          </div>
-                        )}
-
-                        <div className="mt-3 flex items-end justify-between border-t border-dashed border-current/10 pt-2">
-                          <span className="text-[10px] font-semibold uppercase opacity-45">
-                            Order ₹{item.orderAmount.toLocaleString('en-IN')}
-                          </span>
-                          <span
-                            className={`text-base font-black italic ${
-                              item.status === 'CANCELLED' ? 'line-through opacity-35' : ''
-                            }`}
-                          >
-                            +₹{item.commissionAmount.toLocaleString('en-IN')}
-                          </span>
-                        </div>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </AnimatePresence>
-            </div>
-          )}
-        </section>
-
-        {/* Payout History */}
-        {payouts.length > 0 && (
-          <section className="space-y-3 pt-2">
-            <h3 className="text-[9px] font-black tracking-[0.28em] uppercase opacity-55">
-              Payout History
-            </h3>
-            <div className="bg-background border-border rounded-border divide-border/50 divide-y overflow-hidden border">
-              {payouts.map((p) => (
-                <div key={p.id} className="flex items-center justify-between px-5 py-4">
-                  <div>
-                    <p className="text-sm font-black italic">
-                      ₹{p.amount.toLocaleString('en-IN')}
-                    </p>
-                    <p className="font-mono text-[10px] opacity-45">
-                      {p.upiId} • {new Date(p.requestedAt).toLocaleDateString('en-IN')}
-                      {p.utrReference ? ` • UTR: ${p.utrReference}` : ''}
-                    </p>
-                  </div>
-                  <span className="border-border bg-background-muted/40 rounded-border border px-3 py-1 text-[8px] font-black tracking-[0.2em] uppercase">
-                    {p.status}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-        {/* Store Settings Card (moved cleanly to the bottom) */}
-        <section className="bg-background border-border rounded-border border p-4 sm:p-5">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 items-center gap-3.5">
-              <div className="border-border bg-background-muted/40 rounded-border flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border">
-                {profile.logoType === 'IMAGE' && profile.logoImageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={profile.logoImageUrl}
-                    alt={profile.displayName}
-                    className="h-full w-full object-contain p-1"
-                  />
-                ) : (
-                  <span className="text-[10px] font-black uppercase">
-                    {(profile.logoText || profile.displayName).slice(0, 2)}
-                  </span>
-                )}
-              </div>
-              <div className="min-w-0">
-                <p className="text-[9px] font-black tracking-[0.24em] uppercase opacity-45">
-                  Your Store Settings
-                </p>
-                <p className="truncate text-sm font-black tracking-tight uppercase italic">
-                  {profile.displayName}
-                </p>
-                <p className="truncate font-mono text-[10px] opacity-50">
-                  /a/{profile.slug}
-                  {profile.upiId ? ` • ${profile.upiId}` : ''}
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setShowEditProfile(true);
-              }}
-              className="border-border bg-foreground text-background rounded-border h-10 w-full -skew-x-[12deg] border px-6 text-[10px] font-black tracking-[0.2em] uppercase transition-opacity hover:opacity-90 active:scale-95 sm:w-auto"
-            >
-              <span className="inline-block skew-x-[12deg]">Edit Store</span>
-            </button>
-          </div>
-        </section>
       </main>
 
       <PartnerEditProfileModal
-        open={showEditProfile}
+        open={showEditStore}
         profile={profile}
         onClose={() => {
-          setShowEditProfile(false);
+          setShowEditStore(false);
         }}
         onSaved={onRefresh}
       />

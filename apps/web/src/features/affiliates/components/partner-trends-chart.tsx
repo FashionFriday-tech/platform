@@ -6,9 +6,13 @@ import { type AffiliateDailyTrendPoint } from '../types';
 
 interface PartnerTrendsChartProps {
   trends: AffiliateDailyTrendPoint[];
+  showEarningsTable?: boolean;
 }
 
-export function PartnerTrendsChart({ trends }: PartnerTrendsChartProps) {
+export function PartnerTrendsChart({
+  trends,
+  showEarningsTable = false,
+}: PartnerTrendsChartProps) {
   const [range, setRange] = useState<7 | 30>(7);
 
   const slice = useMemo(() => trends.slice(-range), [range, trends]);
@@ -181,7 +185,8 @@ export function PartnerTrendsChart({ trends }: PartnerTrendsChartProps) {
         </div>
       </section>
 
-      {/* Separate Daily Earnings Table */}
+      {/* Separate Daily Earnings Table (shown on Wallet page when enabled) */}
+      {showEarningsTable && (
       <section className="bg-background border-border rounded-border overflow-hidden border">
         <div className="border-border bg-background-muted/20 flex items-center justify-between gap-2 border-b px-3.5 py-3 sm:px-5">
           <h3 className="text-[9px] font-black tracking-[0.22em] uppercase opacity-60 sm:tracking-[0.28em]">
@@ -237,6 +242,7 @@ export function PartnerTrendsChart({ trends }: PartnerTrendsChartProps) {
           </table>
         </div>
       </section>
+      )}
     </div>
   );
 }
