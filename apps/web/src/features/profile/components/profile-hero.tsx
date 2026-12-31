@@ -73,7 +73,7 @@ export function ProfileHero() {
         {/* Real User Identity */}
         <div className="flex min-w-0 items-center gap-4 sm:gap-5">
           <div
-            className={`rounded-border flex h-16 w-16 shrink-0 items-center justify-center text-xl font-black tracking-tight uppercase sm:h-20 sm:w-20 sm:text-2xl ${
+            className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-black tracking-tight uppercase sm:h-20 sm:w-20 sm:text-2xl ${
               isAffiliate
                 ? 'border border-amber-200/80 bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 text-black shadow-[0_0_20px_rgba(245,158,11,0.35)]'
                 : 'bg-foreground text-background'
