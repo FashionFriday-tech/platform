@@ -225,13 +225,17 @@ export function PartnerDashboardView({
           <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#d4a238]/12 blur-3xl" />
 
           <div className="relative z-10 space-y-4">
-            {/* Compact top action row: Status + Edit Profile */}
+            {/* Compact top action row: Status (hidden when APPROVED) + Edit Profile */}
             <div className="flex items-center justify-between gap-2">
-              <span
-                className={`inline-flex -skew-x-[12deg] items-center border px-3 py-1 text-[9px] font-black tracking-[0.22em] uppercase ${statusTone}`}
-              >
-                <span className="skew-x-[12deg]">{profile.status}</span>
-              </span>
+              {profile.status !== 'APPROVED' ? (
+                <span
+                  className={`inline-flex -skew-x-[12deg] items-center border px-3 py-1 text-[9px] font-black tracking-[0.22em] uppercase ${statusTone}`}
+                >
+                  <span className="skew-x-[12deg]">{profile.status}</span>
+                </span>
+              ) : (
+                <span />
+              )}
 
               <button
                 type="button"
@@ -268,7 +272,7 @@ export function PartnerDashboardView({
                 <div className="flex shrink-0 items-center gap-1 rounded-full border border-[#d4a238]/40 bg-black/40 px-2 py-0.5 sm:gap-1.5 sm:px-2.5 sm:py-1">
                   <PartnerBadgeIcon className="h-3 w-3 text-[#f5d68a] sm:h-3.5 sm:w-3.5" />
                   <span className="text-[7px] font-black tracking-[0.16em] text-[#f5d68a] uppercase sm:text-[8px] sm:tracking-[0.2em]">
-                    {profile.status}
+                    {profile.status === 'APPROVED' ? 'Partner' : profile.status}
                   </span>
                 </div>
               </div>
@@ -306,10 +310,24 @@ export function PartnerDashboardView({
                   </div>
                 </div>
 
-                <div className="flex shrink-0 items-center -space-x-2 opacity-90 sm:-space-x-2.5" aria-hidden="true">
-                  <span className="h-5 w-5 rounded-full bg-[#c9972c]/90 sm:h-7 sm:w-7" />
-                  <span className="h-5 w-5 rounded-full border border-[#f5d68a]/40 bg-[#f5d68a]/75 backdrop-blur-xs sm:h-7 sm:w-7" />
-                </div>
+                {/* Real Fashion Friday FF logo rendered in metallic brushed gold */}
+                <span
+                  role="img"
+                  aria-label="Fashion Friday"
+                  className="block h-8 w-8 shrink-0 bg-gradient-to-br from-[#fff2c6] via-[#d4a238] to-[#8c6213] drop-shadow-[0_1px_6px_rgba(212,162,56,0.45)] sm:h-10 sm:w-10"
+                  style={{
+                    WebkitMaskImage:
+                      "url('https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp')",
+                    maskImage:
+                      "url('https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp')",
+                    WebkitMaskSize: 'contain',
+                    maskSize: 'contain',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskPosition: 'center',
+                    maskPosition: 'center',
+                  }}
+                />
               </div>
             </div>
 
