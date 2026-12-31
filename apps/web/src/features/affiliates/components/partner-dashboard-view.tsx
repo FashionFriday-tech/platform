@@ -298,15 +298,15 @@ export function PartnerDashboardView({
                   </div>
                 </div>
 
-                {/* Real Fashion Friday FF logo in metallic gold — bottom-right corner */}
+                {/* Real Fashion Friday FF logo in bright champagne gold — Mastercard corner */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
                   alt="Fashion Friday"
-                  className="h-8 w-auto shrink-0 object-contain drop-shadow-[0_1px_6px_rgba(212,162,56,0.45)] sm:h-10"
+                  className="mr-1 h-10 w-auto shrink-0 object-contain drop-shadow-[0_1px_8px_rgba(245,214,138,0.4)] sm:mr-2 sm:h-12"
                   style={{
                     filter:
-                      'brightness(0) saturate(100%) invert(82%) sepia(42%) saturate(680%) hue-rotate(3deg) brightness(98%) contrast(94%)',
+                      'brightness(0) saturate(100%) invert(89%) sepia(28%) saturate(500%) hue-rotate(6deg) brightness(106%) contrast(94%)',
                   }}
                 />
               </div>
