@@ -14,6 +14,41 @@ const STORAGE_KEY = 'ff_active_affiliate';
 const COOKIE_NAME = 'ff_aff';
 const MAX_AGE_DAYS = 15;
 const CHANGE_EVENT = 'ff-affiliate-change';
+const PREVIEW_EVENT = 'ff-affiliate-preview';
+
+let headerPreviewPartner: Omit<ActiveAffiliatePartner, 'savedAt'> | null = null;
+
+/**
+ * Temporarily overrides the top Header logo on /account/earn so partners see
+ * their own store header live — WITHOUT setting any checkout cookie or storage.
+ */
+export function setHeaderPreviewPartner(
+  partner: Omit<ActiveAffiliatePartner, 'savedAt'> | null,
+) {
+  headerPreviewPartner = partner;
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(PREVIEW_EVENT, { detail: partner }));
+  }
+}
+
+export function getHeaderPreviewPartner() {
+  return headerPreviewPartner;
+}
+
+export function subscribeHeaderPreviewPartner(
+  callback: (partner: Omit<ActiveAffiliatePartner, 'savedAt'> | null) => void,
+) {
+  if (typeof window === 'undefined') {
+    return () => {};
+  }
+  const handler = (e: Event) => {
+    callback((e as CustomEvent<Omit<ActiveAffiliatePartner, 'savedAt'> | null>).detail ?? null);
+  };
+  window.addEventListener(PREVIEW_EVENT, handler);
+  return () => {
+    window.removeEventListener(PREVIEW_EVENT, handler);
+  };
+}
 
 export function getActiveAffiliate(): ActiveAffiliatePartner | null {
   if (typeof window === 'undefined') {

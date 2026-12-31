@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import {
   CheckIcon,
@@ -22,8 +22,8 @@ import {
   type AffiliatePayoutItem,
   type AffiliateProfileData,
 } from '../types';
+import { setHeaderPreviewPartner } from '../utils/affiliate-storage';
 import { PartnerBadgeIcon } from './affiliate-brand-logo';
-import { DemoHeaderPreview } from './demo-header-preview';
 import { PartnerEditProfileModal } from './partner-edit-profile-modal';
 import { PartnerTrendsChart } from './partner-trends-chart';
 
@@ -122,6 +122,29 @@ export function PartnerDashboardView({
   const [requesting, setRequesting] = useState(false);
   const [showEditProfile, setShowEditProfile] = useState(false);
 
+  // Show the partner's own flipping store header in the real top Header bar
+  // while on /account/earn (without setting any checkout/affiliate cookie).
+  useEffect(() => {
+    setHeaderPreviewPartner({
+      id: profile.id,
+      slug: profile.slug,
+      displayName: profile.displayName,
+      logoType: profile.logoType,
+      logoText: profile.logoText,
+      logoImageUrl: profile.logoImageUrl,
+    });
+    return () => {
+      setHeaderPreviewPartner(null);
+    };
+  }, [
+    profile.id,
+    profile.slug,
+    profile.displayName,
+    profile.logoType,
+    profile.logoText,
+    profile.logoImageUrl,
+  ]);
+
   const shareUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/a/${profile.slug}`
@@ -201,59 +224,25 @@ export function PartnerDashboardView({
         <section className="ff-gold-bg-gloss rounded-border relative space-y-4 border p-4 text-white shadow-2xl sm:space-y-6 sm:p-6 md:p-8">
           <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#d4a238]/12 blur-3xl" />
 
-          <div className="relative z-10 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex -skew-x-[12deg] items-center border border-[#d4a238]/45 bg-[#d4a238]/10 px-3 py-1">
-                <span className="flex skew-x-[12deg] items-center gap-1.5 text-[9px] font-black tracking-[0.24em] uppercase">
-                  <SparklesIcon size={11} className="text-[#f5d68a]" />
-                  <span className="ff-gold-text-gloss">FF Partners</span>
-                </span>
-              </div>
+          <div className="relative z-10 space-y-4">
+            {/* Compact top action row: Status + Edit Profile */}
+            <div className="flex items-center justify-between gap-2">
+              <span
+                className={`inline-flex -skew-x-[12deg] items-center border px-3 py-1 text-[9px] font-black tracking-[0.22em] uppercase ${statusTone}`}
+              >
+                <span className="skew-x-[12deg]">{profile.status}</span>
+              </span>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowEditProfile(true);
-                  }}
-                  className="rounded-border inline-flex -skew-x-[12deg] items-center border border-white/20 bg-white/10 px-3 py-1 text-[9px] font-black tracking-[0.2em] text-white uppercase transition hover:bg-white/20"
-                >
-                  <span className="skew-x-[12deg]">Edit Profile</span>
-                </button>
-                <span
-                  className={`inline-flex -skew-x-[12deg] items-center border px-3 py-1 text-[9px] font-black tracking-[0.22em] uppercase ${statusTone}`}
-                >
-                  <span className="skew-x-[12deg]">{profile.status}</span>
-                </span>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowEditProfile(true);
+                }}
+                className="rounded-border inline-flex -skew-x-[12deg] items-center border border-white/20 bg-white/10 px-3.5 py-1.5 text-[9px] font-black tracking-[0.2em] text-white uppercase transition hover:bg-white/20 active:scale-95"
+              >
+                <span className="skew-x-[12deg]">Edit Profile</span>
+              </button>
             </div>
-
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-black tracking-tighter uppercase italic md:text-3xl">
-                  <span className="ff-gold-text-gloss">{profile.displayName}</span>
-                </h1>
-                {profile.status === 'APPROVED' && (
-                  <PartnerBadgeIcon className="h-3.5 w-3.5 text-[#f5d68a]" />
-                )}
-              </div>
-              <p className="text-xs leading-relaxed text-white/65 md:text-sm">
-                {profile.commissionRate}% commission (max ₹{profile.maxCommissionPerOrder}/order) •{' '}
-                {returnWindowDays}-day delivery hold • UPI payout min ₹{minPayoutAmount}
-              </p>
-            </div>
-
-            {/* Live Header Preview */}
-            <DemoHeaderPreview
-              partnerName={profile.logoText || profile.displayName}
-              logoImageUrl={
-                profile.logoType === 'IMAGE' && profile.logoImageUrl
-                  ? profile.logoImageUrl
-                  : undefined
-              }
-              dark
-              label="Your Store Header"
-            />
 
             {/* Personalized Luxury Matte-Black & Gold Metal Partner Card */}
             <div className="ff-gold-bg-gloss relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] flex-col justify-between overflow-hidden rounded-[18px] border border-[#d4a238]/55 p-4 text-white shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65),0_0_40px_-12px_rgba(212,162,56,0.35)] sm:rounded-[20px] sm:p-6">

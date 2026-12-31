@@ -7,7 +7,9 @@ import { AnimatedLogo } from '@/components/ui/animated-logo';
 import {
   type ActiveAffiliatePartner,
   getActiveAffiliate,
+  getHeaderPreviewPartner,
   subscribeActiveAffiliate,
+  subscribeHeaderPreviewPartner,
 } from '../utils/affiliate-storage';
 
 interface AffiliateBrandLogoProps {
@@ -40,14 +42,28 @@ export function PartnerBadgeIcon({ className }: { className?: string }) {
  * positioned outside the layout flow so the wordmark stays mathematically centered.
  */
 export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
-  const [partner, setPartner] = useState<ActiveAffiliatePartner | null>(null);
+  const [activePartner, setActivePartner] = useState<ActiveAffiliatePartner | null>(null);
+  const [previewPartner, setPreviewPartner] = useState<Omit<
+    ActiveAffiliatePartner,
+    'savedAt'
+  > | null>(null);
   const [showPartner, setShowPartner] = useState(true);
 
+  const partner = previewPartner ?? activePartner;
+
   useEffect(() => {
-    setPartner(getActiveAffiliate());
-    return subscribeActiveAffiliate((next) => {
-      setPartner(next);
+    setActivePartner(getActiveAffiliate());
+    setPreviewPartner(getHeaderPreviewPartner());
+    const unsubActive = subscribeActiveAffiliate((next) => {
+      setActivePartner(next);
     });
+    const unsubPreview = subscribeHeaderPreviewPartner((next) => {
+      setPreviewPartner(next);
+    });
+    return () => {
+      unsubActive();
+      unsubPreview();
+    };
   }, []);
 
   useEffect(() => {
