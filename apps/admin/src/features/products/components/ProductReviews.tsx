@@ -21,7 +21,7 @@ const cropImageTo3x4 = (file: File): Promise<File> => {
       URL.revokeObjectURL(url);
       const canvas = document.createElement('canvas');
 
-      const targetRatio = 3 / 4;
+      const targetRatio = 4 / 5;
       const sourceRatio = img.width / img.height;
 
       let drawWidth = img.width;
@@ -425,7 +425,7 @@ export function ProductReviews({
               </label>
               <div className="flex flex-1 flex-col items-center gap-4">
                 {newReview.productImage ? (
-                  <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-black/5 dark:border-white/10 dark:bg-white/5">
+                  <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-black/5 dark:border-white/10 dark:bg-white/5">
                     <Image
                       width={500}
                       height={500}
@@ -455,7 +455,7 @@ export function ProductReviews({
                     </button>
                   </div>
                 ) : (
-                  <label className="flex aspect-[3/4] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-black/20 bg-white transition-colors hover:bg-black/5 dark:border-white/20 dark:bg-black dark:hover:bg-white/5">
+                  <label className="flex aspect-[4/5] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-black/20 bg-white transition-colors hover:bg-black/5 dark:border-white/20 dark:bg-black dark:hover:bg-white/5">
                     <svg
                       className="h-8 w-8 text-black/40 dark:text-white/40"
                       fill="none"
@@ -640,7 +640,7 @@ export function ProductReviews({
                   {/* Left: Image */}
                   <div className="flex w-full shrink-0 flex-col gap-2 md:w-[160px]">
                     {editData.productImage ? (
-                      <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-black/5 dark:border-white/10 dark:bg-white/5">
+                      <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-black/5 dark:border-white/10 dark:bg-white/5">
                         <Image
                           width={500}
                           height={500}
@@ -670,7 +670,7 @@ export function ProductReviews({
                         </button>
                       </div>
                     ) : (
-                      <label className="flex aspect-[3/4] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-black/20 bg-white transition-colors hover:bg-black/5 dark:border-white/20 dark:bg-black dark:hover:bg-white/5">
+                      <label className="flex aspect-[4/5] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-black/20 bg-white transition-colors hover:bg-black/5 dark:border-white/20 dark:bg-black dark:hover:bg-white/5">
                         <svg
                           className="h-6 w-6 text-black/40 dark:text-white/40"
                           fill="none"
@@ -789,7 +789,7 @@ export function ProductReviews({
                 <>
                   {/* Image Section (Matches web app) */}
                   {(review.productImage || (review as any).image) && (
-                    <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden rounded-xl bg-black/5 shadow-sm md:w-32 lg:w-40 dark:bg-white/5">
+                    <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-xl bg-black/5 shadow-sm md:w-32 lg:w-40 dark:bg-white/5">
                       <Image
                         width={500}
                         height={500}
