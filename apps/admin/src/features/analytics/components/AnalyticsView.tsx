@@ -11,6 +11,7 @@ import { CategoryDistribution } from './CategoryDistribution';
 import { ConversionGauge } from './ConversionGauge';
 import { CustomerActivityRadial } from './CustomerActivityRadial';
 import { CustomerRetentionHeatmap } from './CustomerRetentionHeatmap';
+import { PartnerAnalyticsSection } from './PartnerAnalyticsSection';
 import { RealtimeOrderTicker } from './RealtimeOrderTicker';
 import { RegionalOrdersMap } from './RegionalOrdersMap';
 import { RevenueChart } from './RevenueChart';
@@ -168,6 +169,11 @@ export function AnalyticsView() {
         {/* ──── AOV Trend ──── */}
         <motion.div variants={item}>
           <AovTrendChart aovData={analytics?.aovTrend} />
+        </motion.div>
+
+        {/* ──── Partners Sales & Performance ──── */}
+        <motion.div variants={item}>
+          <PartnerAnalyticsSection />
         </motion.div>
 
         {/* ──── Live Orders Ticker ──── */}
