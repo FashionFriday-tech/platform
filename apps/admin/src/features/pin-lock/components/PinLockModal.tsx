@@ -73,7 +73,7 @@ export function PinLockModal() {
           unlock();
         } else {
           recordFailedAttempt();
-          triggerShake('Incorrect PIN (Default: 1234)');
+          triggerShake('Incorrect PIN');
         }
       }
     },

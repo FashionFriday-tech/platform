@@ -69,3 +69,9 @@ const adminProcessPayoutSchema = z.object({
 });
 
 export class AdminProcessPayoutDto extends createZodDto(adminProcessPayoutSchema) {}
+
+const adminUpdateCommissionSchema = z.object({
+  commissionAmount: z.coerce.number().min(0).max(100000),
+});
+
+export class AdminUpdateCommissionDto extends createZodDto(adminUpdateCommissionSchema) {}

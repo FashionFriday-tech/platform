@@ -97,6 +97,21 @@ export interface Order {
   shippingAddress: ShippingAddress;
   items: OrderItem[];
   total: number;
+  affiliate?: {
+    id: string;
+    displayName: string;
+    slug: string;
+    commissionRate?: number;
+    maxCommissionPerOrder?: number;
+  } | null;
+  affiliateCommission?: {
+    id: string;
+    commissionAmount: number;
+    commissionRate: number;
+    orderAmount?: number;
+    status: 'PENDING' | 'RELEASED' | 'CANCELLED';
+    releasedAt?: string | null;
+  } | null;
 }
 
 export interface RefundTimelineItem {

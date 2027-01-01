@@ -2530,7 +2530,7 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
             />
 
             {isUploading ? (
-              <div className="mb-4 flex aspect-[3/4] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-black/10 bg-black/5 dark:border-white/10 dark:bg-white/5">
+              <div className="mb-4 flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-black/10 bg-black/5 dark:border-white/10 dark:bg-white/5">
                 <div className="mb-3 h-8 w-8 animate-spin rounded-full border-4 border-black/20 border-t-black dark:border-white/20 dark:border-t-white" />
                 <span className="text-sm font-bold text-black/80 dark:text-white/80">
                   Uploading...
@@ -2543,7 +2543,7 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
                   onDragOver={handleDropzoneDragOver}
                   onDragLeave={handleDropzoneDragLeave}
                   onDrop={handleDropzoneDrop}
-                  className={`group relative mb-2 flex aspect-[3/4] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 transition-all select-none ${
+                  className={`group relative mb-2 flex aspect-[4/5] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 transition-all select-none ${
                     fieldErrors.images
                       ? 'border-rose-500 bg-rose-500/5 ring-2 ring-rose-500/20'
                       : isExternalDragOver
@@ -2576,7 +2576,7 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
                     </kbd>
                   </div>
                   <span className="mt-1.5 text-[11px] font-medium text-black/40 dark:text-white/40">
-                    Auto-crops to 3:4 ratio • Up to 10 images
+                    Auto-crops to 4:5 ratio • Up to 10 images
                   </span>
                 </div>
                 <FieldErrorMessage error={fieldErrors.images} />
@@ -2594,7 +2594,7 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
                     handleDrop(e, 0);
                   }}
                   onDragEnd={handleDragEnd}
-                  className={`group relative mb-4 aspect-[3/4] w-full cursor-grab overflow-hidden rounded-2xl border border-black/5 bg-black/5 transition-all select-none active:cursor-grabbing dark:border-white/5 dark:bg-white/5 ${draggedIndex === 0 ? 'scale-95 border-black/20 opacity-50 dark:border-white/20' : ''}`}
+                  className={`group relative mb-4 aspect-[4/5] w-full cursor-grab overflow-hidden rounded-2xl border border-black/5 bg-black/5 transition-all select-none active:cursor-grabbing dark:border-white/5 dark:bg-white/5 ${draggedIndex === 0 ? 'scale-95 border-black/20 opacity-50 dark:border-white/20' : ''}`}
                 >
                   <Image
                     draggable={false}
@@ -2664,7 +2664,7 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
                           handleDrop(e, actualIndex);
                         }}
                         onDragEnd={handleDragEnd}
-                        className={`group relative aspect-[3/4] cursor-grab overflow-hidden rounded-xl border border-black/5 bg-black/5 transition-all select-none active:cursor-grabbing dark:border-white/5 dark:bg-white/5 ${draggedIndex === actualIndex ? 'scale-95 border-black/20 opacity-50 dark:border-white/20' : ''}`}
+                        className={`group relative aspect-[4/5] cursor-grab overflow-hidden rounded-xl border border-black/5 bg-black/5 transition-all select-none active:cursor-grabbing dark:border-white/5 dark:bg-white/5 ${draggedIndex === actualIndex ? 'scale-95 border-black/20 opacity-50 dark:border-white/20' : ''}`}
                       >
                         <Image
                           draggable={false}
@@ -2754,7 +2754,7 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
                       onDragOver={handleDropzoneDragOver}
                       onDragLeave={handleDropzoneDragLeave}
                       onDrop={handleDropzoneDrop}
-                      className={`group flex aspect-[3/4] flex-col items-center justify-center rounded-xl border border-dashed transition-all select-none ${
+                      className={`group flex aspect-[4/5] flex-col items-center justify-center rounded-xl border border-dashed transition-all select-none ${
                         isUploading
                           ? 'cursor-not-allowed bg-black/5 opacity-50 dark:bg-white/5'
                           : isExternalDragOver
@@ -2804,7 +2804,7 @@ export function AddProductForm({ initialData }: AddProductFormProps) {
 
               {/* Embed Preview */}
               {videoId && (
-                <div className="group relative mb-4 aspect-[3/4] w-full overflow-hidden rounded-xl border border-black/5 bg-black/5 shadow-sm dark:border-white/5 dark:bg-white/5">
+                <div className="group relative mb-4 aspect-[4/5] w-full overflow-hidden rounded-xl border border-black/5 bg-black/5 shadow-sm dark:border-white/5 dark:bg-white/5">
                   {!isPlaying ? (
                     <div
                       className="relative h-full w-full cursor-pointer"

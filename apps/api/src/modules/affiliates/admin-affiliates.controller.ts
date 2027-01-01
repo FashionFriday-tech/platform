@@ -18,6 +18,7 @@ import {
   AdminCreateAffiliateDto,
   AdminProcessPayoutDto,
   AdminUpdateAffiliateDto,
+  AdminUpdateCommissionDto,
 } from './dto/affiliate.dto';
 
 @Controller('admin/affiliates')
@@ -28,6 +29,16 @@ export class AdminAffiliatesController {
   @Get('stats')
   getStats() {
     return this.affiliatesService.adminGetStats();
+  }
+
+  @Get('analytics')
+  getAnalytics() {
+    return this.affiliatesService.adminGetAnalytics();
+  }
+
+  @Patch('commissions/:id')
+  updateCommission(@Param('id') id: string, @Body() dto: AdminUpdateCommissionDto) {
+    return this.affiliatesService.adminUpdateCommission(id, dto);
   }
 
   @Get('payouts')

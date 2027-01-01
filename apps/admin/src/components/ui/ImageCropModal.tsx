@@ -22,7 +22,28 @@ export function ImageCropModal({
   aspectRatioLabel,
   title = 'Crop & Frame Image',
 }: ImageCropModalProps) {
-  const defaultAspect = aspectRatio ?? 3 / 4;
+  const defaultAspect = aspectRatio ?? 4 / 5;
+
+  const computeMaxFitCrop = (targetAspect: number | undefined, locked: boolean, w: number, h: number): Crop => {
+    if (!locked || !targetAspect || !w || !h) {
+      return { unit: '%', x: 0, y: 0, width: 100, height: 100 };
+    }
+    const imgAspect = w / h;
+    if (imgAspect > targetAspect) {
+      // Wider than target: take 100% height and max proportional width
+      return centerCrop(
+        makeAspectCrop({ unit: '%', height: 100 }, targetAspect, w, h),
+        w,
+        h,
+      );
+    }
+    // Taller than or equal to target: take 100% width and max proportional height
+    return centerCrop(
+      makeAspectCrop({ unit: '%', width: 100 }, targetAspect, w, h),
+      w,
+      h,
+    );
+  };
   const [isLoaded, setIsLoaded] = useState(false);
   const [isLocked, setIsLocked] = useState(true);
   const [selectedAspect, setSelectedAspect] = useState<number | undefined>(defaultAspect);
@@ -68,28 +89,7 @@ export function ImageCropModal({
 
         const width = canvas.clientWidth || bitmap.width;
         const height = canvas.clientHeight || bitmap.height;
-        const initialCrop =
-          isLocked && selectedAspect
-            ? centerCrop(
-                makeAspectCrop(
-                  {
-                    unit: '%',
-                    width: 90,
-                  },
-                  selectedAspect,
-                  width,
-                  height,
-                ),
-                width,
-                height,
-              )
-            : {
-                unit: '%' as const,
-                width: 90,
-                height: 90,
-                x: 5,
-                y: 5,
-              };
+        const initialCrop = computeMaxFitCrop(selectedAspect, isLocked, width, height);
 
         setCrop(initialCrop);
         setCompletedCrop(initialCrop);
@@ -113,31 +113,7 @@ export function ImageCropModal({
 
     const width = canvas.clientWidth || canvas.width;
     const height = canvas.clientHeight || canvas.height;
-    let newCrop: Crop;
-
-    if (locked && targetAspect) {
-      newCrop = centerCrop(
-        makeAspectCrop(
-          {
-            unit: '%',
-            width: 90,
-          },
-          targetAspect,
-          width,
-          height,
-        ),
-        width,
-        height,
-      );
-    } else {
-      newCrop = {
-        unit: '%',
-        width: 90,
-        height: 90,
-        x: 5,
-        y: 5,
-      };
-    }
+    const newCrop = computeMaxFitCrop(targetAspect, locked, width, height);
 
     setCrop(newCrop);
     setCompletedCrop(newCrop);
@@ -222,7 +198,8 @@ export function ImageCropModal({
             value: aspectRatio,
           },
         ]
-      : [{ label: '3:4 Frame', value: 3 / 4 }]),
+      : [{ label: '4:5 Frame (Product)', value: 4 / 5 }]),
+    { label: '3:4 Frame', value: 3 / 4 },
     { label: '8:5 (Catalogue)', value: 8 / 5 },
     { label: '16:9 (Landscape)', value: 16 / 9 },
     { label: '1:1 (Square)', value: 1 },

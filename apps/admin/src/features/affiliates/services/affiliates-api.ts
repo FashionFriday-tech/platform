@@ -13,6 +13,34 @@ import {
 export const affiliatesApi = {
   getStats: () => fetcher<AdminAffiliateStats>('/admin/affiliates/stats'),
 
+  getAnalytics: () =>
+    fetcher<{
+      totalOrders: number;
+      totalProductsSold: number;
+      totalSales: number;
+      totalCommissions: number;
+      byPartner: {
+        id: string;
+        displayName: string;
+        slug: string;
+        orders: number;
+        productsSold: number;
+        totalSales: number;
+        totalCommission: number;
+      }[];
+    }>('/admin/affiliates/analytics'),
+
+  updateCommission: (commissionId: string, commissionAmount: number) =>
+    fetcher<{
+      id: string;
+      commissionAmount: number;
+      commissionRate: number;
+      status: string;
+    }>(`/admin/affiliates/commissions/${commissionId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ commissionAmount }),
+    }),
+
   list: (params?: { status?: AffiliateStatus; search?: string }) => {
     const qs = new URLSearchParams();
     if (params?.status) {

@@ -481,7 +481,7 @@ export default function ReviewSection({
                 >
                   <div className="flex w-full items-start justify-between gap-3 sm:gap-5">
                     {/* High-End Image Cropping - 1:1 Aspect Ratio */}
-                    <div className="rounded-border relative aspect-[3/4] w-24 shrink-0 overflow-hidden bg-zinc-100 shadow-md sm:w-32 md:w-40 dark:bg-zinc-800">
+                    <div className="rounded-border relative aspect-[4/5] w-24 shrink-0 overflow-hidden bg-zinc-100 shadow-md sm:w-32 md:w-40 dark:bg-zinc-800">
                       <Image
                         src={rev.image}
                         alt={rev.name}
@@ -742,7 +742,7 @@ export default function ReviewSection({
               }}
               className="flex w-full max-w-4xl flex-col items-center gap-6 overflow-y-auto rounded-3xl bg-zinc-950 p-6 text-left text-white shadow-2xl sm:p-8 md:flex-row md:gap-10"
             >
-              <div className="aspect-[3/4] w-full max-w-xs shrink-0 overflow-hidden rounded-2xl bg-zinc-900 md:w-1/2 md:max-w-none md:rounded-3xl">
+              <div className="aspect-[4/5] w-full max-w-xs shrink-0 overflow-hidden rounded-2xl bg-zinc-900 md:w-1/2 md:max-w-none md:rounded-3xl">
                 <motion.img
                   key={selectedReview}
                   initial={{ opacity: 0, scale: 0.96 }}
