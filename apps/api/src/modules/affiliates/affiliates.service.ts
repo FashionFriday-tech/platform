@@ -23,6 +23,7 @@ import {
   AdminCreateAffiliateDto,
   AdminProcessPayoutDto,
   AdminUpdateAffiliateDto,
+  AdminUpdateCommissionDto,
   ApplyAffiliateDto,
   RequestAffiliatePayoutDto,
   UpdateMyAffiliateDto,
@@ -1308,5 +1309,148 @@ export class AffiliatesService implements OnModuleInit, OnModuleDestroy {
         amount: Number(updated?.amount || 0),
       };
     });
+  }
+
+  /**
+   * Admin manually updates a partner commission amount (e.g. to match 20% of actual margin).
+   * Atomically adjusts pendingBalance or availableBalance, totalEarned, and daily rollup stats.
+   */
+  async adminUpdateCommission(commissionId: string, dto: AdminUpdateCommissionDto) {
+    const nextAmount = Math.round(dto.commissionAmount * 100) / 100;
+
+    return this.prisma.db.$transaction(async (tx) => {
+      const existing = await tx.affiliateCommission.findUnique({
+        where: { id: commissionId },
+      });
+      if (!existing) {
+        throw new NotFoundException('Affiliate commission not found.');
+      }
+
+      const oldAmount = Number(existing.commissionAmount);
+      const delta = Math.round((nextAmount - oldAmount) * 100) / 100;
+      const orderAmount = Number(existing.orderAmount);
+      const effectiveRate =
+        orderAmount > 0 ? Math.round(((nextAmount / orderAmount) * 100) * 100) / 100 : 0;
+
+      const updated = await tx.affiliateCommission.update({
+        where: { id: commissionId },
+        data: {
+          commissionAmount: nextAmount,
+          commissionRate: effectiveRate,
+        },
+      });
+
+      if (delta !== 0) {
+        if (existing.status === AffiliateCommissionStatus.PENDING) {
+          await tx.affiliateProfile.update({
+            where: { id: existing.affiliateId },
+            data: { pendingBalance: { increment: delta } },
+          });
+        } else if (existing.status === AffiliateCommissionStatus.RELEASED) {
+          await tx.affiliateProfile.update({
+            where: { id: existing.affiliateId },
+            data: {
+              availableBalance: { increment: delta },
+              totalEarned: { increment: delta },
+            },
+          });
+        }
+
+        const dateKey = existing.createdAt.toISOString().slice(0, 10);
+        await tx.affiliateDailyStat.updateMany({
+          where: { affiliateId: existing.affiliateId, date: dateKey },
+          data: { commissionAmount: { increment: delta } },
+        });
+      }
+
+      return {
+        ...updated,
+        orderAmount: Number(updated.orderAmount),
+        commissionRate: Number(updated.commissionRate),
+        commissionAmount: Number(updated.commissionAmount),
+      };
+    });
+  }
+
+  /**
+   * Aggregated partner sales analytics for /analytics admin page:
+   * total products sold, total sales revenue, total commissions, and per-partner breakdown.
+   */
+  async adminGetAnalytics() {
+    const commissions = await this.prisma.db.affiliateCommission.findMany({
+      where: {
+        status: { not: AffiliateCommissionStatus.CANCELLED },
+      },
+      include: {
+        affiliate: {
+          select: { id: true, displayName: true, slug: true },
+        },
+        order: {
+          select: {
+            id: true,
+            finalAmount: true,
+            items: { select: { quantity: true } },
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    let totalProductsSold = 0;
+    let totalSales = 0;
+    let totalCommissions = 0;
+
+    const byPartnerMap = new Map<
+      string,
+      {
+        id: string;
+        displayName: string;
+        slug: string;
+        orders: number;
+        productsSold: number;
+        totalSales: number;
+        totalCommission: number;
+      }
+    >();
+
+    for (const c of commissions) {
+      const qty = c.order.items.reduce((sum, item) => sum + item.quantity, 0);
+      const sale = Number(c.orderAmount);
+      const comm = Number(c.commissionAmount);
+
+      totalProductsSold += qty;
+      totalSales += sale;
+      totalCommissions += comm;
+
+      const existing = byPartnerMap.get(c.affiliateId);
+      if (existing) {
+        existing.orders += 1;
+        existing.productsSold += qty;
+        existing.totalSales += sale;
+        existing.totalCommission += comm;
+      } else {
+        byPartnerMap.set(c.affiliateId, {
+          id: c.affiliate.id,
+          displayName: c.affiliate.displayName,
+          slug: c.affiliate.slug,
+          orders: 1,
+          productsSold: qty,
+          totalSales: sale,
+          totalCommission: comm,
+        });
+      }
+    }
+
+    const byPartner = Array.from(byPartnerMap.values()).sort(
+      (a, b) => b.totalSales - a.totalSales,
+    );
+
+    return {
+      totalOrders: commissions.length,
+      totalProductsSold,
+      totalSales: Math.round(totalSales * 100) / 100,
+      totalCommissions: Math.round(totalCommissions * 100) / 100,
+      byPartner,
+    };
   }
 }

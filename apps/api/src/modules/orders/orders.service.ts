@@ -1484,6 +1484,15 @@ export class OrdersService {
       include: {
         items: true,
         user: { select: { name: true, phone: true } },
+        affiliate: { select: { id: true, displayName: true, slug: true } },
+        affiliateCommission: {
+          select: {
+            id: true,
+            commissionAmount: true,
+            commissionRate: true,
+            status: true,
+          },
+        },
       },
     });
 
@@ -1623,6 +1632,25 @@ export class OrdersService {
         },
       },
       user: { select: { name: true, phone: true } },
+      affiliate: {
+        select: {
+          id: true,
+          displayName: true,
+          slug: true,
+          commissionRate: true,
+          maxCommissionPerOrder: true,
+        },
+      },
+      affiliateCommission: {
+        select: {
+          id: true,
+          commissionAmount: true,
+          commissionRate: true,
+          orderAmount: true,
+          status: true,
+          releasedAt: true,
+        },
+      },
     };
 
     const order =
