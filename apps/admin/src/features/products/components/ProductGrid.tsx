@@ -132,7 +132,7 @@ export function ProductGrid({
               }`}
             >
               {/* Product Image Area with Overlays */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-2xl bg-black/5 dark:bg-white/5">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-2xl bg-black/5 dark:bg-white/5">
                 {product.imageUrl ? (
                   <Image
                     src={product.imageUrl}

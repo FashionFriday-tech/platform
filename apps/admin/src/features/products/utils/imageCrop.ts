@@ -12,20 +12,20 @@ export async function autoCropImageTo3x4(file: File): Promise<Blob> {
         return;
       }
 
-      // Calculate the maximum 3:4 crop area
-      const targetAspect = 3 / 4;
+      // Calculate the maximum 4:5 crop area (matches storefront product cards & PDP)
+      const targetAspect = 4 / 5;
       const imgAspect = img.width / img.height;
 
       let cropWidth, cropHeight, cropX, cropY;
 
       if (imgAspect > targetAspect) {
-        // Image is wider than 3:4, constrain height and crop width
+        // Image is wider than 4:5, constrain height and crop width
         cropHeight = img.height;
         cropWidth = cropHeight * targetAspect;
         cropX = (img.width - cropWidth) / 2;
         cropY = 0;
       } else {
-        // Image is taller than 3:4, constrain width and crop height
+        // Image is taller than 4:5, constrain width and crop height
         cropWidth = img.width;
         cropHeight = cropWidth / targetAspect;
         cropX = 0;

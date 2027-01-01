@@ -393,7 +393,7 @@ export function ProductDetailView({ productId }: Props) {
         <div className="lg:sticky lg:top-6 lg:col-span-5">
           <div className="space-y-3">
             {/* Main Image Frame */}
-            <div className="group relative aspect-square w-full overflow-hidden rounded-3xl border border-black/5 bg-black/[0.03] dark:border-white/5 dark:bg-white/[0.03]">
+            <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-black/5 bg-black/[0.03] dark:border-white/5 dark:bg-white/[0.03]">
               {displayImages.length > 0 ? (
                 <Image
                   width={600}
