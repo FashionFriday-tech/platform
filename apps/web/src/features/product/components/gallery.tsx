@@ -13,15 +13,15 @@ export default function MediaStage({ images, videoUrl }: { images: string[]; vid
   );
 
   const [index, setIndex] = useState(0);
-  const [activeMode, setActiveMode] = useState<'image' | 'video'>(hasVideo ? 'video' : 'image');
+  const [activeMode, setActiveMode] = useState<'image' | 'video'>('image');
   const [isZoomed, setIsZoomed] = useState(false);
 
   const firstImage = images[0];
   useEffect(() => {
     setIndex(0);
     setIsZoomed(false);
-    setActiveMode(hasVideo ? 'video' : 'image');
-  }, [firstImage, hasVideo]);
+    setActiveMode('image');
+  }, [firstImage]);
 
   const safeIndex = images.length > 0 ? Math.min(Math.max(0, index), images.length - 1) : 0;
   const currentImage = images[safeIndex] || '/images/placeholder.png';
