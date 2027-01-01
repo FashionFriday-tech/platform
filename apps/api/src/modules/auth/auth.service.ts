@@ -959,11 +959,15 @@ export class AuthService {
         },
       });
 
-      const adminMeta = (user?.adminMeta as Record<string, unknown>) || {};
+      if (!user) {
+        throw new UnauthorizedException('Incorrect PIN');
+      }
+
+      const adminMeta = (user.adminMeta as Record<string, unknown>) || {};
       const storedPinHash = adminMeta.securityPin as string | undefined;
 
       if (!storedPinHash) {
-        // Default PIN is 1234
+        // Only allow initial default PIN 1234 when no custom PIN has ever been set
         if (pin === '1234') {
           return { success: true, verified: true, valid: true };
         }
@@ -980,11 +984,8 @@ export class AuthService {
       if (err instanceof UnauthorizedException || err instanceof BadRequestException) {
         throw err;
       }
-      // If DB error or user not found, verify default 1234
-      if (pin === '1234') {
-        return { success: true, verified: true, valid: true };
-      }
-      throw new UnauthorizedException('Incorrect PIN');
+      // Fail closed: never accept default PIN on DB or unexpected errors
+      throw new UnauthorizedException('Unable to verify PIN');
     }
   }
 
@@ -1009,9 +1010,7 @@ export class AuthService {
     });
 
     if (superAdmin?.role !== 'SUPER_ADMIN') {
-      if (cleanAdminPhone !== '7558969093') {
-        throw new UnauthorizedException('Only Super Admin is authorized to change security PINs');
-      }
+      throw new UnauthorizedException('Only Super Admin is authorized to change security PINs');
     }
 
     const hashedPin = await argon2.hash(newPin);
