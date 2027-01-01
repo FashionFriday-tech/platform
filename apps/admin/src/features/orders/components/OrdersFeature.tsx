@@ -21,6 +21,8 @@ export default function OrdersFeature() {
     setDateFilter,
     paymentTypeFilter,
     setPaymentTypeFilter,
+    partnerFilter,
+    setPartnerFilter,
     viewMode,
     setViewMode,
     sortField,
@@ -43,6 +45,8 @@ export default function OrdersFeature() {
           onDateChange={setDateFilter}
           paymentTypeFilter={paymentTypeFilter}
           onPaymentTypeChange={setPaymentTypeFilter}
+          partnerFilter={partnerFilter}
+          onPartnerFilterChange={setPartnerFilter}
           viewMode={viewMode}
           onViewModeChange={setViewMode}
         />

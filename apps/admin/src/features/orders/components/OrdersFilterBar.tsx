@@ -19,6 +19,8 @@ interface OrdersFilterBarProps {
   onDateChange: (date: string) => void;
   paymentTypeFilter: string;
   onPaymentTypeChange: (type: string) => void;
+  partnerFilter?: string;
+  onPartnerFilterChange?: (partner: string) => void;
   viewMode: ViewMode;
   onViewModeChange: (mode: ViewMode) => void;
 }
@@ -48,6 +50,8 @@ export function OrdersFilterBar({
   onDateChange,
   paymentTypeFilter,
   onPaymentTypeChange,
+  partnerFilter = 'all',
+  onPartnerFilterChange,
   viewMode,
   onViewModeChange,
 }: OrdersFilterBarProps) {
@@ -94,6 +98,20 @@ export function OrdersFilterBar({
     >
       {/* Left: View Mode (desktop) + Search Input (fills remaining space) */}
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+        {onPartnerFilterChange && (
+          <select
+            value={partnerFilter}
+            onChange={(e) => {
+              onPartnerFilterChange(e.target.value);
+            }}
+            aria-label="Filter by partner"
+            className="hidden h-9 shrink-0 rounded-xl border border-black/10 bg-[#f8f9fa] px-2.5 text-[11px] font-bold text-black outline-none sm:block dark:border-white/10 dark:bg-[#1a1a1a] dark:text-white"
+          >
+            <option value="all">All Orders</option>
+            <option value="partner">Partner Orders</option>
+            <option value="direct">Direct Orders</option>
+          </select>
+        )}
         <div className="hidden items-center rounded-xl border border-black/5 bg-[#f8f9fa] p-1 md:flex dark:border-white/5 dark:bg-[#1a1a1a]">
           <button
             type="button"

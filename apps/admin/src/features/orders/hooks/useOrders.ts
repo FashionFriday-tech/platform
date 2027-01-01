@@ -9,7 +9,8 @@ export type SortField =
   | 'createdAt'
   | 'total'
   | 'status'
-  | 'paymentType';
+  | 'paymentType'
+  | 'partner';
 export type SortDirection = 'asc' | 'desc';
 export type ViewMode = 'table' | 'grid';
 
@@ -17,6 +18,7 @@ function parseOrderFilters(params: URLSearchParams | { get: (k: string) => strin
   const search = params.get('search') ?? '';
   const status = params.get('status') ?? 'all';
   const payment = params.get('payment') ?? 'all';
+  const partner = params.get('partner') ?? 'all';
   const date = params.get('date') ?? '';
   const view: ViewMode = params.get('view') === 'grid' ? 'grid' : 'table';
   const sort = (params.get('sortField') as SortField) ?? 'createdAt';
@@ -26,6 +28,7 @@ function parseOrderFilters(params: URLSearchParams | { get: (k: string) => strin
     search,
     status,
     payment,
+    partner,
     date,
     view,
     sort,
@@ -41,6 +44,7 @@ export function useOrders() {
   const [statusFilter, setStatusFilter] = useState(initialFilters.status);
   const [dateFilter, setDateFilter] = useState(initialFilters.date);
   const [paymentTypeFilter, setPaymentTypeFilter] = useState(initialFilters.payment);
+  const [partnerFilter, setPartnerFilter] = useState(initialFilters.partner);
   const [viewMode, setViewMode] = useState<ViewMode>(initialFilters.view);
   const [sortField, setSortField] = useState<SortField>(initialFilters.sort);
   const [sortDirection, setSortDirection] = useState<SortDirection>(initialFilters.direction);
@@ -67,6 +71,9 @@ export function useOrders() {
     if (paymentTypeFilter && paymentTypeFilter !== 'all') {
       params.set('payment', paymentTypeFilter);
     }
+    if (partnerFilter && partnerFilter !== 'all') {
+      params.set('partner', partnerFilter);
+    }
     if (dateFilter) {
       params.set('date', dateFilter);
     }
@@ -92,6 +99,7 @@ export function useOrders() {
     searchQuery,
     statusFilter,
     paymentTypeFilter,
+    partnerFilter,
     dateFilter,
     viewMode,
     sortField,
@@ -185,6 +193,14 @@ export function useOrders() {
             trackingId: o.trackingNumber || o.tracking?.trackingId || '',
             courierService: o.courierPartner || o.tracking?.courierService || '',
           },
+          affiliate: o.affiliate || null,
+          affiliateCommission: o.affiliateCommission
+            ? {
+                ...o.affiliateCommission,
+                commissionAmount: Number(o.affiliateCommission.commissionAmount || 0),
+                commissionRate: Number(o.affiliateCommission.commissionRate || 0),
+              }
+            : null,
           items:
             o.items?.map((item: any) => ({
               ...item,
@@ -233,15 +249,26 @@ export function useOrders() {
         return false;
       }
 
-      // Filter by search (phone or name or order number)
+      // Filter by partner attribution
+      if (partnerFilter === 'partner' && !order.affiliate) {
+        return false;
+      }
+      if (partnerFilter === 'direct' && order.affiliate) {
+        return false;
+      }
+
+      // Filter by search (phone or name or order number or partner name)
       if (searchQuery) {
         const query = searchQuery.toLowerCase();
         const matchesOrderNumber = order.orderNumber?.toLowerCase().includes(query);
         const matchesCustomer =
           order.customer?.name?.toLowerCase().includes(query) ||
           order.customer?.phone?.toLowerCase().includes(query);
+        const matchesPartner =
+          order.affiliate?.displayName?.toLowerCase().includes(query) ||
+          order.affiliate?.slug?.toLowerCase().includes(query);
 
-        if (!matchesOrderNumber && !matchesCustomer) {
+        if (!matchesOrderNumber && !matchesCustomer && !matchesPartner) {
           return false;
         }
       }
@@ -265,6 +292,9 @@ export function useOrders() {
       if (sortField === 'customer') {
         aValue = a.customer?.name || '';
         bValue = b.customer?.name || '';
+      } else if (sortField === 'partner') {
+        aValue = a.affiliate?.displayName || 'zzzz';
+        bValue = b.affiliate?.displayName || 'zzzz';
       } else {
         const valA = a[sortField];
         const valB = b[sortField];
@@ -282,7 +312,16 @@ export function useOrders() {
     });
 
     return result;
-  }, [searchQuery, statusFilter, dateFilter, paymentTypeFilter, sortField, sortDirection, orders]);
+  }, [
+    searchQuery,
+    statusFilter,
+    dateFilter,
+    paymentTypeFilter,
+    partnerFilter,
+    sortField,
+    sortDirection,
+    orders,
+  ]);
 
   return {
     orders: filteredAndSortedOrders,
@@ -294,6 +333,8 @@ export function useOrders() {
     setDateFilter,
     paymentTypeFilter,
     setPaymentTypeFilter,
+    partnerFilter,
+    setPartnerFilter,
     viewMode,
     setViewMode,
     sortField,

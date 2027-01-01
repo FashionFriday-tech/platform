@@ -181,6 +181,12 @@ export function OrdersTable({ orders, sortField, sortDirection, onSort }: Orders
                       {order.customer.name}
                     </p>
                   )}
+                  {order.affiliate && (
+                    <span className="mt-1 inline-flex max-w-full items-center gap-1 rounded-md border border-amber-400/40 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                      <span className="truncate">Partner: {order.affiliate.displayName}</span>
+                    </span>
+                  )}
                 </div>
               </div>
 
