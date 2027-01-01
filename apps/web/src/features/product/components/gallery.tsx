@@ -166,7 +166,7 @@ export default function MediaStage({ images, videoUrl }: { images: string[]; vid
       <div className="group relative w-full flex-1 touch-pan-y select-none">
         {/* --- MEDIA VIEWPORT --- */}
         <div
-          className="relative isolate aspect-4/5 [transform:translateZ(0)] cursor-crosshair touch-pan-y overflow-hidden rounded-xl bg-black shadow-sm lg:rounded-2xl"
+          className="relative isolate aspect-4/5 [transform:translateZ(0)] cursor-crosshair touch-pan-y overflow-hidden rounded-xl bg-transparent lg:rounded-2xl"
           onClick={handleInteraction}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
@@ -176,7 +176,7 @@ export default function MediaStage({ images, videoUrl }: { images: string[]; vid
             {activeMode === 'image' ? (
               <motion.div
                 key={`img-wrap-${safeIndex}-${currentImage}`}
-                className="h-full w-full touch-pan-y overflow-hidden bg-black"
+                className="h-full w-full touch-pan-y overflow-hidden bg-transparent"
                 initial={{ opacity: 0, scale: 1.05 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 1.05 }}
