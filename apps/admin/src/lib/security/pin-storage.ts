@@ -68,73 +68,45 @@ export const PinStorage = {
     localStorage.setItem(PIN_STORAGE_KEY, JSON.stringify(meta));
   },
 
-  // Verify PIN against backend Argon2-encrypted DB, with local PBKDF2 & default 1234 fallback
+  // Verify PIN strictly against backend Argon2-encrypted DB (fail closed on errors)
   async verifyPin(pin: string, userPhone?: string): Promise<boolean> {
     if (typeof window === 'undefined') {
       return false;
     }
 
-    // Normalize phone number to pure 10 digits
     const cleanPhone = userPhone ? userPhone.replace(/\D/g, '').slice(-10) : undefined;
-
-    // 1. First attempt to verify with Backend Database
-    if (cleanPhone) {
-      try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3002';
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => {
-          controller.abort();
-        }, 3500);
-
-        const res = await fetch(`${apiUrl}/auth/admin/verify-pin`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ phone: cleanPhone, pin }),
-          signal: controller.signal,
-        });
-        clearTimeout(timeoutId);
-
-        if (res.ok) {
-          const data = (await res.json()) as {
-            valid?: boolean;
-            verified?: boolean;
-            success?: boolean;
-          };
-          const isValid = Boolean(data.valid || data.verified || data.success);
-          if (isValid) {
-            // Keep local cache synced for offline access
-            void this.setupPin(pin, cleanPhone);
-            return true;
-          }
-          return false;
-        } else if (res.status === 401) {
-          // Explicit rejection from backend database (e.g. Super Admin updated this user's PIN)
-          return false;
-        }
-      } catch {
-        // Network timeout / offline fallback to local verification
-      }
-    }
-
-    // 2. Default PIN '1234' is universally valid unless backend rejected it above
-    if (pin === DEFAULT_ADMIN_PIN) {
-      return true;
-    }
-
-    // 3. Offline / local fallback using salted PBKDF2 hash
-    const key = cleanPhone ? `ff_admin_pin_${cleanPhone}` : PIN_STORAGE_KEY;
-    const raw = localStorage.getItem(key) || localStorage.getItem(PIN_STORAGE_KEY);
-
-    if (!raw) {
-      return pin === DEFAULT_ADMIN_PIN;
+    if (!cleanPhone || pin.length !== 4) {
+      return false;
     }
 
     try {
-      const meta: PinMeta = JSON.parse(raw);
-      const computedHash = await hashPin(pin, meta.salt);
-      return computedHash === meta.hash;
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3002';
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => {
+        controller.abort();
+      }, 10000);
+
+      const res = await fetch(`${apiUrl}/auth/admin/verify-pin`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: cleanPhone, pin }),
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+
+      if (!res.ok) {
+        return false;
+      }
+
+      const data = (await res.json()) as {
+        valid?: boolean;
+        verified?: boolean;
+        success?: boolean;
+      };
+      return Boolean(data.valid || data.verified || data.success);
     } catch {
-      return pin === DEFAULT_ADMIN_PIN;
+      // Fail closed: never allow cached old PIN or default '1234' on network/server errors
+      return false;
     }
   },
 
