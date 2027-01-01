@@ -82,12 +82,12 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
         {isWishlisted ? (
           <HeartFilledIcon
             size={24}
-            className="fill-white text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] transition-transform"
+            className="fill-black text-black transition-transform"
           />
         ) : (
           <HeartIcon
             size={24}
-            className="text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] transition-colors"
+            className="text-black transition-colors"
           />
         )}
       </button>
