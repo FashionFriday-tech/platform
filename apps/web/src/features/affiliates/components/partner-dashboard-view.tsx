@@ -178,7 +178,7 @@ export function PartnerDashboardView({
     <div className="bg-background text-foreground min-h-screen overflow-x-clip px-3 pt-4 pb-28 transition-colors duration-500 sm:px-6 md:px-8 md:pt-24 lg:pb-20">
       <main className="mx-auto max-w-5xl space-y-4 sm:space-y-6">
         {/* Hero: Metal Partner Card + Share Link + Edit Store / Wallet / Sales row */}
-        <section className="ff-gold-bg-gloss rounded-border relative space-y-4 border p-4 text-white shadow-2xl sm:space-y-5 sm:p-6 md:p-8">
+        <section className="ff-gold-bg-gloss rounded-border text-foreground relative space-y-4 border p-4 shadow-xl sm:space-y-5 sm:p-6 md:p-8 dark:text-white dark:shadow-2xl">
           <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#d4a238]/12 blur-3xl" />
 
           <div className="relative z-10 space-y-4">
@@ -194,7 +194,7 @@ export function PartnerDashboardView({
             )}
 
             {/* Personalized Luxury Matte-Black & Gold Metal Partner Card */}
-            <div className="ff-gold-bg-gloss relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] flex-col justify-between overflow-hidden rounded-[18px] border border-[#d4a238]/55 p-4 text-white shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65),0_0_40px_-12px_rgba(212,162,56,0.35)] sm:rounded-[20px] sm:p-6">
+            <div className="ff-gold-card-dark relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] flex-col justify-between overflow-hidden rounded-[18px] border border-[#d4a238]/55 p-4 text-white shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65),0_0_40px_-12px_rgba(212,162,56,0.35)] sm:rounded-[20px] sm:p-6">
               <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[#d4a238]/20 blur-3xl" />
               <div className="pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[#f5d68a]/10 blur-3xl" />
               <div
@@ -271,14 +271,14 @@ export function PartnerDashboardView({
 
             {/* Store Link + Copy + Share */}
             <div className="flex flex-col items-stretch gap-2.5 pt-1 sm:flex-row sm:gap-3">
-              <div className="rounded-border flex min-w-0 flex-1 items-center gap-2 border border-white/15 bg-black/50 px-3.5 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
-                <span className="min-w-0 flex-1 truncate font-mono text-[11px] font-bold tracking-wide text-white/90">
+              <div className="rounded-border border-border bg-background/80 flex min-w-0 flex-1 items-center gap-2 border px-3.5 py-2.5 sm:gap-3 sm:px-4 sm:py-3 dark:border-white/15 dark:bg-black/50">
+                <span className="text-foreground min-w-0 flex-1 truncate font-mono text-[11px] font-bold tracking-wide dark:text-white/90">
                   {shareUrl}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="ml-1 flex shrink-0 items-center gap-1 rounded-sm bg-white/10 px-2.5 py-1.5 text-white/85 transition hover:bg-white/20 hover:text-white active:scale-95"
+                  className="bg-foreground/10 text-foreground hover:bg-foreground/15 ml-1 flex shrink-0 items-center gap-1 rounded-sm px-2.5 py-1.5 transition active:scale-95 dark:bg-white/10 dark:text-white/85 dark:hover:bg-white/20 dark:hover:text-white"
                 >
                   {copied ? (
                     <>
@@ -314,45 +314,45 @@ export function PartnerDashboardView({
                 onClick={() => {
                   setShowEditStore(true);
                 }}
-                className="rounded-border flex h-11 -skew-x-[12deg] items-center justify-center border border-white/20 bg-white/10 px-2 text-[9px] font-black tracking-[0.16em] text-white uppercase transition hover:bg-white/20 active:scale-95 sm:text-[10px]"
+                className="rounded-border border-border bg-background/80 text-foreground hover:bg-background flex h-11 -skew-x-[12deg] items-center justify-center border px-2 text-[9px] font-black tracking-[0.16em] uppercase transition active:scale-95 sm:text-[10px] dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
               >
                 <span className="flex skew-x-[12deg] items-center gap-1.5 whitespace-nowrap">
-                  <SparklesIcon size={13} className="text-[#f5d68a]" />
+                  <SparklesIcon size={13} className="text-[#b8860b] dark:text-[#f5d68a]" />
                   Edit Store
                 </span>
               </button>
 
               <Link
                 href="/account/earn/wallet"
-                className="rounded-border flex h-11 -skew-x-[12deg] items-center justify-center border border-white/20 bg-white/10 px-2 text-[9px] font-black tracking-[0.16em] text-white uppercase transition hover:bg-white/20 active:scale-95 sm:text-[10px]"
+                className="rounded-border border-border bg-background/80 text-foreground hover:bg-background flex h-11 -skew-x-[12deg] items-center justify-center border px-2 text-[9px] font-black tracking-[0.16em] uppercase transition active:scale-95 sm:text-[10px] dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
               >
                 <span className="flex skew-x-[12deg] items-center gap-1.5 whitespace-nowrap">
-                  <WalletIcon size={13} className="text-[#f5d68a]" />
+                  <WalletIcon size={13} className="text-[#b8860b] dark:text-[#f5d68a]" />
                   Wallet
                 </span>
               </Link>
 
               <Link
                 href="/account/earn/sales"
-                className="rounded-border flex h-11 -skew-x-[12deg] items-center justify-center border border-white/20 bg-white/10 px-2 text-[9px] font-black tracking-[0.16em] text-white uppercase transition hover:bg-white/20 active:scale-95 sm:text-[10px]"
+                className="rounded-border border-border bg-background/80 text-foreground hover:bg-background flex h-11 -skew-x-[12deg] items-center justify-center border px-2 text-[9px] font-black tracking-[0.16em] uppercase transition active:scale-95 sm:text-[10px] dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
               >
                 <span className="flex skew-x-[12deg] items-center gap-1.5 whitespace-nowrap">
-                  <PackageIcon size={13} className="text-[#f5d68a]" />
+                  <PackageIcon size={13} className="text-[#b8860b] dark:text-[#f5d68a]" />
                   Sales
                 </span>
               </Link>
             </div>
 
             {profile.status !== 'APPROVED' && (
-              <div className="rounded-border border border-white/10 bg-black/40 p-4">
-                <p className="text-[9px] font-black tracking-[0.22em] text-[#f5d68a] uppercase">
+              <div className="rounded-border border-border bg-background/70 border p-4 dark:border-white/10 dark:bg-black/40">
+                <p className="text-[9px] font-black tracking-[0.22em] text-[#8a6010] uppercase dark:text-[#f5d68a]">
                   {profile.status === 'PENDING'
                     ? 'Pending Approval'
                     : profile.status === 'SUSPENDED'
                       ? 'Account Suspended'
                       : 'Application Declined'}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-white/75">
+                <p className="text-foreground/75 mt-1 text-xs leading-relaxed dark:text-white/75">
                   {profile.status === 'PENDING' &&
                     'Your store is under review by the Fashion Friday team. Your store link above will activate once approved.'}
                   {profile.status === 'SUSPENDED' &&
