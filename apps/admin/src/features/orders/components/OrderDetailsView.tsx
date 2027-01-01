@@ -20,6 +20,7 @@ import { type Order } from '../types';
 import { COURIER_SERVICES, getTrackingUrl } from '../utils/courier';
 import { EditOrderModal, type EditOrderTab } from './EditOrderModal';
 import { OrderStatusBadge } from './OrderStatusBadge';
+import { PartnerMarginCommissionCard } from './PartnerMarginCommissionCard';
 import { RefundTimelineModal } from './RefundTimelineModal';
 
 interface StepConfig {
@@ -1487,6 +1488,28 @@ Total: ₹${(Number(currentOrder.finalAmount ?? currentOrder.total) || 0).toLoca
                       </div>
                     )}
                   </div>
+
+                  {currentOrder.affiliate && (
+                    <PartnerMarginCommissionCard
+                      order={currentOrder}
+                      totalProfit={totalProfit}
+                      hasAnyGettingPrice={hasAnyGettingPrice}
+                      onUpdated={(nextAmount, nextRate) => {
+                        setCurrentOrder((prev) =>
+                          prev.affiliateCommission
+                            ? {
+                                ...prev,
+                                affiliateCommission: {
+                                  ...prev.affiliateCommission,
+                                  commissionAmount: nextAmount,
+                                  commissionRate: nextRate,
+                                },
+                              }
+                            : prev,
+                        );
+                      }}
+                    />
+                  )}
                 </div>
               </div>
             );
