@@ -79,7 +79,7 @@ export function DemoHeaderPreview({
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
           <span className="relative inline-flex items-center justify-center whitespace-nowrap select-none">
             <span
-              className="relative inline-grid h-7 items-center justify-items-center overflow-hidden"
+              className="relative inline-grid h-9 items-center justify-items-center overflow-hidden"
               style={{ perspective: '600px' }}
             >
               <span
@@ -94,7 +94,7 @@ export function DemoHeaderPreview({
                   <img
                     src={logoImageUrl}
                     alt={partnerName}
-                    className="h-6 max-w-[115px] object-contain"
+                    className="h-8 max-w-[150px] object-contain"
                   />
                 ) : (
                   <span className="text-xs font-black tracking-tighter uppercase italic sm:text-sm">

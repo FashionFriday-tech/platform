@@ -85,7 +85,7 @@ export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
   return (
     <span className="relative inline-flex items-center justify-center select-none">
       <span
-        className="relative inline-grid h-8 items-center justify-items-center overflow-hidden align-middle"
+        className="relative inline-grid h-10 items-center justify-items-center overflow-hidden align-middle sm:h-11"
         style={{ perspective: '600px' }}
       >
         <span
@@ -101,7 +101,7 @@ export function AffiliateBrandLogo({ className }: AffiliateBrandLogoProps) {
             <img
               src={partner.logoImageUrl}
               alt={partner.displayName}
-              className="h-7 max-w-[140px] object-contain dark:invert dark:hue-rotate-180"
+              className="h-9 max-w-[175px] object-contain sm:h-10 sm:max-w-[195px] dark:invert dark:hue-rotate-180"
             />
           ) : (
             <span className={className}>{partner.logoText || partner.displayName}</span>
