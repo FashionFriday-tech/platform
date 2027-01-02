@@ -13,6 +13,7 @@ import { useAuthStore } from '@/store/auth-store';
 import { getMyAffiliateDashboardAction } from '../services/affiliate.actions';
 import { type MyAffiliateDashboardResponse } from '../types';
 import { setHeaderPreviewPartner } from '../utils/affiliate-storage';
+import { getPartnerTier } from '../utils/partner-tier';
 
 export function PartnerWalletPage() {
   const user = useAuthStore((state) => state.user);
@@ -50,6 +51,7 @@ export function PartnerWalletPage() {
   }, [load]);
 
   const profile = data?.profile ?? null;
+  const tier = getPartnerTier(profile?.totalOrders ?? 0, profile?.tier ?? null);
   const config = data?.config ?? {
     defaultRate: 5,
     defaultMaxCommission: 100,
@@ -187,8 +189,8 @@ export function PartnerWalletPage() {
 
         {/* Balance & Margin Summary */}
         <section className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-          <div className="ff-gold-bg-gloss rounded-border flex flex-col gap-2 border p-4 text-white sm:p-5">
-            <div className="flex items-center gap-2 text-[#f5d68a]">
+          <div className={`rounded-border flex flex-col gap-2 border p-4 sm:p-5 ${tier.uiHighlightCard}`}>
+            <div className={`flex items-center gap-2 ${tier.accentText}`}>
               <WalletIcon size={16} />
               <span className="text-[8px] font-black tracking-[0.2em] uppercase">Available</span>
             </div>
@@ -220,7 +222,7 @@ export function PartnerWalletPage() {
           </div>
 
           <div className="bg-background border-border rounded-border flex flex-col gap-2 border p-4 sm:p-5">
-            <div className="flex items-center gap-2 text-[#d4a238]">
+            <div className={`flex items-center gap-2 ${tier.uiAccentText}`}>
               <SparklesIcon size={16} />
               <span className="text-[8px] font-black tracking-[0.2em] uppercase">
                 Margin Share
@@ -260,7 +262,7 @@ export function PartnerWalletPage() {
                   setUpiInput(e.target.value);
                 }}
                 placeholder="yourname@upi"
-                className="border-border bg-foreground/[0.03] rounded-border h-11 flex-1 border px-3.5 text-sm font-medium outline-none focus:border-[#d4a238]"
+                className={`border-border bg-foreground/[0.03] rounded-border h-11 flex-1 border px-3.5 text-sm font-medium outline-none ${tier.uiFocusBorder}`}
               />
               <input
                 type="number"
@@ -271,7 +273,7 @@ export function PartnerWalletPage() {
                   setPayoutAmount(e.target.value);
                 }}
                 placeholder={`₹${config.minPayoutAmount}+`}
-                className="border-border bg-foreground/[0.03] rounded-border h-11 border px-3.5 text-sm font-bold outline-none focus:border-[#d4a238] sm:w-36"
+                className={`border-border bg-foreground/[0.03] rounded-border h-11 border px-3.5 text-sm font-bold outline-none sm:w-36 ${tier.uiFocusBorder}`}
               />
               <button
                 type="submit"

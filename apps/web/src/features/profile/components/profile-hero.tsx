@@ -6,6 +6,7 @@ import { ShieldCheckIcon } from '@ff/ui';
 
 import { getMyAffiliateDashboardAction } from '@/features/affiliates/services/affiliate.actions';
 import { type MyAffiliateDashboardResponse } from '@/features/affiliates/types';
+import { getPartnerTier, type PartnerTierTheme } from '@/features/affiliates/utils/partner-tier';
 import { fetcher } from '@/lib/api-client';
 import { useAuthStore } from '@/store/auth-store';
 
@@ -28,23 +29,36 @@ export function ProfileHero() {
   const user = useAuthStore((state) => state.user);
   const loading = useAuthStore((state) => state.loading);
   const [isAffiliate, setIsAffiliate] = useState(false);
+  const [partnerTier, setPartnerTier] = useState<PartnerTierTheme | null>(null);
 
   const userId = user?.id ?? null;
 
   useEffect(() => {
     if (!userId) {
       setIsAffiliate(false);
+      setPartnerTier(null);
       return;
     }
     let cancelled = false;
+
+    const applyResult = (res?: MyAffiliateDashboardResponse | null) => {
+      if (cancelled) {
+        return;
+      }
+      const approved = Boolean(res?.enrolled && res.profile?.status === 'APPROVED');
+      setIsAffiliate(approved);
+      setPartnerTier(
+        approved && res?.profile
+          ? getPartnerTier(res.profile.totalOrders ?? 0, res.profile.tier ?? null)
+          : null,
+      );
+    };
 
     const checkPartnerStatus = async () => {
       try {
         const actionRes = await getMyAffiliateDashboardAction();
         if (actionRes.success) {
-          if (!cancelled) {
-            setIsAffiliate(Boolean(actionRes.data?.enrolled && actionRes.data.profile?.status === 'APPROVED'));
-          }
+          applyResult(actionRes.data);
           return;
         }
         const hasLocalToken =
@@ -54,18 +68,12 @@ export function ProfileHero() {
           const res = await fetcher<MyAffiliateDashboardResponse>('/affiliates/me', {
             cache: 'no-store',
           });
-          if (!cancelled) {
-            setIsAffiliate(Boolean(res?.enrolled && res.profile?.status === 'APPROVED'));
-          }
+          applyResult(res);
           return;
         }
-        if (!cancelled) {
-          setIsAffiliate(false);
-        }
+        applyResult(null);
       } catch {
-        if (!cancelled) {
-          setIsAffiliate(false);
-        }
+        applyResult(null);
       }
     };
 
@@ -98,8 +106,8 @@ export function ProfileHero() {
         <div className="flex min-w-0 items-center gap-4 sm:gap-5">
           <div
             className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-black tracking-tight uppercase sm:h-20 sm:w-20 sm:text-2xl ${
-              isAffiliate
-                ? 'border border-amber-200/80 bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 text-black shadow-[0_0_20px_rgba(245,158,11,0.35)]'
+              isAffiliate && partnerTier
+                ? partnerTier.avatarClass
                 : 'bg-foreground text-background'
             }`}
           >
@@ -113,11 +121,11 @@ export function ProfileHero() {
               </h1>
               {isVerified && (
                 <span
-                  title={isAffiliate ? 'Verified Partner' : 'Verified Member'}
-                  aria-label={isAffiliate ? 'Verified Partner' : 'Verified Member'}
+                  title={isAffiliate && partnerTier ? `${partnerTier.label} Partner` : 'Verified Member'}
+                  aria-label={isAffiliate && partnerTier ? `${partnerTier.label} Partner` : 'Verified Member'}
                   className={`inline-flex shrink-0 items-center justify-center ${
-                    isAffiliate
-                      ? 'text-amber-400 drop-shadow-[0_0_6px_rgba(245,158,11,0.5)]'
+                    isAffiliate && partnerTier
+                      ? partnerTier.verifiedBadgeClass
                       : 'text-emerald-500'
                   }`}
                 >

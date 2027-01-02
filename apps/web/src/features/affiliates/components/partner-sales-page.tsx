@@ -16,6 +16,7 @@ import {
   type MyAffiliateDashboardResponse,
 } from '../types';
 import { setHeaderPreviewPartner } from '../utils/affiliate-storage';
+import { getPartnerTier } from '../utils/partner-tier';
 
 export function PartnerSalesPage() {
   const user = useAuthStore((state) => state.user);
@@ -48,6 +49,7 @@ export function PartnerSalesPage() {
   }, [load]);
 
   const profile = data?.profile ?? null;
+  const tier = getPartnerTier(profile?.totalOrders ?? 0, profile?.tier ?? null);
   const commissions = data?.commissions ?? [];
   const totalVisitors = data?.analytics?.totalVisitors ?? 0;
 
@@ -159,7 +161,7 @@ export function PartnerSalesPage() {
           </div>
 
           <div className="bg-background border-border rounded-border flex flex-col gap-2 border p-4 sm:p-5">
-            <div className="flex items-center gap-2 text-[#d4a238]">
+            <div className={`flex items-center gap-2 ${tier.uiAccentText}`}>
               <SparklesIcon size={16} />
               <span className="text-[8px] font-black tracking-[0.2em] uppercase">Conversion</span>
             </div>
@@ -240,7 +242,7 @@ export function PartnerSalesPage() {
                                 ? 'bg-emerald-500'
                                 : item.status === 'CANCELLED'
                                   ? 'bg-red-500'
-                                  : 'bg-[#d4a238]'
+                                  : tier.dotBgClass
                             }`}
                           />
                           {item.status}

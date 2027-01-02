@@ -7,11 +7,13 @@ import { type AffiliateDailyTrendPoint } from '../types';
 interface PartnerTrendsChartProps {
   trends: AffiliateDailyTrendPoint[];
   showEarningsTable?: boolean;
+  accentHex?: string;
 }
 
 export function PartnerTrendsChart({
   trends,
   showEarningsTable = false,
+  accentHex = '#d4a238',
 }: PartnerTrendsChartProps) {
   const [range, setRange] = useState<7 | 30>(7);
 
@@ -82,7 +84,10 @@ export function PartnerTrendsChart({
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-4 text-xs">
               <span className="inline-flex items-center gap-1.5 font-bold">
-                <span className="h-2 w-2 rounded-full bg-[#d4a238]" />
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: accentHex }}
+                />
                 {totalVisitors.toLocaleString('en-IN')} Visitors
               </span>
               <span className="inline-flex items-center gap-1.5 font-bold">
@@ -114,8 +119,8 @@ export function PartnerTrendsChart({
           <svg viewBox={`0 0 ${W} ${H}`} className="h-36 w-full sm:h-48" aria-label="Visitors and Orders Trend">
             <defs>
               <linearGradient id="ff-visitor-area" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#d4a238" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#d4a238" stopOpacity="0.01" />
+                <stop offset="0%" stopColor={accentHex} stopOpacity="0.28" />
+                <stop offset="100%" stopColor={accentHex} stopOpacity="0.01" />
               </linearGradient>
             </defs>
 
@@ -141,7 +146,7 @@ export function PartnerTrendsChart({
               <path
                 d={visitorLine}
                 fill="none"
-                stroke="#d4a238"
+                stroke={accentHex}
                 strokeWidth="2.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
