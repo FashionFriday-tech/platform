@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
@@ -21,6 +22,7 @@ import { updateStatusThemeColor } from '@/app/providers/theme-provider';
 import { AffiliateBrandLogo } from '@/features/affiliates/components/affiliate-brand-logo';
 import { SearchBox } from '@/components/ui/search-box';
 import { SOCIAL_PROFILES } from '@/config/social';
+import { fetcher } from '@/lib/api-client';
 import { usePwaInstall } from '@/lib/pwa/usePwaInstall';
 import { useAuthStore } from '@/store/auth-store';
 
@@ -31,10 +33,14 @@ interface MobileMenuProps {
   unreadCount?: number;
 }
 
+const CATEGORY_CARDS = [
+  { key: 'men', label: 'Men', href: '/category/men', fallbackImage: '' },
+  { key: 'women', label: 'Women', href: '/category/women', fallbackImage: '' },
+  { key: 'kids', label: 'Kids', href: '/category/kids', fallbackImage: '/images/categories/kids.jpg' },
+];
+
 const MAIN_NAV_ITEMS = [
-  { label: 'New Arrivals', href: '/new-arrivals', badge: 'NEW' },
-  { label: 'Men', href: '/category/men' },
-  { label: 'Women', href: '/category/women' },
+  { label: 'New Arrivals', href: '/new-arrivals', blinkPrefix: 'New' },
   { label: 'SNKRS', href: '/snkrs' },
   { label: 'Brands', href: '/brands' },
   { label: 'Trending', href: '/new-arrivals' },
@@ -58,7 +64,37 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
     platform,
   );
   const [mounted, setMounted] = useState(false);
+  const [categoryImages, setCategoryImages] = useState<Record<string, string>>({});
   const prevPathname = useRef(pathname);
+
+  useEffect(() => {
+    let active = true;
+    fetcher<Array<{ placement?: string; isActive?: boolean; title?: string; linkUrl?: string; mediaUrl?: string; image?: string }>>('/campaigns')
+      .then((data) => {
+        if (!active || !Array.isArray(data)) {
+          return;
+        }
+        const map: Record<string, string> = {};
+        data
+          .filter((b) => b.placement === 'home-categories' && b.isActive)
+          .forEach((b) => {
+            const lowerTitle = b.title?.toLowerCase() ?? '';
+            const lowerUrl = b.linkUrl?.toLowerCase() ?? '';
+            const isKids = lowerTitle.includes('kid') || lowerUrl.includes('kid');
+            const isWomen = !isKids && (lowerTitle.includes('women') || lowerUrl.includes('women'));
+            const key = isKids ? 'kids' : isWomen ? 'women' : 'men';
+            const url = b.mediaUrl ?? b.image ?? '';
+            if (url && !map[key]) {
+              map[key] = url;
+            }
+          });
+        setCategoryImages(map);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleSearchSubmit = (term: string) => {
     const clean = term.trim();
@@ -301,6 +337,36 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
             {/* Mobile Search Input */}
             <div className="border-border/20 shrink-0 border-b px-3 py-3">
               <SearchBox interactive onSubmit={handleSearchSubmit} />
+
+              {/* Compact Men / Women / Kids Cards in a single row */}
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {CATEGORY_CARDS.map((cat) => {
+                  const bgImage = categoryImages[cat.key] || cat.fallbackImage;
+                  return (
+                    <Link
+                      key={cat.key}
+                      href={cat.href}
+                      onClick={onClose}
+                      className="rounded-border group relative flex aspect-[3/4] items-end justify-center overflow-hidden bg-zinc-900 pb-2.5 text-xs font-normal tracking-wider text-white uppercase shadow-sm transition-all active:scale-95"
+                    >
+                      {bgImage && (
+                        <Image
+                          src={bgImage}
+                          alt={cat.label}
+                          fill
+                          sizes="120px"
+                          className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        />
+                      )}
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
+                      />
+                      <span className="relative z-10 drop-shadow-sm">{cat.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Scrollable Content */}
@@ -345,15 +411,19 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                     key={item.label}
                     href={item.href}
                     onClick={onClose}
-                    className="group hover:bg-foreground/5 border-border/40 text-foreground flex items-center justify-between border-b px-3 py-3 text-sm font-normal tracking-wide uppercase transition-all active:scale-98"
+                    className="group hover:bg-foreground/5 text-foreground flex items-center justify-between border-b border-black/20 px-3 py-3 text-sm font-normal tracking-wide uppercase transition-all active:scale-98 dark:border-white/20"
                   >
-                    <span>{item.label}</span>
-                    <div className="flex items-center gap-2">
-                      {item.badge && (
-                        <span className="animate-electric-blink text-foreground text-[10px] font-bold tracking-widest uppercase select-none">
-                          {item.badge}
-                        </span>
+                    <span>
+                      {item.blinkPrefix ? (
+                        <>
+                          <span className="animate-electric-blink">{item.blinkPrefix}</span>
+                          {item.label.slice(item.blinkPrefix.length)}
+                        </>
+                      ) : (
+                        item.label
                       )}
+                    </span>
+                    <div className="flex items-center gap-2">
                       <svg
                         className="text-foreground/40 group-hover:text-foreground h-4 w-4 transition-all group-hover:translate-x-0.5"
                         fill="none"
@@ -372,7 +442,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                     key={item.label}
                     href={item.href}
                     onClick={onClose}
-                    className="group hover:bg-foreground/5 border-border/40 text-foreground flex items-center justify-between border-b px-3 py-3 text-sm font-normal tracking-wide uppercase transition-all last:border-b-0 active:scale-98"
+                    className="group hover:bg-foreground/5 text-foreground flex items-center justify-between border-b border-black/20 px-3 py-3 text-sm font-normal tracking-wide uppercase transition-all last:border-b-0 active:scale-98 dark:border-white/20"
                   >
                     <span>{item.label}</span>
                     <svg
