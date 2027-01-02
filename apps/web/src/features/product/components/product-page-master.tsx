@@ -566,7 +566,7 @@ export default function ProductPageMaster({
                   )}
                 </div>
 
-                <h1 className="text-foreground font-goldman text-2xl leading-tight font-bold tracking-tight uppercase md:text-4xl md:leading-[1.1] lg:text-5xl lg:leading-[1.05]">
+                <h1 className="text-foreground main-font text-2xl leading-tight font-bold tracking-tight uppercase md:text-4xl md:leading-[1.1] lg:text-5xl lg:leading-[1.05]">
                   {product.name}
                 </h1>
               </div>

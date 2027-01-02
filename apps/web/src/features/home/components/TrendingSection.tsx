@@ -110,7 +110,7 @@ export default function TrendingSection({
             href="/products"
             className="rounded-border relative z-10 inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
           >
-            <span className="font-goldman flex skew-x-[12deg] items-center px-6 py-3 text-xs font-normal tracking-widest text-white uppercase transition-colors sm:px-7 sm:py-3.5 sm:text-sm dark:text-black">
+            <span className="main-font flex skew-x-[12deg] items-center px-6 py-3 text-xs font-normal tracking-widest text-white uppercase transition-colors sm:px-7 sm:py-3.5 sm:text-sm dark:text-black">
               View All Trending
             </span>
             <span className="flex shrink-0 items-center justify-center self-stretch bg-white px-4 text-black transition-all group-hover:bg-zinc-200 sm:px-5 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">

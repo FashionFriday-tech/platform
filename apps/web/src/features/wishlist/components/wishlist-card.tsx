@@ -103,7 +103,7 @@ export function WishlistCard({ product, layoutMode = 'list', onRemove }: Wishlis
         <div className="flex flex-1 flex-col justify-between gap-3 p-3.5">
           <div>
             <Link href={`/product/${product.slug}`}>
-              <h3 className="text-foreground hover:text-brand font-goldman line-clamp-1 text-xs font-normal tracking-tight uppercase transition-colors sm:text-sm">
+              <h3 className="text-foreground hover:text-brand main-font line-clamp-1 text-xs font-normal tracking-tight uppercase transition-colors sm:text-sm">
                 {product.name}
               </h3>
             </Link>

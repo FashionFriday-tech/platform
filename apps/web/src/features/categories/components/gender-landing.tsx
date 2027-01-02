@@ -128,7 +128,7 @@ export function GenderLanding({
   };
 
   return (
-    <div className="bg-background min-h-screen overflow-x-hidden select-none lg:mt-20 lg:h-[calc(100vh-5rem)] lg:min-h-0 lg:overflow-hidden">
+    <div className="bg-background main-font min-h-screen overflow-x-hidden select-none lg:mt-20 lg:h-[calc(100vh-5rem)] lg:min-h-0 lg:overflow-hidden">
       {/* --- MOBILE HEADER --- */}
       <header className="bg-background/95 fixed top-14 right-0 left-0 z-50 w-full backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-md items-center justify-around gap-1.5 px-4 pt-0 pb-3">

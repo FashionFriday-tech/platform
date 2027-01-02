@@ -14,7 +14,7 @@ export function WishlistPage() {
   const [layoutMode, setLayoutMode] = React.useState<'list' | 'grid'>('list');
 
   return (
-    <main className="bg-background text-foreground min-h-screen pt-6 pb-28 md:pt-24">
+    <main className="bg-background text-foreground main-font min-h-screen pt-6 pb-28 md:pt-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Simple Header with Layout Toggle */}
         <div className="border-border/60 mb-6 flex items-center justify-between gap-4 border-b pb-4">

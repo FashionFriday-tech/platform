@@ -10,6 +10,7 @@
   --font-sans: var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
   --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --main-font: var(--font-goldman), sans-serif;
 
   /* Surfaces */
   --color-background: var(--surface-base);
@@ -537,7 +538,7 @@
 
 /* Uniform section header style */
 .section-header {
-  font-family: var(--font-goldman), sans-serif;
+  font-family: var(--main-font);
   text-align: center;
   font-size: 2.25rem;
   /* base size for mobile */
@@ -600,8 +601,8 @@
   font-weight: 700;
 }
 
-.font-goldman {
-  font-family: var(--font-goldman), sans-serif;
+.main-font {
+  font-family: var(--main-font);
 }
 
 @keyframes luxury-text-roll {

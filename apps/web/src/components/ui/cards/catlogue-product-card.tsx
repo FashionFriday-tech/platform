@@ -240,7 +240,7 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
             </span>
           </div>
 
-          <h2 className="text-foreground font-goldman overflow-hidden text-[14px] font-normal tracking-tight whitespace-nowrap uppercase">
+          <h2 className="text-foreground main-font overflow-hidden text-[14px] font-normal tracking-tight whitespace-nowrap uppercase">
             {product.name}
           </h2>
         </div>

@@ -393,7 +393,7 @@ export default function ReviewSection({
         <div className="mx-auto mb-8 flex max-w-4xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-foreground font-goldman text-sm font-bold tracking-[0.25em] uppercase italic">
+              <h2 className="text-foreground main-font text-sm font-bold tracking-[0.25em] uppercase italic">
                 Verified Reviews
               </h2>
               {groupName && (

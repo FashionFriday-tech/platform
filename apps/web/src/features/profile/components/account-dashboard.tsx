@@ -54,7 +54,7 @@ export function AccountDashboard() {
   }
 
   return (
-    <div className="bg-background text-foreground min-h-screen transition-colors duration-300">
+    <div className="bg-background text-foreground main-font min-h-screen transition-colors duration-300">
       <main className="max-w-8xl mx-auto px-2 sm:px-10 sm:py-16">
         {/* 1. Hero Section - Conditional: ProfileHero if user, Improved Member Area with Crossed Button if guest */}
         <section>
