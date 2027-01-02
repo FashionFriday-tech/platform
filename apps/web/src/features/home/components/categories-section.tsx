@@ -54,7 +54,9 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
         {/* Header Section */}
         <header className="container mx-auto mb-5 px-4 text-center sm:mb-8 md:mb-10 lg:px-6">
           <h2 id="category-heading" className="section-header">
-            Shop by Category
+            Shop by
+            <br />
+            Category
           </h2>
         </header>
 
@@ -95,7 +97,7 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
             cards.map((cat, idx) => (
               <article
                 key={cat.id}
-                className="group rounded-border relative aspect-[3/4] w-[95%] shrink-0 snap-start overflow-hidden bg-zinc-900 shadow-2xl md:w-full md:shrink md:rounded-none"
+                className="group relative aspect-[3/4] w-[95%] shrink-0 snap-start overflow-hidden rounded-xl bg-zinc-900 shadow-2xl md:w-full md:shrink md:rounded-none"
               >
                 <Link href={cat.href} className="block h-full w-full">
                   <figure className="relative m-0 h-full w-full overflow-hidden">
@@ -120,8 +122,16 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
 
                   {/* Content Overlay */}
                   <div className="absolute inset-0 z-20 flex flex-col justify-end p-6 sm:p-10">
-                    <h3 className="font-goldman mb-6 text-3xl font-bold tracking-tight text-white uppercase sm:text-5xl">
-                      {cat.title}
+                    <h3 className="main-font mb-6 text-3xl font-bold tracking-tight text-white uppercase sm:text-5xl">
+                      {cat.title.includes(' ') ? (
+                        <>
+                          {cat.title.split(' ')[0]}
+                          <br />
+                          {cat.title.split(' ').slice(1).join(' ')}
+                        </>
+                      ) : (
+                        cat.title
+                      )}
                     </h3>
 
                     <div className="relative inline-flex self-start">
@@ -130,7 +140,7 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
                         className="rounded-border pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-white/70 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5"
                       />
                       <span className="rounded-border relative z-10 inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-700 bg-black/80 shadow-lg backdrop-blur-md transition-all group-hover:border-zinc-500">
-                        <span className="font-goldman flex skew-x-[12deg] items-center px-5 py-2.5 text-xs font-normal tracking-widest text-white uppercase transition-colors sm:text-sm">
+                        <span className="main-font flex skew-x-[12deg] items-center px-5 py-2.5 text-xs font-normal tracking-widest text-white uppercase transition-colors sm:text-sm">
                           {cat.buttonText}
                         </span>
                         <span className="flex shrink-0 items-center justify-center self-stretch bg-white px-3.5 text-black transition-all group-hover:bg-zinc-200 sm:px-4">
@@ -147,8 +157,8 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
           ) : (
             <>
               {/* Category skeleton placeholders */}
-              <div className="rounded-border aspect-[3/4] w-[95%] shrink-0 animate-pulse snap-start bg-black/5 md:aspect-square md:w-full md:rounded-none dark:bg-white/5" />
-              <div className="rounded-border aspect-[3/4] w-[95%] shrink-0 animate-pulse snap-start bg-black/5 md:aspect-square md:w-full md:rounded-none dark:bg-white/5" />
+              <div className="aspect-[3/4] w-[95%] shrink-0 animate-pulse snap-start rounded-xl bg-black/5 md:aspect-square md:w-full md:rounded-none dark:bg-white/5" />
+              <div className="aspect-[3/4] w-[95%] shrink-0 animate-pulse snap-start rounded-xl bg-black/5 md:aspect-square md:w-full md:rounded-none dark:bg-white/5" />
             </>
           )}
         </div>

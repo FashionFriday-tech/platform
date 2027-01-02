@@ -49,7 +49,11 @@ export default function ShopByBrands({ initialBrands }: { initialBrands?: Brand[
       <div className="relative z-10">
         {/* HEADER */}
         <header className="container mx-auto mb-6 flex justify-center px-4 text-center sm:mb-8 lg:mb-10">
-          <h2 className="section-header">Shop by brands</h2>
+          <h2 className="section-header">
+            Shop by
+            <br />
+            brands
+          </h2>
         </header>
 
         {/* Marquee tracks: single row on desktop (sm:block), two rows on mobile (sm:hidden) */}
@@ -107,7 +111,7 @@ export default function ShopByBrands({ initialBrands }: { initialBrands?: Brand[
               href="/brands"
               className="rounded-border relative z-10 inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-800 bg-black shadow-lg transition-all hover:border-zinc-600 hover:shadow-xl active:scale-95 dark:border-zinc-300 dark:bg-white dark:hover:border-zinc-100"
             >
-              <span className="font-goldman flex skew-x-[12deg] items-center px-6 py-3 text-xs font-normal tracking-widest text-white uppercase transition-colors sm:px-7 sm:py-3.5 sm:text-sm dark:text-black">
+              <span className="main-font flex skew-x-[12deg] items-center px-6 py-3 text-xs font-normal tracking-widest text-white uppercase transition-colors sm:px-7 sm:py-3.5 sm:text-sm dark:text-black">
                 View All Brands
               </span>
               <span className="flex shrink-0 items-center justify-center self-stretch bg-white px-4 text-black transition-all group-hover:bg-zinc-200 sm:px-5 dark:bg-black dark:text-white dark:group-hover:bg-zinc-800">
