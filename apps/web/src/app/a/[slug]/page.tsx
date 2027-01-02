@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 
 import {
@@ -20,8 +20,6 @@ function AffiliateRedirectInner() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const clearPromo = useCartStore((state) => state.clearPromo);
-  const [status, setStatus] = useState<'loading' | 'valid' | 'invalid'>('loading');
-  const [partnerName, setPartnerName] = useState<string>('');
 
   useEffect(() => {
     const slug = typeof params?.slug === 'string' ? params.slug : '';
@@ -29,7 +27,7 @@ function AffiliateRedirectInner() {
     const safeTarget = rawTo.startsWith('/') && !rawTo.startsWith('//') ? rawTo : '/';
 
     if (!slug) {
-      setStatus('invalid');
+      router.replace(safeTarget);
       return;
     }
 
@@ -61,17 +59,10 @@ function AffiliateRedirectInner() {
           } catch {
             // Never block redirect if storage/tracking fails
           }
-
-          setPartnerName(res.partner.displayName);
-          setStatus('valid');
-          router.replace(safeTarget);
-        } else {
-          setStatus('invalid');
-          router.replace(safeTarget);
         }
+        router.replace(safeTarget);
       } catch {
         if (!cancelled) {
-          setStatus('invalid');
           router.replace(safeTarget);
         }
       }
@@ -83,62 +74,12 @@ function AffiliateRedirectInner() {
     };
   }, [clearPromo, params?.slug, router, searchParams]);
 
-  return (
-    <div className="bg-background text-foreground flex min-h-screen items-center justify-center px-4">
-      <div className="border-border bg-background max-w-md space-y-3 rounded-3xl border p-8 text-center shadow-lg">
-        {status === 'loading' && (
-          <>
-            <p className="text-[10px] font-black tracking-[0.28em] uppercase opacity-50">
-              Fashion Friday Partner
-            </p>
-            <h1 className="text-xl font-black tracking-tight uppercase italic">
-              Opening partner store...
-            </h1>
-          </>
-        )}
-        {status === 'valid' && (
-          <>
-            <p className="text-[10px] font-black tracking-[0.28em] text-emerald-500 uppercase">
-              Affiliate Store Active
-            </p>
-            <h1 className="text-xl font-black tracking-tight uppercase italic">
-              {partnerName} × Fashion Friday
-            </h1>
-            <p className="text-xs opacity-60">Taking you to the store...</p>
-          </>
-        )}
-        {status === 'invalid' && (
-          <>
-            <p className="text-[10px] font-black tracking-[0.28em] text-orange-500 uppercase">
-              Link Unavailable
-            </p>
-            <h1 className="text-xl font-black tracking-tight uppercase italic">
-              Partner link not found
-            </h1>
-            <p className="text-xs opacity-60">Redirecting you to Fashion Friday...</p>
-          </>
-        )}
-      </div>
-    </div>
-  );
+  return <div className="bg-background min-h-screen" />;
 }
 
 export default function AffiliateRedirectPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="bg-background text-foreground flex min-h-screen items-center justify-center px-4">
-          <div className="border-border bg-background max-w-md space-y-3 rounded-3xl border p-8 text-center shadow-lg">
-            <p className="text-[10px] font-black tracking-[0.28em] uppercase opacity-50">
-              Fashion Friday Partner
-            </p>
-            <h1 className="text-xl font-black tracking-tight uppercase italic">
-              Opening partner store...
-            </h1>
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<div className="bg-background min-h-screen" />}>
       <AffiliateRedirectInner />
     </Suspense>
   );
