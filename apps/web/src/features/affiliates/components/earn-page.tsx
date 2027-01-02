@@ -19,36 +19,60 @@ const DEFAULT_CONFIG = {
 
 export function EarnPage() {
   const user = useAuthStore((state) => state.user);
+  const authLoading = useAuthStore((state) => state.loading);
+  const userId = user?.id ?? null;
   const [data, setData] = useState<MyAffiliateDashboardResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [showApply, setShowApply] = useState(false);
 
   const load = useCallback(async () => {
-    if (!user) {
+    if (!userId) {
       setData(null);
+      setLoadError(null);
       setLoading(false);
       return;
     }
     setLoading(true);
-    try {
-      const res = await fetcher<MyAffiliateDashboardResponse>('/affiliates/me');
-      setData(res);
-    } catch {
-      setData(null);
-    } finally {
-      setLoading(false);
+    setLoadError(null);
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetcher<MyAffiliateDashboardResponse>('/affiliates/me', {
+          signal: AbortSignal.timeout(20000),
+          cache: 'no-store',
+        });
+        setData(res);
+        setLoadError(null);
+        setLoading(false);
+        return;
+      } catch (err: unknown) {
+        if (attempt === 0) {
+          await new Promise((r) => setTimeout(r, 600));
+          continue;
+        }
+        setLoadError(
+          err instanceof Error
+            ? err.message
+            : 'Unable to load your partner store right now. Please retry.',
+        );
+      }
     }
-  }, [user]);
+    setLoading(false);
+  }, [userId]);
 
   useEffect(() => {
+    if (authLoading) {
+      return;
+    }
     void load();
-  }, [load]);
+  }, [authLoading, load]);
 
   const handleJoinClick = () => {
     setShowApply(true);
   };
 
-  if (loading && !showApply) {
+  if ((authLoading || loading) && !showApply) {
     return (
       <div className="bg-background text-foreground min-h-screen px-4 pt-6 pb-48 md:px-8 md:pt-24 lg:pb-32">
         <main className="mx-auto max-w-5xl space-y-6">
@@ -92,6 +116,28 @@ export function EarnPage() {
             ))}
           </div>
         </main>
+      </div>
+    );
+  }
+
+  if (loadError && !data && !showApply) {
+    return (
+      <div className="bg-background text-foreground flex min-h-screen items-center justify-center px-4">
+        <div className="border-border rounded-border max-w-sm space-y-4 border p-6 text-center">
+          <p className="text-xs font-black tracking-[0.2em] uppercase opacity-60">
+            Partner Store Unavailable
+          </p>
+          <p className="text-xs opacity-70">{loadError}</p>
+          <button
+            type="button"
+            onClick={() => {
+              void load();
+            }}
+            className="bg-foreground text-background rounded-border h-10 -skew-x-[12deg] px-6 text-[10px] font-black tracking-[0.2em] uppercase"
+          >
+            <span className="inline-block skew-x-[12deg]">Retry</span>
+          </button>
+        </div>
       </div>
     );
   }
