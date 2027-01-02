@@ -10,15 +10,15 @@ export default function ProductPerks({ isCodAvailable = false }: { isCodAvailabl
     },
     isCodAvailable
       ? {
-          icon: <CreditCardIcon size={18} />,
-          title: 'COD Eligible',
-          desc: '₹200 non-refundable fee',
-        }
+        icon: <CreditCardIcon size={18} />,
+        title: 'COD Eligible',
+        desc: '₹200 non-refundable COD shipping charge',
+      }
       : {
-          icon: <CreditCardIcon size={18} />,
-          title: 'Prepaid Only',
-          desc: 'Free shipping • UPI/Cards',
-        },
+        icon: <CreditCardIcon size={18} />,
+        title: 'Prepaid Only',
+        desc: 'Free shipping • UPI/Cards',
+      },
     {
       icon: <ShieldCheckIcon size={18} />,
       title: 'Quality Checked',

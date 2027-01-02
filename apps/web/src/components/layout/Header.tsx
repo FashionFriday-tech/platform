@@ -119,7 +119,7 @@ export function Header() {
   }, [handleOpenSearch, handleOpenMobileMenu]);
 
   const [redMarquee, setRedMarquee] = useState(
-    'FREE SHIPPING ON PREPAID • COD ON ELIGIBLE ITEMS (₹200 NON-REFUNDABLE FEE)',
+    'FREE SHIPPING ON PREPAID • COD ON ELIGIBLE ITEMS WITH ADVANCE ₹200 COD SHIPPING CHARGE',
   );
   const [blueMarquee, setBlueMarquee] = useState(
     'NEW DROPS EVERY FRIDAY • QUALITY CHECKED • EXPRESS DELIVERY',
