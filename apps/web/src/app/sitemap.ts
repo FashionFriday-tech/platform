@@ -79,7 +79,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/products', changeFrequency: 'daily', priority: 0.95 },
     { path: '/new-arrivals', changeFrequency: 'daily', priority: 0.9 },
     { path: '/snkrs', changeFrequency: 'daily', priority: 0.9 },
-    { path: '/sale', changeFrequency: 'daily', priority: 0.9 },
     { path: '/collections', changeFrequency: 'daily', priority: 0.85 },
     { path: '/categories', changeFrequency: 'weekly', priority: 0.85 },
     { path: '/brands', changeFrequency: 'weekly', priority: 0.85 },

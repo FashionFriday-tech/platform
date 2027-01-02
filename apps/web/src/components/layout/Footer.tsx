@@ -82,7 +82,6 @@ const FOOTER_COLUMNS = [
       { name: 'Customer Reviews', href: '/whatsapp-reviews' },
       { name: 'Shop by Brand', href: '/brands' },
       { name: 'Collections', href: '/collections' },
-      { name: 'Sale & Drops', href: '/sale' },
     ],
   },
   {

@@ -92,7 +92,6 @@ export function POST(request: NextRequest) {
       if (tag === 'catalogue-campaigns' || tag.startsWith('catalogue-')) {
         revalidatePath('/products', 'page');
         revalidatePath('/new-arrivals', 'page');
-        revalidatePath('/sale', 'page');
         revalidatePath('/snkrs', 'page');
       }
     }
