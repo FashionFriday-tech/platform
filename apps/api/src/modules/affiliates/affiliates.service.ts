@@ -1206,6 +1206,7 @@ export class AffiliatesService implements OnModuleInit, OnModuleDestroy {
           ? { logoImageUrl: dto.logoImageUrl.trim() || null }
           : {}),
         ...(dto.status !== undefined ? { status: dto.status } : {}),
+        ...(dto.tier !== undefined ? { tier: dto.tier } : {}),
         ...(dto.status === AffiliateStatus.APPROVED && !existing.approvedAt
           ? { approvedAt: new Date() }
           : {}),
