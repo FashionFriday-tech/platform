@@ -72,7 +72,7 @@ export const quickLinks: QuickLinkItem[] = [
     requiresAuth: true,
   },
   {
-    label: 'FF Partners',
+    label: 'FF Partner',
     description: 'Earn cash on every order via your link',
     icon: HandshakeIcon,
     href: '/account/earn',
