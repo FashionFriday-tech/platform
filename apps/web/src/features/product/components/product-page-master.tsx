@@ -584,18 +584,22 @@ export default function ProductPageMaster({
                   </span>
                 )}
               </div>
-              <p className="text-foreground-muted relative flex items-center justify-center gap-2 overflow-hidden rounded-full border pr-2 text-end text-[10px]">
-                <span className="bg-foreground h-full rounded-full px-1.5 py-0.5">
-                  <ShoppingCartIcon
-                    size={12}
-                    className="text-background inline-block scale-x-[-1]"
-                  />
-                  <span className="text-background font-semibold">
-                    {Math.max(0, product.liveMatrix?.liveSold ?? 0)}+
+              <div className="text-foreground-muted rounded-border border-border inline-flex -skew-x-[12deg] items-stretch overflow-hidden border text-[10px]">
+                <span className="bg-foreground text-background flex items-center gap-1 px-2 py-0.5">
+                  <span className="flex skew-x-[12deg] items-center gap-1">
+                    <ShoppingCartIcon
+                      size={12}
+                      className="text-background inline-block scale-x-[-1]"
+                    />
+                    <span className="text-background font-semibold">
+                      {Math.max(0, product.liveMatrix?.liveSold ?? 0)}+
+                    </span>
                   </span>
                 </span>
-                <span> sold in last 24h</span>
-              </p>
+                <span className="flex items-center px-2.5 py-0.5">
+                  <span className="skew-x-[12deg]">sold in last 24h</span>
+                </span>
+              </div>
             </div>
 
             <ProductVariantPage
