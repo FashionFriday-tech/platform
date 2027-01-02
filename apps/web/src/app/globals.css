@@ -666,3 +666,33 @@
     transform: translateX(220%) skewX(-20deg);
   }
 }
+
+@keyframes ff-card-isometric {
+  0%,
+  100% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(60deg) rotateY(0deg) rotateZ(-45deg);
+  }
+}
+
+.ff-card-isometric-stage {
+  perspective: 1400px;
+}
+
+.ff-card-isometric {
+  transform-style: preserve-3d;
+  animation: ff-card-isometric 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ff-card-isometric:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-card-isometric {
+    animation: none;
+  }
+}

@@ -200,79 +200,116 @@ export function PartnerDashboardView({
               </div>
             )}
 
-            {/* Personalized Luxury Matte-Black & Gold Metal Partner Card */}
-            <div className="ff-gold-card-dark relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] flex-col justify-between overflow-hidden rounded-[18px] border border-[#d4a238]/55 p-4 text-white shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65),0_0_40px_-12px_rgba(212,162,56,0.35)] sm:rounded-[20px] sm:p-6">
-              <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[#d4a238]/20 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[#f5d68a]/10 blur-3xl" />
-              <div
-                className="pointer-events-none absolute inset-0 opacity-[0.06]"
-                style={{
-                  backgroundImage:
-                    'repeating-linear-gradient(-35deg, #f5d68a 0px, #f5d68a 1px, transparent 1px, transparent 14px)',
-                }}
-              />
-
-              <div className="relative z-10 flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="ff-gold-text-gloss text-xs font-black tracking-[0.2em] uppercase italic sm:text-base sm:tracking-[0.22em]">
-                    Fashion Friday
-                  </p>
-                  <p className="text-[7px] font-bold tracking-[0.28em] text-white/50 uppercase sm:text-[8px] sm:tracking-[0.32em]">
-                    Partners Metal Card
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-center gap-1 rounded-full border border-[#d4a238]/40 bg-black/40 px-2 py-0.5 sm:gap-1.5 sm:px-2.5 sm:py-1">
-                  <PartnerBadgeIcon className="h-3 w-3 text-[#f5d68a] sm:h-3.5 sm:w-3.5" />
-                  <span className="text-[7px] font-black tracking-[0.16em] text-[#f5d68a] uppercase sm:text-[8px] sm:tracking-[0.2em]">
-                    {profile.status === 'APPROVED' ? 'Partner' : profile.status}
-                  </span>
-                </div>
-              </div>
-
-              <div className="relative z-10 space-y-2 sm:space-y-4">
-                <div className="flex items-center gap-2.5 sm:gap-3">
-                  <CardChipSvg />
-                  <ContactlessSvg />
-                </div>
-
-                <div className="flex items-center justify-between gap-1 font-mono text-[10px] font-bold tracking-[0.12em] whitespace-nowrap text-[#f7e2a8] uppercase drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)] sm:text-sm sm:tracking-[0.2em]">
-                  <span>UP TO 40%</span>
-                  <span>•</span>
-                  <span>MARGIN SHARE</span>
-                </div>
-              </div>
-
-              <div className="relative z-10 flex items-end justify-between gap-2 sm:gap-4">
-                <div className="flex min-w-0 items-center gap-3 sm:gap-5">
-                  <div className="min-w-0">
-                    <p className="text-[6px] font-bold tracking-[0.22em] text-white/40 uppercase sm:text-[7px] sm:tracking-[0.25em]">
-                      Card Holder
-                    </p>
-                    <p className="ff-gold-text-gloss max-w-[120px] truncate text-[10px] font-black tracking-[0.12em] uppercase sm:max-w-[180px] sm:text-xs sm:tracking-[0.16em]">
-                      {user?.name || profile.displayName}
-                    </p>
-                  </div>
-                  <div className="shrink-0">
-                    <p className="text-[6px] font-bold tracking-[0.22em] text-white/40 uppercase sm:text-[7px] sm:tracking-[0.25em]">
-                      Available Balance
-                    </p>
-                    <p className="font-mono text-[10px] font-bold tracking-wider whitespace-nowrap text-white/90 sm:text-xs">
-                      ₹{Number(profile.availableBalance ?? 0).toLocaleString('en-IN')}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Real Fashion Friday FF logo in bright champagne gold — Mastercard corner */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
-                  alt="Fashion Friday"
-                  className="mr-1 h-10 w-auto shrink-0 object-contain drop-shadow-[0_1px_8px_rgba(245,214,138,0.4)] sm:mr-2 sm:h-12"
-                  style={{
-                    filter:
-                      'brightness(0) saturate(100%) invert(89%) sepia(28%) saturate(500%) hue-rotate(6deg) brightness(106%) contrast(94%)',
-                  }}
+            {/* Personalized Luxury Matte-Black & Gold Metal Partner Card (3D Isometric Layers) */}
+            <div className="ff-card-isometric-stage py-6 sm:py-10">
+              <div className="ff-card-isometric ff-gold-card-dark relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] flex-col justify-between rounded-[18px] border border-[#d4a238]/55 p-4 text-white shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65),0_0_40px_-12px_rgba(212,162,56,0.35)] sm:rounded-[20px] sm:p-6">
+                {/* Stacked 3D Isometric Depth Layers (matching current gold-black theme) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[18px] border border-[#d4a238]/40 bg-[#d4a238]/20 sm:rounded-[20px]"
+                  style={{ transform: 'translateZ(-18px)' }}
                 />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[18px] border border-[#d4a238]/30 bg-[#d4a238]/12 sm:rounded-[20px]"
+                  style={{ transform: 'translateZ(-36px)' }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[18px] border border-[#d4a238]/20 bg-[#d4a238]/7 sm:rounded-[20px]"
+                  style={{ transform: 'translateZ(-54px)' }}
+                />
+
+                {/* Clipped background surface layer (preserves exact glows & diagonal pattern) */}
+                <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[18px] sm:rounded-[20px]">
+                  <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[#d4a238]/20 blur-3xl" />
+                  <div className="pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[#f5d68a]/10 blur-3xl" />
+                  <div
+                    className="pointer-events-none absolute inset-0 opacity-[0.06]"
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(-35deg, #f5d68a 0px, #f5d68a 1px, transparent 1px, transparent 14px)',
+                    }}
+                  />
+                </div>
+
+                <div
+                  className="relative z-10 flex items-start justify-between gap-2"
+                  style={{ transform: 'translateZ(28px)' }}
+                >
+                  <div className="min-w-0">
+                    <p className="ff-gold-text-gloss text-xs font-black tracking-[0.2em] uppercase italic sm:text-base sm:tracking-[0.22em]">
+                      Fashion Friday
+                    </p>
+                    <p className="text-[7px] font-bold tracking-[0.28em] text-white/50 uppercase sm:text-[8px] sm:tracking-[0.32em]">
+                      Partners Metal Card
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1 rounded-full border border-[#d4a238]/40 bg-black/40 px-2 py-0.5 sm:gap-1.5 sm:px-2.5 sm:py-1">
+                    <PartnerBadgeIcon className="h-3 w-3 text-[#f5d68a] sm:h-3.5 sm:w-3.5" />
+                    <span className="text-[7px] font-black tracking-[0.16em] text-[#f5d68a] uppercase sm:text-[8px] sm:tracking-[0.2em]">
+                      {profile.status === 'APPROVED' ? 'Partner' : profile.status}
+                    </span>
+                  </div>
+                </div>
+
+                <div
+                  className="relative z-10 space-y-2 sm:space-y-4"
+                  style={{ transformStyle: 'preserve-3d' }}
+                >
+                  <div
+                    className="flex items-center gap-2.5 sm:gap-3"
+                    style={{ transform: 'translateZ(36px)' }}
+                  >
+                    <CardChipSvg />
+                    <ContactlessSvg />
+                  </div>
+
+                  <div
+                    className="flex items-center justify-between gap-1 font-mono text-[10px] font-bold tracking-[0.12em] whitespace-nowrap text-[#f7e2a8] uppercase drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)] sm:text-sm sm:tracking-[0.2em]"
+                    style={{ transform: 'translateZ(48px)' }}
+                  >
+                    <span>UP TO 40%</span>
+                    <span>•</span>
+                    <span>MARGIN SHARE</span>
+                  </div>
+                </div>
+
+                <div
+                  className="relative z-10 flex items-end justify-between gap-2 sm:gap-4"
+                  style={{ transform: 'translateZ(20px)' }}
+                >
+                  <div className="flex min-w-0 items-center gap-3 sm:gap-5">
+                    <div className="min-w-0">
+                      <p className="text-[6px] font-bold tracking-[0.22em] text-white/40 uppercase sm:text-[7px] sm:tracking-[0.25em]">
+                        Card Holder
+                      </p>
+                      <p className="ff-gold-text-gloss max-w-[120px] truncate text-[10px] font-black tracking-[0.12em] uppercase sm:max-w-[180px] sm:text-xs sm:tracking-[0.16em]">
+                        {user?.name || profile.displayName}
+                      </p>
+                    </div>
+                    <div className="shrink-0">
+                      <p className="text-[6px] font-bold tracking-[0.22em] text-white/40 uppercase sm:text-[7px] sm:tracking-[0.25em]">
+                        Available Balance
+                      </p>
+                      <p className="font-mono text-[10px] font-bold tracking-wider whitespace-nowrap text-white/90 sm:text-xs">
+                        ₹{Number(profile.availableBalance ?? 0).toLocaleString('en-IN')}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Real Fashion Friday FF logo in bright champagne gold — Mastercard corner */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
+                    alt="Fashion Friday"
+                    className="mr-1 h-10 w-auto shrink-0 object-contain drop-shadow-[0_1px_8px_rgba(245,214,138,0.4)] sm:mr-2 sm:h-12"
+                    style={{
+                      filter:
+                        'brightness(0) saturate(100%) invert(89%) sepia(28%) saturate(500%) hue-rotate(6deg) brightness(106%) contrast(94%)',
+                    }}
+                  />
+                </div>
               </div>
             </div>
 
