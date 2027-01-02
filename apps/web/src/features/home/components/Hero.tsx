@@ -264,7 +264,17 @@ export default function Hero({
                 const isActive = offset === 0;
                 const isPeek = Math.abs(offset) === 1;
 
-                const translateX = `calc(-50% + ${offset * 103}% + ${dragX}px)`;
+                // Continuous progress so cards smoothly scale up/down during both drag & auto-slide
+                const dragProgress = Math.max(-1, Math.min(1, dragX / 260));
+                const relativePos = offset + dragProgress;
+                const absPos = Math.abs(relativePos);
+
+                const scale = Math.max(0.76, 1 - Math.min(absPos, 2) * 0.12);
+                const opacity =
+                  absPos <= 1
+                    ? 1 - absPos * 0.22
+                    : Math.max(0, 0.78 - (absPos - 1) * 0.78);
+                const translateX = `calc(-50% + ${offset * 95}% + ${dragX}px)`;
 
                 return (
                   <div
@@ -282,15 +292,16 @@ export default function Hero({
                     style={{
                       ...mobileCardStyle,
                       zIndex: isActive ? 20 : isPeek ? 10 : 0,
-                      transformStyle: 'preserve-3d',
-                      transform: `translate3d(${translateX}, -50%, 0) scale(${isActive ? 1 : isPeek ? 0.92 : 0.82})`,
-                      opacity: isActive ? 1 : isPeek ? 0.92 : 0,
+                      backfaceVisibility: 'hidden',
+                      WebkitBackfaceVisibility: 'hidden',
+                      transform: `translate3d(${translateX}, -50%, 0) scale(${scale})`,
+                      opacity,
                       transition: isDragging
                         ? 'none'
-                        : 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+                        : 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1)',
                     }}
-                    className={`rounded-border pointer-events-auto absolute top-1/2 left-1/2 overflow-hidden will-change-transform ${
-                      isPeek ? 'cursor-pointer hover:opacity-100' : ''
+                    className={`rounded-border pointer-events-auto absolute top-1/2 left-1/2 overflow-hidden will-change-[transform,opacity] ${
+                      isPeek ? 'cursor-pointer' : ''
                     }`}
                   >
                     {/* Pure Image Card - No Overlays or Text */}
@@ -309,9 +320,9 @@ export default function Hero({
                         src={card.src}
                         alt={card.title || 'Hero banner'}
                         fill
-                        priority={isActive}
-                        loading={isActive ? 'eager' : 'lazy'}
-                        fetchPriority={isActive ? 'high' : 'low'}
+                        priority={cardIndex === 0}
+                        loading="eager"
+                        fetchPriority={isActive ? 'high' : 'auto'}
                         sizes="(max-width: 1024px) 85vw, 40vw"
                         className="object-cover"
                       />
