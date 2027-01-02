@@ -249,7 +249,15 @@ export default function Hero({
             <div style={mobileCardStyle} className="pointer-events-none mx-auto opacity-0" />
 
             {/* Cards Track with Circular Relative Positioning & Peek Previews */}
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div
+              className="pointer-events-none absolute inset-0 flex items-center justify-center will-change-transform"
+              style={{
+                transform: `translate3d(${dragX}px, 0, 0)`,
+                transition: isDragging
+                  ? 'none'
+                  : 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            >
               {visibleOffsets.map((offset) => {
                 const virtualIndex = currentIndex + offset;
                 const cardIndex =
@@ -264,7 +272,7 @@ export default function Hero({
                 const isActive = offset === 0;
                 const isPeek = Math.abs(offset) === 1;
 
-                // Continuous progress so cards smoothly scale up/down during both drag & auto-slide
+                // Continuous progress so cards smoothly grow/shrink during drag & auto-slide
                 const dragProgress = Math.max(-1, Math.min(1, dragX / 260));
                 const relativePos = offset + dragProgress;
                 const absPos = Math.abs(relativePos);
@@ -272,9 +280,10 @@ export default function Hero({
                 const scale = Math.max(0.76, 1 - Math.min(absPos, 2) * 0.12);
                 const opacity =
                   absPos <= 1
-                    ? 1 - absPos * 0.22
-                    : Math.max(0, 0.78 - (absPos - 1) * 0.78);
-                const translateX = `calc(-50% + ${offset * 95}% + ${dragX}px)`;
+                    ? 1 - absPos * 0.2
+                    : Math.max(0, 0.8 - (absPos - 1) * 0.8);
+
+                const smoothEase = '0.65s cubic-bezier(0.22, 1, 0.36, 1)';
 
                 return (
                   <div
@@ -292,50 +301,59 @@ export default function Hero({
                     style={{
                       ...mobileCardStyle,
                       zIndex: isActive ? 20 : isPeek ? 10 : 0,
-                      backfaceVisibility: 'hidden',
-                      WebkitBackfaceVisibility: 'hidden',
-                      transform: `translate3d(${translateX}, -50%, 0) scale(${scale})`,
-                      opacity,
-                      transition: isDragging
-                        ? 'none'
-                        : 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1)',
+                      transform: `translate3d(${offset * 103}%, 0, 0)`,
+                      transition: `transform ${smoothEase}`,
                     }}
-                    className={`rounded-border pointer-events-auto absolute top-1/2 left-1/2 overflow-hidden will-change-[transform,opacity] ${
+                    className={`pointer-events-auto absolute will-change-transform ${
                       isPeek ? 'cursor-pointer' : ''
                     }`}
                   >
-                    {/* Pure Image Card - No Overlays or Text */}
-                    <Link
-                      href={card.linkUrl || '/products'}
-                      onClick={(e) => {
-                        if (!isActive || Math.abs(dragX) > 8) {
-                          e.preventDefault();
-                        }
+                    {/* Dedicated inner scale/opacity layer for butter-smooth GPU interpolation */}
+                    <div
+                      style={{
+                        transform: `scale(${scale})`,
+                        opacity,
+                        backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
+                        transition: isDragging
+                          ? 'none'
+                          : `transform ${smoothEase}, opacity ${smoothEase}`,
                       }}
-                      className={`relative block h-full w-full overflow-hidden ${
-                        !isActive ? 'pointer-events-none' : ''
-                      }`}
+                      className="rounded-border relative h-full w-full overflow-hidden will-change-[transform,opacity]"
                     >
-                      <Image
-                        src={card.src}
-                        alt={card.title || 'Hero banner'}
-                        fill
-                        priority={cardIndex === 0}
-                        loading="eager"
-                        fetchPriority={isActive ? 'high' : 'auto'}
-                        sizes="(max-width: 1024px) 85vw, 40vw"
-                        className="object-cover"
-                      />
-                      {/* Active card luxury shine animation */}
-                      {isActive && (
-                        <div
-                          key={`shine-${currentIndex}`}
-                          className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
-                        >
-                          <div className="hero-card-shine absolute -top-1/2 -bottom-1/2 -left-1/2 h-[200%] w-[200%]" />
-                        </div>
-                      )}
-                    </Link>
+                      {/* Pure Image Card - No Overlays or Text */}
+                      <Link
+                        href={card.linkUrl || '/products'}
+                        onClick={(e) => {
+                          if (!isActive || Math.abs(dragX) > 8) {
+                            e.preventDefault();
+                          }
+                        }}
+                        className={`relative block h-full w-full overflow-hidden ${
+                          !isActive ? 'pointer-events-none' : ''
+                        }`}
+                      >
+                        <Image
+                          src={card.src}
+                          alt={card.title || 'Hero banner'}
+                          fill
+                          priority={cardIndex === 0}
+                          loading="eager"
+                          fetchPriority={isActive ? 'high' : 'auto'}
+                          sizes="(max-width: 1024px) 85vw, 40vw"
+                          className="object-cover"
+                        />
+                        {/* Active card luxury shine animation */}
+                        {isActive && (
+                          <div
+                            key={`shine-${currentIndex}`}
+                            className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+                          >
+                            <div className="hero-card-shine absolute -top-1/2 -bottom-1/2 -left-1/2 h-[200%] w-[200%]" />
+                          </div>
+                        )}
+                      </Link>
+                    </div>
                   </div>
                 );
               })}
