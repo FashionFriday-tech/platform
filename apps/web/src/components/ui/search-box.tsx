@@ -104,7 +104,7 @@ export function SearchBox({
             <span
               key={placeholderIndex}
               aria-hidden="true"
-              className="animate-ff-placeholder text-foreground-muted absolute inset-x-0 truncate text-xs leading-6 font-medium uppercase select-none sm:text-sm"
+              className="animate-ff-placeholder main-font text-foreground-muted absolute inset-x-0 truncate text-xs leading-6 font-normal uppercase select-none sm:text-sm"
             >
               {placeholders[placeholderIndex]}
             </span>
@@ -145,7 +145,7 @@ export function SearchBox({
               <span
                 key={placeholderIndex}
                 aria-hidden="true"
-                className="animate-ff-placeholder text-foreground-muted absolute inset-x-0 truncate text-xs leading-6 font-medium uppercase select-none sm:text-sm"
+                className="animate-ff-placeholder main-font text-foreground-muted absolute inset-x-0 truncate text-xs leading-6 font-normal uppercase select-none sm:text-sm"
               >
                 {placeholders[placeholderIndex]}
               </span>
@@ -169,7 +169,7 @@ export function SearchBox({
             autoFocus={autoFocus}
             aria-label="Search products"
             placeholder={isFocused && !query ? placeholders[placeholderIndex] : ''}
-            className="w-full bg-transparent text-xs font-medium text-zinc-800 outline-none placeholder:text-zinc-400 placeholder:uppercase sm:text-sm dark:text-zinc-100 dark:placeholder:text-zinc-500"
+            className="main-font w-full bg-transparent text-xs font-normal text-zinc-800 outline-none placeholder:text-zinc-400 placeholder:uppercase sm:text-sm dark:text-zinc-100 dark:placeholder:text-zinc-500"
           />
         </div>
 

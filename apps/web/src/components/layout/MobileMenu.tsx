@@ -35,7 +35,6 @@ const MAIN_NAV_ITEMS = [
   { label: 'New Arrivals', href: '/new-arrivals', badge: 'NEW' },
   { label: 'Men', href: '/category/men' },
   { label: 'Women', href: '/category/women' },
-  { label: 'Sale', href: '/sale', isRed: true },
   { label: 'SNKRS', href: '/snkrs' },
   { label: 'Brands', href: '/brands' },
   { label: 'Trending', href: '/new-arrivals' },
@@ -209,7 +208,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
             data-lenis-prevent-wheel="true"
             data-lenis-prevent-touch="true"
             style={{ paddingTop: 'max(env(safe-area-inset-top, 0px), 0px)' }}
-            className="bg-background text-foreground relative z-10 flex h-[100dvh] w-full flex-col overscroll-contain shadow-2xl transition-colors duration-200 lg:max-w-md"
+            className="bg-background text-foreground main-font relative z-10 flex h-[100dvh] w-full flex-col overscroll-contain shadow-2xl transition-colors duration-200 lg:max-w-md"
           >
             {/* Top Bar with Brand Centered & Close Button on Left */}
             <div className="border-border/30 bg-background relative flex min-h-[64px] shrink-0 items-center justify-center border-b px-5 py-4 transition-colors duration-200">
@@ -340,20 +339,18 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
               `}</style>
 
               {/* Navigation Links: Categories & Account seamlessly unified with arrows and zero extra gap */}
-              <div className="mb-4 flex flex-col gap-1">
+              <div className="mb-4 flex flex-col">
                 {MAIN_NAV_ITEMS.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
                     onClick={onClose}
-                    className={`group hover:bg-foreground/5 flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-black tracking-wide uppercase transition-all active:scale-98 ${
-                      item.isRed ? 'text-destructive' : 'text-foreground'
-                    }`}
+                    className="group hover:bg-foreground/5 border-border/40 text-foreground flex items-center justify-between border-b px-3 py-3 text-sm font-normal tracking-wide uppercase transition-all active:scale-98"
                   >
                     <span>{item.label}</span>
                     <div className="flex items-center gap-2">
                       {item.badge && (
-                        <span className="animate-electric-blink text-foreground text-[10px] font-black tracking-widest uppercase select-none">
+                        <span className="animate-electric-blink text-foreground text-[10px] font-bold tracking-widest uppercase select-none">
                           {item.badge}
                         </span>
                       )}
@@ -375,7 +372,7 @@ export function MobileMenu({ isOpen, onClose, unreadCount = 0 }: MobileMenuProps
                     key={item.label}
                     href={item.href}
                     onClick={onClose}
-                    className="group hover:bg-foreground/5 text-foreground flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-black tracking-wide uppercase transition-all active:scale-98"
+                    className="group hover:bg-foreground/5 border-border/40 text-foreground flex items-center justify-between border-b px-3 py-3 text-sm font-normal tracking-wide uppercase transition-all last:border-b-0 active:scale-98"
                   >
                     <span>{item.label}</span>
                     <svg
