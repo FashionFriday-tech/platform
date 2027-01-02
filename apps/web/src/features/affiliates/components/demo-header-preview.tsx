@@ -39,11 +39,12 @@ export function DemoHeaderPreview({
     <div className="space-y-1.5">
       {label && (
         <div className="flex items-center justify-between px-0.5">
-          <span className="text-[9px] font-black tracking-[0.22em] uppercase opacity-50">
+          <span className="text-zinc-600 text-[9px] font-black tracking-[0.22em] uppercase dark:text-white/55">
             {label}
           </span>
-          <span className="inline-flex items-center gap-1 text-[8px] font-bold tracking-widest text-[#d4a238] uppercase">
-            <PartnerBadgeIcon className="h-3 w-3 text-[#f5d68a]" /> Live Header Preview
+          <span className="inline-flex items-center gap-1 text-[8px] font-bold tracking-widest text-[#8a6010] uppercase dark:text-[#f5d68a]">
+            <PartnerBadgeIcon className="h-3 w-3 text-[#9c6f12] dark:text-[#f5d68a]" /> Live Header
+            Preview
           </span>
         </div>
       )}
