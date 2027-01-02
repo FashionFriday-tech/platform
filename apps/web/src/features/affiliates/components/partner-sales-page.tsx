@@ -10,6 +10,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { fetcher } from '@/lib/api-client';
 import { useAuthStore } from '@/store/auth-store';
 
+import { getMyAffiliateDashboardAction } from '../services/affiliate.actions';
 import {
   type AffiliateCommissionStatus,
   type MyAffiliateDashboardResponse,
@@ -30,7 +31,10 @@ export function PartnerSalesPage() {
     }
     setLoading(true);
     try {
-      const res = await fetcher<MyAffiliateDashboardResponse>('/affiliates/me');
+      const actionRes = await getMyAffiliateDashboardAction();
+      const res = actionRes.success
+        ? actionRes.data
+        : await fetcher<MyAffiliateDashboardResponse>('/affiliates/me', { cache: 'no-store' });
       setData(res);
     } catch {
       setData(null);

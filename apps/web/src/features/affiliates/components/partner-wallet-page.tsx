@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { fetcher } from '@/lib/api-client';
 import { useAuthStore } from '@/store/auth-store';
 
+import { getMyAffiliateDashboardAction } from '../services/affiliate.actions';
 import { type MyAffiliateDashboardResponse } from '../types';
 import { setHeaderPreviewPartner } from '../utils/affiliate-storage';
 
@@ -29,7 +30,10 @@ export function PartnerWalletPage() {
     }
     setLoading(true);
     try {
-      const res = await fetcher<MyAffiliateDashboardResponse>('/affiliates/me');
+      const actionRes = await getMyAffiliateDashboardAction();
+      const res = actionRes.success
+        ? actionRes.data
+        : await fetcher<MyAffiliateDashboardResponse>('/affiliates/me', { cache: 'no-store' });
       setData(res);
       if (res.profile?.upiId) {
         setUpiInput((prev) => prev || res.profile?.upiId || '');

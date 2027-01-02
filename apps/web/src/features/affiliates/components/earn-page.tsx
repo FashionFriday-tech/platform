@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { fetcher } from '@/lib/api-client';
 import { useAuthStore } from '@/store/auth-store';
 
+import { getMyAffiliateDashboardAction } from '../services/affiliate.actions';
 import { type MyAffiliateDashboardResponse } from '../types';
 import { PartnerApplyModal } from './partner-apply-modal';
 import { PartnerDashboardView } from './partner-dashboard-view';
@@ -38,14 +39,38 @@ export function EarnPage() {
 
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const res = await fetcher<MyAffiliateDashboardResponse>('/affiliates/me', {
-          signal: AbortSignal.timeout(20000),
-          cache: 'no-store',
-        });
-        setData(res);
-        setLoadError(null);
-        setLoading(false);
-        return;
+        // Prefer server action so HttpOnly auth cookies work across subdomains
+        const actionRes = await getMyAffiliateDashboardAction();
+        if (actionRes.success) {
+          setData(actionRes.data);
+          setLoadError(null);
+          setLoading(false);
+          return;
+        }
+
+        // Fall back to browser fetcher if cookies aren't set but localStorage token exists
+        const hasLocalToken =
+          typeof window !== 'undefined' &&
+          Boolean(localStorage.getItem('accessToken') || localStorage.getItem('refreshToken'));
+
+        if (actionRes.status === 401 && hasLocalToken) {
+          const res = await fetcher<MyAffiliateDashboardResponse>('/affiliates/me', {
+            signal: AbortSignal.timeout(20000),
+            cache: 'no-store',
+          });
+          setData(res);
+          setLoadError(null);
+          setLoading(false);
+          return;
+        }
+
+        if (actionRes.status === 401) {
+          setLoadError('Your session expired. Please sign in again to access your partner store.');
+          setLoading(false);
+          return;
+        }
+
+        throw new Error(actionRes.error);
       } catch (err: unknown) {
         if (attempt === 0) {
           await new Promise((r) => setTimeout(r, 600));
