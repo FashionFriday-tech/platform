@@ -196,7 +196,11 @@ export default function TrendingCoverflowPage({ initialCampaigns }: { initialCam
   return (
     <section ref={sectionRef} className="bg w-full overflow-hidden py-12 sm:py-24">
       <div className="container mx-auto mb-6 flex flex-col items-center justify-center gap-4 px-6 sm:mb-16 md:flex-row md:items-end">
-        <h2 className="section-header">Content Partners</h2>
+        <h2 className="section-header">
+          Content
+          <br />
+          Partners
+        </h2>
       </div>
 
       <div className="relative flex h-96 w-full items-center justify-center sm:my-10 sm:h-125">
