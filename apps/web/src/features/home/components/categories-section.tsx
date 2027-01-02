@@ -58,8 +58,8 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
           </h2>
         </header>
 
-        {/* 3-Card Grid (Men, Women & Kids) */}
-        <div className="grid w-full grid-cols-1 gap-0 md:grid-cols-3">
+        {/* Mobile carousel (subtle peek of next card) / Desktop 3-Card Grid (Men, Women & Kids) */}
+        <div className="scrollbar-hide flex w-full snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:px-0 md:pb-0">
           <style>{`
             @keyframes category-card-shine {
               0% {
@@ -95,7 +95,7 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
             cards.map((cat, idx) => (
               <article
                 key={cat.id}
-                className="group relative aspect-[3/4] w-full overflow-hidden bg-zinc-900 shadow-2xl"
+                className="group rounded-border relative aspect-[3/4] w-[95%] shrink-0 snap-start overflow-hidden bg-zinc-900 shadow-2xl md:w-full md:shrink md:rounded-none"
               >
                 <Link href={cat.href} className="block h-full w-full">
                   <figure className="relative m-0 h-full w-full overflow-hidden">
@@ -103,7 +103,7 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
                       src={cat.image}
                       alt={cat.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 768px) 95vw, 33vw"
                       className="object-cover object-top"
                     />
                     {/* Subtle vignette gradient overlay */}
@@ -147,8 +147,8 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
           ) : (
             <>
               {/* Category skeleton placeholders */}
-              <div className="aspect-square w-full animate-pulse bg-black/5 dark:bg-white/5" />
-              <div className="aspect-square w-full animate-pulse bg-black/5 dark:bg-white/5" />
+              <div className="rounded-border aspect-[3/4] w-[95%] shrink-0 animate-pulse snap-start bg-black/5 md:aspect-square md:w-full md:rounded-none dark:bg-white/5" />
+              <div className="rounded-border aspect-[3/4] w-[95%] shrink-0 animate-pulse snap-start bg-black/5 md:aspect-square md:w-full md:rounded-none dark:bg-white/5" />
             </>
           )}
         </div>
