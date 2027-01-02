@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cairo, Geist, Geist_Mono, Hind } from 'next/font/google';
+import { Cairo, Geist, Geist_Mono, Goldman, Hind } from 'next/font/google';
 
 import { Toaster } from 'sonner';
 
@@ -44,6 +44,13 @@ const hind = Hind({
   variable: '--font-hind',
   display: 'swap',
   preload: false,
+});
+
+const goldman = Goldman({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-goldman',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -259,7 +266,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} ${hind.variable} bg-background text-foreground min-h-screen font-sans antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} ${hind.variable} ${goldman.variable} bg-background text-foreground min-h-screen font-sans antialiased`}
         suppressHydrationWarning
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>

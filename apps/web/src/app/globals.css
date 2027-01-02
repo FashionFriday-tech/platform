@@ -537,12 +537,13 @@
 
 /* Uniform section header style */
 .section-header {
+  font-family: var(--font-goldman), sans-serif;
   text-align: center;
-  font-size: 3rem;
+  font-size: 2.25rem;
   /* base size for mobile */
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-weight: 700;
   text-transform: uppercase;
   color: #000000;
 }
@@ -559,7 +560,7 @@
 
 @media (min-width: 1024px) {
   .section-header {
-    font-size: 5rem;
+    font-size: 4.5rem;
   }
 }
 
@@ -597,6 +598,10 @@
     -apple-system,
     sans-serif;
   font-weight: 700;
+}
+
+.font-goldman {
+  font-family: var(--font-goldman), sans-serif;
 }
 
 @keyframes luxury-text-roll {
