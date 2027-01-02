@@ -281,7 +281,7 @@ export const CatalogueSidebar = ({
         className={
           isMobileDrawer
             ? 'min-h-0 flex-1 px-0'
-            : 'min-h-0 flex-1 overflow-y-auto overscroll-contain pr-2 [scrollbar-width:thin]'
+            : 'min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 [scrollbar-width:thin]'
         }
       >
         {/* --- SORT BY SECTION (Desktop only; mobile already has dedicated Sort button) --- */}
@@ -310,7 +310,7 @@ export const CatalogueSidebar = ({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  className="space-y-1 overflow-hidden pt-2.5 pb-2"
+                  className="space-y-1.5 overflow-hidden px-2 pt-2.5 pb-2"
                 >
                   {sortOptions.map((opt) => {
                     const isSelected = draftSort === opt.value;
@@ -778,8 +778,8 @@ export const CatalogueSidebar = ({
 
       {/* 3. Fixed Bottom Action Buttons (outside the scrolling container) */}
       {!isMobileDrawer && (
-        <div className="border-border bg-background shrink-0 border-t pt-3">
-          <div className="flex items-center gap-2">
+        <div className="border-border bg-background shrink-0 border-t px-2 pt-3 pb-1">
+          <div className="flex items-center gap-2.5">
             <button
               onClick={handleReset}
               disabled={!isResetActive}
