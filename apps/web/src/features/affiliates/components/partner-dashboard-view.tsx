@@ -121,6 +121,24 @@ export function PartnerDashboardView({
   const [copied, setCopied] = useState(false);
   const [showEditStore, setShowEditStore] = useState(false);
 
+  // Interactive 3D tilt/press state for the metal partner card
+  const [cardTilt, setCardTilt] = useState({ rx: 0, ry: 0, pressed: false, gx: 50, gy: 50 });
+
+  const updateCardTilt = (clientX: number, clientY: number, el: HTMLDivElement, pressed: boolean) => {
+    const rect = el.getBoundingClientRect();
+    const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+    const maxAngle = pressed ? 14 : 10;
+    // Pressing top tilts top away (negative rx); pressing right tilts right away (positive ry)
+    const rx = (py - 0.5) * -2 * maxAngle;
+    const ry = (px - 0.5) * 2 * maxAngle;
+    setCardTilt({ rx, ry, pressed, gx: px * 100, gy: py * 100 });
+  };
+
+  const resetCardTilt = () => {
+    setCardTilt({ rx: 0, ry: 0, pressed: false, gx: 50, gy: 50 });
+  };
+
   // Show the partner's own flipping store header in the real top Header bar
   // while on /account/earn (without setting any checkout/affiliate cookie).
   useEffect(() => {
@@ -200,27 +218,36 @@ export function PartnerDashboardView({
               </div>
             )}
 
-            {/* Personalized Luxury Matte-Black & Gold Metal Partner Card (3D Isometric Layers) */}
-            <div className="ff-card-isometric-stage py-6 sm:py-10">
-              <div className="ff-card-isometric ff-gold-card-dark relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] flex-col justify-between rounded-[18px] border border-[#d4a238]/55 p-4 text-white shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65),0_0_40px_-12px_rgba(212,162,56,0.35)] sm:rounded-[20px] sm:p-6">
-                {/* Stacked 3D Isometric Depth Layers (matching current gold-black theme) */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[18px] border border-[#d4a238]/40 bg-[#d4a238]/20 sm:rounded-[20px]"
-                  style={{ transform: 'translateZ(-18px)' }}
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[18px] border border-[#d4a238]/30 bg-[#d4a238]/12 sm:rounded-[20px]"
-                  style={{ transform: 'translateZ(-36px)' }}
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[18px] border border-[#d4a238]/20 bg-[#d4a238]/7 sm:rounded-[20px]"
-                  style={{ transform: 'translateZ(-54px)' }}
-                />
-
-                {/* Clipped background surface layer (preserves exact glows & diagonal pattern) */}
+            {/* Personalized Luxury Matte-Black & Gold Metal Partner Card (Interactive 3D Tilt/Press) */}
+            <div className="ff-card-tilt-stage py-2 sm:py-3">
+              <div
+                onPointerMove={(e) => {
+                  updateCardTilt(e.clientX, e.clientY, e.currentTarget, e.buttons === 1);
+                }}
+                onPointerDown={(e) => {
+                  updateCardTilt(e.clientX, e.clientY, e.currentTarget, true);
+                }}
+                onPointerUp={(e) => {
+                  if (e.pointerType === 'mouse') {
+                    updateCardTilt(e.clientX, e.clientY, e.currentTarget, false);
+                  } else {
+                    resetCardTilt();
+                  }
+                }}
+                onPointerLeave={resetCardTilt}
+                onPointerCancel={resetCardTilt}
+                style={{
+                  transform: `rotateX(${cardTilt.rx}deg) rotateY(${cardTilt.ry}deg) scale(${cardTilt.pressed ? 0.985 : 1})`,
+                  transition:
+                    cardTilt.rx === 0 && cardTilt.ry === 0
+                      ? 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
+                      : cardTilt.pressed
+                        ? 'transform 0.08s ease-out'
+                        : 'transform 0.14s ease-out',
+                }}
+                className="ff-card-tilt ff-gold-card-dark relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] cursor-pointer flex-col justify-between rounded-[18px] border border-[#d4a238]/55 p-4 text-white shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65),0_0_40px_-12px_rgba(212,162,56,0.35)] select-none sm:rounded-[20px] sm:p-6"
+              >
+                {/* Clipped background surface layer + interactive pointer glare */}
                 <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[18px] sm:rounded-[20px]">
                   <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[#d4a238]/20 blur-3xl" />
                   <div className="pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[#f5d68a]/10 blur-3xl" />
@@ -229,6 +256,14 @@ export function PartnerDashboardView({
                     style={{
                       backgroundImage:
                         'repeating-linear-gradient(-35deg, #f5d68a 0px, #f5d68a 1px, transparent 1px, transparent 14px)',
+                    }}
+                  />
+                  {/* Subtle metallic specular sheen following hover/press point */}
+                  <div
+                    className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                    style={{
+                      opacity: cardTilt.rx !== 0 || cardTilt.ry !== 0 ? 1 : 0,
+                      background: `radial-gradient(circle at ${cardTilt.gx}% ${cardTilt.gy}%, rgba(245,214,138,0.22) 0%, rgba(245,214,138,0.06) 28%, transparent 62%)`,
                     }}
                   />
                 </div>
