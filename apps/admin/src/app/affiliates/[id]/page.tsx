@@ -48,6 +48,7 @@ export default function AdminAffiliateDetailPage() {
   const [logoText, setLogoText] = useState('');
   const [logoImageUrl, setLogoImageUrl] = useState('');
   const [status, setStatus] = useState<AffiliateStatus>('PENDING');
+  const [tier, setTier] = useState<string>('');
   const [commissionRate, setCommissionRate] = useState('5');
   const [maxCap, setMaxCap] = useState('100');
   const [upiId, setUpiId] = useState('');
@@ -67,6 +68,7 @@ export default function AdminAffiliateDetailPage() {
       setLogoText(res.logoText || '');
       setLogoImageUrl(res.logoImageUrl || '');
       setStatus(res.status);
+      setTier(res.tier || '');
       setCommissionRate(String(res.commissionRate));
       setMaxCap(String(res.maxCommissionPerOrder));
       setUpiId(res.upiId || '');
@@ -97,6 +99,7 @@ export default function AdminAffiliateDetailPage() {
         logoText: logoType === 'TEXT' ? logoText.trim() || displayName.trim() : undefined,
         logoImageUrl: logoType === 'IMAGE' ? logoImageUrl.trim() : undefined,
         status,
+        tier: tier ? (tier as 'SILVER' | 'GOLD' | 'PLATINUM' | 'ELITE') : null,
         commissionRate: Number(commissionRate),
         maxCommissionPerOrder: Number(maxCap),
         upiId: upiId.trim(),
@@ -437,7 +440,7 @@ export default function AdminAffiliateDetailPage() {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           <div>
             <label className="mb-1.5 block text-[10px] font-bold tracking-wider text-black/50 uppercase dark:text-white/50">
               Partner Store Name
@@ -479,6 +482,24 @@ export default function AdminAffiliateDetailPage() {
               <option value="APPROVED">APPROVED</option>
               <option value="SUSPENDED">SUSPENDED</option>
               <option value="REJECTED">REJECTED</option>
+            </select>
+          </div>
+          <div>
+            <label className="mb-1.5 block text-[10px] font-bold tracking-wider text-black/50 uppercase dark:text-white/50">
+              Partner Tier / Position
+            </label>
+            <select
+              value={tier}
+              onChange={(e) => {
+                setTier(e.target.value);
+              }}
+              className="w-full rounded-xl border border-black/10 bg-white px-3.5 py-2.5 text-sm font-semibold text-black outline-none focus:border-black dark:border-white/10 dark:bg-zinc-900 dark:text-white dark:focus:border-white"
+            >
+              <option value="">AUTO (By Orders)</option>
+              <option value="SILVER">SILVER</option>
+              <option value="GOLD">GOLD</option>
+              <option value="PLATINUM">PLATINUM</option>
+              <option value="ELITE">ELITE</option>
             </select>
           </div>
         </div>

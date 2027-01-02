@@ -82,6 +82,7 @@ export const affiliatesApi = {
       logoText?: string;
       logoImageUrl?: string;
       status?: AffiliateStatus;
+      tier?: 'SILVER' | 'GOLD' | 'PLATINUM' | 'ELITE' | null;
       commissionRate?: number;
       maxCommissionPerOrder?: number;
       upiId?: string;

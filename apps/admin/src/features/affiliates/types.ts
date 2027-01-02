@@ -31,6 +31,7 @@ export interface AdminAffiliateRow {
   logoText: string | null;
   logoImageUrl: string | null;
   status: AffiliateStatus;
+  tier?: 'SILVER' | 'GOLD' | 'PLATINUM' | 'ELITE' | null;
   commissionRate: number;
   maxCommissionPerOrder: number;
   upiId: string | null;
