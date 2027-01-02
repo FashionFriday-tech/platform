@@ -69,7 +69,7 @@ export const CatalogueGrid = ({
     <div className="w-full px-4 md:px-0">
       {/* --- PRODUCT GRID --- */}
       {products.length > 0 && (
-        <div className="4xl:grid-cols-5 grid grid-flow-row-dense grid-cols-2 gap-3 pt-2 sm:gap-4 sm:pt-4 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="4xl:grid-cols-5 grid grid-flow-row-dense grid-cols-2 gap-x-3 gap-y-6 pt-2 sm:gap-x-4 sm:gap-y-8 sm:pt-4 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
           {products.map((product, index) => {
             const isPromoPosition = (index + 1) % ITEMS_PER_PROMO === 0;
             const promoIndex = Math.floor((index + 1) / ITEMS_PER_PROMO) - 1;
@@ -140,7 +140,7 @@ export const CatalogueGrid = ({
         <div className="mt-10 flex flex-col items-center justify-center space-y-4">
           {/* Skeleton Loaders when loading next page */}
           {isLoadingMore && (
-            <div className="4xl:grid-cols-5 grid w-full grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="4xl:grid-cols-5 grid w-full grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}

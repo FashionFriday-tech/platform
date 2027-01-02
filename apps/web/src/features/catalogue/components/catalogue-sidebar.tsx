@@ -281,7 +281,7 @@ export const CatalogueSidebar = ({
         className={
           isMobileDrawer
             ? 'min-h-0 flex-1 px-0'
-            : 'min-h-0 flex-1 overflow-y-auto overscroll-contain pr-2 [scrollbar-width:thin]'
+            : 'min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 [scrollbar-width:thin]'
         }
       >
         {/* --- SORT BY SECTION (Desktop only; mobile already has dedicated Sort button) --- */}
@@ -310,7 +310,7 @@ export const CatalogueSidebar = ({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  className="space-y-1 overflow-hidden pt-2.5 pb-2"
+                  className="space-y-1.5 overflow-hidden px-2 pt-2.5 pb-2"
                 >
                   {sortOptions.map((opt) => {
                     const isSelected = draftSort === opt.value;
@@ -320,7 +320,7 @@ export const CatalogueSidebar = ({
                         onClick={() => {
                           setDraftSort(opt.value);
                         }}
-                        className={`flex w-full -skew-x-[12deg] items-center justify-between border px-3 py-2 text-left text-[11px] uppercase transition-all active:scale-98 ${
+                        className={`rounded-border flex w-full -skew-x-[12deg] items-center justify-between border px-3 py-2 text-left text-[11px] uppercase transition-all active:scale-98 ${
                           isSelected
                             ? 'bg-foreground text-background border-foreground font-black shadow-xs'
                             : 'border-border/60 text-foreground-subtle hover:bg-background-muted hover:border-foreground/30 font-bold'
@@ -403,7 +403,7 @@ export const CatalogueSidebar = ({
                         onClick={() => {
                           handleDraftToggle('priceRange', preset.range, true);
                         }}
-                        className={`-skew-x-[12deg] border px-2.5 py-1 text-[9px] font-black tracking-wider uppercase transition-all ${
+                        className={`rounded-border -skew-x-[12deg] border px-2.5 py-1 text-[9px] font-black tracking-wider uppercase transition-all ${
                           isActive
                             ? 'bg-foreground text-background border-foreground'
                             : 'border-border bg-background hover:border-foreground/40'
@@ -456,7 +456,7 @@ export const CatalogueSidebar = ({
                   }
                 >
                   {facets.brands.length > 5 && (
-                    <div className="border-border bg-background-muted focus-within:border-foreground mb-2.5 -skew-x-[12deg] overflow-hidden rounded-sm border">
+                    <div className="border-border bg-background-muted focus-within:border-foreground rounded-border mb-2.5 -skew-x-[12deg] overflow-hidden border">
                       <input
                         type="text"
                         placeholder="SEARCH BRANDS..."
@@ -483,7 +483,7 @@ export const CatalogueSidebar = ({
                           onClick={() => {
                             handleDraftToggle('brand', b.value);
                           }}
-                          className={`group/brand flex -skew-x-[12deg] items-center gap-1.5 border px-3 py-1.5 text-[10px] font-black tracking-wider uppercase transition-all duration-200 active:scale-95 ${
+                          className={`group/brand rounded-border flex -skew-x-[12deg] items-center gap-1.5 border px-3 py-1.5 text-[10px] font-black tracking-wider uppercase transition-all duration-200 active:scale-95 ${
                             isActive
                               ? 'bg-foreground text-background border-foreground shadow-md'
                               : 'bg-background border-border hover:border-foreground/40'
@@ -567,7 +567,7 @@ export const CatalogueSidebar = ({
                         onClick={() => {
                           handleDraftToggle('quality', q.value);
                         }}
-                        className={`flex -skew-x-[12deg] items-center gap-1.5 border px-3 py-1 text-[10px] font-black tracking-widest uppercase transition-all duration-200 active:scale-95 ${
+                        className={`rounded-border flex -skew-x-[12deg] items-center gap-1.5 border px-3 py-1 text-[10px] font-black tracking-widest uppercase transition-all duration-200 active:scale-95 ${
                           isActive
                             ? 'bg-foreground text-background border-foreground shadow-md'
                             : 'bg-background border-border hover:border-foreground/40'
@@ -675,7 +675,7 @@ export const CatalogueSidebar = ({
                             return updated;
                           });
                         }}
-                        className={`group/color inline-flex -skew-x-[12deg] items-stretch overflow-hidden border text-[10px] font-black tracking-widest uppercase transition-all duration-200 active:scale-95 ${
+                        className={`group/color rounded-border inline-flex -skew-x-[12deg] items-stretch overflow-hidden border text-[10px] font-black tracking-widest uppercase transition-all duration-200 active:scale-95 ${
                           isActive
                             ? 'bg-foreground text-background border-foreground shadow-md'
                             : 'bg-background border-border hover:border-foreground/40 text-foreground'
@@ -759,7 +759,7 @@ export const CatalogueSidebar = ({
                         onClick={() => {
                           handleDraftToggle('sizes', s.value);
                         }}
-                        className={`flex -skew-x-[12deg] flex-col items-center justify-center border py-1.5 text-[10px] font-black uppercase transition-all duration-200 active:scale-95 ${
+                        className={`rounded-border flex -skew-x-[12deg] flex-col items-center justify-center border py-1.5 text-[10px] font-black uppercase transition-all duration-200 active:scale-95 ${
                           isActive
                             ? 'bg-foreground text-background border-foreground shadow-md'
                             : 'bg-background border-border hover:border-foreground/40'
@@ -778,12 +778,12 @@ export const CatalogueSidebar = ({
 
       {/* 3. Fixed Bottom Action Buttons (outside the scrolling container) */}
       {!isMobileDrawer && (
-        <div className="border-border bg-background shrink-0 border-t pt-3">
-          <div className="flex items-center gap-2">
+        <div className="border-border bg-background shrink-0 border-t px-2 pt-3 pb-1">
+          <div className="flex items-center gap-2.5">
             <button
               onClick={handleReset}
               disabled={!isResetActive}
-              className={`flex-1 -skew-x-[12deg] border py-3 text-center text-[10px] font-black tracking-widest uppercase transition-all duration-200 ${
+              className={`rounded-border flex-1 -skew-x-[12deg] border py-3 text-center text-[10px] font-black tracking-widest uppercase transition-all duration-200 ${
                 isResetActive
                   ? 'cursor-pointer border-white bg-white/10 text-white shadow-md hover:bg-white/20 active:scale-95'
                   : 'cursor-not-allowed border-zinc-800 bg-transparent text-zinc-500 opacity-60 dark:border-zinc-800 dark:text-zinc-500'
@@ -794,7 +794,7 @@ export const CatalogueSidebar = ({
             <button
               onClick={handleApply}
               disabled={!hasChanges}
-              className={`flex-[2] -skew-x-[12deg] py-3 text-center text-[10px] font-black tracking-widest uppercase transition-all duration-300 ${
+              className={`rounded-border flex-[2] -skew-x-[12deg] py-3 text-center text-[10px] font-black tracking-widest uppercase transition-all duration-300 ${
                 hasChanges
                   ? 'bg-foreground text-background hover:bg-foreground/90 cursor-pointer shadow-xl active:scale-95'
                   : 'bg-foreground/10 text-foreground/30 border-border/40 cursor-not-allowed border shadow-none'

@@ -144,9 +144,9 @@ export default function ProductPageMaster({
 
   const affiliateCommission = affiliateProfile
     ? Math.min(
-        Math.round((product.price.sellingPrice * affiliateProfile.commissionRate) / 100),
-        affiliateProfile.maxCommissionPerOrder,
-      )
+      Math.round((product.price.sellingPrice * affiliateProfile.commissionRate) / 100),
+      affiliateProfile.maxCommissionPerOrder,
+    )
     : 0;
 
   const { brands } = useBrands(initialBrands);
@@ -443,9 +443,9 @@ export default function ProductPageMaster({
   }, [product]);
 
   return (
-    <div className="bg-background text-foreground min-h-screen pb-16 transition-colors md:pb-6">
+    <div className="bg-background text-foreground min-h-screen pb-6 transition-colors">
       {/* --- MAIN PRODUCT GRID --- */}
-      <section className="px-4 pt-2 md:px-8 lg:pt-26">
+      <section className="px-4 md:px-8 lg:pt-26">
         <div className="mb-4 hidden items-center lg:flex">
           <button
             type="button"
@@ -584,18 +584,22 @@ export default function ProductPageMaster({
                   </span>
                 )}
               </div>
-              <p className="text-foreground-muted relative flex items-center justify-center gap-2 overflow-hidden rounded-full border pr-2 text-end text-[10px]">
-                <span className="bg-foreground h-full rounded-full px-1.5 py-0.5">
-                  <ShoppingCartIcon
-                    size={12}
-                    className="text-background inline-block scale-x-[-1]"
-                  />
-                  <span className="text-background font-semibold">
-                    {Math.max(0, product.liveMatrix?.liveSold ?? 0)}+
+              <div className="text-foreground-muted rounded-border border-border inline-flex -skew-x-[12deg] items-stretch overflow-hidden border text-[10px]">
+                <span className="bg-foreground text-background flex items-center gap-1 px-2 py-0.5">
+                  <span className="flex skew-x-[12deg] items-center gap-1">
+                    <ShoppingCartIcon
+                      size={12}
+                      className="text-background inline-block scale-x-[-1]"
+                    />
+                    <span className="text-background font-semibold">
+                      {Math.max(0, product.liveMatrix?.liveSold ?? 0)}+
+                    </span>
                   </span>
                 </span>
-                <span> sold in last 24h</span>
-              </p>
+                <span className="flex items-center px-2.5 py-0.5">
+                  <span className="skew-x-[12deg]">sold in last 24h</span>
+                </span>
+              </div>
             </div>
 
             <ProductVariantPage
@@ -620,9 +624,8 @@ export default function ProductPageMaster({
                       </span>
                     ) : (
                       <span
-                        className={`text-[10px] font-bold uppercase ${
-                          sizeError ? 'text-red-500' : 'text-foreground-muted'
-                        }`}
+                        className={`text-[10px] font-bold uppercase ${sizeError ? 'text-red-500' : 'text-foreground-muted'
+                          }`}
                       >
                         · Required
                       </span>
@@ -649,11 +652,10 @@ export default function ProductPageMaster({
                         setSelectedSize(size);
                         setSizeError(false);
                       }}
-                      className={`rounded-border -skew-x-[12deg] cursor-pointer overflow-hidden border py-1 text-center transition-all duration-200 active:scale-95 lg:flex-1 lg:px-2 ${
-                        selectedSize === size
-                          ? 'scale-[0.98] border-zinc-900 bg-black text-white shadow-md dark:border-zinc-100 dark:bg-white dark:text-black'
-                          : 'text-foreground hover:bg-foreground/5 border-zinc-300/80 bg-transparent hover:border-zinc-500 dark:border-zinc-800 dark:hover:border-zinc-600'
-                      }`}
+                      className={`rounded-border -skew-x-[12deg] cursor-pointer overflow-hidden border py-1 text-center transition-all duration-200 active:scale-95 lg:flex-1 lg:px-2 ${selectedSize === size
+                        ? 'scale-[0.98] border-zinc-900 bg-black text-white shadow-md dark:border-zinc-100 dark:bg-white dark:text-black'
+                        : 'text-foreground hover:bg-foreground/5 border-zinc-300/80 bg-transparent hover:border-zinc-500 dark:border-zinc-800 dark:hover:border-zinc-600'
+                        }`}
                     >
                       <span className="inline-block skew-x-[12deg] text-xs font-black tracking-wider uppercase sm:text-sm">
                         {size}
@@ -686,11 +688,10 @@ export default function ProductPageMaster({
                   <button
                     type="button"
                     onClick={handleNotifyMe}
-                    className={`rounded-border flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-3 overflow-hidden border-2 font-black tracking-[0.2em] uppercase shadow-lg transition-all active:scale-95 ${
-                      isNotified
-                        ? 'border-emerald-500 bg-emerald-600/10 text-emerald-500'
-                        : 'border-destructive text-destructive hover:bg-destructive/10'
-                    }`}
+                    className={`rounded-border flex h-12 w-full -skew-x-[12deg] cursor-pointer items-center justify-center gap-3 overflow-hidden border-2 font-black tracking-[0.2em] uppercase shadow-lg transition-all active:scale-95 ${isNotified
+                      ? 'border-emerald-500 bg-emerald-600/10 text-emerald-500'
+                      : 'border-destructive text-destructive hover:bg-destructive/10'
+                      }`}
                   >
                     <span className="flex skew-x-[12deg] items-center gap-2">
                       <BellIcon size={20} className={isNotified ? 'animate-bounce' : ''} />
@@ -710,11 +711,10 @@ export default function ProductPageMaster({
                     type="button"
                     onClick={handleWishlistToggle}
                     aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                    className={`rounded-border relative z-10 flex h-12 w-12 -skew-x-[12deg] items-center justify-center overflow-hidden border shadow-lg transition-all duration-200 active:scale-90 ${
-                      isWishlisted
-                        ? 'border-zinc-900 bg-black text-white dark:border-zinc-100 dark:bg-white dark:text-black'
-                        : 'border-zinc-300 bg-white text-zinc-800 hover:border-zinc-500 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-black dark:text-zinc-200 dark:hover:border-zinc-500 dark:hover:bg-zinc-800'
-                    }`}
+                    className={`rounded-border relative z-10 flex h-12 w-12 -skew-x-[12deg] items-center justify-center overflow-hidden border shadow-lg transition-all duration-200 active:scale-90 ${isWishlisted
+                      ? 'border-zinc-900 bg-black text-white dark:border-zinc-100 dark:bg-white dark:text-black'
+                      : 'border-zinc-300 bg-white text-zinc-800 hover:border-zinc-500 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-black dark:text-zinc-200 dark:hover:border-zinc-500 dark:hover:bg-zinc-800'
+                      }`}
                   >
                     <span className="skew-x-[12deg]">
                       {isWishlisted ? (
@@ -796,9 +796,8 @@ export default function ProductPageMaster({
             {/* Payment & Delivery Policy Notice */}
             <div className="rounded-border mt-3 flex items-center gap-2.5 border border-zinc-200/80 bg-zinc-50/60 px-3.5 py-2.5 text-xs dark:border-zinc-800/80 dark:bg-zinc-900/40">
               <span
-                className={`flex h-2 w-2 shrink-0 rounded-full ${
-                  product.isCodAvailable ? 'bg-emerald-500' : 'bg-blue-500'
-                }`}
+                className={`flex h-2 w-2 shrink-0 rounded-full ${product.isCodAvailable ? 'bg-emerald-500' : 'bg-blue-500'
+                  }`}
               />
               <p className="text-foreground-muted text-[11px] font-medium">
                 {product.isCodAvailable ? (

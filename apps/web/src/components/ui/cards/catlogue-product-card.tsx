@@ -1,13 +1,16 @@
 'use client';
 
 import React from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
+import { toast } from 'sonner';
 
 import { type Product } from '@ff/schemas';
-import { HeartFilledIcon, HeartIcon, StarBadgeIcon, StarsIcon } from '@ff/ui';
+import { CloseIcon, HeartFilledIcon, HeartIcon, PlusIcon, StarBadgeIcon } from '@ff/ui';
 
 import { useBrands } from '@/features/brand';
+import { useCart } from '@/features/cart';
 import { getCatalogueKey, markNavigatingToProduct } from '@/features/catalogue';
 import { useWishlist } from '@/features/wishlist';
 
@@ -19,8 +22,11 @@ interface StoreProductCardProps {
 export function CatalogueProductCard({ product, onProductClick }: StoreProductCardProps) {
   const { brands } = useBrands();
   const { isItemWishlisted, toggleWishlist } = useWishlist();
+  const { addItem } = useCart();
 
   const [mounted, setMounted] = React.useState(false);
+  const [isSizePickerOpen, setIsSizePickerOpen] = React.useState(false);
+  const [selectedSize, setSelectedSize] = React.useState<string>('');
   const rawImage = product.media?.mainImage?.trim() || product.media?.liveImages?.[0]?.trim() || '';
   const [imgSrc, setImgSrc] = React.useState<string>(rawImage || '/images/placeholder.png');
 
@@ -32,14 +38,98 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
     setImgSrc(rawImage || '/images/placeholder.png');
   }, [rawImage]);
 
+  React.useEffect(() => {
+    if (!isSizePickerOpen) {
+      return;
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsSizePickerOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isSizePickerOpen]);
+
   const productId = product.id;
   const isWishlisted = mounted ? isItemWishlisted(productId) : false;
+  const totalStock = product.inventory?.totalStock ?? 1;
+  const isOutOfStock = totalStock <= 0;
+  const availableSizes = React.useMemo(
+    () => (product.attributes?.sizes ?? []).filter(Boolean),
+    [product.attributes?.sizes],
+  );
 
   const brandName = product.brand?.[0] || '';
   const brandLogo = brands.find((b) => b.name.toLowerCase() === brandName.toLowerCase())?.logo;
 
   // Helper to handle original price calculation safely
   const originalPrice = product.price.ogPrice || product.price.sellingPrice * 3;
+
+  const handleOpenSizePicker = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isOutOfStock) {
+      toast.error('This product is currently out of stock');
+      return;
+    }
+    if (availableSizes.length === 0) {
+      void addItem({
+        productId: product.id,
+        size: 'Standard',
+        color: product.attributes?.colors?.[0] || 'Standard',
+        quantity: 1,
+        product: {
+          id: product.id,
+          name: product.name,
+          slug: product.slug,
+          brand: Array.isArray(product.brand) ? product.brand : [product.brand || 'Fashion Friday'],
+          ogPrice: product.price?.ogPrice ?? 0,
+          sellingPrice: product.price?.sellingPrice ?? 0,
+          mainImage: product.media?.mainImage ?? '',
+          totalStock,
+          sizes: [],
+          colors: product.attributes?.colors ?? [],
+          isCodAvailable: product.isCodAvailable,
+        },
+      });
+      toast.success(`Added ${product.name} to bag`);
+      return;
+    }
+    setSelectedSize('');
+    setIsSizePickerOpen(true);
+  };
+
+  const handleConfirmAddToCart = () => {
+    if (!selectedSize) {
+      toast.error('Please select a size before adding');
+      return;
+    }
+    void addItem({
+      productId: product.id,
+      size: selectedSize,
+      color: product.attributes?.colors?.[0] || 'Standard',
+      quantity: 1,
+      product: {
+        id: product.id,
+        name: product.name,
+        slug: product.slug,
+        brand: Array.isArray(product.brand) ? product.brand : [product.brand || 'Fashion Friday'],
+        ogPrice: product.price?.ogPrice ?? 0,
+        sellingPrice: product.price?.sellingPrice ?? 0,
+        mainImage: product.media?.mainImage ?? '',
+        totalStock,
+        sizes: availableSizes,
+        colors: product.attributes?.colors ?? [],
+        isCodAvailable: product.isCodAvailable,
+      },
+    });
+    toast.success(`Added ${product.name} (${selectedSize}) to bag`);
+    setIsSizePickerOpen(false);
+    setSelectedSize('');
+  };
 
   const handleWishlistToggle = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -150,23 +240,134 @@ export function CatalogueProductCard({ product, onProductClick }: StoreProductCa
             </span>
           </div>
 
-          <h2 className="text-foreground line-clamp-1 truncate text-[14px] font-bold tracking-tight uppercase">
+          <h2 className="text-foreground overflow-hidden text-[14px] font-semibold tracking-tight whitespace-nowrap uppercase">
             {product.name}
           </h2>
-
-          <div className="mt-1 flex items-center gap-2 text-[11px]">
-            <div className="flex w-full items-center justify-between">
-              <span className="flex items-center gap-2">
-                <p className="text-foreground/50 font-medium line-through">₹{originalPrice}</p>
-                <p className="font-black text-green-500">₹{product.price.sellingPrice}</p>
-              </span>
-              <span className="text-foreground-muted flex items-center gap-1 text-[10px]">
-                <StarsIcon className="text-yellow-500" /> 4.5
-              </span>
-            </div>
-          </div>
         </div>
       </Link>
+
+      {/* Price & Quick Add Row (outside <Link> so Add button never navigates) */}
+      <div className="mt-1 flex items-center justify-between gap-2 px-1">
+        <Link
+          href={`/product/${product.slug}`}
+          onClick={handleCardClick}
+          className="flex min-w-0 items-center gap-2 text-[11px]"
+        >
+          <p className="text-foreground/50 font-medium line-through">₹{originalPrice}</p>
+          <p className="font-black text-green-500">₹{product.price.sellingPrice}</p>
+        </Link>
+
+        <button
+          type="button"
+          disabled={isOutOfStock}
+          onClick={handleOpenSizePicker}
+          aria-label={isOutOfStock ? 'Out of stock' : `Select size and add ${product.name} to bag`}
+          className="border-border bg-foreground text-background inline-flex shrink-0 -skew-x-[12deg] cursor-pointer items-center justify-center rounded-sm border px-2 py-0.5 text-[9px] font-black tracking-wider uppercase transition-transform duration-150 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:px-2.5 sm:text-[10px]"
+        >
+          <span className="flex skew-x-[12deg] items-center gap-0.5">
+            <PlusIcon className="h-3 w-3" />
+            <span>Add</span>
+          </span>
+        </button>
+      </div>
+
+      {/* Size Selector Sheet / Modal */}
+      {mounted &&
+        isSizePickerOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[210] flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setIsSizePickerOpen(false);
+            }}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Select size for ${product.name}`}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-background border-border w-full max-w-md rounded-t-2xl border p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:p-5"
+            >
+              {/* Header */}
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="bg-background-muted relative aspect-4/5 w-12 shrink-0 overflow-hidden rounded-md">
+                    <Image
+                      src={imgSrc}
+                      alt={product.name}
+                      fill
+                      sizes="48px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-foreground overflow-hidden text-xs font-semibold tracking-tight whitespace-nowrap uppercase sm:text-sm">
+                      {product.name}
+                    </p>
+                    <div className="mt-0.5 flex items-center gap-2 text-xs">
+                      <span className="text-foreground/50 font-medium line-through">
+                        ₹{originalPrice}
+                      </span>
+                      <span className="font-black text-green-500">
+                        ₹{product.price.sellingPrice}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsSizePickerOpen(false)}
+                  aria-label="Close size selector"
+                  className="text-foreground/70 hover:text-foreground hover:bg-background-muted flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors"
+                >
+                  <CloseIcon className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* Sizes */}
+              <div className="mt-4">
+                <p className="text-foreground/70 mb-2.5 text-[10px] font-black tracking-widest uppercase">
+                  Select Size
+                </p>
+                <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
+                  {availableSizes.map((size) => {
+                    const isSelected = selectedSize === size;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => setSelectedSize(size)}
+                        className={`inline-flex -skew-x-[12deg] cursor-pointer items-center justify-center rounded-sm border px-2 py-2 text-[11px] font-bold tracking-wider uppercase transition-all active:scale-95 ${
+                          isSelected
+                            ? 'border-foreground bg-foreground text-background shadow-sm'
+                            : 'border-border bg-background text-foreground hover:border-foreground/50'
+                        }`}
+                      >
+                        <span className="skew-x-[12deg]">{size}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Confirm CTA */}
+              <button
+                type="button"
+                disabled={!selectedSize}
+                onClick={handleConfirmAddToCart}
+                className="bg-foreground text-background mt-5 flex w-full -skew-x-[12deg] cursor-pointer items-center justify-center rounded-sm py-3 text-xs font-black tracking-widest uppercase transition-transform hover:scale-[1.01] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <span className="flex skew-x-[12deg] items-center gap-1.5">
+                  <PlusIcon className="h-4 w-4" />
+                  <span>{selectedSize ? `Add to Bag • ${selectedSize}` : 'Select a Size'}</span>
+                </span>
+              </button>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

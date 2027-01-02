@@ -150,14 +150,14 @@ export function PartnerMarketingView({
   return (
     <div className="bg-background text-foreground min-h-screen px-4 pt-6 pb-48 md:px-8 md:pt-24 lg:pb-32">
       <main className="mx-auto max-w-5xl space-y-10">
-        {/* Hero Card — Clean Branded Dark + Gold */}
-        <section className="ff-gold-bg-gloss rounded-border relative border p-6 text-white shadow-2xl md:p-10">
+        {/* Hero Card — Clean Branded Gold (light: champagne ivory, dark: obsidian) */}
+        <section className="ff-gold-bg-gloss rounded-border text-foreground relative border p-6 shadow-xl md:p-10 dark:text-white dark:shadow-2xl">
           <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#d4a238]/12 blur-3xl" />
 
           <div className="relative z-10 space-y-6">
-            <div className="inline-flex -skew-x-[12deg] items-center border border-[#d4a238]/45 bg-[#d4a238]/10 px-3.5 py-1.5">
+            <div className="inline-flex -skew-x-[12deg] items-center border border-[#b8860b]/45 bg-[#d4a238]/10 px-3.5 py-1.5 dark:border-[#d4a238]/45">
               <span className="flex skew-x-[12deg] items-center gap-1.5 text-[9px] font-black tracking-[0.25em] uppercase">
-                <SparklesIcon size={12} className="text-[#f5d68a]" />
+                <SparklesIcon size={12} className="text-[#9c6f12] dark:text-[#f5d68a]" />
                 <span className="ff-gold-text-gloss">FF Partners • Affiliate Program</span>
               </span>
             </div>
@@ -166,15 +166,17 @@ export function PartnerMarketingView({
               <h1 className="max-w-2xl text-3xl leading-[1.03] font-black tracking-tighter uppercase italic md:text-5xl">
                 <span className="ff-gold-text-gloss">Your Brand. Our Store. Real Cash.</span>
               </h1>
-              <p className="max-w-xl text-xs leading-relaxed text-white/75 md:text-sm">
+              <p className="text-zinc-700 max-w-xl text-xs leading-relaxed md:text-sm dark:text-white/75">
                 Launch a co-branded Fashion Friday store with your logo flipping in the center of
                 the header. Share one link and{' '}
-                <span className="font-bold text-[#f5d68a]">
+                <span className="font-bold text-[#7a540e] dark:text-[#f5d68a]">
                   make unlimited money without any stress
                 </span>{' '}
-                — earn <span className="font-bold text-[#f5d68a]">up to 40% margin share</span>{' '}
-                in real cash
-                on the entire cart.
+                — earn{' '}
+                <span className="font-bold text-[#7a540e] dark:text-[#f5d68a]">
+                  up to 40% margin share
+                </span>{' '}
+                in real cash on the entire cart.
               </p>
             </div>
 
@@ -444,11 +446,11 @@ export function PartnerMarketingView({
             className="ff-gold-bg-gloss rounded-border group flex h-12 w-full -skew-x-[12deg] items-center justify-center border px-8 shadow-xl transition-transform active:scale-[0.98] sm:w-auto"
           >
             <span className="flex skew-x-[12deg] items-center gap-2 text-[11px] font-black tracking-[0.22em] uppercase">
-              <SparklesIcon size={14} className="text-[#f5d68a]" />
+              <SparklesIcon size={14} className="text-[#9c6f12] dark:text-[#f5d68a]" />
               <span className="ff-gold-text-gloss">Join Fashion Friday Partners</span>
               <ArrowRightIcon
                 size={14}
-                className="text-[#f5d68a] transition-transform group-hover:translate-x-0.5"
+                className="text-[#9c6f12] transition-transform group-hover:translate-x-0.5 dark:text-[#f5d68a]"
               />
             </span>
           </button>

@@ -101,8 +101,8 @@ export default function SourcingSection() {
 
   return (
     <div className="my-2 flex items-center justify-center sm:my-6">
-      <div className="bg-background w-full max-w-6xl gap-8 overflow-hidden rounded-[2.5rem] lg:flex lg:items-stretch lg:justify-between">
-        <div className="group relative hidden min-h-[500px] flex-1 items-center justify-center overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-900 lg:flex">
+      <div className="bg-background rounded-border w-full max-w-6xl gap-8 overflow-hidden lg:flex lg:items-stretch lg:justify-between">
+        <div className="group rounded-border relative hidden min-h-[500px] flex-1 items-center justify-center overflow-hidden border border-white/10 bg-zinc-900 lg:flex">
           <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-zinc-900 via-zinc-800 to-black" />
           <Image
             src="https://pub-e317eed21d2a444d893320e08f2a283d.r2.dev/site/ff-logo.webp"
