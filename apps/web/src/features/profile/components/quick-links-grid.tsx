@@ -55,8 +55,12 @@ export function QuickLinksGrid() {
 
         const content = (
           <>
-            {/* Icon Container - consistent across all tiles */}
-            <div className="border-border group-hover:bg-foreground group-hover:text-background rounded-border relative flex h-12 w-12 shrink-0 items-center justify-center border shadow-sm transition-all duration-500 group-hover:rotate-6 sm:mb-6 sm:h-16 sm:w-16">
+            {/* Icon Container - consistent across all tiles, subtle gold icon on FF Partner */}
+            <div
+              className={`border-border group-hover:bg-foreground group-hover:text-background rounded-border relative flex h-12 w-12 shrink-0 items-center justify-center border shadow-sm transition-all duration-500 group-hover:rotate-6 sm:mb-6 sm:h-16 sm:w-16 ${
+                isPartnerLink ? 'text-[#b8860b] dark:text-[#f5d68a]' : ''
+              }`}
+            >
               <Icon size={24} />
             </div>
 

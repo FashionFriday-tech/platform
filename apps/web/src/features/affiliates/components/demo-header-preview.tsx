@@ -110,13 +110,7 @@ export function DemoHeaderPreview({
                   opacity: showPartner ? 0 : 1,
                 }}
               >
-                <span
-                  className={`-mr-1 inline-block -rotate-90 text-[9px] leading-none font-black tracking-[-0.08em] text-transparent uppercase sm:text-[10px] ${
-                    dark
-                      ? '[-webkit-text-stroke:0.8px_#ffffff]'
-                      : '[-webkit-text-stroke:0.8px_#09090b]'
-                  }`}
-                >
+                <span className="ff-gold-text-gloss -mr-1 inline-block -rotate-90 text-[9px] leading-none font-black tracking-[-0.06em] uppercase sm:text-[10px]">
                   BY
                 </span>
                 <span className="text-xs font-black tracking-tighter uppercase sm:text-sm">
