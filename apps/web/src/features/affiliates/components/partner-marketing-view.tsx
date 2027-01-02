@@ -261,14 +261,14 @@ export function PartnerMarketingView({
               </p>
             </div>
 
-            <div className="ff-gold-bg-gloss rounded-border border p-5 text-white">
-              <p className="text-[9px] font-black tracking-[0.22em] text-[#f5d68a] uppercase">
+            <div className="ff-gold-bg-gloss rounded-border text-foreground border p-5 dark:text-white">
+              <p className="text-[9px] font-black tracking-[0.22em] text-[#7a540e] uppercase dark:text-[#f5d68a]">
                 With Fashion Friday Partners
               </p>
               <p className="ff-gold-text-gloss mt-1 text-2xl font-black tracking-tighter">
                 ₹0 To Launch
               </p>
-              <p className="mt-1.5 text-xs text-white/75">
+              <p className="mt-1.5 text-xs text-zinc-700 dark:text-white/75">
                 Complete store ready instantly under your logo — make unlimited money without any
                 stress. No products, no packing, no customers to manage.
               </p>
