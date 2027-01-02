@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 
 import { ShieldCheckIcon } from '@ff/ui';
 
+import { getMyAffiliateDashboardAction } from '@/features/affiliates/services/affiliate.actions';
 import { type MyAffiliateDashboardResponse } from '@/features/affiliates/types';
 import { fetcher } from '@/lib/api-client';
 import { useAuthStore } from '@/store/auth-store';
@@ -28,28 +29,51 @@ export function ProfileHero() {
   const loading = useAuthStore((state) => state.loading);
   const [isAffiliate, setIsAffiliate] = useState(false);
 
+  const userId = user?.id ?? null;
+
   useEffect(() => {
-    if (!user) {
+    if (!userId) {
       setIsAffiliate(false);
       return;
     }
     let cancelled = false;
-    fetcher<MyAffiliateDashboardResponse>('/affiliates/me')
-      .then((res) => {
-        if (cancelled) {
+
+    const checkPartnerStatus = async () => {
+      try {
+        const actionRes = await getMyAffiliateDashboardAction();
+        if (actionRes.success) {
+          if (!cancelled) {
+            setIsAffiliate(Boolean(actionRes.data?.enrolled && actionRes.data.profile?.status === 'APPROVED'));
+          }
           return;
         }
-        setIsAffiliate(Boolean(res?.enrolled && res.profile?.status === 'APPROVED'));
-      })
-      .catch(() => {
+        const hasLocalToken =
+          typeof window !== 'undefined' &&
+          Boolean(localStorage.getItem('accessToken') || localStorage.getItem('refreshToken'));
+        if (actionRes.status === 401 && hasLocalToken) {
+          const res = await fetcher<MyAffiliateDashboardResponse>('/affiliates/me', {
+            cache: 'no-store',
+          });
+          if (!cancelled) {
+            setIsAffiliate(Boolean(res?.enrolled && res.profile?.status === 'APPROVED'));
+          }
+          return;
+        }
         if (!cancelled) {
           setIsAffiliate(false);
         }
-      });
+      } catch {
+        if (!cancelled) {
+          setIsAffiliate(false);
+        }
+      }
+    };
+
+    void checkPartnerStatus();
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, [userId]);
 
   if (loading && !user) {
     return (
