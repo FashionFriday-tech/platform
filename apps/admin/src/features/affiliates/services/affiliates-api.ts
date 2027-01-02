@@ -93,6 +93,19 @@ export const affiliatesApi = {
       body: JSON.stringify(payload),
     }),
 
+  uploadLogo: (blob: Blob, slug: string) => {
+    const formData = new FormData();
+    formData.append('file', blob, `${slug || 'partner'}-logo.png`);
+    if (slug) {
+      formData.append('slug', slug);
+    }
+    return fetcher<{ url: string }>('/admin/affiliates/upload-logo', {
+      method: 'POST',
+      body: formData,
+      signal: AbortSignal.timeout(30000),
+    });
+  },
+
   listPayouts: (status?: AffiliatePayoutStatus) => {
     const query = status ? `?status=${status}` : '';
     return fetcher<AdminAffiliatePayout[]>(`/admin/affiliates/payouts${query}`);

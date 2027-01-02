@@ -17,6 +17,7 @@ import {
 import { motion } from 'motion/react';
 import { toast } from 'sonner';
 
+import { AdminLogoEditor } from '@/features/affiliates/components/admin-logo-editor';
 import {
   affiliatesApi,
   getStorefrontAffiliateUrl,
@@ -513,18 +514,30 @@ export default function AdminAffiliateDetailPage() {
               />
             </div>
           ) : (
-            <div className="md:col-span-2">
-              <label className="mb-1.5 block text-[10px] font-bold tracking-wider text-black/50 uppercase dark:text-white/50">
-                Header Logo Image URL
-              </label>
-              <input
-                type="url"
-                value={logoImageUrl}
-                onChange={(e) => {
-                  setLogoImageUrl(e.target.value);
+            <div className="space-y-3 md:col-span-2">
+              <AdminLogoEditor
+                displayName={displayName}
+                slug={slug}
+                uploadedUrl={logoImageUrl}
+                onUploaded={(url) => {
+                  setLogoImageUrl(url);
+                  setLogoType('IMAGE');
                 }}
-                className="w-full rounded-xl border border-black/10 bg-white/60 px-3.5 py-2.5 text-sm text-black outline-none focus:border-black dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-white"
               />
+              <div>
+                <label className="mb-1.5 block text-[10px] font-bold tracking-wider text-black/50 uppercase dark:text-white/50">
+                  Header Logo Image URL (Manual Override)
+                </label>
+                <input
+                  type="url"
+                  value={logoImageUrl}
+                  onChange={(e) => {
+                    setLogoImageUrl(e.target.value);
+                  }}
+                  placeholder="https://..."
+                  className="w-full rounded-xl border border-black/10 bg-white/60 px-3.5 py-2.5 text-sm text-black outline-none focus:border-black dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-white"
+                />
+              </div>
             </div>
           )}
         </div>
