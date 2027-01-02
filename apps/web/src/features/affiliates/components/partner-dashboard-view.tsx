@@ -14,6 +14,8 @@ import {
 } from '@ff/ui';
 import { toast } from 'sonner';
 
+import { useAuthStore } from '@/store/auth-store';
+
 import {
   type AffiliateAnalyticsSummary,
   type AffiliateCommissionItem,
@@ -78,26 +80,31 @@ function CardChipSvg() {
   );
 }
 
-/** Minimal contactless NFC wave icon */
+/** Minimal contactless NFC wave icon radiating outward (right) like a real debit card */
 function ContactlessSvg() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5 text-[#f5d68a]/70" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      className="h-5 w-5 text-[#f5d68a]/80 sm:h-6 sm:w-6"
+      aria-hidden="true"
+    >
       <path
-        d="M8.5 15.5a5 5 0 0 1 0-7"
+        d="M8.5 9.2a4.5 4.5 0 0 1 0 5.6"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="1.9"
         strokeLinecap="round"
       />
       <path
-        d="M11.8 18a8.5 8.5 0 0 1 0-12"
+        d="M12.2 6.8a8.2 8.2 0 0 1 0 10.4"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="1.9"
         strokeLinecap="round"
       />
       <path
-        d="M15.2 20.5a12 12 0 0 1 0-17"
+        d="M16 4.4a12 12 0 0 1 0 15.2"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="1.9"
         strokeLinecap="round"
       />
     </svg>
@@ -107,10 +114,10 @@ function ContactlessSvg() {
 export function PartnerDashboardView({
   profile,
   analytics,
-  minPayoutAmount,
   returnWindowDays,
   onRefresh,
 }: PartnerDashboardViewProps) {
+  const user = useAuthStore((state) => state.user);
   const [copied, setCopied] = useState(false);
   const [showEditStore, setShowEditStore] = useState(false);
 
@@ -242,15 +249,15 @@ export function PartnerDashboardView({
                       Card Holder
                     </p>
                     <p className="ff-gold-text-gloss max-w-[120px] truncate text-[10px] font-black tracking-[0.12em] uppercase sm:max-w-[180px] sm:text-xs sm:tracking-[0.16em]">
-                      {profile.displayName}
+                      {user?.name || profile.displayName}
                     </p>
                   </div>
                   <div className="shrink-0">
                     <p className="text-[6px] font-bold tracking-[0.22em] text-white/40 uppercase sm:text-[7px] sm:tracking-[0.25em]">
-                      Payout Min
+                      Available Balance
                     </p>
                     <p className="font-mono text-[10px] font-bold tracking-wider whitespace-nowrap text-white/90 sm:text-xs">
-                      ₹{minPayoutAmount} / UPI
+                      ₹{Number(profile.availableBalance ?? 0).toLocaleString('en-IN')}
                     </p>
                   </div>
                 </div>
