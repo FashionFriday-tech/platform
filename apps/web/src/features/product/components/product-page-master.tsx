@@ -71,6 +71,17 @@ export default function ProductPageMaster({
   const [showStickyCTA, setShowStickyCTA] = useState(false);
   const [isNotified, setIsNotified] = useState(false);
 
+  // Always start at the top of the product detail page on navigation
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const raf = requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+    };
+  }, [product.id]);
+
   useEffect(() => {
     const target = mainCtaRef.current;
     if (!target) {
