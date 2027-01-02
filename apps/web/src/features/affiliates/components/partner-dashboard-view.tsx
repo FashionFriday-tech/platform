@@ -255,8 +255,8 @@ export function PartnerDashboardView({
   }[profile.status];
 
   return (
-    <div className="bg-background text-foreground min-h-screen overflow-x-clip px-3 pt-4 pb-28 transition-colors duration-500 sm:px-6 md:px-8 md:pt-24 lg:pb-20">
-      <main className="mx-auto max-w-5xl space-y-4 sm:space-y-6">
+    <div className="bg-background text-foreground min-h-screen overflow-x-clip px-3 pt-2 pb-24 transition-colors duration-500 sm:px-6 md:px-8 md:pt-24 lg:pb-20">
+      <main className="mx-auto max-w-5xl space-y-2 sm:space-y-6">
         {/* Hero: Realistic Solid Metal Partner Card + Share Link + Edit Store / Wallet / Sales */}
         <section className="text-foreground relative space-y-4 py-2 sm:space-y-5 sm:py-4">
           <div className="relative z-10 space-y-4">
