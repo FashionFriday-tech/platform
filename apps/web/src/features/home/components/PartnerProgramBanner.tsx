@@ -37,7 +37,7 @@ export default function PartnerProgramBanner() {
             </span>
           </div>
 
-          <h2 className="text-foreground text-3xl leading-[1.03] font-black tracking-tighter uppercase italic md:text-4xl">
+          <h2 className="text-foreground font-goldman text-3xl leading-[1.03] font-bold tracking-tight uppercase italic md:text-4xl">
             Get Paid Every Time They Shop.
           </h2>
 
@@ -58,7 +58,7 @@ export default function PartnerProgramBanner() {
 
           <div className="pt-2">
             <span className="ff-gold-bg-gloss rounded-border inline-flex h-12 -skew-x-[12deg] items-center border px-8 shadow-xl transition-transform duration-300 group-hover:scale-[1.03]">
-              <span className="flex skew-x-[12deg] items-center gap-2 text-[11px] font-black tracking-[0.22em] uppercase">
+              <span className="font-goldman flex skew-x-[12deg] items-center gap-2 text-[11px] font-normal tracking-[0.22em] uppercase">
                 <SparklesIcon size={14} className="text-[#f5d68a]" />
                 <span className="ff-gold-text-gloss">Join Fashion Friday Partners</span>
                 <ArrowRightIcon

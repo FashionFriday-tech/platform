@@ -120,7 +120,7 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
 
                   {/* Content Overlay */}
                   <div className="absolute inset-0 z-20 flex flex-col justify-end p-6 sm:p-10">
-                    <h3 className="mb-6 text-3xl font-black tracking-tighter text-white uppercase sm:text-5xl">
+                    <h3 className="font-goldman mb-6 text-3xl font-bold tracking-tight text-white uppercase sm:text-5xl">
                       {cat.title}
                     </h3>
 
@@ -130,7 +130,7 @@ export default function CategoryCarousel({ initialCampaigns }: { initialCampaign
                         className="rounded-border pointer-events-none absolute inset-0 translate-x-1 translate-y-1 -skew-x-[12deg] border border-white/70 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:translate-y-1.5"
                       />
                       <span className="rounded-border relative z-10 inline-flex -skew-x-[12deg] items-stretch overflow-hidden border border-zinc-700 bg-black/80 shadow-lg backdrop-blur-md transition-all group-hover:border-zinc-500">
-                        <span className="flex skew-x-[12deg] items-center px-5 py-2.5 text-xs font-black tracking-widest text-white uppercase transition-colors sm:text-sm">
+                        <span className="font-goldman flex skew-x-[12deg] items-center px-5 py-2.5 text-xs font-normal tracking-widest text-white uppercase transition-colors sm:text-sm">
                           {cat.buttonText}
                         </span>
                         <span className="flex shrink-0 items-center justify-center self-stretch bg-white px-3.5 text-black transition-all group-hover:bg-zinc-200 sm:px-4">

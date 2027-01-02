@@ -233,7 +233,7 @@ export default function PWAInstallSection() {
 
           <motion.h2
             variants={fadeInUp}
-            className="text-foreground text-4xl font-semibold md:text-5xl"
+            className="text-foreground font-goldman text-4xl font-bold md:text-5xl"
           >
             Your Daily Drop <br />
             <span className="text-zinc-600 dark:text-zinc-300">On Your Homescreen.</span>
@@ -336,7 +336,7 @@ export default function PWAInstallSection() {
                     height={28}
                     className="mr-3 invert-0 dark:invert-100"
                   />
-                  <span className="text-xs font-black tracking-widest uppercase sm:text-sm">
+                  <span className="font-goldman text-xs font-normal tracking-widest uppercase sm:text-sm">
                     Fashion Friday
                   </span>
                 </span>

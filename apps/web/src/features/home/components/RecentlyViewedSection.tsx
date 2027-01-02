@@ -132,7 +132,7 @@ export default function RecentlyViewedSection() {
       <div className="container mx-auto px-4 lg:px-6">
         <h2
           id="recently-viewed-heading"
-          className="text-foreground mb-4 text-xs font-black tracking-[0.22em] uppercase sm:text-sm"
+          className="text-foreground font-goldman mb-4 text-xs font-bold tracking-[0.22em] uppercase sm:text-sm"
         >
           Recently Viewed
         </h2>
@@ -176,7 +176,7 @@ export default function RecentlyViewedSection() {
 
                   {/* Clean Bottom Text Section (no stars, no brand label, 1-line name, price + OG price) */}
                   <div className="relative z-10 space-y-1 p-2.5">
-                    <p className="truncate text-xs font-black tracking-tight uppercase sm:text-[13px]">
+                    <p className="font-goldman truncate text-xs font-normal tracking-tight uppercase sm:text-[13px]">
                       {item.name}
                     </p>
 
