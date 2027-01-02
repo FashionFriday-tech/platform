@@ -1,11 +1,10 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import {
   CheckIcon,
-  CopyIcon,
   PackageIcon,
   ShareIcon,
   ShieldCheckIcon,
@@ -60,8 +59,18 @@ interface PartnerTierTheme {
   uiActionBorder: string;
 }
 
-function getPartnerTier(totalOrders: number): PartnerTierTheme {
-  if (totalOrders >= 75) {
+function getPartnerTier(totalOrders: number, overrideTier?: PartnerTierKey | null): PartnerTierTheme {
+  const resolved: PartnerTierKey =
+    overrideTier ||
+    (totalOrders >= 75
+      ? 'ELITE'
+      : totalOrders >= 30
+        ? 'PLATINUM'
+        : totalOrders >= 10
+          ? 'GOLD'
+          : 'SILVER');
+
+  if (resolved === 'ELITE') {
     return {
       key: 'ELITE',
       label: 'Elite',
@@ -84,7 +93,7 @@ function getPartnerTier(totalOrders: number): PartnerTierTheme {
       uiActionBorder: 'border-violet-300/60 hover:border-violet-400 dark:border-violet-300/30 dark:hover:border-violet-300/60',
     };
   }
-  if (totalOrders >= 30) {
+  if (resolved === 'PLATINUM') {
     return {
       key: 'PLATINUM',
       label: 'Platinum',
@@ -107,7 +116,7 @@ function getPartnerTier(totalOrders: number): PartnerTierTheme {
       uiActionBorder: 'border-slate-300/80 hover:border-slate-500 dark:border-slate-200/30 dark:hover:border-slate-200/60',
     };
   }
-  if (totalOrders >= 10) {
+  if (resolved === 'GOLD') {
     return {
       key: 'GOLD',
       label: 'Gold',
@@ -234,25 +243,84 @@ export function PartnerDashboardView({
   onRefresh,
 }: PartnerDashboardViewProps) {
   const user = useAuthStore((state) => state.user);
-  const [copied, setCopied] = useState(false);
   const [showEditStore, setShowEditStore] = useState(false);
 
-  // Interactive 3D tilt/press state for the metal partner card
-  const [cardTilt, setCardTilt] = useState({ rx: 0, ry: 0, pressed: false, gx: 50, gy: 50 });
+  // Realistic 60fps 3D card physics via direct DOM refs (zero re-renders during drag/sway)
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const glareRef = useRef<HTMLDivElement | null>(null);
+  const pointerActiveRef = useRef(false);
+  const pressedRef = useRef(false);
+  const targetRef = useRef({ rx: 0, ry: 0, gx: 50, gy: 50, scale: 1 });
+  const currentRef = useRef({ rx: 0, ry: 0, gx: 50, gy: 50, scale: 1 });
 
-  const updateCardTilt = (clientX: number, clientY: number, el: HTMLDivElement, pressed: boolean) => {
+  const tier = getPartnerTier(profile.totalOrders ?? 0, profile.tier ?? null);
+
+  useEffect(() => {
+    let rafId = 0;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = (now - startTime) / 1000;
+
+      // Gentle slow ambient tilt when idle, like slowly turning a real metal card under light
+      if (!pointerActiveRef.current) {
+        targetRef.current.rx = Math.sin(elapsed * 0.55) * 6;
+        targetRef.current.ry = Math.cos(elapsed * 0.4) * 8;
+        targetRef.current.gx = 50 + Math.cos(elapsed * 0.4) * 26;
+        targetRef.current.gy = 50 - Math.sin(elapsed * 0.55) * 22;
+        targetRef.current.scale = 1;
+      }
+
+      // Smooth spring damping
+      const ease = pointerActiveRef.current ? 0.16 : 0.05;
+      const cur = currentRef.current;
+      const tgt = targetRef.current;
+      cur.rx += (tgt.rx - cur.rx) * ease;
+      cur.ry += (tgt.ry - cur.ry) * ease;
+      cur.gx += (tgt.gx - cur.gx) * ease;
+      cur.gy += (tgt.gy - cur.gy) * ease;
+      cur.scale += (tgt.scale - cur.scale) * ease;
+
+      if (cardRef.current) {
+        cardRef.current.style.transform = `perspective(1000px) rotateX(${cur.rx.toFixed(3)}deg) rotateY(${cur.ry.toFixed(3)}deg) scale(${cur.scale.toFixed(4)})`;
+      }
+      if (glareRef.current) {
+        glareRef.current.style.background = `radial-gradient(circle at ${cur.gx.toFixed(1)}% ${cur.gy.toFixed(1)}%, rgba(${tier.glareRgba},0.28) 0%, rgba(${tier.glareRgba},0.08) 28%, transparent 62%)`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+    };
+  }, [tier.glareRgba]);
+
+  const updatePointerTarget = (
+    clientX: number,
+    clientY: number,
+    el: HTMLDivElement,
+    pressed: boolean,
+  ) => {
     const rect = el.getBoundingClientRect();
     const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
     const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-    const maxAngle = pressed ? 14 : 10;
-    // Pressing top tilts top away (negative rx); pressing right tilts right away (positive ry)
-    const rx = (py - 0.5) * -2 * maxAngle;
-    const ry = (px - 0.5) * 2 * maxAngle;
-    setCardTilt({ rx, ry, pressed, gx: px * 100, gy: py * 100 });
+    const maxAngle = pressed ? 14 : 11;
+    pointerActiveRef.current = true;
+    pressedRef.current = pressed;
+    targetRef.current = {
+      rx: (py - 0.5) * -2 * maxAngle,
+      ry: (px - 0.5) * 2 * maxAngle,
+      gx: px * 100,
+      gy: py * 100,
+      scale: pressed ? 0.985 : 1.01,
+    };
   };
 
-  const resetCardTilt = () => {
-    setCardTilt({ rx: 0, ry: 0, pressed: false, gx: 50, gy: 50 });
+  const releasePointer = () => {
+    pointerActiveRef.current = false;
+    pressedRef.current = false;
   };
 
   // Show the partner's own flipping store header in the real top Header bar
@@ -285,11 +353,7 @@ export function PartnerDashboardView({
 
   const handleCopy = () => {
     void navigator.clipboard.writeText(shareUrl);
-    setCopied(true);
     toast.success('Store link copied!');
-    setTimeout(() => {
-      setCopied(false);
-    }, 2000);
   };
 
   const handleShare = async () => {
@@ -315,12 +379,10 @@ export function PartnerDashboardView({
     REJECTED: 'border-red-500/40 bg-red-500/10 text-red-400',
   }[profile.status];
 
-  const tier = getPartnerTier(profile.totalOrders ?? 0);
-
   return (
     <div className="bg-background text-foreground min-h-screen overflow-x-clip px-3 pt-4 pb-28 transition-colors duration-500 sm:px-6 md:px-8 md:pt-24 lg:pb-20">
       <main className="mx-auto max-w-5xl space-y-4 sm:space-y-6">
-        {/* Hero: Clean Metal Partner Card (no outer gold bg/border) + Share Link + Edit Store / Wallet / Sales row */}
+        {/* Hero: Realistic Solid Metal Partner Card + Share Link + Edit Store / Wallet / Sales */}
         <section className="text-foreground relative space-y-4 py-2 sm:space-y-5 sm:py-4">
           <div className="relative z-10 space-y-4">
             {/* Show status badge only when not approved */}
@@ -334,64 +396,63 @@ export function PartnerDashboardView({
               </div>
             )}
 
-            {/* Personalized Tier Metal Partner Card (Interactive 3D Tilt/Press) */}
-            <div className="ff-card-tilt-stage py-2 sm:py-3">
+            {/* Realistic Solid Metal Card (smooth rAF auto-sway + hold/drag 3D tilt, flat surface) */}
+            <div className="py-2 sm:py-3">
               <div
-                onPointerMove={(e) => {
-                  updateCardTilt(e.clientX, e.clientY, e.currentTarget, e.buttons === 1);
-                }}
+                ref={cardRef}
                 onPointerDown={(e) => {
-                  updateCardTilt(e.clientX, e.clientY, e.currentTarget, true);
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  updatePointerTarget(e.clientX, e.clientY, e.currentTarget, true);
                 }}
-                onPointerUp={(e) => {
-                  if (e.pointerType === 'mouse') {
-                    updateCardTilt(e.clientX, e.clientY, e.currentTarget, false);
-                  } else {
-                    resetCardTilt();
+                onPointerMove={(e) => {
+                  if (e.pointerType === 'mouse' || pressedRef.current) {
+                    updatePointerTarget(
+                      e.clientX,
+                      e.clientY,
+                      e.currentTarget,
+                      e.buttons === 1 || pressedRef.current,
+                    );
                   }
                 }}
-                onPointerLeave={resetCardTilt}
-                onPointerCancel={resetCardTilt}
+                onPointerUp={(e) => {
+                  try {
+                    e.currentTarget.releasePointerCapture(e.pointerId);
+                  } catch {
+                    // Ignore
+                  }
+                  if (e.pointerType === 'mouse') {
+                    updatePointerTarget(e.clientX, e.clientY, e.currentTarget, false);
+                  } else {
+                    releasePointer();
+                  }
+                }}
+                onPointerLeave={releasePointer}
+                onPointerCancel={releasePointer}
                 style={{
                   background: tier.cardBg,
-                  transform: `rotateX(${cardTilt.rx}deg) rotateY(${cardTilt.ry}deg) scale(${cardTilt.pressed ? 0.985 : 1})`,
-                  transition:
-                    cardTilt.rx === 0 && cardTilt.ry === 0
-                      ? 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
-                      : cardTilt.pressed
-                        ? 'transform 0.08s ease-out'
-                        : 'transform 0.14s ease-out',
                 }}
-                className={`ff-card-tilt relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] cursor-pointer flex-col justify-between rounded-[18px] border p-4 text-white select-none sm:rounded-[20px] sm:p-6 ${tier.borderClass} ${tier.shadowClass}`}
+                className={`relative mx-auto flex aspect-[1.62/1] w-full max-w-[460px] cursor-grab touch-none flex-col justify-between overflow-hidden rounded-[18px] border p-4 text-white will-change-transform select-none active:cursor-grabbing sm:rounded-[20px] sm:p-6 ${tier.borderClass} ${tier.shadowClass}`}
               >
-                {/* Clipped background surface layer + interactive pointer glare */}
-                <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[18px] sm:rounded-[20px]">
-                  <div
-                    className={`pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full blur-3xl ${tier.glowTop}`}
-                  />
-                  <div
-                    className={`pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full blur-3xl ${tier.glowBottom}`}
-                  />
-                  <div
-                    className="pointer-events-none absolute inset-0 opacity-[0.06]"
-                    style={{
-                      backgroundImage: `repeating-linear-gradient(-35deg, ${tier.stripeColor} 0px, ${tier.stripeColor} 1px, transparent 1px, transparent 14px)`,
-                    }}
-                  />
-                  {/* Subtle metallic specular sheen following hover/press point */}
-                  <div
-                    className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-                    style={{
-                      opacity: cardTilt.rx !== 0 || cardTilt.ry !== 0 ? 1 : 0,
-                      background: `radial-gradient(circle at ${cardTilt.gx}% ${cardTilt.gy}%, rgba(${tier.glareRgba},0.24) 0%, rgba(${tier.glareRgba},0.06) 28%, transparent 62%)`,
-                    }}
-                  />
-                </div>
-
+                {/* Ambient glows & diagonal brushed-metal pinstripe */}
                 <div
-                  className="relative z-10 flex items-start justify-between gap-2"
-                  style={{ transform: 'translateZ(28px)' }}
-                >
+                  className={`pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full blur-3xl ${tier.glowTop}`}
+                />
+                <div
+                  className={`pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full blur-3xl ${tier.glowBottom}`}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-[0.06]"
+                  style={{
+                    backgroundImage: `repeating-linear-gradient(-35deg, ${tier.stripeColor} 0px, ${tier.stripeColor} 1px, transparent 1px, transparent 14px)`,
+                  }}
+                />
+                {/* Moving metallic specular sheen */}
+                <div
+                  ref={glareRef}
+                  className="pointer-events-none absolute inset-0"
+                />
+
+                <div className="relative z-10 flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p
                       className={`text-xs font-black tracking-[0.2em] uppercase italic sm:text-base sm:tracking-[0.22em] ${tier.accentText}`}
@@ -412,21 +473,14 @@ export function PartnerDashboardView({
                   </div>
                 </div>
 
-                <div
-                  className="relative z-10 space-y-2 sm:space-y-4"
-                  style={{ transformStyle: 'preserve-3d' }}
-                >
-                  <div
-                    className="flex items-center gap-2.5 sm:gap-3"
-                    style={{ transform: 'translateZ(36px)' }}
-                  >
+                <div className="relative z-10 space-y-2 sm:space-y-4">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
                     <CardChipSvg stops={tier.chipStops} />
                     <ContactlessSvg colorClass={tier.iconColor} />
                   </div>
 
                   <div
                     className={`flex items-center justify-between gap-1 font-mono text-[10px] font-bold tracking-[0.12em] whitespace-nowrap uppercase drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)] sm:text-sm sm:tracking-[0.2em] ${tier.accentText}`}
-                    style={{ transform: 'translateZ(48px)' }}
                   >
                     <span>UP TO 40%</span>
                     <span>•</span>
@@ -434,10 +488,7 @@ export function PartnerDashboardView({
                   </div>
                 </div>
 
-                <div
-                  className="relative z-10 flex items-end justify-between gap-2 sm:gap-4"
-                  style={{ transform: 'translateZ(20px)' }}
-                >
+                <div className="relative z-10 flex items-end justify-between gap-2 sm:gap-4">
                   <div className="flex min-w-0 items-center gap-3 sm:gap-5">
                     <div className="min-w-0">
                       <p className="text-[6px] font-bold tracking-[0.22em] text-white/40 uppercase sm:text-[7px] sm:tracking-[0.25em]">
@@ -471,43 +522,20 @@ export function PartnerDashboardView({
               </div>
             </div>
 
-            {/* Store Link + Copy + Share */}
-            <div className="flex flex-col items-stretch gap-2.5 pt-1 sm:flex-row sm:gap-3">
-              <div className="rounded-border border-border bg-background/80 flex min-w-0 flex-1 items-center gap-2 border px-3.5 py-2.5 sm:gap-3 sm:px-4 sm:py-3 dark:border-white/15 dark:bg-black/50">
-                <span className="text-foreground min-w-0 flex-1 truncate font-mono text-[11px] font-bold tracking-wide dark:text-white/90">
-                  {shareUrl}
-                </span>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="bg-foreground/10 text-foreground hover:bg-foreground/15 ml-1 flex shrink-0 items-center gap-1 rounded-sm px-2.5 py-1.5 transition active:scale-95 dark:bg-white/10 dark:text-white/85 dark:hover:bg-white/20 dark:hover:text-white"
-                >
-                  {copied ? (
-                    <>
-                      <CheckIcon size={14} className="text-emerald-400" />
-                      <span className="text-[10px] font-bold uppercase">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <CopyIcon size={14} />
-                      <span className="text-[10px] font-bold uppercase">Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {profile.status === 'APPROVED' && (
+            {/* Share Store Link Button (copy URL box removed as requested) */}
+            {profile.status === 'APPROVED' && (
+              <div className="pt-1">
                 <button
                   type="button"
                   onClick={() => void handleShare()}
-                  className={`rounded-border flex h-12 -skew-x-[12deg] items-center justify-center px-7 text-[11px] font-black tracking-[0.2em] uppercase shadow-lg transition-transform active:scale-95 ${tier.shareBtnClass}`}
+                  className={`rounded-border flex h-12 w-full -skew-x-[12deg] items-center justify-center px-7 text-[11px] font-black tracking-[0.2em] uppercase shadow-lg transition-transform active:scale-95 ${tier.shareBtnClass}`}
                 >
                   <span className="flex skew-x-[12deg] items-center gap-2">
                     <ShareIcon size={15} /> Share Store Link
                   </span>
                 </button>
-              )}
-            </div>
+              </div>
+            )}
 
             {/* Single-line Quick Actions right below Share Store Link: Edit Store | Wallet | Sales */}
             <div className="grid grid-cols-3 gap-2 pt-0.5 sm:gap-3">

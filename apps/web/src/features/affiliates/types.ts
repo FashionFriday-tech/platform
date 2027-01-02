@@ -3,6 +3,8 @@ export type AffiliateStatus = 'PENDING' | 'APPROVED' | 'SUSPENDED' | 'REJECTED';
 export type AffiliateCommissionStatus = 'PENDING' | 'RELEASED' | 'CANCELLED';
 export type AffiliatePayoutStatus = 'REQUESTED' | 'PAID' | 'REJECTED';
 
+export type AffiliateTier = 'SILVER' | 'GOLD' | 'PLATINUM' | 'ELITE';
+
 export interface AffiliateProfileData {
   id: string;
   userId: string;
@@ -12,6 +14,7 @@ export interface AffiliateProfileData {
   logoText: string | null;
   logoImageUrl: string | null;
   status: AffiliateStatus;
+  tier?: AffiliateTier | null;
   commissionRate: number;
   maxCommissionPerOrder: number;
   upiId: string | null;
