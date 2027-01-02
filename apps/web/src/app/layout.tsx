@@ -156,7 +156,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" translate="no" className="dark notranslate" suppressHydrationWarning>
+    <html
+      lang="en"
+      translate="no"
+      className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} ${hind.variable} ${goldman.variable} dark notranslate`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Dynamic theme & status bar color initialization for iOS Safari & PWAs */}
         <script
@@ -266,7 +271,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} ${hind.variable} ${goldman.variable} bg-background text-foreground min-h-screen font-sans antialiased`}
+        className="bg-background text-foreground min-h-screen font-sans antialiased"
         suppressHydrationWarning
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
