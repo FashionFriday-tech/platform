@@ -64,7 +64,7 @@ export default function RelatedProducts({ products, initialBrands }: RelatedProd
     <section id="similar-drops" className="w-full py-6 lg:py-20">
       {/* Header */}
       <div className="mb-8 flex items-end justify-between px-4 lg:px-8">
-        <h2 className="text-3xl font-black tracking-tighter uppercase italic lg:text-4xl">
+        <h2 className="font-goldman text-3xl font-bold tracking-tight uppercase italic lg:text-4xl">
           Similar Drops
         </h2>
       </div>
@@ -111,7 +111,7 @@ export default function RelatedProducts({ products, initialBrands }: RelatedProd
                   </div>
 
                   {/* Name */}
-                  <h2 className="text-foreground line-clamp-1 truncate text-[1.2rem] font-bold tracking-tight uppercase">
+                  <h2 className="text-foreground font-goldman line-clamp-1 truncate text-[1.2rem] font-normal tracking-tight uppercase">
                     {product.name}
                   </h2>
 
