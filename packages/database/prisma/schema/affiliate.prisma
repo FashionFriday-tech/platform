@@ -7,6 +7,7 @@ model AffiliateProfile {
   logoText              String?
   logoImageUrl          String?
   status                AffiliateStatus          @default(PENDING)
+  tier                  String?
   commissionRate        Decimal                  @default(5.00) @db.Decimal(5, 2)
   maxCommissionPerOrder Decimal                  @default(100.00) @db.Decimal(12, 2)
   upiId                 String?
